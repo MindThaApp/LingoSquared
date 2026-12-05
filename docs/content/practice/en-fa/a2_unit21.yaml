@@ -4,9 +4,10 @@ source_language: en
 target_language: fa
 unit_content_key: fa.a2.unit21.reschedule_appointment
 review:
-  status: unreviewed
-  fresh_context: 'false'
-  notes: 'Authored 2026-11-06 for the new en-fa A2 unit 21 ''Rescheduling an appointment'' (fa.a2.unit21.reschedule_appointment). Pools are the unit''s own first-introduction lexemes only, via curated tags added in scripts/backfill_lexemes.py (FA_A2U21_EXTRA_TAGS): nouns, verbs, function, cant_forms, reasons and one-member anchors (*_single_*). No listen_select (no TTS for fa in the practice runtime). Fixed-sentence translations and fill_in_blank use single-member anchors only and carry accepted_variants for the word orders and pronoun drops the unit teaches. Glosses overridden for the A2 rows of بیاد, قبل and خواهش (inherited A1 glosses hid the sense taught here). NATIVE SPEAKER CHECK: (1) accepted variants for ''Does Saturday suit you?'' include the informal برات as well as the polite براتون; (2) the single-anchor frame ''ببخشید بابت {item}'' (only زحمت fits); (3) ''I''ll call a day before'' as یه روز قبل زنگ می‌زنم; (4) spelling متأسفانه (typed answers use the hamza form; the lesson overlay also accepts متاسفانه, the practice grader does not). Persian-script codepoint purity checked; the prs (Dari) lane was not opened.'
+  status: reviewed
+  fresh_context: 'true'
+  required_next_reviewer: native_speaker_review
+  notes: 'Fresh-context review 2026-12-05 (en-fa A2 unit 21 practice): 6 fixes — corrected inaccurate feedback frames on choose.004 (pool includes مناسبه) and choose.006 (pool spans all 7 unit appointment/politeness nouns, not only salon conversation); added english_gloss ({hint}) cue and updated feedback on lesson03.order.014 (fill_in_blank); added hamza-less متاسفانه variants on sentence.020 (+3) and overlay-aligned pronoun/clause variants on sentence.022 (+4) and sentence.024 (+1). Backfill flag: 18 English source_gloss pseudo-lexemes exist under this unit''s lessons (excluded by tag filters). Authored 2026-11-06 for the new en-fa A2 unit 21 ''Rescheduling an appointment'' (fa.a2.unit21.reschedule_appointment). Pools are the unit''s own first-introduction lexemes only, via curated tags added in scripts/backfill_lexemes.py (FA_A2U21_EXTRA_TAGS): nouns, verbs, function, cant_forms, reasons and one-member anchors (*_single_*). No listen_select (no TTS for fa in the practice runtime). Fixed-sentence translations and fill_in_blank use single-member anchors only and carry accepted_variants for the word orders and pronoun drops the unit teaches. Glosses overridden for the A2 rows of بیاد, قبل and خواهش (inherited A1 glosses hid the sense taught here). NATIVE SPEAKER CHECK: (1) accepted variants for ''Does Saturday suit you?'' include the informal برات as well as the polite براتون; (2) the single-anchor frame ''ببخشید بابت {item}'' (only زحمت fits); (3) ''I''ll call a day before'' as یه روز قبل زنگ می‌زنم; (4) spelling متأسفانه (typed answers use the hamza form; the lesson overlay also accepts متاسفانه, the practice grader does not). Persian-script codepoint purity checked; the prs (Dari) lane was not opened.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -124,7 +125,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} belongs to the words for giving a reason or apologising.'
+    text: '{item} is a word from the rescheduling and apology lessons.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit21.lesson05.choose.005
@@ -168,7 +169,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is a word from the salon conversation.'
+    text: '{item} is a noun or polite word from this unit.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit21.lesson01.match.007
@@ -503,11 +504,20 @@ templates:
   lesson_content_key: fa.a2.unit21.lesson03.giving_a_reason
   type: fill_in_blank
   frame:
-    text: ببخشید بابت {item}.
+    text: 'ببخشید بابت {item}. ({hint})'
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
+      language_code: fa
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit21_single_trouble
+    hint:
       language_code: fa
       part_of_speech:
       - noun
@@ -518,7 +528,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: Only زحمت fits after ببخشید بابت.
+    text: 'ببخشید بابت زحمت is this unit''s polite apology for the trouble.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit21.lesson01.translate.015
@@ -670,6 +680,9 @@ templates:
     accepted_variants:
     - '{item} من نمی‌تونم بیام.'
     - من {item} نمی‌تونم بیام.
+    - متاسفانه نمی‌تونم بیام.
+    - متاسفانه من نمی‌تونم بیام.
+    - من متاسفانه نمی‌تونم بیام.
   feedback_frame:
     text: متأسفانه opens a polite refusal.
     language_code: en
@@ -726,6 +739,10 @@ templates:
     - من نمی‌تونم بیام چون {item}.
     - چون {item} نمی‌تونم بیام.
     - نمی‌تونم بیام چون من {item}.
+    - من نمی‌تونم بیام چون من {item}.
+    - چون من {item} نمی‌تونم بیام.
+    - چون {item} من نمی‌تونم بیام.
+    - چون من {item} من نمی‌تونم بیام.
   feedback_frame:
     text: مریضم is ill plus the ending -م for I am.
     language_code: en
@@ -780,6 +797,7 @@ templates:
     - پنجشنبه من {item} بیام.
     - من پنجشنبه {item} بیام.
     - '{item} پنجشنبه بیام.'
+    - من {item} پنجشنبه بیام.
   feedback_frame:
     text: The day goes first, then نمی‌تونم and the short verb.
     language_code: en
