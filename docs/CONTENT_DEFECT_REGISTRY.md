@@ -4045,3 +4045,69 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-05 — en-prs A2 u31, u32, u33, u39 review (fresh-context review; branch content/review-prs-a2-31-33-39-20261205)
+Scope: `docs/content/realizations/prs/a2_unit{31,32,33,39}_*.yaml`,
+`docs/content/overlays/en-prs/a2_unit{31,32,33,39}.yaml`, and
+`docs/content/practice/en-prs/a2_unit{31,32,33,39}.yaml` (12 files; final 4
+unreviewed launch-gate A2 units). `realizations/prs` files are shared across
+`{de,es,fa,fr,nl,ru}-prs`, so no `target.text`, `content_key`, or template ID
+was altered or re-keyed.
+
+Defect classes (all had passed a green baseline compile):
+- **Canonical Dari register & metalanguage.** Placed canonical `-ین`
+  *بیاورین* ahead of contracted *بیارین* in u31 (`lesson02.exercise06`,
+  `lesson06.exercise07`); replaced *پاسخ* with Afghan Dari *جواب* in u32
+  `lesson04` realization title.
+- **Broken `word_order` phrase templates.** u32 `lesson01.order.003` (drew
+  a colon-paradigm list and multi-sentence phrase), `lesson04.order.002`, and
+  `lesson06.order.002` (multi-sentence duplicate-tile dialogue turns) were
+  converted to single-clause `w_نخوابی`, `w_پیشنهادت`, and `w_بخری` frames,
+  and the unused lesson phrase tags were pruned from `tag_schema`.
+- **Missing accepted variants & post-*که* pronoun drops.**
+  - u31: hamza-less *متاسفم* and *نمی‌تانم* extras in `lesson06.exercise06`;
+    taught *ممکن است* / *می‌توانین* / *می‌تانین* / *به من* variants in
+    `lesson01.exercise06`; *لطفاً*-final forms in `lesson04.exercise07`,
+    `lesson06.exercise07`, and practice `lesson02/04.translate.002`.
+  - u32: *پیش داکتر*, *زیاد آب*, and *که*-less *پیشنهاد می‌کنم دیر نخوابی.*
+    in `lesson04.exercise05`; *تشکر. همین کار را می‌کنم.* joins in
+    `lesson04.exercise06`; *هر روز باید* and *پیشنهاد می‌کنم (که) دیر نخوابی.*
+    in `lesson06.exercise05`; *که*-less/*تو*/word-order variants in practice
+    `lesson01/02/03.translate.002`.
+  - u33: 4 *صبح*-omitted reply variants (`و`/`.`) in `lesson06.exercise05`;
+    24 deduplicated period-joined *شیرینی دیگر نمی‌خورم* and *سعی می‌کنم*
+    variants in `lesson06.exercise06`; *که*-less/*سعی می‌کنم*/*آیا*/*تو*
+    variants in practice `lesson02/04/05.translate.002`.
+  - u39: 8 explicit post-*که* *او* variants in `lesson04.exercise06`; 54
+    omitted post-*که* *تو* combinations plus 6 *آیا*/*یا نه*/*که*-dropped
+    variants in `lesson06.exercise06` (`grading.py` strips clause-initial
+    pronouns after `.`, `،`, `و`, not across *که*); *آیا*/*یا نه* variants in
+    `lesson02.exercise06` and `lesson05.exercise06`.
+- **Underdetermined informal-2sg cues.** Added `(to a friend)` /
+  `talking to a friend` labels to u31 practice `lesson02.translate.002`, u32
+  practice `lesson01/02/03.translate.002`, u33 practice `lesson05.translate.002`,
+  and u39 overlay `lesson02/03/05/06.exercise06`.
+- **False lesson attribution & overlay/practice polish.** Removed false
+  `from the lesson on ...` attribution on 25 unit-wide `choose.001` /
+  `translate.001` templates (u31 ×4, u32 ×5, u33 ×4, u39 ×12); italicized 3
+  Dari feedback spans (`lesson03.exercise06`, `lesson06.exercise05`,
+  `lesson06.exercise06`), replaced a heard-time distractor in `lesson06.exercise02`,
+  standardized `Masood` spelling in `lesson05.order.002`, and clarified the
+  *نگذارین* gloss in u31.
+- **Phantom `introduced_tokens`.** Moved u31 *بگذارم* from
+  `lesson04.teach.leave` to `lesson05.teach.may_i` (syncing L04/L05 broad
+  practice pools) and u39 *می‌نویسم* from `lesson04.teach.writes` to
+  `lesson04.teach.i_write`.
+
+Out-of-scope backfill & native flags (kept unchanged on this branch; preserved
+with existing native-reviewer questions and `required_next_reviewer` fields):
+- `scripts/backfill_lexemes_en_prs.py` glosses *شیر* as `"lion"` instead of
+  `"milk"` (u31) and *امتحان* as `"trial; try (as in 'let us try')"` instead of
+  `"exam"` (u32); both remain excluded from practice pools.
+- u39 L06 backfill gloss spells `Rahila` vs `Rahela` in the unit's list.
+- u33 L06 introduces 0 new backfill lexemes so practice drills span lessons 1–5.
+
+Verification: `compile_content.py validate` and `compile` (`en-prs-a2`: 0
+errors, 14 pre-existing u09/u10 warnings) plus `validate` on `{de,es,fr,nl,ru}-prs-a2`,
+`practice-validate`, `check_dari_register.py`, phantom/forward-ref/scope/slot/ambiguity/integrity/self-ref/CI
+checks, live `grading.py` check on u39, and `scripts/tests` suite pass.
