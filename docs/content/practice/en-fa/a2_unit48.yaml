@@ -4,9 +4,10 @@ source_language: en
 target_language: fa
 unit_content_key: fa.a2.unit48.message_to_friend
 review:
-  status: unreviewed
-  fresh_context: 'false'
-  notes: 'Authored 2026-11-15 for en-fa A2 unit 48 (a message to a friend). Mirrors PR #250 (units 27-39): the backfill emits only unit and lesson tags (en_fa_a2_unit48_words, en_fa_a2_unit48_lessonNN_words), so pools are those tags narrowed by part_of_speech; sentence templates (word_order, fill_in_blank, sentence translation) hang on POS-narrowed single-candidate anchors, and word_order-only templates are used where a pool of two or more all fit the frame. Matching_pairs split nouns and verbs. No listen_select (no fa TTS). Phrase lexemes (word lists and dialogue lines) are not drilled, and tokens first introduced in earlier units belong to those units'' pools. Spoken Tehrani register; no native review yet. NOTE: very thin unit (2 content lexemes: فعلا, کادو): most Block G tokens were introduced in earlier units, so the 12-item checkpoint bar cannot be met from this unit alone; it needs new vocabulary introduced in the unit. NATIVE QUESTIONS: (1) Is باشه. فعلا! natural for okay, bye for now? Recommended: yes. (2) Is جمعه رفتم تولد دوستم و کادو خریدم natural? Recommended: yes.'
+  status: reviewed
+  fresh_context: 'true'
+  required_next_reviewer: native_speaker_review
+  notes: '2026-12-06 fresh-context review (content/review-fa-a2-46-51-20261206): checked all pools, POS filters, matching pairs, and template derivations against fa/a2_unit48_message_to_friend.yaml; resolved practice tier deficit (5 -> 9 live templates: 3 recognition / 3 structured / 3 production) by adding en_fa_a2_unit48_lesson03_words to tag_schema, widening lesson02.choose.009 to [noun, verb, adjective], and adding lesson02.translate.002, lesson03.choose.001, lesson03.translate.002, and lesson04.choose.001; fixed lesson02.match.009 feedback ("because and so" -> "informal message"); wrapped inline Farsi and {item} tokens in *...*, added ({hint}) english_gloss cue and YAML-list part_of_speech filter on lesson01.fill.002, and added accepted_variants on lesson01.sentence.003. Backfill follow-up notes recorded: *ناراحت* carries gloss "sad" vs overlay "upset", *فعلا* carries gloss "for now" vs overlay "bye for now", and *دلتنگ* carries gloss "homesick; longing (for someone)". Pending native_speaker_review. Prior notes: Authored 2026-11-15 for en-fa A2 unit 48 (a message to a friend). Mirrors PR #250 (units 27-39): the backfill emits only unit and lesson tags (en_fa_a2_unit48_words, en_fa_a2_unit48_lessonNN_words), so pools are those tags narrowed by part_of_speech; sentence templates (word_order, fill_in_blank, sentence translation) hang on POS-narrowed single-candidate anchors, and word_order-only templates are used where a pool of two or more all fit the frame. Matching_pairs split nouns and verbs. No listen_select (no fa TTS). Phrase lexemes (word lists and dialogue lines) are not drilled, and tokens first introduced in earlier units belong to those units'' pools. Spoken Tehrani register; no native review yet. NOTE: very thin unit (2 content lexemes: فعلا, کادو): most Block G tokens were introduced in earlier units, so the 12-item checkpoint bar cannot be met from this unit alone; it needs new vocabulary introduced in the unit. NATIVE QUESTIONS: (1) Is باشه. فعلا! natural for okay, bye for now? Recommended: yes. (2) Is جمعه رفتم تولد دوستم و کادو خریدم natural? Recommended: yes.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -23,6 +24,7 @@ tag_schema:
     semantic:
     - en_fa_a2_unit48_lesson01_words
     - en_fa_a2_unit48_lesson02_words
+    - en_fa_a2_unit48_lesson03_words
     - en_fa_a2_unit48_words
 templates:
 - content_key: practice.en-fa.fa.a2.unit48.lesson01.order.001
@@ -46,20 +48,30 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: فعلا means bye for now.
+    text: '*فعلا* means bye for now.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit48.lesson01.fill.002
   lesson_content_key: fa.a2.unit48.lesson01.start_and_end
   type: fill_in_blank
   frame:
-    text: باشه. {item}!
+    text: باشه. {item}! ({hint})
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
       language_code: fa
-      part_of_speech: adverb
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit48_lesson01_words
+    hint:
+      language_code: fa
+      part_of_speech:
+      - adverb
       agreement_tags:
         semantic:
         - en_fa_a2_unit48_lesson01_words
@@ -67,7 +79,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: فعلا means bye for now.
+    text: '*فعلا* means bye for now.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit48.lesson01.sentence.003
@@ -80,7 +92,8 @@ templates:
   slots:
     item:
       language_code: fa
-      part_of_speech: adverb
+      part_of_speech:
+      - adverb
       agreement_tags:
         semantic:
         - en_fa_a2_unit48_lesson01_words
@@ -90,8 +103,14 @@ templates:
       text: باشه. {item}!
       language_code: fa
       direction: rtl
+    accepted_variants:
+    - باشه، {item}!
+    - باشه {item}!
+    - باشه. {item}.
+    - باشه، {item}
+    - باشه {item}
   feedback_frame:
-    text: فعلا means bye for now.
+    text: '*فعلا* means bye for now.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit48.lesson02.choose.009
@@ -107,6 +126,7 @@ templates:
       part_of_speech:
       - noun
       - verb
+      - adjective
       agreement_tags:
         semantic:
         - en_fa_a2_unit48_lesson02_words
@@ -114,7 +134,106 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is one of this unit''s words, from the lesson on news and celebrations.'
+    text: '*{item}* is one of this unit''s words, from the lesson on news and celebrations.'
+    language_code: en
+    direction: ltr
+- content_key: practice.en-fa.fa.a2.unit48.lesson02.translate.002
+  lesson_content_key: fa.a2.unit48.lesson02.what_happened
+  type: translation
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  slots:
+    item:
+      language_code: fa
+      part_of_speech:
+      - noun
+      - verb
+      - adjective
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit48_lesson02_words
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: The Farsi word is *{item}*.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-fa.fa.a2.unit48.lesson03.choose.001
+  lesson_content_key: fa.a2.unit48.lesson03.whats_next
+  type: multiple_choice
+  frame:
+    text: '{item}'
+    language_code: fa
+    direction: rtl
+  slots:
+    item:
+      language_code: fa
+      part_of_speech:
+      - noun
+      - adjective
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit48_lesson03_words
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: '*{item}* is one of this unit''s words, from the lesson on feelings and memories.'
+    language_code: en
+    direction: ltr
+- content_key: practice.en-fa.fa.a2.unit48.lesson03.translate.002
+  lesson_content_key: fa.a2.unit48.lesson03.whats_next
+  type: translation
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  slots:
+    item:
+      language_code: fa
+      part_of_speech:
+      - noun
+      - adjective
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit48_lesson03_words
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: The Farsi word is *{item}*.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-fa.fa.a2.unit48.lesson04.choose.001
+  lesson_content_key: fa.a2.unit48.lesson04.because_and_so
+  type: multiple_choice
+  frame:
+    text: '{item}'
+    language_code: fa
+    direction: rtl
+  slots:
+    item:
+      language_code: fa
+      part_of_speech:
+      - noun
+      - verb
+      - adjective
+      - adverb
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit48_words
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: '*{item}* is one of this unit''s words, from the lesson on writing a message to a friend.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit48.lesson02.match.009
@@ -204,6 +323,6 @@ templates:
     - fifth
     - sixth
   feedback_frame:
-    text: These are words from this unit's because and so lessons.
+    text: These are words from this unit's informal message lessons.
     language_code: en
     direction: ltr
