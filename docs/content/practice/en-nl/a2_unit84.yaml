@@ -4,10 +4,15 @@ source_language: en
 target_language: nl
 unit_content_key: nl.a2.unit84.ben_je_ooit_geweest
 review:
-  status: unreviewed
-  fresh_context: 'false'
+  status: reviewed
+  fresh_context: 'true'
   required_next_reviewer: native_speaker_review
   notes: >-
+    Fresh-context review 2026-12-06 (en-nl A2 unit 84): fixed 2 DEAD and 2 FLOOR unit-scope
+    failures via clean 6-token &unit_word pool (removing wrong-sense eens and was), switched
+    lesson03.order.002 to experience_ooit_nooit, fixed ungrammatical Ik spreek Belgisch frame
+    to Het eten is {item}, added ({hint}) cue on lesson04.fill.002, and wrapped Dutch spans
+    in *...* (flagging gisteren/Gisteren case pair in perfectum_vs_imperfectum for backfill follow-up).
     Fifteen templates cover all five lessons with classified lexemes in recognition,
     structured and production tiers; lesson06 currently has no classified lexemes.
     Broad pools deliberately avoid perfectum_vs_imperfectum verbs because the
@@ -34,7 +39,6 @@ tag_schema:
     - experience_al_nog_niet
     - experience_questionnaire
     - perfectum_vs_imperfectum
-    - recent_time
     - language_or_nationality
 
 templates:
@@ -43,13 +47,15 @@ templates:
   type: multiple_choice
   frame: {text: '{item}', language_code: nl, direction: ltr}
   slots:
-    item:
+    item: &unit_word
       language_code: nl
-      part_of_speech: [noun, adverb]
-      agreement_tags: {semantic: experience_ooit_nooit}
+      part_of_speech: [noun, adverb, proper_noun]
+      agreement_tags:
+        semantic: [experience_ooit_nooit, experience_al_nog_niet,
+                   experience_questionnaire, perfectum_vs_imperfectum]
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is used to talk about life experiences.'
+    text: '*{item}* is one of the experience-unit words.'
     language_code: en
     direction: ltr
 
@@ -61,17 +67,12 @@ templates:
     language_code: nl
     direction: ltr
   slots:
-    first: &experience_word
-      language_code: nl
-      part_of_speech: [noun, adverb]
-      agreement_tags:
-        semantic: [experience_ooit_nooit, experience_al_nog_niet,
-                   experience_questionnaire, recent_time]
-    second: *experience_word
-    third: *experience_word
-    fourth: *experience_word
-    fifth: *experience_word
-    sixth: *experience_word
+    first: *unit_word
+    second: *unit_word
+    third: *unit_word
+    fourth: *unit_word
+    fifth: *unit_word
+    sixth: *unit_word
   slot_relations:
   - kind: distinct
     slots: [first, second, third, fourth, fifth, sixth]
@@ -92,13 +93,10 @@ templates:
     direction: ltr
     slot_rendering: {item: english_gloss}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adverb]
-      agreement_tags: {semantic: experience_ooit_nooit}
+    item: *unit_word
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: The Dutch answer is {item}.
+    text: 'The Dutch answer is *{item}*.'
     language_code: en
     direction: ltr
 
@@ -107,13 +105,10 @@ templates:
   type: listen_select
   frame: {text: '{item}', language_code: nl, direction: ltr}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, verb]
-      agreement_tags: {semantic: experience_al_nog_niet}
+    item: *unit_word
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is the Dutch word you heard.'
+    text: '*{item}* is the Dutch word you heard.'
     language_code: en
     direction: ltr
 
@@ -149,13 +144,10 @@ templates:
     direction: ltr
     slot_rendering: {item: english_gloss}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, verb]
-      agreement_tags: {semantic: experience_al_nog_niet}
+    item: *unit_word
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: The Dutch answer is {item}.
+    text: 'The Dutch answer is *{item}*.'
     language_code: en
     direction: ltr
 
@@ -164,13 +156,10 @@ templates:
   type: multiple_choice
   frame: {text: '{item}', language_code: nl, direction: ltr}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adjective, adverb]
-      agreement_tags: {semantic: perfectum_vs_imperfectum}
+    item: *unit_word
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} helps distinguish an experience from a dated story.'
+    text: '*{item}* is one of the experience-unit words.'
     language_code: en
     direction: ltr
 
@@ -178,22 +167,22 @@ templates:
   lesson_content_key: nl.a2.unit84.lesson03.ervaring_of_verhaal
   type: word_order
   frame:
-    text: '{item} at ik sushi.'
+    text: 'Heb je {item} sushi gegeten?'
     language_code: nl
     direction: ltr
   slots:
     item:
       language_code: nl
       part_of_speech: adverb
-      agreement_tags: {semantic: recent_time}
+      agreement_tags: {semantic: experience_ooit_nooit}
   answer_derivation:
     kind: render_frame
     frame:
-      text: '{item} at ik sushi.'
+      text: 'Heb je {item} sushi gegeten?'
       language_code: nl
       direction: ltr
   feedback_frame:
-    text: The time expression comes first, followed by the verb.
+    text: 'Place the experience adverb (*{item}*) before *sushi gegeten*.'
     language_code: en
     direction: ltr
 
@@ -206,13 +195,10 @@ templates:
     direction: ltr
     slot_rendering: {item: english_gloss}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adjective, adverb]
-      agreement_tags: {semantic: perfectum_vs_imperfectum}
+    item: *unit_word
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: The Dutch answer is {item}.
+    text: 'The Dutch answer is *{item}*.'
     language_code: en
     direction: ltr
 
@@ -221,13 +207,10 @@ templates:
   type: listen_select
   frame: {text: '{item}', language_code: nl, direction: ltr}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adverb]
-      agreement_tags: {semantic: experience_questionnaire}
+    item: *unit_word
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is the Dutch word you heard.'
+    text: '*{item}* is the Dutch word you heard.'
     language_code: en
     direction: ltr
 
@@ -235,17 +218,19 @@ templates:
   lesson_content_key: nl.a2.unit84.lesson04.de_ervaringsvragenlijst
   type: fill_in_blank
   frame:
-    text: Ik ben nog nooit in {item} geweest.
+    text: 'Ik ben nog nooit in {item} geweest ({hint}).'
     language_code: nl
     direction: ltr
+    slot_rendering: {hint: english_gloss}
   slots:
-    item:
+    item: &egypt_only
       language_code: nl
       part_of_speech: proper_noun
       agreement_tags: {semantic: experience_questionnaire}
+    hint: *egypt_only
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: Complete the sentence with the country name.
+    text: '*Egypte* completes the sentence about never having been to Egypt.'
     language_code: en
     direction: ltr
 
@@ -258,13 +243,10 @@ templates:
     direction: ltr
     slot_rendering: {item: english_gloss}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adverb]
-      agreement_tags: {semantic: experience_questionnaire}
+    item: *unit_word
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: The Dutch answer is {item}.
+    text: 'The Dutch answer is *{item}*.'
     language_code: en
     direction: ltr
 
@@ -273,14 +255,10 @@ templates:
   type: multiple_choice
   frame: {text: '{item}', language_code: nl, direction: ltr}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adjective]
-      agreement_tags:
-        semantic: [experience_questionnaire, language_or_nationality]
+    item: *unit_word
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is useful when discussing travel experiences.'
+    text: '*{item}* is one of the experience-unit words.'
     language_code: en
     direction: ltr
 
@@ -288,7 +266,7 @@ templates:
   lesson_content_key: nl.a2.unit84.lesson05.noors_reisprofiel
   type: word_order
   frame:
-    text: Ik spreek {item}.
+    text: 'Het eten is {item}.'
     language_code: nl
     direction: ltr
   slots:
@@ -299,11 +277,11 @@ templates:
   answer_derivation:
     kind: render_frame
     frame:
-      text: Ik spreek {item}.
+      text: 'Het eten is {item}.'
       language_code: nl
       direction: ltr
   feedback_frame:
-    text: The language name follows the verb.
+    text: 'The nationality adjective (*{item}*) follows *is*.'
     language_code: en
     direction: ltr
 
@@ -316,13 +294,9 @@ templates:
     direction: ltr
     slot_rendering: {item: english_gloss}
   slots:
-    item:
-      language_code: nl
-      part_of_speech: [noun, adjective]
-      agreement_tags:
-        semantic: [experience_questionnaire, language_or_nationality]
+    item: *unit_word
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: The Dutch answer is {item}.
+    text: 'The Dutch answer is *{item}*.'
     language_code: en
     direction: ltr
