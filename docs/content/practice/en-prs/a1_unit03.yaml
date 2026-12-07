@@ -5,7 +5,7 @@ target_language: prs
 unit_content_key: prs.a1.unit03.family
 review:
   status: reviewed
-  fresh_context: false
+  fresh_context: true
   required_next_reviewer: native_speaker_review
   notes: |-
     Authored by the practice-pool-sync lane (fa/prs bundle), 2026-07-06, closing the en-prs gap where the practice pool only covered units 01-02 despite the realization/overlay already having 8 stable A1 units plus 2 A2 units. Extended scripts/backfill_lexemes_en_prs.py's UNIT_FILES to add units 03-08 and a2 units 09-10 in one pass, hand-classifying every genuinely new introduced_token directly from each real realization/overlay file pair (not guessed), reusing this file's own established four-slot-shape convention (multiple_choice recognition, a natural-sentence fill_in_blank per guide §13, translation, matching_pairs) exactly as unit02's pack already does.
@@ -15,6 +15,8 @@ review:
     REAUTH PASS 2026-07-24 (unit-scope DEAD/FLOOR fix, scripts/_practice_unit_scope_check.py): the whole-direction check above only proves a slot has candidates SOMEWHERE in en-prs; generate_checkpoint() scopes candidates to THIS unit's own lexemes only, and khanem/خانم above turned out to be introduced in unit02, not here -- marital_word's real unit03-scoped pool is 3 (متأهل/مجرد/شوهر), not 4, which left marital_pair.004 DEAD (declared 4 slots, 0 could ever fill from this unit alone) and have_pair.004 below the 6-pair floor (3 slots, the honest have_verb-only ceiling). Fixed pack-only, no backfill/realization/overlay edits, no new vocabulary: (1) marital_pair.004 widened via a new marital_review preset (marital_word UNION study_vocab_word UNION family_message_word UNION time_reference = 3+1+1+1 = 6 distinct: متأهل/مجرد/شوهر/محصل/فامیل/هنوز, all genuinely introduced by this unit's own lesson05/lesson06). (2) have_pair.004 widened via a new have_and_preference preset (have_verb UNION preference_verb = the full داشتن paradigm this unit teaches: دارم/داریم/دارین/ندارم/دارد/ندارد, 6 distinct), kept disjoint from marital_review so the two matching_pairs templates don't recycle each other's tokens. Re-verified 0 DEAD / 0 below-floor for this pack via scripts/_practice_unit_scope_check.py and 0 errors via scripts/compile_content.py practice-validate (see coordinator report for the exact invocation/output).
 
     Review 2026-10-24 (en-prs practice native-quality pass): 3 fixes. uncle_aunt_pair.004 was an exact duplicate of family_pair.004 (same 8 words); it now uses the 12 lesson-02 extended-family words. have_pair feedback said 'to its subject' for a pool that includes negatives; Dari verb *داشتن* wrapped in asterisks in two feedback lines. NATIVE FLAGS: پدرکلان / مادرکلان as grandparent terms (vs بابا کلان / ننه کلان regionally); کاکا for paternal uncle.
+
+    Fresh-context check 2026-12-06: re-verified all 12 templates clean; flipped fresh_context to true.
 tag_schema:
   part_of_speech: [noun, adjective, verb, adverb]
   agreement_tags:
