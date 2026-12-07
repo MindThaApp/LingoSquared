@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 47 — Italian B1 (`en-it`) practice pack review (`b1_unit45`–`b1_unit53`, 9 packs / 168 templates)
+- **Reviewer model:** fresh-context read-only review (`review.status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, completing all `en-it` B1 packs).
+- **Defects resolved:**
+  1. **Suppressed `matching_pairs` feedback (`14` across `8/9` packs):** replaced `'Match ...'` instruction strings in `b1_unit45`, `46`, `48`–`53` with concise content-helpful feedback (`verify_pack_integrity.py` `suppress: 14 -> 0`).
+  2. **Legacy `fill_in_blank` hint slots (`34` templates):** removed deprecated `({hint})` placeholders, `slot_rendering: {hint: english_gloss}`, and duplicate `hint:` slots; added unambiguous inline English cues (`u45 T[15]` `(thought / suggestion)` avoiding cognate leak).
+  3. **Clone padding (`37` IT + `26` EN clone groups):** replaced all `2x`–`5x` cloned Italian frames and duplicate English cues with distinct, taught-vocabulary sentences.
+  4. **`display_gloss()` stripping & B1 homographs (`12` stripped + `2` B1 collisions):** excluded stripped/homograph items from bare-word `translation` (`slot_rendering: english_gloss`) while retaining `2/2` lesson coverage and lifting `P` coverage across `8/9` packs (`u47` holds `5/5 = 100%`).
+  5. **`accepted_variants`, capitalization, register cues & hygiene:** grade-checked `120` variants via `grading.py::grade()` (`14` redundant/duplicate variants pruned; post-adverb pronoun and idiomatic synonyms retained/added); fixed `12` sentence-initial lowercase renderings; added `(informal)`, `(male speaker)`, and `(female)` cues; replaced untaught `frasi`->`fatti` (`u51 T[13]`) and cleared the baseline banned-word hit (`u52 T[6]` `'In short'`).
+- **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
