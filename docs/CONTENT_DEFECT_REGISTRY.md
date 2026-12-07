@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 32 — `en-ar` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-ar/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed:**
+  - **All 8 units (96 unit-wide choose/listen/translate templates + 44 `matching_pairs` templates):** normalized unit-wide `feedback_frame`s to `'{item} is one of this unit''s words.'` (removing false/mismatched lesson claims and un-asterisked RTL lesson titles) and replaced runtime-suppressed `Match each Arabic word...` instructions with `'Each Arabic word pairs with its English meaning from this unit''s lessons.'`.
+  - **Defective/accusative/proclitic pool exclusions (removed across all schema and template semantic lists per file):** `c1_unit01` (`w_حلا`, `w_عمليا`, `w_للعودة`, `w_بالحل`, `w_وتبين`, leaving 36), `c1_unit02` (`w_تفهم` [wrong POS noun vs 3fs verb], `w_يبدو` [he looks vs it seems], `w_والسياق`, `w_وتحتاج`, leaving 31), `c1_unit03` (`w_للتأخير`, `w_للحاجة`, `w_ونقدر`, `w_ونحتاج`, `w_والهدف`, `w_حضرة`, leaving 25), `c1_unit04` (`w_مهما`, leaving 31), `c1_unit05` (`w_لكنا` [B1 overwrite], `w_جدولا`, `w_مختلفا`, `w_بنتيجة`, `w_ولكان`, leaving 29), `c1_unit06` (`w_يدا`, `w_قرارا`, `w_واضحا`, `w_بخيط`, leaving 32), `c1_unit07` (`w_للمدير`, leaving 26), `c1_unit08` (`w_متابعة` [stripped A1 following vs follow-up], `w_لمستقبل`, leaving 26).
+  - **Upstream lexeme & derivation follow-ups:** documented `GLOSSES_B1 > B2C1_NEW` precedence collisions (`غير`, `لكنا`, `إن`, `الماضي`, `أخرى`) and Layla `she` vs `it` subject cues in `scripts/backfill_lexemes_en_ar.py` / `scripts/lexdata/en_ar_b2c1.json`.
