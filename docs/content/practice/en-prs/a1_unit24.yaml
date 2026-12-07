@@ -108,13 +108,15 @@ review:
     tier now 3 live; no other change.
 
     Review 2026-10-24 (en-prs practice native-quality pass): 3 fixes. bracketed [vehicle] feedback replaced by real slot text in 3 word_orders; 'unit's transportation vocabulary' feedback (pool spans units) made neutral; review-pair feedback trimmed. NATIVE FLAGS: دوچرخه vs بایسکل/سایکل in Kabul speech; 'با دوچرخه می‌روم' vs 'بایسکل سواری می‌کنم'.
+
+    Repair 2026-12-06: fixed 4 unit-scope DEAD templates caused by تکت moving out of unit24's first-introduced scope (re-anchored lesson03 word_order to station_location_order.002 on taught ایستگاه بس کجاست via station_word; widened transport_ticket_pool to 7, commute_review_pool to 6, and unit_vocab_pool to en_prs_a1_unit24_words (11); removed dead ticket_only).
 tag_schema:
   part_of_speech: [noun, verb, adjective, adverb]
   agreement_tags:
     semantic:
       [transport_mode_word, on_foot_word, go_verb_present, you_go_verb,
        go_verb_third, speed_adjective, speed_comparative_only,
-       ticket_word, ticket_only]
+       ticket_word, station_word, en_prs_a1_unit24_words]
 slot_presets:
   transport_mode_word: &transport_mode_word {language_code: prs, part_of_speech: noun, agreement_tags: {semantic: transport_mode_word}}
   on_foot_word: &on_foot_word {language_code: prs, part_of_speech: adverb, agreement_tags: {semantic: on_foot_word}}
@@ -124,26 +126,19 @@ slot_presets:
   speed_adjective: &speed_adjective {language_code: prs, part_of_speech: adjective, agreement_tags: {semantic: speed_adjective}}
   speed_comparative_only: &speed_comparative_only {language_code: prs, part_of_speech: adjective, agreement_tags: {semantic: speed_comparative_only}}
   ticket_word: &ticket_word {language_code: prs, part_of_speech: noun, agreement_tags: {semantic: ticket_word}}
-  ticket_only: &ticket_only {language_code: prs, part_of_speech: noun, agreement_tags: {semantic: ticket_only}}
-  # Re-anchor fix (2026-07-24): transport_mode_word is only 3 unit-scoped
-  # tokens (بس is REUSED from unit16 -- its spec is still keyed to unit16,
-  # out of THIS unit's checkpoint scope even though the notes above call it
-  # a "4th member"). Union with on_foot_word (1) + ticket_word (2) reaches
-  # 6 unit-scoped distinct tokens for lesson01's review matching_pairs.
-  transport_ticket_pool: &transport_ticket_pool {language_code: prs, part_of_speech: [noun, adverb], agreement_tags: {semantic: [transport_mode_word, on_foot_word, ticket_word]}}
-  # Re-anchor fix (2026-07-24): speed_adjective alone is only 2 unit-scoped
-  # tokens (was declared as a 2-slot matching_pairs, below the 6-pair
-  # floor). Union with go_verb_present (2) + ticket_word (2) reaches 6.
-  commute_review_pool: &commute_review_pool {language_code: prs, part_of_speech: [adjective, verb, noun], agreement_tags: {semantic: [speed_adjective, go_verb_present, ticket_word]}}
-  # Re-anchor fix (2026-07-24): unions ALL FIVE of this unit's own content
-  # tags (transport_mode_word 3 + on_foot_word 1 + ticket_word 2 +
-  # speed_adjective 2 + go_verb_present 2 = 10 unit-scoped distinct
-  # tokens) -- replaces the old transport_mode_word(4)+on_foot_word(1)
-  # assumption (only 4 unit-scoped, not 5: بس is out of scope, see above),
-  # and doubles as lesson05's recognition-tier pool since go_verb_present
-  # alone (2 unit-scoped glosses) can't clear the multiple_choice 3-option
-  # floor on its own.
-  unit_vocab_pool: &unit_vocab_pool {language_code: prs, part_of_speech: [noun, adverb, adjective, verb], agreement_tags: {semantic: [transport_mode_word, on_foot_word, ticket_word, speed_adjective, go_verb_present]}}
+  station_word: &station_word {language_code: prs, part_of_speech: noun, agreement_tags: {semantic: station_word}}
+  # Re-anchor fix (2026-12-06): تکت is introduced in an earlier unit, so
+  # transport_mode_word (3) + on_foot_word (1) + ticket_word (1: ایستگاه) = 5.
+  # Union with speed_adjective (2: تیز/تیزتر) reaches 7 unit-scoped distinct tokens.
+  transport_ticket_pool: &transport_ticket_pool {language_code: prs, part_of_speech: [noun, adverb, adjective], agreement_tags: {semantic: [transport_mode_word, on_foot_word, ticket_word, speed_adjective]}}
+  # Re-anchor fix (2026-12-06): speed_adjective (2) + go_verb_present (2) +
+  # ticket_word (1: ایستگاه) + on_foot_word (1: پیاده) reaches 6 unit-scoped distinct tokens.
+  commute_review_pool: &commute_review_pool {language_code: prs, part_of_speech: [adjective, verb, noun, adverb], agreement_tags: {semantic: [speed_adjective, go_verb_present, ticket_word, on_foot_word]}}
+  # Re-anchor fix (2026-12-06): en_prs_a1_unit24_words covers all 11
+  # unit24-native distinct tokens (تکسی/موتر/دوچرخه/پیاده/می‌روی/ایستگاه/
+  # تیز/تیزتر/خانه‌اش/پس‌انداز/می‌رود) for the wrap-up 10-pair matching and
+  # lesson05 recognition item.
+  unit_vocab_pool: &unit_vocab_pool {language_code: prs, part_of_speech: [noun, adverb, adjective, verb], agreement_tags: {semantic: en_prs_a1_unit24_words}}
 templates:
   # Lesson 1: transport vocabulary.
   - content_key: practice.en-prs.prs.a1.unit24.lesson01.transport_word_gloss.001
@@ -197,13 +192,13 @@ templates:
     slots: {ticket_word: *ticket_word}
     answer_derivation: {kind: slot_text, slot: ticket_word}
     feedback_frame: {text: "{ticket_word} is the Dari word for this.", language_code: en, direction: ltr}
-  - content_key: practice.en-prs.prs.a1.unit24.lesson03.ticket_price_order.002
+  - content_key: practice.en-prs.prs.a1.unit24.lesson03.station_location_order.002
     lesson_content_key: prs.a1.unit24.lesson03.buying_a_ticket
     type: word_order
-    frame: {text: "{ticket_only} چند است", language_code: prs, direction: rtl}
-    slots: {ticket_only: *ticket_only}
-    answer_derivation: {kind: render_frame, frame: {text: "{ticket_only} چند است", language_code: prs, direction: rtl}}
-    feedback_frame: {text: "Word order: تکت چند است (how much is the ticket?).", language_code: en, direction: ltr}
+    frame: {text: "{station_word} بس کجاست", language_code: prs, direction: rtl}
+    slots: {station_word: *station_word}
+    answer_derivation: {kind: render_frame, frame: {text: "{station_word} بس کجاست", language_code: prs, direction: rtl}}
+    feedback_frame: {text: "Word order: *{station_word} بس کجاست* (Where is the bus station?).", language_code: en, direction: ltr}
   - content_key: practice.en-prs.prs.a1.unit24.lesson03.travel_vocab_gloss.003
     lesson_content_key: prs.a1.unit24.lesson03.buying_a_ticket
     type: multiple_choice
@@ -257,7 +252,7 @@ templates:
     frame: {text: "{unit_vocab_word}", language_code: prs, direction: rtl}
     slots: {unit_vocab_word: *unit_vocab_pool}
     answer_derivation: {kind: slot_gloss, slot: unit_vocab_word}
-    feedback_frame: {text: "*{unit_vocab_word}* is a word from the getting-around lessons.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*{unit_vocab_word}* is a word from this unit's transportation and commuting lessons.", language_code: en, direction: ltr}
   - content_key: practice.en-prs.prs.a1.unit24.lesson05.commute_go_order.002
     lesson_content_key: prs.a1.unit24.lesson05.reading_commute
     # Re-anchored (2026-07-24): the original frame required "person_name",

@@ -5,7 +5,7 @@ target_language: prs
 unit_content_key: prs.a1.unit04.numbers
 review:
   status: reviewed
-  fresh_context: false
+  fresh_context: true
   required_next_reviewer: native_speaker_review
   notes: |-
     Authored by the practice-pool-sync lane (fa/prs bundle), 2026-07-06, same pass as this bundle's a1_unit03.yaml sibling (see that file's notes for the full extension rationale and verification method).
@@ -15,6 +15,8 @@ review:
     REAUTH PASS 2026-07-24 (unit-scope DEAD/FLOOR fix, scripts/_practice_unit_scope_check.py): "ones_number (یک..ده, 10 members)" above measured the WHOLE-DIRECTION pool, not this unit's own. generate_checkpoint() only loads a unit's own lexemes, and 5 of those 10 digits (یک/دو/چهار/پنج/شش) were actually first introduced in unit03's family_size lesson (counting family members) -- this unit's OWN ones_number pool is only 5 (سه/هفت/هشت/نه/ده). That left ones_pair.004 DEAD (declared 10 slots, could never fill from unit04 alone). Likewise phone_pair.004 pooled in unit07's phone_opening/ message_word tokens to reach its declared 6 slots -- also DEAD at checkpoint scope, since those tokens aren't unit04 lexemes either. Fixed pack-only, no backfill/realization/overlay edits, no new vocabulary: (1) ones_pair.004 widened via a new ones_and_phone preset (ones_number UNION phone_word, both genuinely unit04-native) to 8 distinct. (2) phone_pair.004 REMOVED -- with phone_word now used by ones_pair.004 and no other unit04-native tag left for it to pool with honestly, this unit cannot support a second 6-distinct phone-only matching_pairs template without either re-declaring an earlier-unit dependency or fully duplicating ones_pair.004's own pool; per the recipe's option 3 it was dropped (phone_gloss.001/phone_translate.003 still cover phone_word, and its tokens remain hostable via the widened ones_pair.004). Structured tier for this pack is now 3 live matching_pairs templates (ones_pair, teens_pair, tens_pair), meeting the recipe's >=3-structured floor. Re-verified 0 DEAD / 0 below-floor via scripts/_practice_unit_scope_check.py and 0 errors via scripts/compile_content.py practice-validate (see coordinator report for the exact invocation/output).
 
     Review 2026-10-24 (en-prs practice native-quality pass): 2 fixes. teens_pair.004 and tens_pair.004 feedback said 'to its digit' but the pairs show English meanings. NATIVE FLAGS: none specific; ones_pair mixes digits with نمبر / تلفن words by design (unit-scope pool).
+
+    Fresh-context check 2026-12-06: re-verified all 11 templates clean; flipped fresh_context to true.
 tag_schema:
   part_of_speech: [noun, adjective, particle]
   agreement_tags:

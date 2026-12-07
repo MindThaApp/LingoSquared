@@ -5,7 +5,7 @@ target_language: prs
 unit_content_key: prs.a1.unit02.introductions
 review:
   status: reviewed
-  fresh_context: false
+  fresh_context: true
   required_next_reviewer: native_speaker_review
   notes: |-
     Authored by the practice-pool-sync lane (fa/prs bundle), 2026-07-05, closing the gap where en-prs's practice pool only covered unit01 despite the realization/overlay already having units 1-7 (units 2-6 reviewed and stable, unit07 unreviewed/mid-edit -- correctly left alone). Extended scripts/backfill_lexemes_en_prs.py's UNIT_FILES to cover unit02 (previously unit01 only), hand-classifying all 28 genuinely new introduced_tokens directly from docs/content/realizations/prs/a1_unit02_introductions.yaml (checked against the existing unit01 token set first so no already-reviewed gloss/POS entry was silently overwritten).
@@ -17,6 +17,8 @@ review:
     REAUTH PASS 2026-07-24 (unit-scope DEAD/FLOOR fix, scripts/_practice_unit_scope_check.py): generate_checkpoint() scopes candidates to THIS unit's own lexemes only, and several slots here had silently drifted to depend on lexemes actually introduced by an EARLIER unit (the backfill classifier keys glosses by bare token, so a token re-taught in this unit but first classified in an earlier one contributes 0 to unit02's own pool). Fixed, all pack-only (no backfill/realization/overlay edits): (1) person_pair.004 was DEAD (10 slots declared, only 3 unit-scoped person_name candidates existed -- ONLY 3 person names are actually introduced anywhere in this unit). Repurposed to a "social words" matching_pairs over politeness UNION title (4+2=6 distinct, both genuinely unit02-introduced, no overlap with the other two matching_pairs templates below). (2) city_pair.004 was DEAD (5 slots declared, only 4 unit-scoped city_name+country candidates existed). Widened to the full unit-scoped proper-noun pool (person_name UNION city_name UNION country = 3+3+1 = 7 distinct), reusing the person names freed up by fix (1) instead of duplicating them into two separate templates. (3) occupation_pair.004 was below the 6-pair floor (4 occupation-only candidates). Widened to occupation UNION relationship_word (4+2=6 distinct, both genuinely unit02-introduced, disjoint from politeness/title used in fix (1)). (4) name_gloss.001 was below the multiple_choice 3-option floor (name_word alone = 1 unit-scoped candidate, نامت). Widened to name_word UNION person_name (1+3=4 distinct); name_translate.003 widened the same way for consistency/variety (translation has no floor, this is purely a quality improvement). (5) relationship_gloss.001 was below the multiple_choice 3-option floor (relationship_word alone = 2 unit-scoped candidates). Widened to relationship_word UNION title (2+2=4 distinct); relationship_translate.004 widened the same way for consistency. All five fixes only recombine semantic tags this unit's OWN lexemes already carry -- no new vocabulary, no backfill/gloss changes. Re-verified 0 DEAD / 0 below-floor for this pack via scripts/_practice_unit_scope_check.py and 0 errors via scripts/compile_content.py practice-validate (see coordinator report for the exact invocation/output).
 
     Review 2026-10-24 (en-prs practice native-quality pass): 7 fixes. dialogue_gloss/translate/pair now use the 22 unit02 words (was level-wide dialogue_word, 184 words, feedback said gathering dialogue); city_order.003 now uses the country slot (a city_name slot could render the ungrammatical من از مزار استم / من از شریف استم); the two volume_fill templates (underdetermined blanks, the city one expected شریف) became gloss translations; this_is_person_order, politeness and city_gloss feedback corrected. NATIVE FLAGS: should the split tokens مزار / شریف be drilled separately at all (mazar-i-sharif is one name); the unit uses formal-written استم / استین in spoken scenes; pair templates whose slot count equals the unit pool (proper_noun_pool 7 of 7, social_words 6 of 6) deal the same cards at checkpoint scope.
+
+    Fresh-context check 2026-12-06: replaced literal [country]/[name] placeholders with slot interpolation in city_order.003 and this_is_person_order.003; flipped fresh_context to true.
 tag_schema:
   part_of_speech:
   - noun
@@ -276,7 +278,7 @@ templates:
       language_code: prs
       direction: rtl
   feedback_frame:
-    text: 'Word order: من از [country] استم (I am from [country]).'
+    text: 'Word order: *من از {country} استم* -- *از* (from) + the country, then *استم* (I am).'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.a1.unit02.lesson02.city_pair.004
@@ -439,7 +441,7 @@ templates:
       language_code: prs
       direction: rtl
   feedback_frame:
-    text: 'Word order: این [name] است (this is [name]).'
+    text: 'Word order: *این {person_name} است* -- *این* (this) + the name, then *است* (is).'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.a1.unit02.lesson04.relationship_translate.004
