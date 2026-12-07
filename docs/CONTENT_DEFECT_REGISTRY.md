@@ -4045,3 +4045,25 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+### en-de B2 `u01`-`u08` Practice Review Pass (2026-12-07)
+
+Fresh-context review of `docs/content/practice/en-de/b2_unit01.yaml` through `b2_unit08.yaml` (8 packs, 151 templates; completing 100% review coverage across all 8 `en-de` B2 practice packs).
+
+- **Fixes applied**:
+  - Removed **40 corrupted or mismatched shared-dictionary anchors** from `&id001` recognition/production pools (and unused anchors from `tag_schema`) across all 8 packs: `u01` (`w_Beispiel`, `w_sparen`, `w_Kontakt`, `w_dagegen`, `w_daran`), `u02` (`w_kommen`, `w_Stau`, `w_stehen`, `w_genau`, `w_haben`, `w_gesprochen`, `w_steht`), `u03` (`w_kompliziert`, `w_scheint`, `w_gefällt`), `u04` (`w_regnete`, `w_eilig`, `w_dunkel`, `w_angekommen`, `w_ankam`, `w_wartete`, `w_nächsten`, `w_zuvor`, `w_abgefahren`, `w_kamen`, `w_schweren`), `u05` (`w_lieber`), `u06` (`w_gewissen`, `w_Grad`, `w_Umständen`, `w_unbedingt`, `w_Grunde`), `u07` (`w_geht`, `w_akzeptieren`, `w_zuzustimmen`, `w_Bedingung`, `w_geeinigt`), and `u08` (`w_Quellen`, `w_wie`, `w_belegt`).
+  - Replaced **11 broken, nested-parenthesis, or whole-clause `({hint})` cues** on `fill_in_blank` items with clean literal cues and removed `slot_rendering`/`hint` slots: `u01.lesson04.fill.003`, `u02.lesson02.fill.003`, `u03.lesson04.fill.003`, `u04.lesson01/02/03.fill.003`, `u05.lesson06.fill.003`, `u06.lesson03.fill.003`, `u07.lesson02/03.fill.003`, and `u08.lesson02.fill.003`.
+  - Fixed **29 `feedback_frame` defects**: completed truncated mid-sentence notes (`u01.lesson01.order.002`, `u01.lesson03.order.002`, `u04.lesson01.order.002`), removed a dangling card reference (`u03.lesson04.order.002`), corrected wrong or whole-sentence `X means Y` explanations, normalized `?.` / `..` punctuation (`u02`, `u04`, `u05`, `u06`), and stripped stray speaker prefixes (`Frau Vogel:`, `Jonas:`, `Felix:`) across `u01`, `u05`, `u06`, and `u07`.
+  - Fixed translation register/determinacy cues (`(general you)` on `u01.lesson02/03.translate.004`, `(informal)` on `u05.lesson01.translate.004`, stripped `Frau Vogel:` prefix from `u01.lesson03.translate.004` frame) and expanded natural `accepted_variants` across **12 translation templates** (`u01` x3, `u02` x1, `u03` x2, `u04` x3, `u05` x1, `u06` x1, `u07` x1).
+  - Converted `review:` to reviewed block metadata (`status: reviewed`, `fresh_context: "true"`, rewording legacy provenance notes to neutral phrasing) across all 8 packs.
+- **Follow-up outside scope** (`scripts/backfill_lexemes_en_de.py`, untouched in this wave):
+  - Corrupted, inverted, or whole-sentence B2 glosses (`dagegen`, `sparen`, `genau`, `gesprochen`, `Stau`, `stehen`, `steht`, `kompliziert`, `gefällt`, `scheint`, `ankam`, `abgefahren`, `kamen`, `schweren`, `regnete`, `angekommen`, `wartete`, `rief`, `lieber`, `Grad`, `unbedingt`, `gewissen`, `Umständen`, `Grunde`, `akzeptieren`, `zuzustimmen`, `Bedingung`, `geeinigt`, `geht`, `Quellen`, `belegt`, `wie`) plus unit case/gloss duplicates (`u02` `ihr`/`Ihr`, `u04` `Chef`/`rief` both `'boss'`, `u05` `Wären`/`wären` and `Wäre`/`wäre`, `u06` `Jede`/`jede`, `u08` `Worin`/`worin`).
+- **Verification**:
+  - Gate 1 (`scripts/compile_content.py practice-validate --pack docs/content/practice/en-de/b2_unit0{1..8}.yaml`): exit `0`, `Validation complete: 0 error(s), 0 warning(s).`
+  - Gate 2 (scoped `u01`-`u08` audit across 151 templates): `PUS=0`, `PSC=0`, `FIB=0`, `PCI_A=0` (including `accepted_variants`), `PCI_B=0`, `WO_UNIT_SELFREF=0`, `WO_COURSE_SELFREF=0`, `SLOT_REUSE=0`, `SLOT_LANG=0`, `SCHEMA_ISSUES=0`, `REVIEW_ISSUES=0`, `KEY_ALIGN_ISSUES=0`, `NESTED_PAREN_ISSUES=0`, `POOL_CASE_DUP=0`, `POOL_GLOSS_DUP=0`, `DOUBLE_PUNCT_ISSUES=0`, `SPEAKER_PREFIX_ISSUES=0`, `FIXED_TRANS_MULTI=0`.
+  - Gate 3 (`scripts/_answer_leakage_check.py`): exit `0`, `answer-leakage: 0 hit(s) (172 allowlisted)`.
+  - Gate 4 (`check_lexeme_lengths.check_specs` across 27 `scripts/backfill_lexemes*de*.py` sources): exit `0`, `checked 27 backfill sources, 0 problem(s)`.
+  - Gate 5 (7-file pytest suite): exit `0`, `25 passed in 0.32s`.
+
