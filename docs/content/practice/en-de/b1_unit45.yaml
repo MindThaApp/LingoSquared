@@ -4,18 +4,19 @@ source_language: en
 target_language: de
 unit_content_key: de.b1.unit45.ratschlaege
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: "true"
   notes: >-
     Authored 2026-10-25 (session 12, en-de B1 set) from scripts/backfill_lexemes_en_de.py (en-de-b1 course; w_<token> anchors, one token per sentence slot, recognition and production pools are this unit's own content words with distinct glosses). Unit teaches advice with an Ihrer Stelle würde ich and sollten. NATIVE FLAG: 'viel Stress bei der Arbeit' vs 'auf der Arbeit' (regional); 'Sie sollten öfter eine Pause machen' accepted next to 'Pause machen'.
+    2026-12-07 reviewed: removed w_Stelle/w_trinken/w_sprechen from recognition/production pools (context-mismatched glosses in shared dictionary) and w_trinken/w_sprechen from tag_schema, added (formal) cues on lesson01.translate.003/.005 and lesson02.translate.001-.002, replaced nested or imprecise cues on lesson01.fill.002-.003 and lesson02.fill.001 with literal cues, expanded Pausen variants on lesson02.translate.001, and marked reviewed.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_viel", "w_Stress", "w_Arbeit", "w_Stelle", "w_schlafe", "w_schlafen", "w_schlecht", "w_abends", "w_trinken", "w_sollten", "w_öfter", "w_Chef", "w_sprechen", "w_schwierig", "w_versuchen", "w_guter", "w_Rat", "w_danken"]
+    semantic: ["w_viel", "w_Stress", "w_Arbeit", "w_Stelle", "w_schlafe", "w_schlafen", "w_schlecht", "w_abends", "w_sollten", "w_öfter", "w_Chef", "w_schwierig", "w_versuchen", "w_guter", "w_Rat", "w_danken"]
 slot_presets:
-  p1: &p1 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_viel", "w_Stress", "w_Arbeit", "w_Stelle", "w_schlafe", "w_schlafen", "w_schlecht", "w_abends", "w_trinken", "w_sollten", "w_öfter", "w_Chef", "w_sprechen", "w_schwierig", "w_versuchen", "w_guter", "w_Rat", "w_danken"]}}
-  p2: &p2 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_danken", "w_Rat", "w_guter", "w_versuchen", "w_schwierig", "w_sprechen", "w_Chef", "w_öfter", "w_sollten", "w_trinken", "w_abends", "w_schlecht", "w_schlafen", "w_schlafe", "w_Stelle", "w_Arbeit", "w_Stress", "w_viel"]}}
+  p1: &p1 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_viel", "w_Stress", "w_Arbeit", "w_schlafe", "w_schlafen", "w_schlecht", "w_abends", "w_sollten", "w_öfter", "w_Chef", "w_schwierig", "w_versuchen", "w_guter", "w_Rat", "w_danken"]}}
+  p2: &p2 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_danken", "w_Rat", "w_guter", "w_versuchen", "w_schwierig", "w_Chef", "w_öfter", "w_sollten", "w_abends", "w_schlecht", "w_schlafen", "w_schlafe", "w_Arbeit", "w_Stress", "w_viel"]}}
   p3: &p3 {language_code: de, part_of_speech: noun, agreement_tags: {semantic: "w_Stress"}}
   p4: &p4 {language_code: de, part_of_speech: noun, agreement_tags: {semantic: "w_Stelle"}}
   p5: &p5 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: "w_schlecht"}}
@@ -91,14 +92,14 @@ templates:
   - content_key: practice.en-de.de.b1.unit45.lesson01.fill.002
     lesson_content_key: de.b1.unit45.lesson01.an_ihrer_stelle
     type: fill_in_blank
-    frame: {text: "An Ihrer {item} würde ich früher nach Hause gehen. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    frame: {text: "An Ihrer {item} würde ich früher nach Hause gehen. (place)", language_code: de, direction: ltr}
+    slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "An Ihrer Stelle introduces advice.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit45.lesson01.translate.003
     lesson_content_key: de.b1.unit45.lesson01.an_ihrer_stelle
     type: translation
-    frame: {text: "In your place, I would go home earlier.", language_code: en, direction: ltr}
+    frame: {text: "In your place, I would go home earlier. (formal)", language_code: en, direction: ltr}
     slots: {item: *p4}
     answer_derivation: {kind: render_frame, frame: {text: "An Ihrer {item} würde ich früher nach Hause gehen.", language_code: de, direction: ltr}, accepted_variants: ["Ich würde an Ihrer {item} früher nach Hause gehen."]}
     feedback_frame: {text: "An Ihrer Stelle introduces advice.", language_code: en, direction: ltr}
@@ -112,8 +113,8 @@ templates:
   - content_key: practice.en-de.de.b1.unit45.lesson01.fill.003
     lesson_content_key: de.b1.unit45.lesson01.an_ihrer_stelle
     type: fill_in_blank
-    frame: {text: "Ich schlafe {item}. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p5, hint: *p5}
+    frame: {text: "Ich schlafe {item}. (badly)", language_code: de, direction: ltr}
+    slots: {item: *p5}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Schlecht works as an adverb here and does not change.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit45.lesson01.translate.004
@@ -140,7 +141,7 @@ templates:
   - content_key: practice.en-de.de.b1.unit45.lesson01.translate.005
     lesson_content_key: de.b1.unit45.lesson01.an_ihrer_stelle
     type: translation
-    frame: {text: "In your place, I would not drink coffee in the evening.", language_code: en, direction: ltr}
+    frame: {text: "In your place, I would not drink coffee in the evening. (formal)", language_code: en, direction: ltr}
     slots: {item: *p6}
     answer_derivation: {kind: render_frame, frame: {text: "An Ihrer Stelle würde ich {item} keinen Kaffee trinken.", language_code: de, direction: ltr}, accepted_variants: ["Ich würde an Ihrer Stelle {item} keinen Kaffee trinken."]}
     feedback_frame: {text: "Abends means regularly in the evening.", language_code: en, direction: ltr}
@@ -154,16 +155,16 @@ templates:
   - content_key: practice.en-de.de.b1.unit45.lesson02.fill.001
     lesson_content_key: de.b1.unit45.lesson02.sie_sollten
     type: fill_in_blank
-    frame: {text: "Sie {item} öfter Pause machen. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p7, hint: *p7}
+    frame: {text: "Sie {item} öfter Pause machen. (should)", language_code: de, direction: ltr}
+    slots: {item: *p7}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Sollten is the Sie form of sollen for advice.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit45.lesson02.translate.001
     lesson_content_key: de.b1.unit45.lesson02.sie_sollten
     type: translation
-    frame: {text: "You should take breaks more often.", language_code: en, direction: ltr}
+    frame: {text: "You should take breaks more often. (formal)", language_code: en, direction: ltr}
     slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Sie {item} öfter Pause machen.", language_code: de, direction: ltr}, accepted_variants: ["Sie {item} öfter eine Pause machen."]}
+    answer_derivation: {kind: render_frame, frame: {text: "Sie {item} öfter Pause machen.", language_code: de, direction: ltr}, accepted_variants: ["Sie {item} öfter eine Pause machen.", "Sie {item} öfter Pausen machen."]}
     feedback_frame: {text: "Sollten is the Sie form of sollen for advice.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit45.lesson02.order.002
     lesson_content_key: de.b1.unit45.lesson02.sie_sollten
@@ -182,7 +183,7 @@ templates:
   - content_key: practice.en-de.de.b1.unit45.lesson02.translate.002
     lesson_content_key: de.b1.unit45.lesson02.sie_sollten
     type: translation
-    frame: {text: "You should talk to your boss.", language_code: en, direction: ltr}
+    frame: {text: "You should talk to your boss. (formal)", language_code: en, direction: ltr}
     slots: {item: *p8}
     answer_derivation: {kind: render_frame, frame: {text: "Sie sollten mit Ihrem {item} sprechen.", language_code: de, direction: ltr}}
     feedback_frame: {text: "Mit takes the dative: mit Ihrem Chef.", language_code: en, direction: ltr}
