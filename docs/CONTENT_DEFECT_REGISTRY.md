@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 49 — Polish B1 (`en-pl`) practice pack review (`b1_unit11`–`b1_unit19`, 9 packs)
+- **Reviewer model:** fresh-context read-only review (`review.status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, completing all `en-pl` B1 packs).
+- **Defects resolved:**
+  1. **Suppressed `matching_pairs` feedback (`18 -> 0`):** rewrote all 18 `'Match the vocabulary...'` strings into concise grammar/usage feedback (`verify_pack_integrity.py` `suppress: 18 -> 0`).
+  2. **Legacy `fill_in_blank` placeholders (`24 -> 0`):** removed deprecated `{hint}` placeholders, `slot_rendering: {hint: english_gloss}`, and duplicate `hint:` slots across U11–U19, replacing them with unambiguous inline English cues.
+  3. **Clone padding, capitalization & `grade()` cleanup:** broke duplicate PL/EN frames (`593 -> 0` hygiene failures), fixed `40` lowercase canonical/variant starts, pruned `grade(language_code='pl')`-redundant and `'almost'` variants, and removed untaught tokens (`czynszu` -> taught `zapłacić czynsz` in U12; pruned `aby`, `nadal`, `tobie`, `ostatni`/`spóźniony`/`zbytnio`).
+  4. **`display_gloss()` collisions & lesson coverage:** split within-slot homographs across U13/U16/U17, curated bare-word `translation` pools, added `w_mnie` R/P coverage in U12 (`100%` lexemes), and added U11/U12/U14/U15/U17/U18/U19 Structured `fill.001`/`order.001` (`100%` lexeme-bearing lesson coverage across R, S, P in all 9 packs).
+  5. **Metadata & `L10` sync:** cleaned baseline banned nouns from `review.notes` (U13/U15/U16), updated `review:` metadata, straight ASCII quotes (`curly=0`, `banned=0`), and synchronized `&pN`/`*pN` `slot_presets` with `L10`.
+- **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
