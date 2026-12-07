@@ -4045,3 +4045,27 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-07 — Fresh-context review: `en-de` A1 practice packs (`a1_unit11`–`a1_unit20`)
+
+Branch: `content/review-de-a1-11-20-practice-20261207` (Draft PR #423).
+Scope: 10 curated `en-de` A1 practice packs (`docs/content/practice/en-de/a1_unit11.yaml` through `a1_unit20.yaml`).
+
+Defects found and fixed:
+- **Nested-parenthesis `fill_in_blank` cues (7):** replaced `({hint})` with clean literal cues and removed `slot_rendering` + `hint` slots where the shared lexeme gloss contained parenthetical notes:
+  - `a1_unit11.lesson02.fill.013`: `(learns)`
+  - `a1_unit14.lesson02.fill.012`: `(takes)`; `a1_unit14.lesson02.fill.013`: `(drinks)`
+  - `a1_unit16.lesson02.fill.013`: `(there)`
+  - `a1_unit17.lesson02.fill.012`: `(has)`; `a1_unit17.lesson02.fill.013`: `(drink)`
+  - `a1_unit18.lesson02.fill.012`: `(brings)`
+- **Curly apostrophes normalized to straight ASCII (3):** `a1_unit11.lesson01.translate.015`, `a1_unit16.lesson02.translate.018`, and `a1_unit20.lesson01.fill.011`.
+- **Clean curated packs verified (4):** `a1_unit12`, `a1_unit13`, `a1_unit15`, and `a1_unit19` had zero pool, cue, register, or feedback defects.
+- **Review metadata:** updated all 10 packs to `status: reviewed`, `fresh_context: "true"`.
+
+Verification (Gates 1-5):
+- Gate 1 (`compile_content.py practice-validate` on `a1_unit11`–`a1_unit20`): `Validation complete: 0 error(s), 0 warning(s).`
+- Gate 2 (scoped `a1_unit11`–`a1_unit20` audit): `PUS=0`, `FIB_E=0`, `FIB_W=0`, `NESTED=0`, `FORMAL=0`, `REV=0`, `SCHEMA=0`.
+- Gate 3 (`_answer_leakage_check.py` with `CSafeLoader`): `answer-leakage: 0 hit(s) (172 allowlisted)`.
+- Gate 4 (`check_lexeme_lengths.check_specs` over 27 `scripts/backfill_lexemes*de*.py` sources): `checked 27 backfill sources, 0 problem(s)`.
+- Gate 5 (`pytest -q` over 8 practice/checker test suites): `25 passed in 0.27s`.
+
