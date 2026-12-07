@@ -4045,3 +4045,45 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — Post-launch fresh-context review: en-de A2 units 95-98 (branch content/review-de-a2-95-98-20261207, PR #412)
+
+Scope: `12` content files across `4` post-launch `en-de` A2 units (realization + overlay + practice pack each: `a2_unit95_wochenende`, `a2_unit96_vakantieplannen`, `a2_unit97_afspraak_verzetten`, `a2_unit98_hektischer_morgen`). All 12 files marked `review.status: reviewed` (with `fresh_context: true` on all 4 practice packs); `media_assets` kept `status: pending_generation`.
+
+- **u95 (`a2_unit95_wochenende`):**
+  - Fixed false `register_policy` (`Anna, Felix and Nina use informal du with each other`, matching actual dialogues).
+  - Replaced 2 Dutch-leftover examples (`Wollen wir spazieren gehen?` / `Morgen fahre ich Rad.`) on `lesson02.teach.tanzen_spielen_trainieren` with `Wollen wir am Samstag tanzen?` and `Ich möchte am Sonntag malen.`; updated `introduced_tokens` and overlay `example_gloss` (and removed `w_Rad` cleanly from the practice pack without shifting downstream `u103` `morgen`).
+  - Fixed Dutch `cycle` leftover in `lesson02.exercise01.choose_trainiert` question text (`Which is the correct German participle of trainieren (to train)?`).
+  - Renamed `lesson05` realization title `Noors Wochenende` -> `Ninas Wochenende` (preserving `content_key`).
+  - Fixed `gemütlich` gloss (`It can be cosy.` instead of `It can be fun.`) in overlay and practice pack `lesson03.fill.003`.
+  - Expanded accepted answer variants (`zuhause`, `am Wochenende`, comma-without-period, no-final-period) on `lesson03.exercise07`, `lesson04.exercise07`, `lesson06.exercise07`, and `lesson06.exercise08`.
+  - Repaired `7` unit-scoped `DEAD` practice templates (`lesson01.fill.003` -> `w_Gemüse`, `lesson01.translate.004` -> `w_Einkäufe`, `lesson02.order.002` -> `w_Kinder`, `lesson02.translate.004` -> `w_tanzen`, `lesson03.order.002` -> `w_geblieben`, `lesson03.translate.004` -> `w_geschlafen`, `lesson04.order.002` -> `w_gehabt`), resolving `TIER <3` live production-tier templates, and cleaned `5` lesson-reference feedback frames.
+- **u96 (`a2_unit96_vakantieplannen`):**
+  - Fixed false `register_policy` (`du` among friends).
+  - Renamed `lesson05` realization title `Noors Urlaub` -> `Ninas Urlaub` (preserving `content_key`).
+  - Fixed `schön` gloss (`That is certainly nice.` instead of Dutch `leuk`/`fun`).
+  - Added formal `Sie` and comma/period accepted answer variants on `lesson02.exercise06`, `lesson04.exercise06`, and `lesson06.exercise07`.
+  - Added `w_umzuziehen` to practice `tag_schema`, repaired `5` unit-scoped `DEAD` practice templates (`lesson02.fill.003` -> `w_neues`, `lesson02.translate.004` -> `w_umzuziehen`, `lesson03.order.002` -> `w_diesen`, `lesson03.fill.003` -> `w_Sommer`, `lesson04.translate.004` -> `w_bleibst`), and cleaned `5` lesson-reference feedback frames.
+- **u97 (`a2_unit97_afspraak_verzetten`):**
+  - Corrected `register_policy` (`Felix and the hairdresser use formal Sie with each other; friends use informal du`).
+  - Replaced Dutch speaker label `Kapper` -> `Friseurin` across all 4 `lesson06` dialogue turns.
+  - Removed Dutch leftovers in overlay (`Because: want` -> `Because: weil`, `Use the polite u.` -> `Use the polite Sie.`, separable-verb instruction for `Ihnen` -> `Complete the question with the formal word for 'you' (dative).`, `Shall we arrange something?` -> `Shall we arrange an appointment?`).
+  - Fixed missing `?` on `lesson01.exercise07`, `lesson02.exercise06`, and `lesson06.exercise08` accepted answers and added comma-without-period and variant forms on `lesson02.exercise07`, `lesson03.exercise06`, `lesson04.exercise07`, `lesson06.exercise06`, `lesson06.exercise07`, and `lesson06.exercise08`.
+  - Repaired `3` unit-scoped `DEAD` practice templates (`lesson03.order.002` & `lesson03.fill.003` -> `w_Unannehmlichkeiten`, `lesson04.fill.003` -> `w_neuen`), fixed `anderen`/`passt`/`vereinbaren` feedback glosses, and cleaned `5` lesson-reference feedback frames.
+- **u98 (`a2_unit98_hektischer_morgen`):**
+  - Eliminated `8` phantom `introduced_tokens` (`Er hat um sieben Uhr gefrühstückt.` + synced overlay gloss so `sieben` is genuine; removed redundant `Ich` from `lesson01.teach.gn_trennbar` and `6` already-taught tokens from `lesson03.teach.satz_vergleich`).
+  - Fixed `lesson06.exercise02` comprehension question (`What happened with Felix's breakfast?`).
+  - Added missing `*ver-*` prefix to `lesson02.teach.gn_unterschied` note (`*bezahlt*, *vergessen*`) and italicized `*ge-*` in `gn_trennbar` and `lesson02.exercise05`.
+  - Fixed `3` `matching_pairs` instructions (`participle` on `lesson01.exercise03`/`lesson03.exercise03`, `word or phrase` on `lesson05.exercise03` instead of `sentence`) and removed double periods in `lesson05` dictation feedback.
+  - Expanded accepted answer variants across lessons 01-06.
+  - Replaced broad `de_number`/`de_family` tags with unit-scoped `w_sechs`, `w_sieben`, `w_acht`, and `w_Onkel` across `tag_schema` and all unit/lesson pools, resolving the 33-candidate FIB ambiguity and item/hint mismatch on `lesson04.fill.001` (`w_acht`) while keeping `>=4` candidates on `lesson04.choose.001`.
+
+Verification:
+- `compile_content.py validate` & `compile --output /dev/null` on `scripts/manifest.d/content/en-de-a2.txt` (30 realizations, 30 overlays): exit `0`, `0 error(s), 2 warning(s)` (both pre-existing in untouched `a2_unit105_koennen.yaml` and `a2_unit30_vorstellungsgespraech.yaml`).
+- `compile_content.py practice-validate` on `docs/content/practice/en-de/a2_unit{95..98}.yaml`: exit `0`, `0 error(s), 0 warning(s)`.
+- Scoped practice/integrity audit on `u95`–`u98` (+ downstream `u103`): `BDE_SPECS=3262`, `PUS=[]`, `PSC=[]`, `FIB=([], [])`, `CLSB=[]`, `PSR=([], [], [])`, `PHANTOM=[]`, `LEAK=[]`, `u103 PUS=[]`.
+- `_answer_leakage_check.py`: `0 hit(s) (172 allowlisted)`.
+- `de`-scoped `_note_language_check`: `0` realization hits across `de`, `0` title hits across `*-de` overlays for `u95`–`u98`.
+- `de`-scoped `check_lexeme_lengths`: `27` German backfill sources (`backfill_lexemes*de*.py`), `0` problems (`35.04s`).
+- Targeted 10-file pytest (`scripts/tests/{test_compile_content,test_practice_content_integrity_check,test_practice_self_reference_check,test_practice_slot_check,test_practice_unit_scope_check,test_fill_in_blank_ambiguity_check,test_phantom_introduced_tokens_check,test_dutch_leftover_check,test_answer_leakage_check,test_note_language_check}.py`): `115 passed in 323.42s`.
+
