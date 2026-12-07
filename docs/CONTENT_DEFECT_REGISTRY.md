@@ -4045,3 +4045,19 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — en-de A1 practice packs (a1_unit21-24, a1_unit54-59; fresh-context review, Wave 22)
+Bug classes found:
+- Answer-leaking / nested-parenthesis / misleading `fill_in_blank` `({hint})` cues (10 instances across 7 packs):
+  - `a1_unit21.fill.012`: `({hint})` rendered `(M (medium size))` (answer-leaking + nested parens) -> literal `(medium size)`.
+  - `a1_unit22.fill.011`: `({hint})` rendered `(yourself (formal); themselves)` -> literal `(yourself, formal)`.
+  - `a1_unit23.fill.010`: `({hint})` rendered `(speak (formal command))` -> literal `(speak, formal command)`.
+  - `a1_unit24.fill.009` & `fill.011`: nested parens `(with; by (means of))` and `(pays (he/she/it))` -> literal `(by / with)` and `(pays)`.
+  - `a1_unit55.fill.021`, `fill.024`, `fill.027`: misleading/wrong-POS/nested hints `(big; great)` for person height, adverbial `(for a long time; long)` for hair length, and `(longer (before a plural noun))` -> literal `(tall)`, `(long)`, `(longer)`.
+  - `a1_unit57.fill.024` & `a1_unit59.fill.021`: nested parens `(swims (he, she, it))` and `(looks (he, she, it))` -> literal `(swims)` and `(looks)`.
+- Typography / target-language spelling (2 instances in `a1_unit23.translate.018`): straightened curly apostrophe in `o'clock` and restored missing acute accent in `Café` (matching `order.007` and `fill.012`).
+- Clean packs (`a1_unit54`, `a1_unit56`, `a1_unit58`): 0 defects; marked `status: reviewed`, `fresh_context: "true"`.
+New bug class discovered: no.
+Instance count: 12 across 10 files.
+Verification: practice-validate 0 errors / 0 warnings; unit-scope 0 errors; fill-in-blank ambiguity 0 errors / 0 warnings; targeted practice/checker pytest 25 passed.
+
