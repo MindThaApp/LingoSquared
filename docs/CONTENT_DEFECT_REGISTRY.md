@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 50 — Romanian B1 (`en-ro`) practice pack review (`b1_unit01`–`b1_unit10`, 10 packs)
+- **Reviewer model:** fresh-context read-only review (`review.status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`).
+- **Defects resolved:**
+  1. **Romanian cedillas, curly quotes & banned word (`1,203 -> 0` fails):** replaced all `55` cedilla lines (`U+015F`/`U+0163`/`U+015E`/`U+0162`) with comma-below `ș`/`ț`/`Ș`/`Ț` (`cedilla=0`), cleared `438` curly-quote lines (`curly=0`), and replaced `10` banned role nouns in `b1_unit08` `lesson04` feedback (`banned=0`).
+  2. **Suppressed `matching_pairs` feedback (`56 -> 0`):** replaced all `56` `'Match the words taught in...'` strings with non-imperative grammar and vocabulary feedback (`verify_pack_integrity.py` `suppress: 56 -> 0`).
+  3. **Legacy `fill_in_blank` `{hint}` placeholders (`68 -> 0`) & cognate self-references:** replaced deprecated `({hint})`, `slot_rendering: {hint: english_gloss}`, and `hint:` slots with trailing inline English cues; updated cognate cues `(client)->(customer)`, `(IT)->(tech support)`, `(email)->(electronic message)` (`self_ref=0`).
+  4. **Within-slot & bare-word `display_gloss()` collisions:** split ambiguous `choose`/`listen`/`match` pools in U01–U03, U06, U07, U10 (`+b1_unit10 lesson01.003`/`translate.005`/`order.003`/`fill.003`), curated bare-word `translation` pools across B1/A1/A2 homographs (`P` `49.4%..76.0%`, all lexeme-bearing lessons `P > 0`).
+  5. **`"voi"` future-auxiliary variant bug & capitalization:** pruned broken `"voi"`-dropped variants (`U09`/`U10`), fixed lowercase starts (`U01`, `U03`, `U08`), synced `L10` tags, and updated `review:` metadata.
+- **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
