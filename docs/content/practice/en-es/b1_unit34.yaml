@@ -4,17 +4,17 @@ source_language: en
 target_language: es
 unit_content_key: es.b1.unit34.estilo_indirecto
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-es B1 set) from scripts/backfill_lexemes_en_es.py (en-es-b1 course; w_<token> anchors, one token per sentence slot). Reported speech: dice que / pregunta si / dijo que. Only four lexemes are new in this unit (dice, pregunta, llave, llegó), so every sentence template is anchored on one of the four; no matching template (only four lexemes). Variants: the optional indirect pronoun me. NATIVE FLAG: none.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: pruned cross-unit B1 tags w_llega and w_trae (belonging to unit32) from p1 and tag_schema (L10 6 -> 4) so p1 uses only unit34's 4 lexemes; added p_tr excluding stripped-preterite w_llegó from bare-word translation while keeping l03 covered via T[12]; removed ({hint}) and duplicate hint slots in all 5 fill_in_blank templates (T[4], T[7], T[10], T[13], T[16]) and replaced them with inline English cues; rewrote duplicate sentence templates across T[3..16] so every item is unique; fixed suppressed feedback on T[17] and formatted inline Spanish spans with *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_dice, w_llave, w_llega, w_llegó, w_pregunta, w_trae]
+    semantic: [w_dice, w_llave, w_llegó, w_pregunta]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [verb, noun], agreement_tags: {semantic: [w_dice, w_pregunta, w_llave, w_llegó, w_llega, w_trae]}}
+  p1: &p1 {language_code: es, part_of_speech: [verb, noun], agreement_tags: {semantic: [w_dice, w_pregunta, w_llave, w_llegó]}}
+  p_tr: &p_tr {language_code: es, part_of_speech: [verb, noun], agreement_tags: {semantic: [w_dice, w_pregunta, w_llave]}}
   p2: &p2 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_dice]}}
   p3: &p3 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_pregunta]}}
   p4: &p4 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_llave]}}
@@ -38,111 +38,111 @@ templates:
     lesson_content_key: es.b1.unit34.lesson03.dijo_que
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words of the unit.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson01.translate.001
     lesson_content_key: es.b1.unit34.lesson01.dice_que
     type: translation
     frame: {text: "Mateo says he is arriving late.", language_code: en, direction: ltr}
     slots: {item: *p2}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} que llega tarde.", language_code: es, direction: ltr}, accepted_variants: ["Mateo me {item} que llega tarde."]}
-    feedback_frame: {text: "Decir que reports what someone says.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} que llega tarde.", language_code: es, direction: ltr}, accepted_variants: ["Mateo me {item} que llega tarde.", "Mateo {item} que él llega tarde."]}
+    feedback_frame: {text: "*Decir que* reports what someone says without quotation marks.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson01.fill.001
     lesson_content_key: es.b1.unit34.lesson01.dice_que
     type: fill_in_blank
-    frame: {text: "Mateo {item} que llega tarde. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
+    frame: {text: "Elena {item} que el restaurante abre a las dos. (says)", language_code: es, direction: ltr}
+    slots: {item: *p2}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Dice is the present of decir for él.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Dice* is the present of *decir* for *él*/*ella*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson01.order.001
     lesson_content_key: es.b1.unit34.lesson01.dice_que
     type: word_order
-    frame: {text: "Mateo me {item} que llega tarde.", language_code: es, direction: ltr}
+    frame: {text: "Carlos me {item} que trabaja hoy desde casa.", language_code: es, direction: ltr}
     slots: {item: *p2}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo me {item} que llega tarde.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Decir que reports what someone says.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Carlos me {item} que trabaja hoy desde casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "The indirect pronoun *me* goes before *dice* (*me dice que...*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson02.translate.001
     lesson_content_key: es.b1.unit34.lesson02.pregunta_si
     type: translation
     frame: {text: "Elena asks whether I have the key.", language_code: en, direction: ltr}
     slots: {item: *p3}
     answer_derivation: {kind: render_frame, frame: {text: "Elena {item} si tengo la llave.", language_code: es, direction: ltr}, accepted_variants: ["Elena me {item} si tengo la llave."]}
-    feedback_frame: {text: "Preguntar si reports a yes-or-no question.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Preguntar si* reports a yes-or-no question (*si* = whether).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson02.fill.001
     lesson_content_key: es.b1.unit34.lesson02.pregunta_si
     type: fill_in_blank
-    frame: {text: "Elena {item} si tengo la llave. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p3, hint: *p3}
+    frame: {text: "El técnico {item} si el calentador funciona bien ahora. (asks)", language_code: es, direction: ltr}
+    slots: {item: *p3}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Si means whether in a reported question.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pregunta si* introduces a reported yes-or-no question.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson02.order.001
     lesson_content_key: es.b1.unit34.lesson02.pregunta_si
     type: word_order
-    frame: {text: "Elena me {item} si tengo la llave.", language_code: es, direction: ltr}
+    frame: {text: "Ana me {item} si vamos al cine esta noche.", language_code: es, direction: ltr}
     slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena me {item} si tengo la llave.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "The pronoun me goes before the verb.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ana me {item} si vamos al cine esta noche.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "The pronoun *me* goes before the verb (*me pregunta si...*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson02.translate.002
     lesson_content_key: es.b1.unit34.lesson02.pregunta_si
     type: translation
-    frame: {text: "Elena asks whether I have the key.", language_code: en, direction: ltr}
+    frame: {text: "Elena says that the key is on the table.", language_code: en, direction: ltr}
     slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena pregunta si tengo la {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Llave is feminine: la llave.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena dice que la {item} está en la mesa.", language_code: es, direction: ltr}, accepted_variants: ["Elena me dice que la {item} está en la mesa."]}
+    feedback_frame: {text: "*Llave* is feminine (*la llave*), and *dice que* reports a statement.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson02.fill.002
     lesson_content_key: es.b1.unit34.lesson02.pregunta_si
     type: fill_in_blank
-    frame: {text: "¿Tienes la {item}? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    frame: {text: "¿Sabes dónde está la {item} del apartamento? (key)", language_code: es, direction: ltr}
+    slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Llave is feminine: la llave.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Llave* is feminine (*la llave*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson02.order.002
     lesson_content_key: es.b1.unit34.lesson02.pregunta_si
     type: word_order
-    frame: {text: "Elena pregunta si tengo la {item}.", language_code: es, direction: ltr}
+    frame: {text: "Mateo dice que necesita la {item} de la oficina.", language_code: es, direction: ltr}
     slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena pregunta si tengo la {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Llave is feminine: la llave.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo dice que necesita la {item} de la oficina.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*La llave de la oficina* means 'the office key'.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson03.translate.002
     lesson_content_key: es.b1.unit34.lesson03.dijo_que
     type: translation
     frame: {text: "Elena said that she arrived late to the meeting.", language_code: en, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena dijo que {item} tarde a la reunión.", language_code: es, direction: ltr}, accepted_variants: ["Elena dijo que {item} a la reunión tarde."]}
-    feedback_frame: {text: "After dijo que the past event uses the preterite: llegó.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena dijo que {item} tarde a la reunión.", language_code: es, direction: ltr}, accepted_variants: ["Elena dijo que {item} a la reunión tarde.", "Elena dijo que ella {item} tarde a la reunión.", "Elena dijo que había llegado tarde a la reunión."]}
+    feedback_frame: {text: "After *dijo que*, a completed past event uses the preterite (*llegó*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson03.fill.001
     lesson_content_key: es.b1.unit34.lesson03.dijo_que
     type: fill_in_blank
-    frame: {text: "Elena dijo que {item} tarde a la reunión. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p5, hint: *p5}
+    frame: {text: "Mateo dijo que el tren {item} con diez minutos de retraso. (arrived)", language_code: es, direction: ltr}
+    slots: {item: *p5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Llegó is the preterite of llegar, he or she did.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Llegó* is the 3rd-person preterite of *llegar* (*arrived*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson03.order.001
     lesson_content_key: es.b1.unit34.lesson03.dijo_que
     type: word_order
-    frame: {text: "Elena dijo que {item} tarde.", language_code: es, direction: ltr}
+    frame: {text: "La profesora dijo que el paquete {item} ayer.", language_code: es, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena dijo que {item} tarde.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Llegar tarde means to arrive late.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La profesora dijo que el paquete {item} ayer.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llegó* (*arrived*) reports a finished past event after *dijo que*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson04.translate.001
     lesson_content_key: es.b1.unit34.lesson04.mensaje_de_mateo
     type: translation
     frame: {text: "Mateo asks whether I have the key.", language_code: en, direction: ltr}
     slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} si tengo la llave.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "The direct question ¿Tienes la llave? becomes si tengo la llave.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} si tengo la llave.", language_code: es, direction: ltr}, accepted_variants: ["Mateo me {item} si tengo la llave."]}
+    feedback_frame: {text: "The direct question *¿Tienes la llave?* shifts to 1st person in reported speech (*si tengo la llave*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson04.fill.001
     lesson_content_key: es.b1.unit34.lesson04.mensaje_de_mateo
     type: fill_in_blank
-    frame: {text: "Mateo pregunta si tengo la {item}. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    frame: {text: "La recepcionista pregunta si necesitas otra {item} de la habitación. (key)", language_code: es, direction: ltr}
+    slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Llave is feminine: la llave.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Llave* is feminine (*otra llave* = another key).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit34.lesson04.choose.001
     lesson_content_key: es.b1.unit34.lesson04.mensaje_de_mateo
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Pick the meaning of the word.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These reported-speech verbs and nouns come from Mateo and Elena's messages.", language_code: en, direction: ltr}

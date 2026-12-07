@@ -4045,3 +4045,43 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 - en-es B1 practice review (Wave 44, fresh-context review; branch content/review-es-b1-26-35-practice-20261207)
+Scope: `docs/content/practice/en-es/b1_unit26.yaml` through `b1_unit35.yaml`
+(10 files, fresh-context audit against `docs/content/realizations/es/b1_unit*.yaml`,
+`docs/content/overlays/en-es/b1_unit*.yaml`, `scripts/backfill_lexemes_en_es.py`,
+and `backend/app/review/grading.py`).
+
+Summary of fixes:
+- Headers (`review:`, line 6): updated all 10 packs to `status: reviewed`,
+  `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and
+  `2026-12-07` notes.
+- Suppressed feedback & asterisk formatting (`17 -> 0`): replaced all 10 `choose.001`
+  `'Pick the meaning of the word.'` frames and 7 `match.001` `'Match the ...'`
+  frames with non-instructional summary explanations, and wrapped inline Spanish
+  spans in `*asterisks*`.
+- Duplicate cloning (`40 groups -> 0`) & FIB cues (`48 -> 0`): rewrote every cloned
+  `fill_in_blank`, `word_order`, and `translation` template (and fixed identical
+  translation items in u35 `T[13]`/`T[16]`) into distinct neutral international
+  Spanish B1 sentences; replaced all 48 `({hint})` + duplicate `hint:` FIB slots
+  with inline English cues `(english)` and single `item` slots.
+- Pools, variants & `tag_schema` pruning: pruned cross-unit B1 tags `w_llega`
+  and `w_trae` from u34 (`L10` `6 -> 4`); resolved `display_gloss()` parenthetical
+  stripping ambiguities in bare-word `translation` pools (`p3`/`p_tr` across
+  u26-u34, preventing `'had'` collision in u28); lifted u26 recognition coverage
+  (`3/4 -> 4/4` lessons) and added missing `u27`/`u30`/`u32` pool items; clarified
+  `(informal)` cues in u30/u32; added `-se`/`hubiera`/`le`/subordinate-pronoun
+  and clause-order `accepted_variants` while dropping 2 redundant `Yo` variants
+  in u35.
+
+Follow-ups outside pack scope: numeral POS tagging for `cinco` (`u32`) and missing
+`lesson04` glosses/lexemes in u33-u35 (`scripts/backfill_lexemes_en_es.py`,
+overlays/realizations); comparing `display_gloss()` inside `_same_gloss_lexemes`
+(`backend/app/practice/service.py:359`); and splitting subordinating conjunctions
+in `optional_subject_pronoun_only_difference` (`backend/app/review/grading.py:525`).
+
+Verification: `compile_content.py practice-validate --pack ...` (`0` errors/warnings),
+`/tmp/gate2_check.py en-es` (`packs=10, usc=0, fib=0, slot_floor=0`),
+`/tmp/verify_pack_integrity.py en-es` (`packs=10, self_ref=0, suppress=0`), and
+Gate 5 8-module `pytest` suite (`25 passed`).
+
