@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 31 — `en-ru` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-ru/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed:**
+  - **All 8 units (40 unit-wide templates + 8 `matching_pairs` templates):** normalized unit-wide MC/listen feedback (`'{item} is one of this unit''s words.'`) and translation feedback (`'The Russian word is {item}.'`, removing untranslated Russian in `c1_unit05` `lesson02.listen.001`), and replaced runtime-suppressed `Match each Russian word...` instructions with `'All six words come from this unit.'`.
+  - **Sentence, quote, and feedback fixes:** replaced all non-ASCII guillemets with straight ASCII quotes (`c1_unit03`, `c1_unit06`, `c1_unit07`); completed truncated feedback frames (`c1_unit01` `L139`/`L190`, `c1_unit05` `L113`/`L126`/`L152`, `c1_unit07` `L113`/`L126`), fixed capitalization/punctuation/fragments (`c1_unit02` `L113`, `c1_unit05` `L139`, `c1_unit06` `L190`, dangling reference `c1_unit06` `L94`); added `accepted_variants: [снова]` (`c1_unit02` `lesson02.fill.003`); replaced confusing `{hint}` placeholders with explicit inline `(as)`/`(simply)`/`(was)` cues (`c1_unit03`, `c1_unit05`); re-anchored ambiguous sentence slots (`c1_unit02` `w_опять`/`w_человек`, `c1_unit04` `w_стабильность`).
+  - **Pool exclusions & upstream lexeme follow-ups:** excluded mismatched-sense/idiom tags from `*id001` (`w_работе`, `w_есть`, `w_говоря`, `w_сделал`, `w_дня`, `w_как`, `w_просто`, `w_обязательно`, `w_месте`, `w_одной`, `w_тогда`, `w_было`, `w_работу`, `w_покладая`, `w_спустя`, `w_домашние`, `w_можно`, `w_место`) and scoped `c1_unit08` translation slots away from unmarked formal/plural items (`w_готовы`, `w_поддержите`, `w_подпишите`), documenting upstream C1 `GLOSS_OVERRIDES`/numeral POS items in `scripts/backfill_lexemes_en_ru.py`.
