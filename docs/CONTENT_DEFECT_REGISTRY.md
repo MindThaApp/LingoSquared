@@ -4045,3 +4045,37 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — Post-launch fresh-context review: en-de A2 units 99-102 (branch content/review-de-a2-99-102-20261207, PR #413)
+
+Scope: `12` content files across `4` post-launch `en-de` A2 units (realization + overlay + practice pack each: `a2_unit99_frueher_und_jetzt`, `a2_unit100_als_es_passierte`, `a2_unit101_schon_mal`, `a2_unit102_nachdem`). All 12 files marked `review.status: reviewed` (with `fresh_context: true` on all 4 practice packs); `media_assets` kept `status: pending_generation`.
+
+- **u99 (`a2_unit99_frueher_und_jetzt`):**
+  - Fixed 3 `matching_pairs` instructions (`verb form` on `lesson01.exercise03` / `lesson02.exercise03`, `word or phrase` on `lesson03.exercise03` instead of `sentence`).
+  - Italicized German pronouns/suffixes (`*-te*`, `*du*`, `*wir*`, `*sie*`, `*ihr*`, `*-st*`) in `lesson02.teach.gn_modal_du` and `lesson01.exercise05` feedback, and removed double trailing periods from `lesson05` dictation feedback.
+  - Added period-separated and no-final-period accepted answer variants across lessons 01-06 (`lesson01.exercise06`/`07`, `lesson02.exercise06`/`07`, `lesson03.exercise06`/`07`, `lesson04.exercise06`/`07`, `lesson05.exercise05`, `lesson06.exercise05`/`06`/`07`).
+  - Added missing terminal period on practice pack `lesson03.fill.001` (`Früher habe ich jeden {item} Fußball gespielt. ({hint})`).
+- **u100 (`a2_unit100_als_es_passierte`):**
+  - Eliminated phantom token `stehen` from `lesson04.teach.zwischenfall` `introduced_tokens` in the realization and removed `w_stehen` across `tag_schema` and all 23 pool slots in `practice/en-de/a2_unit100.yaml` (preserving `a1_unit11`, `b2_unit02`, and downstream `u103`–`u114` unit scope cleanly).
+  - Italicized pronouns and added missing `*ihr*` (`*-t*`) ending note in `lesson01.teach.gn_regelmaessig`, clarified `stand` gloss (`was standing`) in `lesson04.teach.gn_reihenfolge`, fixed `lesson01.exercise03` `matching_pairs` instruction (`verb form`), and removed double trailing periods in `lesson05` dictation feedback.
+  - Added `Cafe` ASCII-accent fallbacks, clause-order variants (`Während ...`, `Ich wollte kommen, aber der Bus kam nicht.`), and no-period accepted answers across lessons 01-06.
+  - Fixed `lesson01.fill.001` `kommen` feedback gloss (`to come` instead of `come; you come (formal)`) and added missing period on `lesson04.fill.001`.
+- **u101 (`a2_unit101_schon_mal`):**
+  - Removed redundant lowercase duplicate token `wir` from `lesson03.teach.reise` `introduced_tokens` (and verified `Anna war zweimal in Italien` canon across `de` realizations with no clash).
+  - Fixed `schon mal` gloss (`Ever? Yes, before. Never!`) in `lesson01.teach.satz_kurz`, italicized German words in `lesson05.teach.lesen_nina` and `lesson06.exercise03` feedback, clarified `lesson01.exercise02` feedback (`*Sushi gegessen*`), fixed `lesson01.exercise03` (`participle`) and `lesson04.exercise03` (`word or phrase`) `matching_pairs` instructions, replaced awkward pluperfect distractor in `lesson04.exercise01` (`Anna hat zweimal in Italien gewesen.`), and removed double trailing periods in `lesson05` dictation feedback.
+  - Added `einmal`, `gekauft`, `schon oft`, comma-less `Nein noch nie`, and no-punctuation accepted answers across lessons 01-06.
+  - Added missing terminal punctuation on practice `lesson01.order.001` (`?`), `lesson02.order.001` (`.`), and `lesson05.fill.001` (`.`), and cleaned `geflogen` feedback gloss (`flown, past participle`) in `lesson03.order.001`.
+- **u102 (`a2_unit102_nachdem`):**
+  - Removed redundant lowercase duplicate token `dann` from `lesson05.teach.lesen_pech` `introduced_tokens`.
+  - Clarified `er war abgefahren` (`he/it had departed`) in `lesson01.teach.gn_war`, italicized German verb forms in `lesson05.teach.lesen_pech` and `lesson01.exercise03` feedback, fixed `lesson01.exercise03` `matching_pairs` instruction (`verb form`), corrected misleading `*Vor zehn Minuten* = ten minutes ago.` -> `ten minutes earlier / before (with the past perfect).` in `lesson02.exercise02`, and removed double trailing periods in `lesson05` dictation feedback.
+  - Added `Das Café hatte schon geschlossen, als Anna kam.`, `Cafe` ASCII-accent fallbacks, Perfekt main-clause variants (`Nachdem er sie gefunden hatte, ist er wieder zum Bahnhof gegangen.`), and no-period accepted answers across lessons 01-06.
+  - Replaced broad `de_number` with unit-scoped `w_zehn` across `tag_schema` and all practice pools (including `lesson02.order.001`, eliminating 32 out-of-unit numerals), fixed `abgefahren` (`departed; left`) and `deinem` (`dative masculine/neuter, informal`) feedback glosses, and added missing comma/periods on `lesson04.fill.001` and `lesson05.fill.001`.
+
+Verification:
+- `compile_content.py validate` & `compile --output /dev/null` on `scripts/manifest.d/content/en-de-a2.txt` (30 realizations, 30 overlays): exit `0`, `0 error(s), 2 warning(s)` (both pre-existing in untouched `a2_unit105_koennen.yaml` and `a2_unit30_vorstellungsgespraech.yaml`).
+- `compile_content.py practice-validate` on `docs/content/practice/en-de/a2_unit{99..102}.yaml`: exit `0`, `0 error(s), 0 warning(s)`.
+- Scoped practice/integrity/phantom/note-language/leakage audit on `u99`–`u102` (+ `a1_unit11`, `b2_unit02`, `a2_unit103`–`114`): `BDE_SPECS=3262`, `PUS=[]`, `PSC=[]`, `FIB=([], [])`, `PCI=([], [])`, `PSR=([], [], [])`, `PHANTOM U99_102=[]` (corpus `13, 145`), `LEAK_U99_102=[]`, `NLC_DE_REAL=[]`, `NLC_DE_TITLE_U99_102=[]`, `EXTRA_PUS=[]`.
+- `_answer_leakage_check.py`: `0 hit(s) (172 allowlisted)`.
+- `de`-scoped `check_lexeme_lengths`: `27 backfill sources, 0 problems in 39.88s`.
+- Targeted 7-file pytest (`scripts/tests/{test_compile_content,test_practice_content_integrity_check,test_practice_self_reference_check,test_practice_slot_check,test_practice_unit_scope_check,test_fill_in_blank_ambiguity_check,test_phantom_introduced_tokens_check}.py`): `85 passed in 0.73s`.
+
