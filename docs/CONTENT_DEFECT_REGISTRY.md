@@ -4045,3 +4045,25 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — launch-set practice integrity sweep (branch content/review-launch-practice-integrity-20261207)
+Scope: `12` practice packs across `en-nl`, `fa-en`, `en-fa`, and `en-prs` (`en-nl/a1_unit01.yaml`, `en-nl/a2_unit24.yaml`, `en-nl/a2_unit25.yaml`, `en-nl/a2_unit27.yaml`, `en-nl/a2_unit28.yaml`, `en-nl/a2_unit73.yaml`, `en-nl/a2_unit76.yaml`, `fa-en/a1_unit43.yaml`, `fa-en/a2_unit32.yaml`, `en-fa/a1_unit20.yaml`, `en-prs/a1_unit15.yaml`, `en-prs/a1_unit20.yaml`).
+
+Defects fixed:
+- **`en-nl/a1_unit01.yaml` (`SLOT-LANG`):** fixed `lesson02.translate.003.volume_fill.005` frame `language_code` from `en` to `nl` so the Dutch fill-in-the-blank slot matches its frame language.
+- **`en-nl/a2_unit24.yaml` (`DEAD` matching_pairs):** reduced `lesson02.match.003` from `8` to `6` slots (`7` unit-scoped candidates) and `lesson06.match.001` from `12` to `8` slots (`11` unit-scoped candidates).
+- **`en-nl/a2_unit25.yaml` (`DEAD` matching_pairs):** reduced `lesson01.match.003` from `9` to `6` slots (`7` unit-scoped candidates) and `lesson06.match.001` from `14` to `8` slots (`11` unit-scoped candidates).
+- **`en-nl/a2_unit27.yaml` (`DEAD` + `FLOOR`):** added `visit_and_reassurance` and `symptom_and_visit_pure` presets; re-anchored `lesson01.match.005` to `visit_and_reassurance` (`7` unit-scoped lowercase tokens), and widened `lesson02.choose.003` and `lesson02.listen.004` to `symptom_and_visit_pure` (`7` unit-scoped / `13` course-scoped lowercase nouns).
+- **`en-nl/a2_unit28.yaml` (`DEAD` + `FLOOR`):** added `housing_review_pool` (`8` unit-scoped lowercase tokens); widened `lesson06.match.002` to `6` slots on `housing_review_pool`, widened `lesson01.match.003` from `4` to `6` slots on `housing_report_noun_pure`, and switched `lesson04.choose.001` and `lesson05.listen.001` to `housing_review_pool`.
+- **`en-nl/a2_unit73.yaml` (`DEAD` matching_pairs):** widened `&application_word` on `lesson01.match.004` to `[job_application_interest, availability_and_hours]` (`8` unit-scoped / `15` course-scoped lowercase words) and neutralized its feedback text.
+- **`en-nl/a2_unit76.yaml` (`DEAD` + `FLOOR`):** re-anchored `lesson02.order.003` from DEAD `drukkeweek_daarna_single` to `drukkeweek_slotte_single` (`Ten {item} ga ik sporten.`); switched `lesson02.choose.001` to `weekly_schedule_wide` and `lesson04.listen.001` to `weekly_schedule_reading` (removing `Eerst`/`Daarna` case twins); removed unused `sequence_connector` and `drukkeweek_daarna_single` declarations.
+- **`fa-en/a1_unit43.yaml` (`DEAD` + `TIER`):** widened `lesson04.match.001` to `[fa_en_a1_unit43_lesson01_words, fa_en_a1_unit43_lesson04_words]` (`9` distinct unit-scoped words), clearing DEAD `matching_pairs` and restoring `3` live structured-tier templates.
+- **`fa-en/a2_unit32.yaml` (`PSC` + `FLOOR`):** replaced unused `l4` with `l4_review` (`lesson01` + `lesson04`, `7` distinct words) on `lesson04.choose.001`.
+- **Zero-vocabulary `lesson_content_key` anchors (`Bug Class B`):** kept every `content_key` intact while re-anchoring `en-fa/a1_unit20.yaml` (`3` `lesson05.full_request_order` templates -> `fa.a1.unit20.lesson06.store_dialogue`), `en-prs/a1_unit15.yaml` (`lesson05.person_name_pair.001` -> `prs.a1.unit15.lesson04.giving_reasons`, plus replacing `3` bracketed feedback placeholders in `compare_order.005`, `reason_order.003`, and `agree_order.002` with slot interpolation), and `en-prs/a1_unit20.yaml` (`lesson04.time_reference_translate.001` -> `prs.a1.unit20.lesson01.yesterday_went`, `lesson04.office_order.002` -> `prs.a1.unit20.lesson05.reading_longer_yesterday`).
+
+Verification:
+- `compile_content.py practice-validate` (per direction across all `12` edited packs: `en-nl` `7`, `fa-en` `2`, `en-fa` `1`, `en-prs` `2`) -> `Validation complete: 0 error(s), 0 warning(s).`
+- Launch-set practice corpus audit across all `6` directions outside open PRs (`587` audited packs: `en-nl` `104/143` `4,384` specs, `nl-en` `106/106` `2,919`, `en-fa` `86/135` `6,817`, `fa-en` `106/106` `2,919`, `en-prs` `79/127` `3,419`, `prs-en` `106/106` `2,919`) -> `DEAD=0`, `PSC=0`, `FIB=0`, `SREUS=0`, `SLANG=0`, `SREF=0`, `CLSB=0`, and `0` unit-scope findings (`DEAD`/`FLOOR`/`TIER`) on all `12` edited packs.
+- `scripts/check_dari_register.py` -> `scanned 2147 files; 0 with findings` (`TOTAL FINDINGS: 0`).
+- `scripts/check_lexeme_lengths.py` -> `194 backfill sources, 0 problems`.
+- Targeted `pytest` (`test_compile_content.py`, `test_practice_unit_scope_check.py`, `test_practice_slot_check.py`, `test_fill_in_blank_ambiguity_check.py`, `test_target_name_check.py`) -> `85 passed`.

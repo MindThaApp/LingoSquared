@@ -66,7 +66,9 @@ review:
     0 flagged. Needs the standard fresh-context review before import.
     Same blocking dependency as every earlier en-nl pack:
     backfill_lexemes_en_nl.py has not actually been run against a real
-    database yet."
+    database yet.
+
+    Repair 2026-12-07: widened lesson06.match.002 to 6 slots on housing_review_pool (8 unit-scoped lowercase words) to fix DEAD matching_pairs, widened lesson01.match.003 to 6 slots on housing_report_noun_pure, and switched lesson04.choose.001 and lesson05.listen.001 to housing_review_pool to clear the 3-option floor."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -80,6 +82,7 @@ slot_presets:
   housing_time_adverb: &housing_time_adverb {language_code: nl, part_of_speech: adverb, agreement_tags: {semantic: housing_time_adverb}}
   duration_number: &duration_number {language_code: nl, part_of_speech: noun, agreement_tags: {semantic: duration_number}}
   room_word: &room_word {language_code: nl, part_of_speech: noun, agreement_tags: {semantic: room_word}}
+  housing_review_pool: &housing_review_pool {language_code: nl, part_of_speech: [noun, adverb], agreement_tags: {semantic: [housing_report_noun_pure, housing_time_adverb]}}
 templates:
   - content_key: practice.en-nl.nl.a2.unit28.lesson01.choose.001
     lesson_content_key: nl.a2.unit28.lesson01.er_is_een_probleem
@@ -103,10 +106,10 @@ templates:
   - content_key: practice.en-nl.nl.a2.unit28.lesson01.match.003
     lesson_content_key: nl.a2.unit28.lesson01.er_is_een_probleem
     type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth}", language_code: nl, direction: ltr}
-    slots: {first: *housing_report_noun_pure, second: *housing_report_noun_pure, third: *housing_report_noun_pure, fourth: *housing_report_noun_pure}
-    slot_relations: [{kind: distinct, slots: [first, second, third, fourth]}]
-    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth]}
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: nl, direction: ltr}
+    slots: {first: *housing_report_noun_pure, second: *housing_report_noun_pure, third: *housing_report_noun_pure, fourth: *housing_report_noun_pure, fifth: *housing_report_noun_pure, sixth: *housing_report_noun_pure}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
     feedback_frame: {text: "Match each word with its English meaning.", language_code: en, direction: ltr}
   - content_key: practice.en-nl.nl.a2.unit28.lesson01.translate.004
     lesson_content_key: nl.a2.unit28.lesson01.er_is_een_probleem
@@ -171,9 +174,9 @@ templates:
       direction: ltr
       text_blocks:
         - {text: "Choose the English meaning.", language_code: en, direction: ltr}
-    slots: {item: *duration_number}
+    slots: {item: *housing_review_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "{item} is a number.", language_code: en, direction: ltr}
+    feedback_frame: {text: "{item} is a word used when reporting a problem.", language_code: en, direction: ltr}
   - content_key: practice.en-nl.nl.a2.unit28.lesson04.order.002
     lesson_content_key: nl.a2.unit28.lesson04.een_melding_doen
     type: word_order
@@ -205,9 +208,9 @@ templates:
     lesson_content_key: nl.a2.unit28.lesson05.bevestiging_lezen
     type: listen_select
     frame: {text: "{item}", language_code: nl, direction: ltr}
-    slots: {item: *duration_number}
+    slots: {item: *housing_review_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "{item} is a number you heard.", language_code: en, direction: ltr}
+    feedback_frame: {text: "{item} is the word you heard.", language_code: en, direction: ltr}
   - content_key: practice.en-nl.nl.a2.unit28.lesson06.listen.001
     lesson_content_key: nl.a2.unit28.lesson06.verwarming_melden
     type: listen_select
@@ -218,8 +221,8 @@ templates:
   - content_key: practice.en-nl.nl.a2.unit28.lesson06.match.002
     lesson_content_key: nl.a2.unit28.lesson06.verwarming_melden
     type: matching_pairs
-    frame: {text: "{first} · {second} · {third}", language_code: nl, direction: ltr}
-    slots: {first: *housing_time_adverb, second: *housing_time_adverb, third: *housing_time_adverb}
-    slot_relations: [{kind: distinct, slots: [first, second, third]}]
-    answer_derivation: {kind: matching_pairs, slots: [first, second, third]}
-    feedback_frame: {text: "Match each time/place word with its English meaning.", language_code: en, direction: ltr}
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: nl, direction: ltr}
+    slots: {first: *housing_review_pool, second: *housing_review_pool, third: *housing_review_pool, fourth: *housing_review_pool, fifth: *housing_review_pool, sixth: *housing_review_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Match each word with its English meaning.", language_code: en, direction: ltr}
