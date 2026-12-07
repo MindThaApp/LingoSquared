@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — en-de A1 practice packs (a1_unit84-94; fresh-context review, Wave 25 — completes 100% of en-de A1-C1 practice packs)
+Bug classes found:
+- Inaccurate plural-vs-feminine grammar feedback (1 instance): `a1_unit88.translate.023` said `Schauspieler is feminine: die Schauspieler.` -> `Schauspieler is plural here: die Schauspieler (singular: der Schauspieler).` (singular is masculine).
+- Nested-parenthesis `fill_in_blank` `({hint})` cue (1 instance): `a1_unit94.fill.009` rendered `(basket (pet bed))` -> literal `(pet bed / basket)`.
+- Clean packs (`a1_unit84`–`a1_unit87`, `a1_unit89`–`a1_unit93`): 0 defects; marked `status: reviewed`, `fresh_context: "true"`.
+New bug class discovered: no.
+Instance count: 2 across 11 files.
+Verification: practice-validate 0 errors / 0 warnings; unit-scope 0 errors; fill-in-blank ambiguity 0 errors / 0 warnings; targeted practice/checker pytest 25 passed.
+
