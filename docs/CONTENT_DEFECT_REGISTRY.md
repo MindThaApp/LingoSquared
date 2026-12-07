@@ -4045,3 +4045,16 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+## Wave 53 Fresh-Context Practice Review (`en-ru` B1 Units 45-53, 2026-12-07)
+
+- **Scope:** `docs/content/practice/en-ru/b1_unit45.yaml` through `b1_unit53.yaml` (9 files, 182 lexemes; completes `en-ru` B1).
+- **Fixes applied:**
+  - Replaced all 25 suppressed `'Match the words ...'` `matching_pairs` feedback strings with descriptive feedback and added lesson-scoped matching templates (`u46`, `u49`, `u50`, `u51`, `u53`) with `slot_relations` and `>= 6` items (`suppress 25 -> 0`).
+  - Removed deprecated `({hint})` placeholders, duplicate `hint:` slots, and `slot_rendering` across 30 baseline `fill_in_blank` templates, replacing them with clean inline parenthetical English cues (plus added `u50 lesson02.fill.001`).
+  - Fixed broken `u51 lesson03.translate.002` frame (`"{item}!"` -> `"Приятно {item}!"`), fixed sentence-initial lowercase slots (`u52`, `u53`), broke all 22 within-unit cloned sentence groups, and pruned `grade(language_code='ru') == 'correct'` redundant punctuation variants in `u45` and `u52`.
+  - Pruned untaught/ungrammatical variants (`u47`, `u49`, `u50`, `u52`), retained earlier-taught alternates, expanded missing `ё`/`е` free-text permutations (`u46`, `u50`, plus single-`ё` forms), added explicit `(informal)`/`(formal)`/`(male speaker)`/`(female speaker)` cues, synced missing `L10`/`slot_presets` (`ALL=182/182`, `100%` R/S coverage and `100%` R/S/P lesson coverage across all 9 units), narrowed bare-word `translation` pools to `61/182` safe tokens + contextual sentences (`P >= 47%`), split within-slot `display_gloss()` collisions into disjoint slots, and enforced zero `\u0301`, straight ASCII quotes (`curly=0`), Cyrillic Rule 8 grammar terms, and `reviewed` / `fresh_context: 'true'` metadata.
+- **Verification:** Gate 1 `0 error(s), 0 warning(s)`, Gate 2 `usc=0, fib=0, slot_floor=0`, Integrity `self_ref=0, suppress=0`, Hygiene `0 fails` (`stress=0, curly=0, rule8=0, banned=0`), Gate 5 `25 passed`.
+- **Upstream follow-ups:** Disambiguate English glosses for colliding case/gender/number forms and sync lesson 2-3 inflections in `scripts/backfill_lexemes_en_ru.py`; check untaught gender counterparts (`u47`, `u49`, `u50`) and zero-lexeme `u47 lesson03` in realizations/overlays; consider folding `ё`/`е` in `backend/app/review/grading.py`.
