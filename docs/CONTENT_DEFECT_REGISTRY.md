@@ -4045,3 +4045,15 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+## Wave 55 Fresh-Context Practice Review (`en-ar` B1 Units 45-53, 2026-12-07)
+
+- **Scope:** `docs/content/practice/en-ar/b1_unit45.yaml` through `b1_unit53.yaml` (9 files, 128 lexemes; completes `en-ar` B1).
+- **Fixes applied:**
+  - Replaced all 27 suppressed `'Match the words ...'` `matching_pairs` feedback strings (`suppress 27 -> 0`), eliminated all 328 curly quotes (`curly=0`), removed 9 banned-term occurrences in baseline `review.notes` (`banned=0`), and updated `review:` metadata (`status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`).
+  - Synced missing U53 lexemes (`w_قريبة`, `w_كريم`) into `L10` and `R`/`Match`/`S`/`P` (`ALL=128/128`, `100%` across `R`/`Match`/`S`/`P` and `26/26` lexeme-bearing lessons); split within-unit `display_gloss()` collisions (`u49` `جديدا`/`جديد`; `u53` `الذي`/`التي`, `قريب`/`قريبة`) into disjoint slots and merged U51 Lesson 2 `<3` pool into `l12`/`all`.
+  - Narrowed bare-word `translation` templates to the 84 globally unique unstripped tokens (`STRIP=0`, `COL=0`) and expanded contextual sentences from 38 to 71 (+33 contextual sentences + missing overlay-approved word orders in `u46`, `u48`, `u49`, `u50`); converted all 70 deprecated `({hint})`/`hint:`/`slot_rendering` `fill_in_blank` templates to inline cues with simplified `أ/إ/آ -> ا`, `ة -> ه`, `ى -> ي` accepted variants; stripped internal commas/trailing terminators from `word_order` tiles and differentiated all 158 duplicate canonical Arabic sentences using taught vocabulary (`UNTAUGHT=0`, `HARAKAT=0`, `PERSIAN_CHAR=0`).
+- **Verification:** Gate 1 `0 error(s), 0 warning(s)`, Gate 2 `usc=0, fib=0, slot_floor=0`, Integrity `self_ref=0, suppress=0`, Hygiene `0 fails` (`983 -> 0`, `curly=0`, `banned=0`), Gate 5 `25 passed`.
+- **Upstream follow-ups:** Support `_with_authored_variants()` for `word_order` in `backend/app/practice/service.py`; extend `TRAILING_TERMINATORS` (Arabic `،`/`؛`) and hamza/`ة`/`ى` folding in `backend/app/review/grading.py`; sync overlay word orders (`u46`, `u48`, `u49`, `u50`) and `u49`/`u53` lexeme/L10 entries in `scripts/backfill_lexemes_en_ar.py`.
