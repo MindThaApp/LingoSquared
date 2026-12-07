@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit51.descrizioni
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Relative clauses with che and cui. The passato prossimo with abbiamo visitato, present lavora, abito. Variants accept con la quale for con cui, dove for in cui, vive for abito, and a different word order. NATIVE FLAG: a casa and alla stazione are both used in the unit; the pack uses alla stazione.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[4] and T[5]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots across all 6 fill_in_blank templates (T[8], T[9], T[11], T[13], T[14], T[17]) with unambiguous inline English cues; eliminated all 4 cloned IT sentence groups and 3 duplicate EN cue pairs; updated bare-word translation p4 to exclude stripped w_visitato and B1-colliding w_lavora ('works' vs u46 funziona) while covering both lessons (Production rises to 13/17 = 76%); replaced untaught frasi with taught fatti on T[13]; replaced identical self-duplicate variant on T[10] and added (female) cues on T[10]/T[16]; added overlay-matched che ieri abbiamo visitato on T[6] and dove/vivo combinations on T[18]/T[19]; wrapped inline Italian citations in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -17,7 +16,7 @@ slot_presets:
   p1: &p1 {language_code: it, part_of_speech: ["noun", "verb", "adjective"], agreement_tags: {semantic: ["w_ristorante", "w_abbiamo", "w_visitato", "w_vicino", "w_collega", "w_lavora", "w_italiana", "w_unire", "w_fatti"]}}
   p2: &p2 {language_code: it, part_of_speech: ["noun", "pronoun", "adverb", "adjective", "verb", "proper_noun"], agreement_tags: {semantic: ["w_persona", "w_cui", "w_lavoro", "w_molto", "w_simpatica", "w_città", "w_abito", "w_Milano"]}}
   p3: &p3 {language_code: it, part_of_speech: ["noun", "verb", "adjective"], agreement_tags: {semantic: ["w_ristorante", "w_abbiamo", "w_visitato", "w_vicino", "w_collega", "w_lavora", "w_italiana", "w_unire"]}}
-  p4: &p4 {language_code: it, part_of_speech: ["noun", "verb", "adjective"], agreement_tags: {semantic: ["w_ristorante", "w_visitato", "w_vicino", "w_collega", "w_lavora", "w_unire", "w_fatti", "w_persona"]}}
+  p4: &p4 {language_code: it, part_of_speech: ["noun", "verb", "adjective", "adverb", "proper_noun"], agreement_tags: {semantic: ["w_ristorante", "w_abbiamo", "w_vicino", "w_collega", "w_unire", "w_fatti", "w_persona", "w_lavoro", "w_molto", "w_città", "w_abito", "w_Milano"]}}
   p5: &p5 {language_code: it, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_ristorante"]}}
   p6: &p6 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_abbiamo"]}}
   p7: &p7 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_visitato"]}}
@@ -61,7 +60,7 @@ templates:
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
     slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on relative clauses.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.match.001
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: matching_pairs
@@ -69,7 +68,7 @@ templates:
     slots: {first: *p3, second: *p3, third: *p3, fourth: *p3, fifth: *p3, sixth: *p3}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the vocabulary of the first lesson.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key nouns, verbs, and adjectives for building relative clauses with *che*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.match.001
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: matching_pairs
@@ -77,109 +76,109 @@ templates:
     slots: {first: *p2, second: *p2, third: *p2, fourth: *p2, fifth: *p2, sixth: *p2}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the vocabulary of the second lesson.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key words for describing people and places with preposition + *cui*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.translate.002
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: translation
     frame: {text: "The restaurant we visited yesterday is near the station.", language_code: en, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Il {item} che abbiamo visitato ieri è vicino alla stazione.", language_code: it, direction: ltr}, accepted_variants: ["Il {item} che abbiamo visitato ieri si trova vicino alla stazione."]}
-    feedback_frame: {text: "Che links the noun to the clause about it.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} che abbiamo visitato ieri è vicino alla stazione.", language_code: it, direction: ltr}, accepted_variants: ["Il {item} che abbiamo visitato ieri si trova vicino alla stazione.", "Il {item} che ieri abbiamo visitato è vicino alla stazione."]}
+    feedback_frame: {text: "*Che* links the noun (*il ristorante*) to the relative clause describing it.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.translate.003
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: translation
-    frame: {text: "The restaurant we visited yesterday is near the station.", language_code: en, direction: ltr}
+    frame: {text: "The city we visited with Elena is very beautiful.", language_code: en, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Il ristorante che {item} visitato ieri è vicino alla stazione.", language_code: it, direction: ltr}, accepted_variants: ["Il ristorante che noi {item} visitato ieri è vicino alla stazione."]}
-    feedback_frame: {text: "The passato prossimo of visitare uses avere: abbiamo visitato.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La città che {item} visitato con Elena è molto bella.", language_code: it, direction: ltr}, accepted_variants: ["La città che noi {item} visitato con Elena è molto bella."]}
+    feedback_frame: {text: "The *passato prossimo* of *visitare* takes *avere*: *abbiamo visitato*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.fill.001
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: fill_in_blank
-    frame: {text: "Il ristorante che abbiamo {item} ieri è vicino alla stazione. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p7, hint: *p7}
+    frame: {text: "Il ristorante che Sam ha {item} ieri è vicino a casa. (visited)", language_code: it, direction: ltr}
+    slots: {item: *p7}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Visitato is the participle of visitare.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Visitato* is the past participle of *visitare*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.fill.002
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: fill_in_blank
-    frame: {text: "Il ristorante che abbiamo visitato ieri è {item} alla stazione. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p8, hint: *p8}
+    frame: {text: "L'ufficio dove lavora Elena è {item} a casa. (near)", language_code: it, direction: ltr}
+    slots: {item: *p8}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Vicino alla means near the.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Vicino a* / *vicino alla* means 'near (the)'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.translate.004
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: translation
-    frame: {text: "The colleague who works with Sam is Italian and nice.", language_code: en, direction: ltr}
+    frame: {text: "The colleague who works with Sam is Italian and nice. (female)", language_code: en, direction: ltr}
     slots: {item: *p9}
-    answer_derivation: {kind: render_frame, frame: {text: "La {item} che lavora con Sam è italiana e simpatica.", language_code: it, direction: ltr}, accepted_variants: ["La {item} che lavora con Sam è italiana e simpatica."]}
-    feedback_frame: {text: "Collega is used for men and women; the article shows the gender.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} che lavora con Sam è italiana e simpatica.", language_code: it, direction: ltr}, accepted_variants: ["La {item} che lavora con Sam è simpatica e italiana."]}
+    feedback_frame: {text: "*Collega* has the same singular form for men and women; the article (*la*) shows gender.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.fill.003
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: fill_in_blank
-    frame: {text: "La collega che {item} con Sam è italiana e simpatica. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p10, hint: *p10}
+    frame: {text: "La persona che {item} con Elena è molto simpatica. (works)", language_code: it, direction: ltr}
+    slots: {item: *p10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Lavora is third person singular.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Lavora* is third-person singular present of *lavorare*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.order.001
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: word_order
-    frame: {text: "La collega che lavora con Sam è {item} e simpatica.", language_code: it, direction: ltr}
+    frame: {text: "La persona che abita vicino a casa mia è {item}.", language_code: it, direction: ltr}
     slots: {item: *p11}
-    answer_derivation: {kind: render_frame, frame: {text: "La collega che lavora con Sam è {item} e simpatica.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Italiana is feminine to agree with collega.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La persona che abita vicino a casa mia è {item}.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Italiana* is feminine singular to agree with *la persona*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.fill.004
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: fill_in_blank
-    frame: {text: "Posso {item} due frasi con che. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p12, hint: *p12}
+    frame: {text: "Posso {item} due fatti con che. (to join / to combine)", language_code: it, direction: ltr}
+    slots: {item: *p12}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Posso is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Posso* is followed directly by the infinitive (*unire*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson01.fill.005
     lesson_content_key: it.b1.unit51.lesson01.relativo_che
     type: fill_in_blank
-    frame: {text: "Che unisce due {item} in una sola frase. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p13, hint: *p13}
+    frame: {text: "Che unisce due {item} in una sola frase. (facts)", language_code: it, direction: ltr}
+    slots: {item: *p13}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Fatti are facts.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Fatti* means 'facts'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.translate.001
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: translation
     frame: {text: "The person I work with every day is very nice.", language_code: en, direction: ltr}
     slots: {item: *p14}
     answer_derivation: {kind: render_frame, frame: {text: "La {item} con cui lavoro ogni giorno è molto simpatica.", language_code: it, direction: ltr}, accepted_variants: ["La {item} con la quale lavoro ogni giorno è molto simpatica."]}
-    feedback_frame: {text: "Persona is always feminine.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Persona* is always grammatically feminine: *la persona*, *simpatica*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.translate.002
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: translation
-    frame: {text: "The person I work with every day is very nice.", language_code: en, direction: ltr}
+    frame: {text: "The colleague I work with is Italian. (female)", language_code: en, direction: ltr}
     slots: {item: *p15}
-    answer_derivation: {kind: render_frame, frame: {text: "La persona con {item} lavoro ogni giorno è molto simpatica.", language_code: it, direction: ltr}, accepted_variants: ["La persona con la quale lavoro ogni giorno è molto simpatica."]}
-    feedback_frame: {text: "Cui follows a preposition.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La collega con {item} lavoro è italiana.", language_code: it, direction: ltr}, accepted_variants: ["La collega con la quale lavoro è italiana."]}
+    feedback_frame: {text: "After a preposition (*con*, *in*, *a*), Italian uses *cui* instead of *che*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.fill.001
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: fill_in_blank
-    frame: {text: "La persona con cui lavoro ogni giorno è {item} simpatica. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p16, hint: *p16}
+    frame: {text: "Il ristorante vicino a casa è {item} buono. (very)", language_code: it, direction: ltr}
+    slots: {item: *p16}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Molto before an adjective means very.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Molto* before an adjective means 'very' and stays invariable.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.translate.003
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: translation
     frame: {text: "Milan is the city where I have lived for two years.", language_code: en, direction: ltr}
     slots: {item: *p17}
-    answer_derivation: {kind: render_frame, frame: {text: "Milano è la {item} in cui abito da due anni.", language_code: it, direction: ltr}, accepted_variants: ["Milano è la {item} dove abito da due anni.", "Milano è la {item} in cui vivo da due anni."]}
-    feedback_frame: {text: "In cui means in which.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Milano è la {item} in cui abito da due anni.", language_code: it, direction: ltr}, accepted_variants: ["Milano è la {item} dove abito da due anni.", "Milano è la {item} in cui vivo da due anni.", "Milano è la {item} dove vivo da due anni."]}
+    feedback_frame: {text: "*In cui* ('in which' / 'where') combines a preposition with *cui*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.translate.004
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: translation
-    frame: {text: "Milan is the city where I have lived for two years.", language_code: en, direction: ltr}
+    frame: {text: "Rome is the city where I live now.", language_code: en, direction: ltr}
     slots: {item: *p18}
-    answer_derivation: {kind: render_frame, frame: {text: "Milano è la città in cui {item} da due anni.", language_code: it, direction: ltr}, accepted_variants: ["Milano è la città dove {item} da due anni."]}
-    feedback_frame: {text: "Abitare in the io form is abito.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Roma è la città in cui {item} ora.", language_code: it, direction: ltr}, accepted_variants: ["Roma è la città dove {item} ora.", "Roma è la città in cui vivo ora.", "Roma è la città dove vivo ora."]}
+    feedback_frame: {text: "*Abito* is the *io* present form of *abitare*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit51.lesson02.order.001
     lesson_content_key: it.b1.unit51.lesson02.relativo_cui
     type: word_order
-    frame: {text: "{item} è la città in cui abito da due anni.", language_code: it, direction: ltr}
+    frame: {text: "{item} è la città in cui lavora il mio collega.", language_code: it, direction: ltr}
     slots: {item: *p19}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} è la città in cui abito da due anni.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Milano is a proper noun and keeps its capital.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} è la città in cui lavora il mio collega.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Milano* is a proper noun and keeps its capital letter.", language_code: en, direction: ltr}
