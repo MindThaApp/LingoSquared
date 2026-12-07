@@ -4045,3 +4045,26 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+### en-de B1 `u45`-`u53` Practice Review Pass (2026-12-07)
+
+Fresh-context review of `docs/content/practice/en-de/b1_unit45.yaml` through `b1_unit53.yaml` (9 packs, 209 templates; completing 100% review coverage across all 19 `en-de` B1 practice packs).
+
+- **Fixes applied**:
+  - Added **8 missing `(formal)` cues** on fixed-sentence English translation items whose German answers require `Sie`/`Ihnen`/`Ihre`/`Ihrem`: `u45` (`lesson01.translate.003`, `lesson01.translate.005`, `lesson02.translate.001`-`002`), `u46` (`lesson02.translate.002`), `u47` (`lesson03.translate.002`), `u50` (`lesson02.translate.001`), and `u52` (`lesson02.translate.002`).
+  - Eliminated **14 nested-parenthesis `fill_in_blank` cues** and replaced **2 imprecise gloss cues** (`u45.lesson01.fill.002` `Stelle` -> `(place)`, `u45.lesson01.fill.003` `schlecht` -> `(badly)`) by using clean literal cues and removing `slot_rendering`/`hint` slots across `u45` (`lesson01.fill.002`-`003`, `lesson02.fill.001`), `u46` (`lesson02.fill.001`), `u47` (`lesson02.fill.001`-`002`, `lesson03.fill.001`-`002`), `u48` (`lesson01.fill.001`-`002`, `lesson02.fill.002`), `u49` (`lesson03.fill.001`-`002`), `u52` (`lesson02.fill.001`), and `u53` (`lesson01.fill.001`, `lesson01.fill.003`).
+  - Scoped shared-dictionary pool entries where unit sense differed: removed `w_Stelle` (`"job; position"` vs `"An Ihrer Stelle"`), `w_trinken`, and `w_sprechen` (`"(formal command)"` vs infinitives) from `u45` `p1`/`p2` (and unused `w_trinken`/`w_sprechen` from `tag_schema`), and removed `w_eröffnen` (`"to open (an account)"` vs opening a cafe) from `u48` `p1`/`p2`.
+  - Aligned `u47.lesson01.translate.002` English source (`"I should have reported the heating earlier."`) with the unit realization and German target.
+  - Expanded natural `accepted_variants` across **13 translation templates**: `u45` (`lesson02.translate.001` `Pausen`), `u46` (`lesson01.translate.003`), `u47` (`lesson03.translate.002` `nächstes Mal`), `u48` (`lesson01.translate.003`, `lesson03.translate.002`), `u49` (`lesson01.translate.002`-`003`, `lesson03.translate.001` `Cafe` spelling), `u50` (`lesson01.translate.002`-`003` `auch wenn` and clause order), `u51` (`lesson01.translate.003`, `lesson03.translate.001`), and `u52` (`lesson02.translate.001` `fünfzehn Uhr`).
+  - Marked `review.status: reviewed`, `review.fresh_context: "true"` with dated review notes in all 9 packs.
+- **Follow-up outside scope** (`scripts/backfill_lexemes_en_de.py`, untouched in this wave):
+  - Shared-dictionary gloss mismatches (`Stelle`: `"job; position"` vs `"place"`, `trinken`/`sprechen`: `"(formal command)"` vs infinitives, `eröffnen`: `"to open (an account)"` vs opening a cafe, `ab`: `"off (completes a verb meaning to turn)"`, `vor`: `"before; to (in telling time)"`) and parenthetical B1 glosses (`sollten`, `angerufen`, `wünschte`, `kaputtgegangen`, `repariert`, `Mal`, `ziehen`, `eröffnen`, `ziehe`, `gelesen`, `wissen`, `passt`, `Kunde`, `arbeitet`) that force nested parens under `({hint})`.
+- **Verification**:
+  - Gate 1 (`scripts/compile_content.py practice-validate --pack docs/content/practice/en-de/b1_unit{45..53}.yaml`): exit `0`, `Validation complete: 0 error(s), 0 warning(s).`
+  - Gate 2 (scoped `u45`-`u53` audit across 209 templates): `PUS=0`, `PSC=0`, `FIB=0`, `PCI_A=0` (including `accepted_variants`), `PCI_B=0`, `WO_UNIT_SELFREF=0`, `WO_COURSE_SELFREF=0`, `SLOT_REUSE=0`, `SLOT_LANG=0`, `SCHEMA_ISSUES=0`, `REVIEW_ISSUES=0`, `KEY_ALIGN_ISSUES=0`, `NESTED_PAREN_ISSUES=0`, `CASE_DUP_ISSUES=0`, `GLOSS_DUP_ISSUES=0`, `MISSING_FORMAL_CUES=0`, `FIXED_TRANS_MULTI=0`.
+  - Gate 3 (`scripts/_answer_leakage_check.py`): exit `0`, `answer-leakage: 0 hit(s) (172 allowlisted)`.
+  - Gate 4 (`check_lexeme_lengths.check_specs` across 27 `scripts/backfill_lexemes*de*.py` sources): exit `0`, `checked 27 backfill sources, 0 problem(s)`.
+  - Gate 5 (7-file pytest suite): exit `0`, `25 passed in 0.30s`.
+
