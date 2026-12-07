@@ -4045,3 +4045,15 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+## Wave 56 Fresh-Context Practice Review (`en-hi` B1 Units 01-10, 2026-12-07)
+
+- **Scope:** `docs/content/practice/en-hi/b1_unit01.yaml` through `b1_unit10.yaml` (10 files, 190 lexemes; `b1_unit04.lesson03` is a zero-new-lexeme synthesis lesson with unit-wide review templates).
+- **Fixes applied:**
+  - Removed banned terminology in baseline `review.notes` (`10 -> 0`), set `status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and synced `L10` and `slot_presets` 1:1 with used slots (`0` YAML booleans, `0` curly quotes, `0` banned terms).
+  - Included `proper_noun` (`प्रिया`, `अर्जुन`, `मुंबई`) and `preposition` (`का`, `में`, `को`, `से`, `की`, `के`) in `R`/`Match`/`ALL`/`S` coverage, partitioned all 287 within-slot `display_gloss()` collisions into disjoint `MC`/`LS` (`>=3`) and `Match` (`>=6`) buckets, narrowed bare-word `translation` templates (`translate.003`) to globally unique unstripped tokens (`STRIP=121, COL=25 -> 0`), and authored unique contextual `word_order`/`fill_in_blank`/`translation` exercises (`ALL=190/190`, `100%` across `ALL`/`R`/`Match`/`S`/`P` and every lexeme-bearing lesson, `DUP_SENT=120 -> 0`).
+  - Replaced all 27 legacy `({hint})`/`hint:`/`slot_rendering` `fill_in_blank` templates with clean single-slot inline parenthetical English cues (plus added 3 `fill_in_blank` templates in `u05`), stripped internal punctuation and trailing danda `।`/`.`/`?` from `word_order` tiles (`INT=20, TRL=93, MISMATCH=88 -> 0`), fixed `u07 lesson02` `'क्यों न tu ...'` -> `'क्यों न तुम ...'` (`14` templates), fixed `u05 lesson03` spacing, fixed `u07 lesson03.translate.006` fem/masc agreement, pruned nukta-redundant/comma-only variants (`u08`, `u03`), retained `ड़`/`ढ़`->`ड`/`ढ` and `नयी`/`नई` variants, and replaced untaught words (`UNTAUGHT=6 -> 0`) with explicit speaker/register cues.
+- **Verification:** Gate 1 `0 error(s), 0 warning(s)`, Gate 2 `usc=0, fib=0, slot_floor=0`, Integrity `self_ref=0, suppress=0`, Hygiene `0 fails` (`896 -> 0`, `curly=0`, `banned=0`), Gate 5 `25 passed`.
+- **Upstream follow-ups:** Add Devanagari dandas `।`/`॥` to `TRAILING_TERMINATORS`/`INTERNAL_PUNCTUATION` and review `ड़`/`ढ़` folding in `backend/app/review/grading.py`; wire `_with_authored_variants` for `word_order` in `backend/app/practice/service.py`; disambiguate colliding `display_gloss()` entries and include `proper_noun`/`preposition` in `scripts/backfill_lexemes_en_hi.py`.
