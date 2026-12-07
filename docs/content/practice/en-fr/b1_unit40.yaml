@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit40.concessions
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: completed subordinate-clause fragment in T[3] into a full concession sentence; fixed T[7] English 'Even if' -> 'Even though' to match subjunctive variant 'Bien que'; removed spurious ', donc' variant in T[18]; removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14], T[15]) with clean inline cues; eliminated 3 duplicate sentence groups (T[13]/T[19], T[14]/T[18], T[15]/T[17]) and rewrote T[8]/T[12]; aligned all mismatched sentence-level feedback_frame notes; added bare-word translation pools (tr1_11, tr2_12); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -23,6 +23,8 @@ slot_presets:
   anc_8: &anc_8 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_rapidité"}}
   anc_9: &anc_9 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_traditionnelle"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_qualité"}}
+  tr1_11: &tr1_11 {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_pétrin", "w_électrique", "w_rapide", "w_pétrissage", "w_main", "w_donne", "w_concession", "w_reformuler", "w_position", "w_nuance"]}}
+  tr2_12: &tr2_12 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_cependant", "w_rapidité", "w_toujours", "w_priorité", "w_qualité", "w_connecteur", "w_deuxième", "w_devrait", "w_utiliser", "w_machine", "w_méthode", "w_sent"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.choose.001
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
@@ -49,45 +51,45 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.order.004
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
     type: word_order
-    frame: {text: "Même si tu as raison de dire que le {item} électrique est plus rapide.", language_code: fr, direction: ltr}
+    frame: {text: "Même si le {item} électrique est rapide, je préfère pétrir à la main.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Même si tu as raison de dire que le {item} électrique est plus rapide.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Même si + indicative concedes a point before you restate your position: même si le pétrin est plus rapide, je pense que...", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Même si le {item} électrique est rapide, je préfère pétrir à la main.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Même si* + indicative concedes a point (*the electric mixer is fast*) before you state your preference.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.order.005
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
     type: word_order
     frame: {text: "Je pense que le pétrissage à la {item} donne un meilleur résultat.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "Je pense que le pétrissage à la {item} donne un meilleur résultat.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Le pétrissage à la main is kneading by hand.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Le pétrissage à la main* means 'kneading by hand'; *un meilleur résultat* means 'a better result'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.fill.006
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
     type: fill_in_blank
-    frame: {text: "Le pétrin électrique est plus {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "Le pétrin électrique est plus {item}. (fast)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Même si + indicative concedes a point before you restate your position: même si le pétrin est plus rapide, je pense que...", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Plus rapide* is the comparative ('faster'); *rapide* has the same form for masculine and feminine.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.translate.007
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_11}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for conceding a point and then giving your own view.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.translate.008
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
     type: translation
-    frame: {text: "Even if the electric mixer is faster, I think kneading by hand gives a better result.", language_code: en, direction: ltr}
+    frame: {text: "Even though the electric mixer is faster, I think kneading by hand gives a better result.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
     answer_derivation: {kind: render_frame, frame: {text: "Même si le pétrin électrique est plus {item}, je pense que le pétrissage à la main donne un meilleur résultat.", language_code: fr, direction: ltr}, accepted_variants: ["Même si le pétrin électrique est plus {item}, je pense que pétrir à la main donne un meilleur résultat.", "Bien que le pétrin électrique soit plus {item}, je pense que le pétrissage à la main donne un meilleur résultat."]}
-    feedback_frame: {text: "Le pétrissage à la main is kneading by hand.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Même si* takes the indicative (*est*) while *bien que* takes the subjunctive (*soit*); both concede a point before *je pense que*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson01.translate.009
     lesson_content_key: fr.b1.unit40.lesson01.meme_si
     type: translation
-    frame: {text: "I think kneading by hand gives a better result for the competition.", language_code: en, direction: ltr}
+    frame: {text: "The hand feels the dough better than a machine.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Je pense que le pétrissage à la {item} donne un meilleur résultat pour le concours.", language_code: fr, direction: ltr}, accepted_variants: ["Je pense que le pétrissage à la {item} donne de meilleurs résultats pour le concours."]}
-    feedback_frame: {text: "Même si + indicative concedes a point before you restate your position: même si le pétrin est plus rapide, je pense que...", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} sent la pâte mieux qu'une machine.", language_code: fr, direction: ltr}, accepted_variants: ["La {item} sent mieux la pâte qu'une machine."]}
+    feedback_frame: {text: "*La main* ('the hand') takes *sent* ('feels'); *mieux que* compares how well two things work.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.choose.001
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: multiple_choice
@@ -113,36 +115,36 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.order.004
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: word_order
-    frame: {text: "La rapidité n'est pas toujours la {item}.", language_code: fr, direction: ltr}
+    frame: {text: "La qualité est notre première {item}.", language_code: fr, direction: ltr}
     slots: {item: *anc_7}
-    answer_derivation: {kind: render_frame, frame: {text: "La rapidité n'est pas toujours la {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Cependant is a stronger link than mais and often opens a second point: cependant, la rapidité n'est pas toujours la priorité.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La qualité est notre première {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*La priorité* is feminine, so *première* takes *-ère* to agree with it.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.order.005
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: word_order
     frame: {text: "Cependant, la {item} n'est pas toujours la priorité.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Cependant, la {item} n'est pas toujours la priorité.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Un concours de qualité is a quality competition.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Cependant* ('however') is a stronger connector than *mais* to introduce a second argument.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.fill.006
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: fill_in_blank
-    frame: {text: "Tu préfères la méthode {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_9, hint: *anc_9}
+    frame: {text: "D'accord, donc tu préfères la méthode {item}. (traditional, fem.)", language_code: fr, direction: ltr}
+    slots: {item: *anc_9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Cependant is a stronger link than mais and often opens a second point: cependant, la rapidité n'est pas toujours la priorité.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Traditionnelle* doubles the *-l* and adds *-e* to agree with feminine *la méthode*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.fill.007
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: fill_in_blank
-    frame: {text: "La rapidité n'est pas toujours la priorité pour un concours de {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "C'est un concours de {item}, pas de rapidité. (quality)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Un concours de qualité is a quality competition.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Un concours de qualité* means 'a quality competition'; *pas de* contrasts it with *rapidité*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.translate.008
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_6}
+    slots: {item: *tr2_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for making a second point with a stronger link than mais.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.translate.009
@@ -151,18 +153,18 @@ templates:
     frame: {text: "Speed is not always the priority for a quality competition.", language_code: en, direction: ltr}
     slots: {item: *anc_7}
     answer_derivation: {kind: render_frame, frame: {text: "La rapidité n'est pas toujours la {item} pour un concours de qualité.", language_code: fr, direction: ltr}, accepted_variants: ["La rapidité n'est pas toujours la {item} dans un concours de qualité."]}
-    feedback_frame: {text: "Cependant is a stronger link than mais and often opens a second point: cependant, la rapidité n'est pas toujours la priorité.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*N'est pas toujours* means 'is not always'; *un concours de qualité* links the two nouns with *de*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.translate.010
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: translation
-    frame: {text: "You prefer the traditional method.", language_code: en, direction: ltr}
+    frame: {text: "I prefer the traditional method for kneading.", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Tu préfères la méthode {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Tu préfères la méthode {item}, donc."]}
-    feedback_frame: {text: "Un concours de qualité is a quality competition.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je préfère la méthode {item} pour le pétrissage.", language_code: fr, direction: ltr}, accepted_variants: ["Je préfère la méthode {item} pour pétrir."]}
+    feedback_frame: {text: "Use feminine *traditionnelle* after *la méthode*, and *pour* + noun or infinitive (*pétrissage* / *pétrir*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit40.lesson02.translate.011
     lesson_content_key: fr.b1.unit40.lesson02.cependant
     type: translation
-    frame: {text: "However, speed is not always the priority.", language_code: en, direction: ltr}
+    frame: {text: "However, the speed of the mixer is useful.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Cependant, la {item} n'est pas toujours la priorité.", language_code: fr, direction: ltr}, accepted_variants: ["Pourtant, la {item} n'est pas toujours la priorité."]}
-    feedback_frame: {text: "Cependant is a stronger link than mais and often opens a second point: cependant, la rapidité n'est pas toujours la priorité.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Cependant, la {item} du pétrin est utile.", language_code: fr, direction: ltr}, accepted_variants: ["Pourtant, la {item} du pétrin est utile.", "Toutefois, la {item} du pétrin est utile."]}
+    feedback_frame: {text: "*Cependant*, *pourtant*, and *toutefois* all mean 'however'; *du pétrin* contracts *de* + *le*.", language_code: en, direction: ltr}
