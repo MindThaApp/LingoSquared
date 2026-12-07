@@ -4045,3 +4045,45 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 - en-es B1 practice review (Wave 45, fresh-context review; branch content/review-es-b1-36-44-practice-20261207)
+Scope: `docs/content/practice/en-es/b1_unit36.yaml` through `b1_unit44.yaml`
+(9 files, fresh-context audit against `docs/content/realizations/es/b1_unit*.yaml`,
+`docs/content/overlays/en-es/b1_unit*.yaml`, `scripts/backfill_lexemes_en_es.py`,
+and `backend/app/review/grading.py`).
+
+Summary of fixes:
+- Headers (`review:`, line 6): updated all 9 packs to `status: reviewed`,
+  `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and
+  `2026-12-07` notes.
+- Suppressed feedback & asterisk formatting (`15 -> 0`): replaced all 9 `choose.001`
+  `'Pick the meaning of the word.'` frames and 6 `matching_pairs` frames starting
+  with `'Match the vocabulary of the ...'` with explanatory summaries, and
+  wrapped inline Spanish citations in `*asterisks*`.
+- Duplicate cloning (`29 groups -> 0`) & FIB cues (`46 -> 0`): rewrote every cloned
+  sentence (including 5x clones in u39/u44) plus u37 `T[11]` (exact clone of `T[8]`
+  with false `'for él'` explanation on `nadie respondió`) into distinct neutral
+  international Spanish B1 sentences; removed all 46 duplicate `hint:` slots and
+  `({hint})` placeholders in favor of inline English cues `(english)`.
+- Cross-unit leaks, pools, register & variants: pruned cross-unit B1 tags from
+  `slot_presets` and `tag_schema` (`u41` `w_trabajo` `8->7` replaced by `w_aunque`;
+  `u43` `w_reunión` `9->8`; `u44` `w_oficina` & `w_trabajo` `8->6`), closed `u42`
+  recognition `lesson03` gap (`3/4 -> 4/4` via `w_esto`), added curated `p_tr`
+  bare-word `translation` pools excluding stripped-gloss ambiguities (`u36, u37,
+  u38, u42, u44`), added `(female speaker)`/`(informal)`/`(formal)`/`(masculine)`
+  cues and gender-neutral `bien` in u36 `T[16]`, dropped 3 redundant `yo` variants
+  in u40/u41 and less-polite `¿Puedes...?` variants in u42, and added post-`si`/
+  `Ojalá`/adverb pronoun and overlay-matched variants.
+
+Follow-ups outside pack scope: numeral POS fallback on `ocho` (`u39`), `dos` (`u40`),
+`tres` (`u43`) and A1 carryover gloss on preterite `hablamos` (`u40`) in
+`scripts/backfill_lexemes_en_es.py`; duplicated `en` in `u44` `order_relativa`
+and key/person mismatch `probablemente_lloveremos` in `u39` realizations; and
+conjunction-aware optional subject splitting (`si`, `ojalá`, fronted adverbs)
+in `backend/app/review/grading.py:525`.
+
+Verification: `compile_content.py practice-validate --pack ...` (`0` errors/warnings),
+`/tmp/gate2_check.py en-es` (`packs=9, usc=0, fib=0, slot_floor=0`),
+`/tmp/verify_pack_integrity.py en-es` (`packs=9, self_ref=0, suppress=0`), and
+Gate 5 8-module `pytest` suite (`25 passed`).
+
