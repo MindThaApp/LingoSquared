@@ -4045,3 +4045,15 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 28 — `en-it` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-it/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed (31 edits across all 8 units):**
+  - **`c1_unit01`, `c1_unit03`, `c1_unit04` (12 lesson-phrase templates):** corrected `from the lesson on <bare infinitive>` grammar to gerund form (`announcing`, `developing`, `making`, `sustaining`, `distinguishing`, `using formal Lei`, `softening`, `rewriting`, `conceding`, `qualifying`, `countering`, `preparing`).
+  - **`c1_unit01`:** added `(informal)` and `(impersonal)` register cues on bike-commuting translations; added missing period and tightened aside wording on `Apro una piccola parentesi` feedback.
+  - **`c1_unit02`:** clarified `male` (`non è male = not bad`), added `(informal)` register cue, and rewrote `Is the boss's observation correct?` as a direct question.
+  - **`c1_unit03`:** added `(formal)` register cue on time request translation and disambiguated `spostare` and noun `controllo` POS glosses.
+  - **`c1_unit04`:** completed truncated feedback ending (`before countering.`) across 3 templates and replaced `{hint}` slot leakage on `lesson05.fill.003`.
+  - **`c1_unit05`, `c1_unit06`, `c1_unit08`:** replaced `{hint}` slot leakage with explicit English grammatical/gender cues on 4 `fill_in_blank` templates and added an explicit `piccioni` idiom cue in `c1_unit06`.
+  - **`c1_unit07`:** disambiguated noun `studio` (study vs. I study) and contextual `quadro` (overview or picture vs. painting).
