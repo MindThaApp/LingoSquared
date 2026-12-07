@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 27 — `en-es` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-es/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed (80+ edits across all 8 units):**
+  - **All 8 units (5 unit-wide templates each = 40):** normalized `feedback_frame` to `'{item} is one of this unit''s words.'` (removing ungrammatical bare-verb phrases in `c1_unit01` and mismatched unit-wide lesson attribution).
+  - **Hint leakage (`c1_unit01`–`c1_unit08`, 18 `fill_in_blank` templates):** removed `slot_rendering: {hint: english_gloss}` and `hint:` slots across all 18 templates, replacing them with explicit inline English grammatical/register/idiom/non-cognate cues in `frame.text` (`quiere decir`, `ser`, `tener razón`, `en pie`, `por favor`, negative `tú` subjunctive commands, etc.).
+  - **Register, feedback & cue fixes:** added explicit `formal usted` / `singular` cues (`c1_unit03`) and `informal tú` cues (`c1_unit05`–`c1_unit08`), fixed truncated English cue (`c1_unit01` `lesson03.translate.004`), punctuated `c1_unit02` `lesson03.translate.004`, repaired 8 lowercase gloss-note splices (`c1_unit01`–`03`), repaired mixed-language `the intereses comerciales` feedback (`c1_unit07`), and clarified `registro`, `aun así`, noun `pasado`/`hecho`, and 3sg `espera` feedback glosses while flagging upstream POS/backfill items (`pasado`, `hecho`, `espera`, `registro`, `trato`, `usan`, `total`, `sigue`, `esté`, `pie`, `pena`, `calques`, `bajo`, `echar`, `técnico`, `pierdas`, `omitas`, `función`, `cambien`, `deja`) for lexeme follow-up.
