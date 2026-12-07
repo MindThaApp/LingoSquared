@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+## Wave 33 -- `en-hi` C1 practice packs (`c1_unit01`--`c1_unit08`, fresh-context review 2026-12-07)
+
+- **Scope & outcome:** Fresh-context review of `docs/content/practice/en-hi/c1_unit01.yaml` through `c1_unit08.yaml`. Updated `review` metadata to `status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`.
+- **Feedback leakage & verbosity:** Stripped lesson-title hints from all 80 unit-wide `feedback_frame` lines (`10` per pack) and shortened all 32 repetitive `matching_pairs` `feedback_frame` lines (`4` per pack) to unit-grounded phrasing.
+- **Anchored sentence model feedback (`c1_unit08` `lesson01.order.003`):** Clarified rhetorical-question model feedback to tie `लक्ष्य` ("goal") explicitly to the lesson's question frame.
+- **Upstream generator / backfill follow-ups recorded (not mutated in practice-only wave):**
+  - `GLOSSES_B1 > B2C1_NEW` precedence collisions in `en-hi` lexeme glossing and missing backfill entries for `रखें`, `रहती`, `समझ`, `जाता`, `लें`, `बढ़ें`, `बड़े`.
+  - `derive_target.py` sentence-filter handling of Devanagari danda (`।`) and nukta orthography mismatches (`मज़बूत`, `तेज़`) remain upstream content-pipeline follow-ups.
