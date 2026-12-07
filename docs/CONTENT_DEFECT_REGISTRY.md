@@ -4045,3 +4045,51 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 - en-hi B2 practice review (Wave 41, fresh-context review; branch content/review-hi-b2-01-08-practice-20261207)
+Scope: `docs/content/practice/en-hi/b2_unit01.yaml` through `b2_unit08.yaml`
+(8 files, fresh-context audit against `docs/content/realizations/hi/b2_unit01..08_*.yaml`,
+`docs/content/overlays/en-hi/b2_unit01..08.yaml`, `scripts/backfill_lexemes_en_hi.py`,
+`scripts/lexdata/en_hi_b2c1.json`, and `backend/app/review/grading.py`).
+
+Summary of fixes:
+- Headers (`review:`, line 6): updated all 8 packs to `status: reviewed`,
+  `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and
+  `2026-12-07` notes.
+- Pool (`*id001`) & `tag_schema` pruning: pruned wrong-sense A1/B1 carryover
+  homographs (`चलता`, `होता`, `पूरा`, `लगा`, `होगा`, `अनुमान`, `थोड़ा`, `पूरी`,
+  `देखता`, `मिले`, `लगते`, `सीधे`, `बढ़ा`), MWE/aspect fragments (`पता`, `कुल`,
+  `मिलाकर`, `भारी`, `पड़ते`, `पड़ना`, `रूप`, `रहा`, `लगाना`, `तरह`, `रही`, `चली`,
+  `बजने`, `लें`, `करता`, `पड़ता`, `पहुँचा`, `बढ़ने`), oblique/plural doublets
+  (`लोगों`, `सहकर्मियों`, `हिस्से`, `संदेशों`, `फैसले`, `मूल्यों`, `किराए`), bare
+  stems (`छूट`, `भूल`, `घबरा`, `भेज`, `बाँट`, `देख`), and stripped inflections
+  to clean pools (U1 `47->24`, U2 `31->17`, U3 `28->20`, U4 `19->12`, U5 `43->22`,
+  U6 `39->29`, U7 `34->22`, U8 `24->17`), pruning unused `w_` entries from
+  `tag_schema` while retaining required sentence-slot tags (`159` total).
+- Missing sentence drills & fallback clones: `scripts/derive_target.py:2695`
+  skipped Devanagari danda `।` (`U+0964`) statements (`0` baseline sentence
+  drills in U3/U4/U6/U7; duplicated questions in U1/U8; `2` duplicates and
+  `({hint})` + duplicate `hint:` slot in U5) and padded `T[6..]` with `104`
+  unit-wide clones. Replaced all `104` clones and `4` duplicate sentences with
+  `81` single-lexeme sentence templates (`15` `word_order`, `37` `fill_in_blank`,
+  `29` `translation`) across lessons 01-06.
+- Feedback & punctuation hygiene: stripped `"from the lesson on <title>."` leaks
+  (including Devanagari lesson titles in U6), fixed `?.` double punctuation in
+  U2/U4, stripped `Priya:` prefixes in U5/U8, fixed `u02` `तुम`-fem note
+  (`आईं` -> `आई`), and replaced all `48` suppressed `matching_pairs`
+  `feedback_frame` strings.
+
+Follow-ups outside pack scope: `scripts/derive_target.py:2695` (`[.!?।]` danda
+sentence support for `hi`); `backend/app/review/grading.py:60` (add `\u0964` to
+`INTERNAL_PUNCTUATION`); `scripts/backfill_lexemes_en_hi.py:2859,2862-2869`
+(`B2C1_NEW` precedence over `GLOSSES_B1` plus unit-specific overrides for the
+homographs above); `scripts/lexdata/en_hi_b2c1.json` (`किराए` oblique gloss and
+fragment tagging); `docs/content/overlays/en-hi/b2_unit06.yaml:22-34` (translate
+Devanagari lesson titles into English); and nukta/chandrabindu consistency pass
+across `docs/content/realizations/hi/b2_unit01..08_*.yaml`.
+
+Verification: `compile_content.py practice-validate --direction en-hi` (`0`
+errors/warnings), `/tmp/gate2_check.py en-hi` (`packs=8, usc=0, fib=0, slot_floor=0`),
+`/tmp/verify_pack_integrity.py en-hi` (`packs=8, self_ref=0, suppress=0`), and
+Gate 5 8-module `pytest` suite (`25 passed`).
+
