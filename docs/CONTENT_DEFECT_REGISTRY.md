@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 29 — `en-pl` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-pl/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed:**
+  - **All 8 units (10 unit-wide templates each = 80):** normalized `feedback_frame` to `'{item} is one of this unit''s words.'` (removing false single-lesson provenance claims).
+  - **`c1_unit01` (`lesson01.order.003`):** replaced placeholder feedback (`Taught phrase for this C1 move.`) with learner-facing explanation (`*Na początek* means "to begin with" and opens your first point.`).
+  - **Mis-glossed pool tokens excluded from unit-wide semantic pools (10 occurrences each across schema + unit-wide templates):** `c1_unit01` (`w_zespół`, `w_zmiana`), `c1_unit02` (`w_odpowiada`, `w_rozmowy`), `c1_unit06` (`w_może`, `w_czworo`), `c1_unit08` (`w_stać`), leaving 17–36 verified candidates per unit (`>= 6` floor) and flagging those 7 upstream lexeme glosses for follow-up.
