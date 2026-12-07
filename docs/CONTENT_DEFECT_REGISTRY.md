@@ -4045,3 +4045,18 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — en-de A1 practice packs (a1_unit60-71; fresh-context review, Wave 23)
+Bug classes found:
+- Answer-leaking / nested-parenthesis / contextually misleading `fill_in_blank` `({hint})` cues (5 instances across 4 packs):
+  - `a1_unit60.fill.021`: `({hint})` rendered `(to study (at a university))` -> literal `(study at university)`.
+  - `a1_unit61.fill.021` & `fill.024`: `({hint})` rendered `(eighteenth (after am))` and answer-leaking `(to be happy (as in sich freuen))` -> literal `(eighteenth)` and `(are happy)`.
+  - `a1_unit63.fill.021`: `({hint})` rendered `(neighbour (male))` -> literal `(male neighbour)`.
+  - `a1_unit70.fill.018`: bare `(more)` for `nicht mehr` -> literal `(anymore)`.
+- Inaccurate grammar note (1 instance): `a1_unit67.fill.018` said `Tulpen is feminine: die Tulpen.` -> corrected to `Tulpen is plural: die Tulpen (singular: die Tulpe).`.
+- Missing register cue (1 instance): `a1_unit69.translate.019` (`Wähle den Notruf!`) missing `(informal)` cue for du-imperative -> added `(informal)`.
+- Clean packs (`a1_unit62`, `a1_unit64`, `a1_unit65`, `a1_unit66`, `a1_unit68`, `a1_unit71`): 0 defects; marked `status: reviewed`, `fresh_context: "true"`.
+New bug class discovered: no.
+Instance count: 7 across 12 files.
+Verification: practice-validate 0 errors / 0 warnings; unit-scope 0 errors; fill-in-blank ambiguity 0 errors / 0 warnings; targeted practice/checker pytest 25 passed.
+
