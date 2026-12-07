@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 46 — Italian B1 (`en-it`) practice pack review (`b1_unit35`–`b1_unit44`, 10 packs / 151 templates)
+- **Reviewer model:** fresh-context read-only review (`review.status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`).
+- **Defects resolved:**
+  1. **Suppressed `matching_pairs` feedback (`9/10` packs):** replaced `'Match ...'` instruction strings on `lesson01.match.001` in `b1_unit35`, `36`, `38`–`44` (eliminating generic `'Match the vocabulary of the unit.'` in `u42`–`u44`) with concise content-helpful feedback (`verify_pack_integrity.py` `suppress: 9 -> 0`).
+  2. **Legacy `fill_in_blank` hint slots (`43` templates across `10/10` packs):** removed deprecated `({hint})` placeholders, `slot_rendering: {hint: english_gloss}`, and duplicate `hint:` slots; replaced with unambiguous inline English cues in parentheses.
+  3. **Clone padding (`25` IT clone groups + `7` EN duplicate cue groups):** replaced up to `5x` cloned Italian sentences (`u36`, `u42`, `T[15]` combination clone in `u40`) and identical English cues (`u37`, `u41`–`u44`) with distinct, taught-vocabulary contexts.
+  4. **`display_gloss()` stripping & cross-unit B1 homographs (`12` tokens):** excluded stripped/homograph items (`w_modo`, `w_riceva`, `w_consegni`, `w_firmi`, `w_arrivasse`, `w_d'accordo`, `w_arrivato`, `w_consegnato`, `w_chiamato`, `w_trovato`, `w_alle`, `w_chiesto`) from bare-word `translation` (`slot_rendering: english_gloss`) while retaining `2/2` lesson coverage (`P` coverage lifted in `u35` `44%->56%`, `u36` `50%->75%`, `u38` `62%->85%`, `u39` `53%->60%`).
+  5. **`accepted_variants`, register/gender cues & taught vocabulary:** grade-checked 77 `accepted_variants` via `grading.py::grade()` (`14` redundant post-comma/clause-initial `io`/`noi` variants pruned, post-adverb `io` and overlay synonyms `avesse ricevuto`, `Dovevo...`, `permette di`, `rimango`/`sto`, `mail`/`e-mail`, `comincia`, `studio italiano`, `Vado in stazione` retained/added); added `(male speaker)` (`u40 T[5]`, `u42 T[10..11]`) and `(informal)` (`u39 T[12]`) cues; replaced untaught `riesco`->`posso` (`u42 T[13]`), `Penso`->`Elena pensa` (`u38 T[8]`), and moved sentence-initial `{item}` mid-sentence (`u37 T[7]`, `u39 T[15]`, `u40 T[8..9]`).
+- **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
