@@ -4,127 +4,353 @@ source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit24.reclamation
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-24 (session 11, en-fr A2) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level a2, group en-fr-a2); pools are curated w_<token> lists drawn from this unit's own first-sight tokens. Native flags: none."
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: replaced DEAD ticket slot in lesson01.order.004 with caisse; used fr_a2_u24_l01
+    on L01 R/Match pools to eliminate cross-level gloss drift on service (A2 vs B1); converted 2 legacy ({hint}) FIB
+    templates to inline English cues; removed trailing period from word_order answer_derivation; pruned bare-word
+    translation pools to globally unique unstripped tokens and added contextual sentence translations for 100%
+    ALL/R/S/P/Match coverage; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_acheté", "w_balance", "w_caisse", "w_cas", "w_client", "w_demander", "w_défectueux", "w_gardé", "w_magasin", "w_modèle", "w_noir", "w_nouveau", "w_pourrai", "w_produit", "w_propose", "w_proposer", "w_présentation", "w_quatorze", "w_remboursement", "w_remboursés", "w_reprend", "w_retours", "w_réclamation", "w_service", "w_suite", "w_ticket", "w_vendeur", "w_échange", "w_échangés"]
+    semantic: [fr_a2_u24_l01, w_balance, w_caisse, w_cas, w_client, "w_défectueux", "w_gardé", "w_l'allume", "w_l'échange", "w_l'écran", "w_modèle", w_noir, w_nouveau, w_pourrai, w_produit, w_produits, w_propose, w_proposer, "w_présentation", w_quatorze, w_remboursement, "w_remboursés", w_reprend, w_retours, "w_réclamation", w_service, w_suite, w_vendeur, "w_échange", "w_échangés"]
 slot_presets:
-  comp_words: &comp_words {language_code: fr, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_réclamation", "w_service", "w_client", "w_balance", "w_ticket", "w_caisse", "w_noir", "w_produit", "w_défectueux", "w_magasin", "w_remboursement", "w_retours", "w_quatorze"]}}
-  comp_audio: &comp_audio {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_réclamation", "w_gardé", "w_reprend", "w_demander", "w_échangés", "w_remboursés", "w_défectueux", "w_remboursement"]}}
-  comp_match: &comp_match {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_réclamation", "w_service", "w_client", "w_balance", "w_ticket", "w_caisse", "w_produit", "w_défectueux", "w_magasin", "w_remboursement", "w_demander", "w_reprend"]}}
-  ticket_single: &ticket_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_ticket"}}
-  reprend_single: &reprend_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_reprend"}}
-  comp_tr: &comp_tr {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_réclamation", "w_service", "w_client", "w_balance", "w_ticket", "w_caisse", "w_produit", "w_défectueux", "w_magasin", "w_remboursement", "w_demander", "w_retours", "w_quatorze", "w_noir"]}}
-  quatorze_single: &quatorze_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_quatorze"}}
-  fix_words: &fix_words {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_échange", "w_vendeur", "w_propose", "w_suite", "w_cas", "w_acheté", "w_nouveau", "w_modèle", "w_présentation", "w_pourrai"]}}
-  fix_audio: &fix_audio {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_échange", "w_vendeur", "w_propose", "w_proposer", "w_acheté", "w_modèle", "w_pourrai", "w_présentation"]}}
-  fix_match: &fix_match {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_échange", "w_vendeur", "w_propose", "w_suite", "w_cas", "w_acheté", "w_nouveau", "w_modèle", "w_pourrai", "w_présentation"]}}
-  vendeur_single: &vendeur_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_vendeur"}}
-  cas_single: &cas_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_cas"}}
-  fix_tr: &fix_tr {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_échange", "w_vendeur", "w_propose", "w_suite", "w_cas", "w_acheté", "w_nouveau", "w_modèle", "w_pourrai", "w_présentation", "w_proposer"]}}
-  suite_single: &suite_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_suite"}}
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u24_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_réclamation", w_service, w_client, w_caisse, "w_l'échange", "w_l'écran", w_noir, w_produit, w_reprend, w_remboursement, w_retours, w_produits, w_quatorze]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_échange", w_vendeur, w_propose, w_suite, w_cas, w_proposer, w_nouveau, "w_modèle", w_pourrai, "w_présentation"]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_échange", w_propose, w_cas, w_proposer, "w_modèle", w_pourrai, "w_présentation"]}}
 templates:
   - content_key: practice.en-fr.fr.a2.unit24.lesson01.choose.001
     lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *comp_words}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Un produit défectueux is a faulty product that can be returned.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Complaint and return terms: receipts, faulty screens, refunds, and time limits.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson01.listen.002
     lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *comp_audio}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Échangés and remboursés are masculine plural, agreeing with les produits.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Verbs, nouns, and adjectives from explaining a faulty-product problem.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson01.match.003
     lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *comp_match, second: *comp_match, third: *comp_match, fourth: *comp_match, fifth: *comp_match, sixth: *comp_match}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Shop and complaint vocabulary.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.004
-    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
-    type: word_order
-    frame: {text: "Il faut garder le {item} de caisse.", language_code: fr, direction: ltr}
-    slots: {item: *ticket_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Il faut garder le {item} de caisse.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Le ticket de caisse is the till receipt needed for a return.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.005
-    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
-    type: fill_in_blank
-    frame: {text: "Le magasin {item} les produits défectueux. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *reprend_single, hint: *reprend_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Reprendre means to take back.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.006
+    feedback_frame: {text: "Shop and customer-service terms for returns and faulty appliances.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.005
     lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *comp_tr}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Réclamation is the word for a formal complaint.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.007
-    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
-    type: translation
-    frame: {text: "You have fourteen days.", language_code: en, direction: ltr}
-    slots: {item: *quatorze_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Vous avez {item} jours.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Quatorze jours is the usual return period quoted in shops.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous customer-complaint words with distinct English glosses.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson02.choose.001
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *fix_words}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Un échange is an exchange of goods; un remboursement is a refund.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Negotiating an exchange or refund with a shop salesperson.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson02.listen.002
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *fix_audio}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Propose is the present tense; proposer is the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Verbs and nouns used when discussing replacement models and options.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson02.match.003
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *fix_match, second: *fix_match, third: *fix_match, fourth: *fix_match, fifth: *fix_match, sixth: *fix_match}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Words for negotiating a solution with the seller.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Vocabulary for arranging a product exchange or refund at the till.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.translate.005
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Words from the exchange-and-refund lesson with unique single-word glosses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.004
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Il demande le ticket de {item} au magasin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_caisse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il demande le ticket de {item} au magasin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le ticket de caisse is the till receipt needed for returns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.005
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Le magasin {item} (accepts / takes back, 3sg) les produits défectueux.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reprend}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Reprendre follows prendre in the third-person singular: il reprend.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.001
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Cette personne fait une {item} au magasin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_réclamation"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette personne fait une {item} au magasin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une réclamation is a formal customer complaint.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.001
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Parlez au {item} (customer desk / department) client du magasin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_service}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le service client is the customer service desk.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.002
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Un {item} parle au vendeur ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_client}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Un {item} parle au vendeur ce matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le client is the customer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.002
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Ma {item} (weighing device) de cuisine ne fonctionne pas.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_balance}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une balance de cuisine is a kitchen scale.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.003
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "J'ai {item} le ticket dans mon sac.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_gardé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} le ticket dans mon sac", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Gardé is the past participle of garder used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.003
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Je demande {item} (swapping the item) de cette balance.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'échange"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'échange uses l' before a vowel; the noun is masculine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.005
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Maintenant {item} de ce téléphone reste noir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'écran"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Maintenant {item} de ce téléphone reste noir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "L'écran is masculine singular despite beginning with a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.004
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Rien ne change quand je {item} (switch it on, 1sg) aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_l'allume"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'allume attaches the object pronoun le before allume.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.006
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "L'écran reste tout {item} ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_noir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "L'écran reste tout {item} ce matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Noir is masculine singular agreeing with l'écran.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.006
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Ce {item} (shop item) a un problème technique.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_produit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le produit is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.007
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Ce téléphone est {item} depuis hier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_défectueux"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce téléphone est {item} depuis hier", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Défectueux is masculine singular and invariable between masculine singular and plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.007
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Je voudrais demander un {item} (money back) pour ce produit.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_remboursement}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le remboursement is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.008
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Les {item} sont sans frais pendant deux semaines.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_retours}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les {item} sont sans frais pendant deux semaines", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les retours refers to returned goods.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.008
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Ces {item} (goods / items, plural) restent ici aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_produits}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Produits takes -s in the masculine plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.009
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Les produits sont {item} sans frais.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_échangés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les produits sont {item} sans frais", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Échangés agrees in masculine plural with les produits.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.fill.009
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: fill_in_blank
+    frame: {text: "Les produits sont {item} (paid back, masculine plural) dans deux jours.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_remboursés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Remboursés is masculine plural after être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.order.010
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: word_order
+    frame: {text: "Vous avez {item} jours pour venir ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_quatorze}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez {item} jours pour venir ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Quatorze means fourteen and takes no plural -s.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson02.order.004
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
     type: word_order
     frame: {text: "Le {item} propose un échange.", language_code: fr, direction: ltr}
-    slots: {item: *vendeur_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Le {item} propose un échange.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Le vendeur is the salesperson; the feminine is la vendeuse.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vendeur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} propose un échange", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le vendeur is the male salesperson; the feminine form is la vendeuse.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson02.fill.005
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
     type: fill_in_blank
-    frame: {text: "Dans ce {item}, je peux vous proposer un échange. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *cas_single, hint: *cas_single}
+    frame: {text: "Dans ce {item} (situation / instance), je peux vous proposer un échange.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cas}}}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Dans ce cas means in that case.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit24.lesson02.translate.006
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.order.001
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *fix_tr}
+    type: word_order
+    frame: {text: "Je voudrais un {item} pour cette balance.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_échange"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je voudrais un {item} pour cette balance", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un échange is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.fill.001
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: fill_in_blank
+    frame: {text: "Elle me {item} (offers / suggests, 3sg) un autre modèle.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_propose}}}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Présentation here means showing a document such as a receipt.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Proposer takes regular -er present endings: il or elle propose.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.order.002
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: word_order
+    frame: {text: "Je vous rembourse tout de {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_suite}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vous rembourse tout de {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tout de suite means right away.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.fill.002
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: fill_in_blank
+    frame: {text: "Je peux vous {item} (suggest, infinitive) un autre modèle ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_proposer}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Proposer stays in the infinitive after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.order.003
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: word_order
+    frame: {text: "Voici un {item} modèle très pratique.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_nouveau}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici un {item} modèle très pratique", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Nouveau is used before masculine singular consonants like modèle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.fill.003
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: fill_in_blank
+    frame: {text: "Ce {item} (version / design) fonctionne très bien.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_modèle"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le modèle is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.order.005
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: word_order
+    frame: {text: "Est-ce que je {item} demander un remboursement demain ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pourrai}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que je {item} demander un remboursement demain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je pourrai is the 1st-person future of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.fill.004
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: fill_in_blank
+    frame: {text: "Le remboursement se fait sur {item} (showing / handing over) du ticket.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_présentation"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sur présentation de means upon presenting a document.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.007
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "You have fourteen days.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_quatorze}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez {item} jours.", language_code: fr, direction: ltr}, accepted_variants: ["Tu as {item} jours."]}
+    feedback_frame: {text: "Quatorze jours is the standard return period quoted in shops.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.001
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "This kitchen scale does not work.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_balance}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette {item} de cuisine ne fonctionne pas.", language_code: fr, direction: ltr}, accepted_variants: ["Cette {item} de cuisine ne marche pas."]}
+    feedback_frame: {text: "Une balance de cuisine is a kitchen scale.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.002
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "I kept the till receipt.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_gardé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} le ticket de caisse.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Gardé is the past participle of garder after j'ai.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.003
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "When I turn it on, the screen stays black.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_l'allume"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand je {item}, l'écran reste noir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "L'allume attaches the object pronoun l' before the verb allume.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.004
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "This product is faulty.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_défectueux"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce produit est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Défectueux is masculine singular agreeing with ce produit.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.006
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "Faulty products can be exchanged.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_échangés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les produits défectueux peuvent être {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Échangés agrees in masculine plural with les produits.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson01.translate.008
+    lesson_content_key: fr.a2.unit24.lesson01.expliquer_probleme
+    type: translation
+    frame: {text: "The products are refunded within fourteen days.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_remboursés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les produits sont {item} pendant quatorze jours.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Remboursés takes -s to agree with les produits.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit24.lesson02.translate.007
     lesson_content_key: fr.a2.unit24.lesson02.demander_solution
     type: translation
     frame: {text: "Right away.", language_code: en, direction: ltr}
-    slots: {item: *suite_single}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_suite}}}
     answer_derivation: {kind: render_frame, frame: {text: "Tout de {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Tout de suite is a fixed phrase: the word suite alone does not mean immediately.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Tout de suite is a fixed phrase meaning immediately.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.translate.001
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: translation
+    frame: {text: "The male salesperson is very helpful.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vendeur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} est très utile.", language_code: fr, direction: ltr}, accepted_variants: ["Le {item} est très sympa."]}
+    feedback_frame: {text: "Le vendeur is masculine; la vendeuse is feminine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit24.lesson02.translate.002
+    lesson_content_key: fr.a2.unit24.lesson02.demander_solution
+    type: translation
+    frame: {text: "This new model works well.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_nouveau}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce {item} modèle fonctionne bien.", language_code: fr, direction: ltr}, accepted_variants: ["Ce {item} modèle marche bien."]}
+    feedback_frame: {text: "Nouveau is used before masculine nouns beginning with a consonant.", language_code: en, direction: ltr}
