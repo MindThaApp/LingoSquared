@@ -1,319 +1,367 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-es.a2.unit100
 source_language: en
 target_language: es
 unit_content_key: es.a2.unit100.puedo_o_se
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool; only 1 fill_in_blank anchors found'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: expanded coverage to 17/17 unit-owned lexemes across ALL/R/S/P/Match and 4/4
+    lexeme-bearing lessons (retaining zero templates on zero-lexeme L01 and L05); split L04 into l4a/l4b to resolve
+    ocupado/ocupados display_gloss collision and padded L03, L04a, L04b, and L06 cleanly for MC/Match floors;
+    replaced legacy ({hint}) FIBs with clean inline cues; stripped word_order punctuation; pruned bare-word
+    translations and added contextual sentence translations; updated review metadata and feedback.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_dar, w_estamos, w_estás, w_guitarra, w_libres, w_llega, w_ocupado, w_ocupados, w_sabe, w_sabemos, w_saben, w_sabes, w_tocar, w_vengo, w_venimos, w_vienen, w_vienes]
+    semantic: [es_a2_u100_l02, es_a2_u100_l03, w_dar, w_estamos, "w_estás", w_guitarra, w_libres, w_llega, w_ocupado, w_ocupados, w_sabe, w_sabemos, w_saben, w_sabes, w_tocar, w_vengo, w_venimos, w_vienen, w_vienes]
+slot_presets:
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u100_l02}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_guitarra]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: verb, agreement_tags: {semantic: es_a2_u100_l03}}
+  l3_match: &l3_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_guitarra]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_vengo, w_vienes, w_venimos]}}
+  l4a_pool: &l4a_pool {language_code: es, part_of_speech: [verb, adjective], agreement_tags: {semantic: ["w_estás", w_estamos, w_libres, w_ocupado]}}
+  l4a_match: &l4a_match {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_estás", w_estamos, w_libres, w_ocupado, w_guitarra, w_tocar]}}
+  l4b_pool: &l4b_pool {language_code: es, part_of_speech: [verb, adjective], agreement_tags: {semantic: [w_ocupados, "w_estás", w_libres]}}
+  l4b_match: &l4b_match {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: [w_ocupados, "w_estás", w_libres, w_guitarra, w_tocar, w_vengo]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_dar, w_guitarra, w_vengo]}}
+  l6_match: &l6_match {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: [w_dar, w_guitarra, w_vengo, w_tocar, w_sabes, w_libres]}}
+  l6_tr: &l6_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_dar]}}
 templates:
-- content_key: practice.en-es.es.a2.unit100.lesson02.choose.001
-  lesson_content_key: es.a2.unit100.lesson02.se_nadar
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Sé nadar''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson02.translate.001
-  lesson_content_key: es.a2.unit100.lesson02.se_nadar
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson03.choose.001
-  lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_llega, w_vengo, w_vienes, w_venimos, w_vienen]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''A lo mejor''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson03.translate.001
-  lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_llega, w_vengo, w_vienes, w_venimos, w_vienen]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson04.choose.001
-  lesson_content_key: es.a2.unit100.lesson04.estoy_libre
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estás, w_estamos, w_libres, w_ocupado, w_ocupados]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''¿Estás libre?''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson04.translate.001
-  lesson_content_key: es.a2.unit100.lesson04.estoy_libre
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estás, w_estamos, w_libres, w_ocupado, w_ocupados]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson06.choose.001
-  lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Elena y Mateo hablan''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson06.translate.001
-  lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_dar]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson02.listen.001
-  lesson_content_key: es.a2.unit100.lesson02.se_nadar
-  type: listen_select
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson02.match.001
-  lesson_content_key: es.a2.unit100.lesson02.se_nadar
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit100.lesson03.match.001
-  lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit100.lesson04.match.001
-  lesson_content_key: es.a2.unit100.lesson04.estoy_libre
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_sabes, w_sabe, w_sabemos, w_saben, w_tocar, w_guitarra, w_llega, w_vengo, w_vienes, w_venimos, w_vienen, w_estás, w_estamos, w_libres, w_ocupado, w_ocupados, w_dar]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit100.lesson02.order.001
-  lesson_content_key: es.a2.unit100.lesson02.se_nadar
-  type: word_order
-  frame: {text: 'Elena {item} cocinar', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_sabe}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Elena {item} cocinar', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is sabe (knows; you know (formal))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson04.order.001
-  lesson_content_key: es.a2.unit100.lesson04.estoy_libre
-  type: word_order
-  frame: {text: 'Mateo está {item} el lunes pero el martes está libre', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_ocupado}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Mateo está {item} el lunes pero el martes está libre', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is ocupado (busy (masc.))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson06.order.001
-  lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
-  type: word_order
-  frame: {text: '¿Podemos {item} un paseo con el perro esta semana?', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_dar}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: '¿Podemos {item} un paseo con el perro esta semana?', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is dar (to give)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit100.lesson02.fill.001
-  lesson_content_key: es.a2.unit100.lesson02.se_nadar
-  type: fill_in_blank
-  frame:
-    text: Mateo sabe {item} la guitarra ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_tocar}
-    hint:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_tocar}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is tocar, which means to play (an instrument); to touch.', language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.choose.001
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "*Saber* expresses learned skills (*sé*, *sabes*, *sabe*, *sabemos*, *saben*), paired here with *tocar la guitarra*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.listen.001
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *saber* skill phrases and playing an instrument (*tocar la guitarra*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.match.001
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking *saber* conjugations, *tocar*, and *guitarra*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.translate.001
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous singular skill vocabulary; *guitarra* is feminine singular (*la guitarra*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.choose.001
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Present-tense forms of *llegar* (*llega*) and *venir* (*vengo*, *vienes*, *venimos*, *vienen*) used for upcoming plans.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.listen.001
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken contrast among *venir* persons (*vengo*, *vienes*, *venimos*, *vienen*) and *llega*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.match.001
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs connecting *llega* and the *venir* forms introduced with *a lo mejor*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.translate.001
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Stem-changing *vengo*, *vienes*, *venimos* map cleanly to *I come*, *you come*, and *we come*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.choose.001
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "*Estar* with availability adjectives agrees in number and gender (*estás libre*, *estamos libres*, *ocupado*, *ocupados*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.listen.001
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken availability phrases contrasting singular *ocupado* and plural *ocupados*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.match.001
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4a_match, second: *l4a_match, third: *l4a_match, fourth: *l4a_match, fifth: *l4a_match, sixth: *l4a_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Schedule availability pairs linking *estar* forms with *libres* and *ocupado*/*ocupados*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.choose.002
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "*Estar* with availability adjectives agrees in number and gender (*estás libre*, *estamos libres*, *ocupado*, *ocupados*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.listen.002
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken availability phrases contrasting singular *ocupado* and plural *ocupados*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.match.002
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4b_match, second: *l4b_match, third: *l4b_match, fourth: *l4b_match, fifth: *l4b_match, sixth: *l4b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Schedule availability pairs linking *estar* forms with *libres* and *ocupado*/*ocupados*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson06.choose.001
+    lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "*Dar* appears in *dar un paseo* ('to go for a walk') alongside core unit verbs and *guitarra*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson06.listen.001
+    lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on infinitive *dar* alongside unit ability and arrival terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson06.match.001
+    lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Conversation pairs linking *dar* with key unit verbs and nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson06.translate.001
+    lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive *dar* means *to give* and combines with *un paseo* in dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.order.001
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: word_order
+    frame: {text: "Tú {item} tocar la guitarra", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sabes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tú {item} tocar la guitarra", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*¿Sabes tocar la guitarra?* uses *saber* + infinitive for a learned skill with *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.translate.002
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: translation
+    frame: {text: "Do you know how to swim, Mateo? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sabes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} nadar, Mateo?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*¿Sabes nadar?* asks about a learned skill in the informal *tú* register.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.fill.001
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: fill_in_blank
+    frame: {text: "Elena {item} (knows how to) cocinar muy bien.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sabe}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Sabe* is the 3rd-person singular present form of *saber* before an infinitive skill.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.translate.003
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: translation
+    frame: {text: "Elena knows how to speak Spanish.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sabe}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} hablar español.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Sabe* + infinitive expresses a third-person skill (*Elena sabe hablar*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.order.002
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: word_order
+    frame: {text: "Nosotros {item} nadar muy bien", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sabemos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nosotros {item} nadar muy bien", language_code: es, direction: ltr}, accepted_variants: ["Muy bien sabemos nadar nosotros"]}
+    feedback_frame: {text: "*Sabemos* is the *nosotros* form of *saber* (*nosotros sabemos nadar*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.translate.004
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: translation
+    frame: {text: "We know how to cook well.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sabemos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} cocinar bien.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Sabemos* means *we know how to* before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.order.003
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: word_order
+    frame: {text: "Mis abuelos {item} cocinar bien", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_saben}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis abuelos {item} cocinar bien", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Saben* matches plural *mis abuelos* ('my grandparents know how to cook').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.translate.005
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: translation
+    frame: {text: "Elena and Mateo know how to ski very well.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_saben}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena y Mateo {item} esquiar muy bien.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Saben* agrees with a plural subject (*Elena y Mateo saben*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.fill.002
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: fill_in_blank
+    frame: {text: "Mateo sabe {item} (to play) la guitarra.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tocar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tocar* means *to play* when paired with a musical instrument like *la guitarra*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.translate.006
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: translation
+    frame: {text: "I cannot play the guitar today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tocar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy no puedo {item} la guitarra.", language_code: es, direction: ltr}, accepted_variants: ["No puedo {item} la guitarra hoy."]}
+    feedback_frame: {text: "*Tocar* is used as the infinitive for playing an instrument after *puedo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson02.order.004
+    lesson_content_key: es.a2.unit100.lesson02.se_nadar
+    type: word_order
+    frame: {text: "Yo no sé tocar la {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_guitarra}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo no sé tocar la {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*La guitarra* follows *tocar* directly without a preposition (*tocar la guitarra*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.order.001
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: word_order
+    frame: {text: "A lo mejor Elena {item} tarde", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llega}}}
+    answer_derivation: {kind: render_frame, frame: {text: "A lo mejor Elena {item} tarde", language_code: es, direction: ltr}, accepted_variants: ["Elena llega tarde a lo mejor"]}
+    feedback_frame: {text: "*A lo mejor* triggers the indicative (*a lo mejor Elena llega tarde*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.translate.002
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: translation
+    frame: {text: "Maybe the train arrives at six.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llega}}}
+    answer_derivation: {kind: render_frame, frame: {text: "A lo mejor el tren {item} a las seis.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llega* is the 3rd-person singular present of *llegar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.order.002
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: word_order
+    frame: {text: "Hoy {item} en tren a casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vengo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} en tren a casa", language_code: es, direction: ltr}, accepted_variants: ["Vengo en tren a casa hoy", "Hoy vengo a casa en tren"]}
+    feedback_frame: {text: "*Vengo* is the irregular *yo* present form of *venir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.fill.001
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: fill_in_blank
+    frame: {text: "¿{item} (Are you coming, informal) el jueves a las seis?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vienes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Vienes* is the stem-changing *tú* present form of *venir* (*ie* in the stem).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.order.003
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: word_order
+    frame: {text: "El martes {item} a las seis", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_venimos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El martes {item} a las seis", language_code: es, direction: ltr}, accepted_variants: ["Venimos el martes a las seis"]}
+    feedback_frame: {text: "*Venimos* keeps the *e* stem vowel in *nosotros* (*nosotros venimos*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.order.004
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: word_order
+    frame: {text: "Mis abuelos {item} el viernes", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vienen}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis abuelos {item} el viernes", language_code: es, direction: ltr}, accepted_variants: ["El viernes vienen mis abuelos"]}
+    feedback_frame: {text: "*Vienen* is the 3rd-person plural form of *venir* (*mis abuelos vienen*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson03.translate.003
+    lesson_content_key: es.a2.unit100.lesson03.a_lo_mejor
+    type: translation
+    frame: {text: "Maybe my grandparents are coming tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vienen}}}
+    answer_derivation: {kind: render_frame, frame: {text: "A lo mejor mis abuelos {item} mañana.", language_code: es, direction: ltr}, accepted_variants: ["A lo mejor mañana {item} mis abuelos."]}
+    feedback_frame: {text: "*Vienen* agrees with plural *mis abuelos* ('my grandparents').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.fill.001
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: fill_in_blank
+    frame: {text: "¿{item} (Are you, informal) libre el lunes por la tarde?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_estás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Estás* expresses temporary availability with *estar* for *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.translate.001
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: translation
+    frame: {text: "Are you free on Friday morning? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_estás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} libre el viernes por la mañana?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estás* (with accent on *-á-*) expresses *you are* for states and schedules.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.order.001
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: word_order
+    frame: {text: "Hoy {item} libres por la tarde", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estamos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} libres por la tarde", language_code: es, direction: ltr}, accepted_variants: ["Estamos libres hoy por la tarde"]}
+    feedback_frame: {text: "*Estamos* pairs with plural *libres* for *nosotros* availability.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.translate.002
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: translation
+    frame: {text: "We are busy this week.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estamos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Esta semana {item} ocupados.", language_code: es, direction: ltr}, accepted_variants: ["{item} ocupados esta semana."]}
+    feedback_frame: {text: "*Estamos* is used for states and temporary busyness (*estamos ocupados*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.fill.002
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: fill_in_blank
+    frame: {text: "El martes por la tarde estamos {item} (free, plural).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_libres}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *libres* agrees with *nosotros* (*estamos libres*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.translate.003
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: translation
+    frame: {text: "We are free on Monday afternoon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_libres}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El lunes por la tarde estamos {item}.", language_code: es, direction: ltr}, accepted_variants: ["Estamos {item} el lunes por la tarde."]}
+    feedback_frame: {text: "*Libres* takes *-s* when matching plural *estamos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.order.002
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: word_order
+    frame: {text: "Esta semana Mateo está {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_ocupado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Esta semana Mateo está {item}", language_code: es, direction: ltr}, accepted_variants: ["Mateo está ocupado esta semana"]}
+    feedback_frame: {text: "Masculine singular *ocupado* agrees with *Mateo* after *estar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.translate.004
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: translation
+    frame: {text: "Mateo is busy on Tuesday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_ocupado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El martes Mateo está {item}.", language_code: es, direction: ltr}, accepted_variants: ["Mateo está {item} el martes."]}
+    feedback_frame: {text: "Masculine singular *ocupado* describes *Mateo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.fill.003
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: fill_in_blank
+    frame: {text: "Hoy estamos muy {item} (busy, masculine plural).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_ocupados}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine plural *ocupados* matches *nosotros* (*estamos ocupados*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson04.translate.005
+    lesson_content_key: es.a2.unit100.lesson04.estoy_libre
+    type: translation
+    frame: {text: "Elena and Mateo are busy today. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_ocupados}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena y Mateo están {item} hoy.", language_code: es, direction: ltr}, accepted_variants: ["Hoy Elena y Mateo están {item}."]}
+    feedback_frame: {text: "Masculine plural *ocupados* matches a mixed-gender plural group (*Elena y Mateo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit100.lesson06.order.001
+    lesson_content_key: es.a2.unit100.lesson06.elena_y_mateo
+    type: word_order
+    frame: {text: "Podemos {item} un paseo hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_dar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Podemos {item} un paseo hoy", language_code: es, direction: ltr}, accepted_variants: ["Hoy podemos dar un paseo"]}
+    feedback_frame: {text: "Infinitive *dar* follows *podemos* in *dar un paseo* ('to take a walk').", language_code: en, direction: ltr}
