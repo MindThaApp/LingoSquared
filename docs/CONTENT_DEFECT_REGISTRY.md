@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-08 - Practice pack review wave 70 (`en-ro` A2 Units 21-26 and 70-73)
+
+Fresh-context practice review and remediation of the first 10 `en-ro` A2 packs (`docs/content/practice/en-ro/a2_unit{21..26,70..73}.yaml`, manifest positions 1-10 in `scripts/manifest.d/content/en-ro-a2.txt`):
+
+- **Coverage & strict lesson parity:** raised coverage across all 456 unit-owned lexemes from `350/456` ALL / `347/456` R / `105/456` S / `338/456` P / `282/456` Match to `456/456 (100%)` across all modes and `48/48` lexeme-bearing lessons (`Les(R/S/P/M) = 48/48 48/48 48/48 48/48`), eliminating all 648 baseline findings and all 4 baseline answer-suppression findings.
+- **Disambiguation, scoping & format normalization:** split colliding pools (`părerea`/`opinia` in `U22`, `doctor`/`doctoriță` in `U24 L01`, `tehniciană`/`tehnician` and `disponibilă`/`disponibil` in `U26`, `tăi`/`tău` and `te`/`tu` in `U71`, `tale`/`ta` in `U72`), padded small-lexeme lessons (`U22 L04`, `U24 L02`, `U25 L03`, `U26 L02`, `U71 L03`, `U72 L04`, `U73 L02`, `U73 L03`) within unit scope, eliminated cross-level gloss drift (`U21 L04` `poștă`, `U22 L01` `sunt`, `U25 L03` `înainte`), migrated all legacy fill-in-the-blank items to `kind: slot_text` with inline English cues, stripped punctuation from `word_order` frames/variants, added `slot_rendering: {item: english_gloss}` on bare-word translation pools, replaced boilerplate/echoing feedback with Romanian grammar notes, and enforced strictly comma-below Romanian diacritics (`ș`/`ț`) and straight ASCII quotes.
+
