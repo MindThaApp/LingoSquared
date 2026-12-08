@@ -1,303 +1,1992 @@
-schema_version: "1.0"
+schema_version: '1.0'
 pack_key: practice.en-hi.b1.unit11
 source_language: en
 target_language: hi
 unit_content_key: hi.b1.unit11.saransh
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-hi B1 set) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_hi.py (course en-hi-b1; tags hi_b1_u11, hi_b1_u11_lLL, single-member w_<token> anchors; every slot draws only on words this unit introduces, earlier words appear only as literal frame text). Recognition and bare-word templates pool the lesson's own content words, falling back to the whole unit when a lesson has too few. Sentence translations carry accepted_variants: speaker-gender verb forms, आप/तुम register where both fit, यह/ये and वह/वो spoken forms, free word order, and the spellings the shared grader does not fold (ढ़/ड़ without nukta, नयी/नई); nukta on क ख ग ज फ and chandrabindu/anusvara are already folded by the grader. Prompts carry no gender or register cue where both forms are accepted. Reviewer: उसने ... सफ़र किया is given as she; the sentence is equally valid for he. Check सफ़र करना against यात्रा करना as the preferred collocation."
+  fresh_context: 'true'
+  notes: 'Wave 57 fresh-context review (2026-12-07) of en-hi B1 unit 11: synced tag_schema semantic union L10 and slot_presets
+    to 100% unit lexeme coverage; partitioned colliding display_gloss tokens across disjoint MC/LS/Match slots with >=3 /
+    >=6 floors and included all POS; narrowed bare-word translation slots to clean globally unique tokens and covered all
+    remaining lexemes with contextual sentences; converted legacy fill_in_blank ({hint}) templates to single-slot inline parenthetical
+    English cues; cleaned word_order answer frames of internal/trailing Devanagari punctuation and deduplicated all unit Hindi
+    sentences; fixed gender/register cues and spelling variants against grading.py (language_code=''hi''), removed untaught
+    words, and cleaned feedback typos.'
 tag_schema:
-  part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
+  part_of_speech:
+  - symbol
+  - noun
+  - proper_noun
+  - pronoun
+  - verb
+  - adjective
+  - adverb
+  - preposition
+  - particle
+  - phrase
   agreement_tags:
-    semantic: ["hi_b1_u11", "hi_b1_u11_l01", "hi_b1_u11_l02", "hi_b1_u11_l03", "w_आखिर", "w_ट्रेन", "w_थका", "w_दफ़्तर", "w_नाश्ता", "w_पहुँची", "w_बिताया", "w_माता-पिता", "w_मिलने", "w_मीटिंग", "w_मुख्य", "w_लेकिन", "w_सबसे", "w_सुबह", "w_सुरक्षित"]
+    semantic:
+    - w_अपने
+    - w_आखिर
+    - w_उठा
+    - w_ट्रेन
+    - w_थका
+    - w_दफ़्तर
+    - w_दस
+    - w_नाश्ता
+    - w_परिवार
+    - w_पहले
+    - w_पहुँची
+    - w_पिछले
+    - w_बजे
+    - w_बिताया
+    - w_माता-पिता
+    - w_मिलने
+    - w_मीटिंग
+    - w_मुख्य
+    - w_मौसम
+    - w_लेकिन
+    - w_संक्षेप
+    - w_सच
+    - w_सफ़र
+    - w_सबसे
+    - w_सुबह
+    - w_सुरक्षित
 slot_presets:
-  p1: &p1 {language_code: hi, part_of_speech: ["noun", "verb", "adjective", "adverb", "pronoun", "phrase", "particle"], agreement_tags: {semantic: "hi_b1_u11_l01"}}
-  p2: &p2 {language_code: hi, part_of_speech: ["noun", "verb", "adjective", "adverb", "pronoun", "phrase", "particle"], agreement_tags: {semantic: "hi_b1_u11_l02"}}
-  p3: &p3 {language_code: hi, part_of_speech: ["noun", "verb", "adjective", "adverb", "pronoun", "phrase", "particle"], agreement_tags: {semantic: "hi_b1_u11_l03"}}
-  p4: &p4 {language_code: hi, part_of_speech: ["adjective"], agreement_tags: {semantic: "w_मुख्य"}}
-  p5: &p5 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_मीटिंग"}}
-  p6: &p6 {language_code: hi, part_of_speech: ["adjective"], agreement_tags: {semantic: "w_थका"}}
-  p7: &p7 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_सुबह"}}
-  p8: &p8 {language_code: hi, part_of_speech: ["adverb"], agreement_tags: {semantic: "w_सबसे"}}
-  p9: &p9 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_आखिर"}}
-  p10: &p10 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_नाश्ता"}}
-  p11: &p11 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_दफ़्तर"}}
-  p12: &p12 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_माता-पिता"}}
-  p13: &p13 {language_code: hi, part_of_speech: ["verb"], agreement_tags: {semantic: "w_मिलने"}}
-  p14: &p14 {language_code: hi, part_of_speech: ["noun"], agreement_tags: {semantic: "w_ट्रेन"}}
-  p15: &p15 {language_code: hi, part_of_speech: ["verb"], agreement_tags: {semantic: "w_पहुँची"}}
-  p16: &p16 {language_code: hi, part_of_speech: ["particle"], agreement_tags: {semantic: "w_लेकिन"}}
-  p17: &p17 {language_code: hi, part_of_speech: ["adjective"], agreement_tags: {semantic: "w_सुरक्षित"}}
-  p18: &p18 {language_code: hi, part_of_speech: ["verb"], agreement_tags: {semantic: "w_बिताया"}}
+  p1:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    - noun
+    agreement_tags:
+      semantic:
+      - w_मुख्य
+      - w_मीटिंग
+      - w_सुबह
+      - w_दस
+      - w_बजे
+      - w_सच
+      - w_थका
+  p2:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    - noun
+    agreement_tags:
+      semantic:
+      - w_मुख्य
+      - w_मीटिंग
+      - w_दस
+      - w_सच
+  p3:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    agreement_tags:
+      semantic: w_मुख्य
+  p4:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_मीटिंग
+  p5:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    agreement_tags:
+      semantic: w_थका
+  p6:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_सुबह
+  p7:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_दस
+  p8:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_बजे
+  p9:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_सच
+  p10:
+    language_code: hi
+    part_of_speech:
+    - adverb
+    - noun
+    - verb
+    agreement_tags:
+      semantic:
+      - w_सबसे
+      - w_पहले
+      - w_आखिर
+      - w_उठा
+      - w_नाश्ता
+      - w_दफ़्तर
+  p11:
+    language_code: hi
+    part_of_speech:
+    - adverb
+    agreement_tags:
+      semantic:
+      - w_सबसे
+      - w_पहले
+  p12:
+    language_code: hi
+    part_of_speech:
+    - adverb
+    agreement_tags:
+      semantic: w_सबसे
+  p13:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_आखिर
+  p14:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_नाश्ता
+  p15:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_दफ़्तर
+  p16:
+    language_code: hi
+    part_of_speech:
+    - adverb
+    agreement_tags:
+      semantic: w_पहले
+  p17:
+    language_code: hi
+    part_of_speech:
+    - verb
+    agreement_tags:
+      semantic: w_उठा
+  p18:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    - noun
+    - particle
+    - pronoun
+    - verb
+    agreement_tags:
+      semantic:
+      - w_संक्षेप
+      - w_पिछले
+      - w_माता-पिता
+      - w_मिलने
+      - w_ट्रेन
+      - w_सफ़र
+      - w_मौसम
+      - w_पहुँची
+      - w_सुरक्षित
+      - w_बिताया
+      - w_लेकिन
+      - w_अपने
+      - w_परिवार
+  p19:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    - noun
+    - particle
+    agreement_tags:
+      semantic:
+      - w_संक्षेप
+      - w_माता-पिता
+      - w_ट्रेन
+      - w_सफ़र
+      - w_मौसम
+      - w_सुरक्षित
+      - w_लेकिन
+      - w_परिवार
+  p20:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_माता-पिता
+  p21:
+    language_code: hi
+    part_of_speech:
+    - verb
+    agreement_tags:
+      semantic: w_मिलने
+  p22:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_ट्रेन
+  p23:
+    language_code: hi
+    part_of_speech:
+    - verb
+    agreement_tags:
+      semantic: w_पहुँची
+  p24:
+    language_code: hi
+    part_of_speech:
+    - particle
+    agreement_tags:
+      semantic: w_लेकिन
+  p25:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    agreement_tags:
+      semantic: w_सुरक्षित
+  p26:
+    language_code: hi
+    part_of_speech:
+    - verb
+    agreement_tags:
+      semantic: w_बिताया
+  p27:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_संक्षेप
+  p28:
+    language_code: hi
+    part_of_speech:
+    - adjective
+    agreement_tags:
+      semantic: w_पिछले
+  p29:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_सफ़र
+  p30:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_मौसम
+  p31:
+    language_code: hi
+    part_of_speech:
+    - pronoun
+    agreement_tags:
+      semantic: w_अपने
+  p32:
+    language_code: hi
+    part_of_speech:
+    - noun
+    agreement_tags:
+      semantic: w_परिवार
 templates:
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.choose.001
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: multiple_choice
-    frame: {text: "{item}", language_code: "hi", direction: "ltr"}
-    slots: {item: *p1}
-    answer_derivation: {kind: "slot_gloss", slot: "item"}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.listen.002
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: listen_select
-    frame: {text: "{item}", language_code: "hi", direction: "ltr"}
-    slots: {item: *p1}
-    answer_derivation: {kind: "slot_gloss", slot: "item"}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.003
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: translation
-    frame: {text: "{item}", language_code: "en", direction: "ltr", slot_rendering: {item: "english_gloss"}}
-    slots: {item: *p1}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.match.004
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: "hi", direction: "ltr"}
-    slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
-    slot_relations: [{kind: "distinct", slots: ["first", "second", "third", "fourth", "fifth", "sixth"]}]
-    answer_derivation: {kind: "matching_pairs", slots: ["first", "second", "third", "fourth", "fifth", "sixth"]}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.order.005
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: word_order
-    frame: {text: "{item} बात यह है कि मीटिंग कल सुबह दस बजे है।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p4}
-    answer_derivation: {kind: "render_frame", frame: {text: "{item} बात यह है कि मीटिंग कल सुबह दस बजे है।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.006
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: translation
-    frame: {text: "The main point is that the meeting is tomorrow at ten in the morning.", language_code: "en", direction: "ltr"}
-    slots: {item: *p4}
-    answer_derivation: {kind: "render_frame", frame: {text: "{item} बात यह है कि मीटिंग कल सुबह दस बजे है।", language_code: "hi", direction: "ltr"}, accepted_variants: ["मुख्य बात ये है कि मीटिंग कल सुबह दस बजे है।", "मुख्य बात यह है कि कल सुबह दस बजे मीटिंग है।"]}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.fill.007
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: fill_in_blank
-    frame: {text: "मुख्य बात यह है कि {item} कल सुबह दस बजे है। ({hint})", language_code: "hi", direction: "ltr", slot_rendering: {hint: "english_gloss"}}
-    slots: {item: *p5, hint: *p5}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.order.008
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: word_order
-    frame: {text: "सच यह है कि मैं {item} हूँ।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p6}
-    answer_derivation: {kind: "render_frame", frame: {text: "सच यह है कि मैं {item} हूँ।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.009
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: translation
-    frame: {text: "The truth is that I am tired.", language_code: "en", direction: "ltr"}
-    slots: {item: *p6}
-    answer_derivation: {kind: "render_frame", frame: {text: "सच यह है कि मैं {item} हूँ।", language_code: "hi", direction: "ltr"}, accepted_variants: ["सच यह है कि मैं थकी हूँ।", "सच ये है कि मैं थका हूँ।", "सच ये है कि मैं थकी हूँ।"]}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.order.010
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: word_order
-    frame: {text: "मीटिंग कल {item} दस बजे है।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p7}
-    answer_derivation: {kind: "render_frame", frame: {text: "मीटिंग कल {item} दस बजे है।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.011
-    lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
-    type: translation
-    frame: {text: "The meeting is tomorrow morning at ten.", language_code: "en", direction: "ltr"}
-    slots: {item: *p7}
-    answer_derivation: {kind: "render_frame", frame: {text: "मीटिंग कल {item} दस बजे है।", language_code: "hi", direction: "ltr"}, accepted_variants: ["कल सुबह दस बजे मीटिंग है।", "कल सुबह मीटिंग दस बजे है।"]}
-    feedback_frame: {text: "मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.choose.001
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: multiple_choice
-    frame: {text: "{item}", language_code: "hi", direction: "ltr"}
-    slots: {item: *p2}
-    answer_derivation: {kind: "slot_gloss", slot: "item"}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.listen.002
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: listen_select
-    frame: {text: "{item}", language_code: "hi", direction: "ltr"}
-    slots: {item: *p2}
-    answer_derivation: {kind: "slot_gloss", slot: "item"}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.003
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: translation
-    frame: {text: "{item}", language_code: "en", direction: "ltr", slot_rendering: {item: "english_gloss"}}
-    slots: {item: *p2}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.match.004
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: "hi", direction: "ltr"}
-    slots: {first: *p2, second: *p2, third: *p2, fourth: *p2, fifth: *p2, sixth: *p2}
-    slot_relations: [{kind: "distinct", slots: ["first", "second", "third", "fourth", "fifth", "sixth"]}]
-    answer_derivation: {kind: "matching_pairs", slots: ["first", "second", "third", "fourth", "fifth", "sixth"]}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.order.005
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: word_order
-    frame: {text: "{item} पहले मैं उठा, फिर मैंने नाश्ता किया, आखिर में मैं दफ़्तर गया।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p8}
-    answer_derivation: {kind: "render_frame", frame: {text: "{item} पहले मैं उठा, फिर मैंने नाश्ता किया, आखिर में मैं दफ़्तर गया।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.006
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: translation
-    frame: {text: "First I got up, then I had breakfast, and finally I went to the office.", language_code: "en", direction: "ltr"}
-    slots: {item: *p8}
-    answer_derivation: {kind: "render_frame", frame: {text: "{item} पहले मैं उठा, फिर मैंने नाश्ता किया, आखिर में मैं दफ़्तर गया।", language_code: "hi", direction: "ltr"}, accepted_variants: ["सबसे पहले मैं उठी, फिर मैंने नाश्ता किया, आखिर में मैं दफ़्तर गई।", "सबसे पहले मैं उठा, फिर मैंने नाश्ता किया, और आखिर में मैं दफ़्तर गया।", "सबसे पहले मैं उठी, फिर मैंने नाश्ता किया, और आखिर में मैं दफ़्तर गई।"]}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.fill.007
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: fill_in_blank
-    frame: {text: "सबसे पहले मैं उठा, फिर मैंने नाश्ता किया, {item} में मैं दफ़्तर गया। ({hint})", language_code: "hi", direction: "ltr", slot_rendering: {hint: "english_gloss"}}
-    slots: {item: *p9, hint: *p9}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.order.008
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: word_order
-    frame: {text: "मैंने सुबह {item} किया।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p10}
-    answer_derivation: {kind: "render_frame", frame: {text: "मैंने सुबह {item} किया।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.009
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: translation
-    frame: {text: "I had breakfast in the morning.", language_code: "en", direction: "ltr"}
-    slots: {item: *p10}
-    answer_derivation: {kind: "render_frame", frame: {text: "मैंने सुबह {item} किया।", language_code: "hi", direction: "ltr"}, accepted_variants: ["सुबह मैंने नाश्ता किया।"]}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.order.010
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: word_order
-    frame: {text: "अर्जुन आखिर में {item} गया।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p11}
-    answer_derivation: {kind: "render_frame", frame: {text: "अर्जुन आखिर में {item} गया।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.011
-    lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
-    type: translation
-    frame: {text: "Arjun finally went to the office.", language_code: "en", direction: "ltr"}
-    slots: {item: *p11}
-    answer_derivation: {kind: "render_frame", frame: {text: "अर्जुन आखिर में {item} गया।", language_code: "hi", direction: "ltr"}, accepted_variants: ["आखिर में अर्जुन दफ़्तर गया।"]}
-    feedback_frame: {text: "सबसे पहले ... फिर ... आखिर में ... retells events in order.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.choose.001
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: multiple_choice
-    frame: {text: "{item}", language_code: "hi", direction: "ltr"}
-    slots: {item: *p3}
-    answer_derivation: {kind: "slot_gloss", slot: "item"}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.listen.002
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: listen_select
-    frame: {text: "{item}", language_code: "hi", direction: "ltr"}
-    slots: {item: *p3}
-    answer_derivation: {kind: "slot_gloss", slot: "item"}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.003
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: translation
-    frame: {text: "{item}", language_code: "en", direction: "ltr", slot_rendering: {item: "english_gloss"}}
-    slots: {item: *p3}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.match.004
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: "hi", direction: "ltr"}
-    slots: {first: *p3, second: *p3, third: *p3, fourth: *p3, fifth: *p3, sixth: *p3}
-    slot_relations: [{kind: "distinct", slots: ["first", "second", "third", "fourth", "fifth", "sixth"]}]
-    answer_derivation: {kind: "matching_pairs", slots: ["first", "second", "third", "fourth", "fifth", "sixth"]}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.order.005
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: word_order
-    frame: {text: "पिछले हफ़्ते प्रिया अपने {item} से मिलने गई।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p12}
-    answer_derivation: {kind: "render_frame", frame: {text: "पिछले हफ़्ते प्रिया अपने {item} से मिलने गई।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.006
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: translation
-    frame: {text: "Last week Priya went to meet her parents.", language_code: "en", direction: "ltr"}
-    slots: {item: *p12}
-    answer_derivation: {kind: "render_frame", frame: {text: "पिछले हफ़्ते प्रिया अपने {item} से मिलने गई।", language_code: "hi", direction: "ltr"}, accepted_variants: ["प्रिया पिछले हफ़्ते अपने माता-पिता से मिलने गई।"]}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.fill.007
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: fill_in_blank
-    frame: {text: "पिछले हफ़्ते प्रिया अपने माता-पिता से {item} गई। ({hint})", language_code: "hi", direction: "ltr", slot_rendering: {hint: "english_gloss"}}
-    slots: {item: *p13, hint: *p13}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.order.008
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: word_order
-    frame: {text: "उसने {item} से सफ़र किया।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p14}
-    answer_derivation: {kind: "render_frame", frame: {text: "उसने {item} से सफ़र किया।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.009
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: translation
-    frame: {text: "She travelled by train.", language_code: "en", direction: "ltr"}
-    slots: {item: *p14}
-    answer_derivation: {kind: "render_frame", frame: {text: "उसने {item} से सफ़र किया।", language_code: "hi", direction: "ltr"}, accepted_variants: ["उसने सफ़र ट्रेन से किया।"]}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.order.010
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: word_order
-    frame: {text: "मौसम खराब था और ट्रेन देर से {item}।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p15}
-    answer_derivation: {kind: "render_frame", frame: {text: "मौसम खराब था और ट्रेन देर से {item}।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.011
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: translation
-    frame: {text: "The weather was bad and the train arrived late.", language_code: "en", direction: "ltr"}
-    slots: {item: *p15}
-    answer_derivation: {kind: "render_frame", frame: {text: "मौसम खराब था और ट्रेन देर से {item}।", language_code: "hi", direction: "ltr"}, accepted_variants: ["ट्रेन देर से पहुँची और मौसम खराब था।"]}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.order.012
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: word_order
-    frame: {text: "{item} प्रिया सुरक्षित पहुँची।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p16}
-    answer_derivation: {kind: "render_frame", frame: {text: "{item} प्रिया सुरक्षित पहुँची।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.013
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: translation
-    frame: {text: "But Priya arrived safely.", language_code: "en", direction: "ltr"}
-    slots: {item: *p16}
-    answer_derivation: {kind: "render_frame", frame: {text: "{item} प्रिया सुरक्षित पहुँची।", language_code: "hi", direction: "ltr"}, accepted_variants: ["पर प्रिया सुरक्षित पहुँची।", "प्रिया लेकिन सुरक्षित पहुँची।"]}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.fill.014
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: fill_in_blank
-    frame: {text: "लेकिन प्रिया {item} पहुँची। ({hint})", language_code: "hi", direction: "ltr", slot_rendering: {hint: "english_gloss"}}
-    slots: {item: *p17, hint: *p17}
-    answer_derivation: {kind: "slot_text", slot: "item"}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.order.015
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: word_order
-    frame: {text: "उसने अपने परिवार के साथ अच्छा समय {item}।", language_code: "hi", direction: "ltr"}
-    slots: {item: *p18}
-    answer_derivation: {kind: "render_frame", frame: {text: "उसने अपने परिवार के साथ अच्छा समय {item}।", language_code: "hi", direction: "ltr"}}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
-  - content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.016
-    lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
-    type: translation
-    frame: {text: "She spent a good time with her family.", language_code: "en", direction: "ltr"}
-    slots: {item: *p18}
-    answer_derivation: {kind: "render_frame", frame: {text: "उसने अपने परिवार के साथ अच्छा समय {item}।", language_code: "hi", direction: "ltr"}, accepted_variants: ["उसने अच्छा समय अपने परिवार के साथ बिताया।"]}
-    feedback_frame: {text: "संक्षेप में keeps only the main events of a story and leaves out the detail.", language_code: "en", direction: "ltr"}
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.choose.001
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: multiple_choice
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+  frame:
+    text: '{item}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.listen.002
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: listen_select
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+  frame:
+    text: '{item}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.003
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_दस
+        - w_सच
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.match.004
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: matching_pairs
+  slots:
+    first:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+    second:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+    third:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+    fourth:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+    fifth:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+    sixth:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      agreement_tags:
+        semantic:
+        - w_मुख्य
+        - w_मीटिंग
+        - w_सुबह
+        - w_दस
+        - w_बजे
+        - w_सच
+        - w_थका
+  frame:
+    text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: matching_pairs
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.order.005
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: word_order
+  frame:
+    text: अर्जुन की {item} बात आज बहुत ज़रूरी है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_मुख्य
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: अर्जुन की {item} बात आज बहुत ज़रूरी है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.006
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: translation
+  frame:
+    text: The main point is that the meeting is tomorrow at ten in the morning.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_मुख्य
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} बात यह है कि मीटिंग कल सुबह दस बजे है।'
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - मुख्य बात ये है कि मीटिंग कल सुबह दस बजे है।
+    - मुख्य बात यह है कि कल सुबह दस बजे मीटिंग है।
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.fill.007
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: fill_in_blank
+  frame:
+    text: शाम को दफ़्तर में एक {item} (meeting) है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_मीटिंग
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.order.008
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: word_order
+  frame:
+    text: आज काम के बाद मैं बहुत {item} हूँ।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_थका
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: आज काम के बाद मैं बहुत {item} हूँ
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.009
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: translation
+  frame:
+    text: The truth is that I am tired.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_थका
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: सच यह है कि मैं {item} हूँ।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - सच यह है कि मैं थकी हूँ।
+    - सच ये है कि मैं थका हूँ।
+    - सच ये है कि मैं थकी हूँ।
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.order.010
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: word_order
+  frame:
+    text: हम कल {item} आठ बजे स्कूल जाएँगे।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_सुबह
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: हम कल {item} आठ बजे स्कूल जाएँगे
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.011
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: translation
+  frame:
+    text: The meeting is tomorrow morning at ten.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_सुबह
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मीटिंग कल {item} दस बजे है।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - कल सुबह दस बजे मीटिंग है।
+    - कल सुबह मीटिंग दस बजे है।
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.order.012
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_दस
+  frame:
+    text: मेरी ट्रेन कल सुबह {item} बजे है।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मेरी ट्रेन कल सुबह {item} बजे है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.fill.013
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_बजे
+  frame:
+    text: अर्जुन सुबह नौ {item} (o'clock) दफ़्तर आता है।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.order.014
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_सच
+  frame:
+    text: यह {item} है कि मौसम आज बहुत अच्छा है।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: यह {item} है कि मौसम आज बहुत अच्छा है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson01.translate.015
+  lesson_content_key: hi.b1.unit11.lesson01.mukhya_baat
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_बजे
+  frame:
+    text: The train is at ten o'clock in the morning.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: ट्रेन सुबह दस {item} है।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - सुबह दस बजे ट्रेन है।
+  feedback_frame:
+    text: मुख्य बात यह है कि ... brings out the main point; सच यह है कि ... states the plain truth.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.choose.001
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: multiple_choice
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+  frame:
+    text: '{item}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.listen.002
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: listen_select
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+  frame:
+    text: '{item}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.003
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.match.004
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: matching_pairs
+  slots:
+    first:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+    second:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+    third:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+    fourth:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+    fifth:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+    sixth:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      - noun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_सबसे
+        - w_पहले
+        - w_आखिर
+        - w_उठा
+        - w_नाश्ता
+        - w_दफ़्तर
+  frame:
+    text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: matching_pairs
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.order.005
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: word_order
+  frame:
+    text: प्रिया घर में {item} पहले काम शुरू करती है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic: w_सबसे
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: प्रिया घर में {item} पहले काम शुरू करती है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.006
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: translation
+  frame:
+    text: First I got up, then I had breakfast, and finally I went to the office.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic: w_सबसे
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} पहले मैं उठा, फिर मैंने नाश्ता किया, आखिर में मैं दफ़्तर गया।'
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - सबसे पहले मैं उठी, फिर मैंने नाश्ता किया, आखिर में मैं दफ़्तर गई।
+    - सबसे पहले मैं उठा, फिर मैंने नाश्ता किया, और आखिर में मैं दफ़्तर गया।
+    - सबसे पहले मैं उठी, फिर मैंने नाश्ता किया, और आखिर में मैं दफ़्तर गई।
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.fill.007
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: fill_in_blank
+  frame:
+    text: काम पूरा करने के बाद {item} (finally) में वह घर गया।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_आखिर
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.order.008
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: word_order
+  frame:
+    text: अर्जुन रोज़ सुबह आठ बजे {item} करता है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_नाश्ता
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: अर्जुन रोज़ सुबह आठ बजे {item} करता है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.009
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: translation
+  frame:
+    text: I had breakfast in the morning.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_नाश्ता
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मैंने सुबह {item} किया।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - सुबह मैंने नाश्ता किया।
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.order.010
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: word_order
+  frame:
+    text: मेरी बहन सुबह नौ बजे {item} जाती है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_दफ़्तर
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मेरी बहन सुबह नौ बजे {item} जाती है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.011
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: translation
+  frame:
+    text: Arjun finally went to the office.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_दफ़्तर
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: अर्जुन आखिर में {item} गया।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - आखिर में अर्जुन दफ़्तर गया।
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.order.012
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic: w_पहले
+  frame:
+    text: मैं दफ़्तर जाने से {item} नाश्ता करता हूँ।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मैं दफ़्तर जाने से {item} नाश्ता करता हूँ
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.fill.013
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_उठा
+  frame:
+    text: कल सुबह मैं सात बजे {item} (got up, masculine)।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.014
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_आखिर
+  frame:
+    text: Finally, Priya came home.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} में प्रिया घर आई।'
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - प्रिया आखिर में घर आई।
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson02.translate.015
+  lesson_content_key: hi.b1.unit11.lesson02.sabse_pehle_phir
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_उठा
+  frame:
+    text: I got up early in the morning. (male speaker)
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मैं सुबह जल्दी {item}।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - सुबह मैं जल्दी उठा।
+  feedback_frame:
+    text: सबसे पहले ... फिर ... आखिर में ... retells events in order.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.choose.001
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: multiple_choice
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+  frame:
+    text: '{item}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.listen.002
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: listen_select
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+  frame:
+    text: '{item}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.003
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_माता-पिता
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_सुरक्षित
+        - w_लेकिन
+        - w_परिवार
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.match.004
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: matching_pairs
+  slots:
+    first:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+    second:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+    third:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+    fourth:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+    fifth:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+    sixth:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_संक्षेप
+        - w_पिछले
+        - w_माता-पिता
+        - w_मिलने
+        - w_ट्रेन
+        - w_सफ़र
+        - w_मौसम
+        - w_पहुँची
+        - w_सुरक्षित
+        - w_बिताया
+        - w_लेकिन
+        - w_अपने
+        - w_परिवार
+  frame:
+    text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: matching_pairs
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.005
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  frame:
+    text: मैं कल शाम अपने {item} के घर गया।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_माता-पिता
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मैं कल शाम अपने {item} के घर गया
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.006
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  frame:
+    text: Last week Priya went to meet her parents.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_माता-पिता
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: पिछले हफ़्ते प्रिया अपने {item} से मिलने गई।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - प्रिया पिछले हफ़्ते अपने माता-पिता से मिलने गई।
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.fill.007
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: fill_in_blank
+  frame:
+    text: अर्जुन आज शाम अपने दोस्त से {item} (to meet) जा रहा है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_मिलने
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.008
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  frame:
+    text: यह {item} मुंबई से दिल्ली सुबह आठ बजे जाती है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_ट्रेन
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: यह {item} मुंबई से दिल्ली सुबह आठ बजे जाती है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.009
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  frame:
+    text: She travelled by train.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_ट्रेन
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: उसने {item} से सफ़र किया।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - उसने सफ़र ट्रेन से किया।
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.010
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  frame:
+    text: प्रिया शाम को घर समय पर {item}।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_पहुँची
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: प्रिया शाम को घर समय पर {item}
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.011
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  frame:
+    text: The weather was bad and the train arrived late.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_पहुँची
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मौसम खराब था और ट्रेन देर से {item}।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - ट्रेन देर से पहुँची और मौसम खराब था।
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.012
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  frame:
+    text: दुकान छोटी है {item} बहुत अच्छी है।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - particle
+      agreement_tags:
+        semantic: w_लेकिन
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: दुकान छोटी है {item} बहुत अच्छी है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.013
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  frame:
+    text: But Priya arrived safely.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - particle
+      agreement_tags:
+        semantic: w_लेकिन
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} प्रिया सुरक्षित पहुँची।'
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - पर प्रिया सुरक्षित पहुँची।
+    - प्रिया लेकिन सुरक्षित पहुँची।
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.fill.014
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: fill_in_blank
+  frame:
+    text: दफ़्तर से प्रिया रात को {item} (safely) घर पहुँची।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_सुरक्षित
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.015
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  frame:
+    text: मैंने अपने भाई के साथ अच्छा समय {item}।
+    language_code: hi
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_बिताया
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मैंने अपने भाई के साथ अच्छा समय {item}
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.016
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  frame:
+    text: She spent a good time with her family.
+    language_code: en
+    direction: ltr
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_बिताया
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: उसने अपने परिवार के साथ अच्छा समय {item}।
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - उसने अच्छा समय अपने परिवार के साथ बिताया।
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.017
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_संक्षेप
+  frame:
+    text: मैं {item} में अपनी बात कहना चाहता हूँ।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मैं {item} में अपनी बात कहना चाहता हूँ
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.fill.018
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_पिछले
+  frame:
+    text: '{item} (last) साल वह भारत गया था।'
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.019
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_सफ़र
+  frame:
+    text: मुंबई से दिल्ली तक का {item} लंबा था।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मुंबई से दिल्ली तक का {item} लंबा था
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.020
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_मौसम
+  frame:
+    text: आज सुबह बाहर का {item} बहुत अच्छा है।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: आज सुबह बाहर का {item} बहुत अच्छा है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.fill.021
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - pronoun
+      agreement_tags:
+        semantic: w_अपने
+  frame:
+    text: अर्जुन {item} (his own) माता-पिता के साथ रहता है।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.order.022
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: word_order
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic: w_परिवार
+  frame:
+    text: मेरा {item} अभी लंदन में रहता है।
+    language_code: hi
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: मेरा {item} अभी लंदन में रहता है
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.023
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic: w_पिछले
+  frame:
+    text: Last week I was in Delhi. (male speaker)
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} हफ़्ते मैं दिल्ली में था।'
+      language_code: hi
+      direction: ltr
+    accepted_variants:
+    - मैं पिछले हफ़्ते दिल्ली में था।
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.024
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic: w_मिलने
+  frame:
+    text: Arjun went to meet his friend.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: अर्जुन अपने दोस्त से {item} गया।
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-hi.hi.b1.unit11.lesson03.translate.025
+  lesson_content_key: hi.b1.unit11.lesson03.kahani_ka_saransh
+  type: translation
+  slots:
+    item:
+      language_code: hi
+      part_of_speech:
+      - pronoun
+      agreement_tags:
+        semantic: w_अपने
+  frame:
+    text: She lives with her parents.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: वह {item} माता-पिता के साथ रहती है।
+      language_code: hi
+      direction: ltr
+  feedback_frame:
+    text: संक्षेप में keeps only the main events of a story and leaves out the detail.
+    language_code: en
+    direction: ltr
