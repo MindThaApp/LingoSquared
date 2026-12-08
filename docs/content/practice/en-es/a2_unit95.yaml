@@ -1,385 +1,786 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-es.a2.unit95
 source_language: en
 target_language: es
 unit_content_key: es.a2.unit95.que_pasaba
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. '}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: expanded coverage to 46/46 unit-owned lexemes across ALL/R/S/P/Match and 5/5
+    lexeme-bearing lessons (excluding zero-lexeme L06); split L05 into l5a/l5b/l5c to resolve mojado/mojada
+    display_gloss collision and isolate llama/salió via es_a2_u95_lNN presets; padded L04, L05a, L05b, L05c cleanly
+    for MC/Match floors; replaced legacy ({hint}) FIBs; stripped word_order punctuation; pruned bare-word
+    translations (including llama) and added contextual sentence translations; updated feedback and header.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_atasco, w_caminando, w_cocinando, w_comiendo, w_ducha, w_duchando, w_durmiendo, w_empezar, w_empezó, w_escribiendo, w_esperando, w_esperar, w_espero, w_estaba, w_estaban, w_estabas, w_estábamos, w_hablando, w_hablar, w_hablo, w_haciendo, w_leyendo, w_llama, w_llamar, w_llamó, w_llegué, w_llegó, w_llover, w_lloviendo, w_mojada, w_mojado, w_pasea, w_paseando, w_pasear, w_repente, w_salgo, w_salió, w_salí, w_sonar, w_sonó, w_trabaja, w_trabajando, w_va, w_viendo, w_vio]
+    semantic: [es_a2_u95_l01, es_a2_u95_l02, es_a2_u95_l03, es_a2_u95_l04, es_a2_u95_l05, w_atasco, w_caminando, w_cocinando, w_comiendo, w_ducha, w_duchando, w_durmiendo, w_empezar, "w_empezó", w_escribiendo, w_esperando, w_esperar, w_espero, w_estaba, w_estaban, w_estabas, "w_estábamos", w_hablando, w_hablar, w_hablo, w_haciendo, w_leyendo, w_llama, w_llamar, "w_llamó", "w_llegué", "w_llegó", w_llover, w_lloviendo, w_mientras, w_mojada, w_mojado, w_pasea, w_paseando, w_pasear, w_repente, w_salgo, "w_salió", "w_salí", w_sonar, "w_sonó", w_trabaja, w_trabajando, w_va, w_viendo, w_vio]
+slot_presets:
+  l1_pool: &l1_pool {language_code: es, part_of_speech: verb, agreement_tags: {semantic: es_a2_u95_l01}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_esperar, w_llover, w_espero]}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: verb, agreement_tags: {semantic: es_a2_u95_l02}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_pasear, w_hablar, w_hablo]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [verb, particle], agreement_tags: {semantic: es_a2_u95_l03}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_llamar, w_sonar, w_empezar, "w_llegué"]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: es_a2_u95_l04}}
+  l4_match: &l4_match {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: [w_atasco, w_repente, w_va, w_esperar, w_pasear, w_hablar]}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_atasco]}}
+  l5a_pool: &l5a_pool {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [es_a2_u95_l05, w_esperar]}}
+  l5a_match: &l5a_match {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [es_a2_u95_l05, w_esperar, w_llover, w_hablo, w_pasear]}}
+  l5b_pool: &l5b_pool {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: [w_mojado, w_atasco, w_pasear]}}
+  l5b_match: &l5b_match {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: [w_mojado, w_atasco, w_pasear, w_hablar, w_sonar, w_llamar]}}
+  l5c_pool: &l5c_pool {language_code: es, part_of_speech: [verb, adjective], agreement_tags: {semantic: [w_mojada, w_llover, w_esperar]}}
+  l5c_match: &l5c_match {language_code: es, part_of_speech: [verb, adjective], agreement_tags: {semantic: [w_mojada, w_llover, w_esperar, w_empezar, "w_llegué", w_vio]}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_salgo]}}
 templates:
-- content_key: practice.en-es.es.a2.unit95.lesson01.choose.001
-  lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Estaba cocinando''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson01.translate.001
-  lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson02.choose.001
-  lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Me estaba duchando''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson02.translate.001
-  lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson03.choose.001
-  lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Cuando y mientras''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson03.translate.001
-  lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson04.choose.001
-  lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_atasco, w_repente, w_va]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Un pequeño incidente''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson04.translate.001
-  lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_atasco, w_repente, w_va]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson05.choose.001
-  lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mojado, w_mojada, w_salgo, w_llama]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''El mensaje de Mateo''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson05.translate.001
-  lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mojado, w_mojada, w_salgo, w_llama]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson01.listen.001
-  lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
-  type: listen_select
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson01.match.001
-  lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit95.lesson02.match.001
-  lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit95.lesson03.match.001
-  lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esperar, w_llover, w_trabaja, w_espero, w_cocinando, w_esperando, w_trabajando, w_comiendo, w_escribiendo, w_leyendo, w_durmiendo, w_lloviendo, w_estaba, w_estabas, w_estábamos, w_estaban, w_pasear, w_hablar, w_ducha, w_pasea, w_hablo, w_paseando, w_hablando, w_caminando, w_viendo, w_haciendo, w_duchando, w_llamar, w_sonar, w_empezar, w_llegué, w_salí, w_llamó, w_sonó, w_llegó, w_salió, w_vio, w_empezó, w_atasco, w_repente, w_va, w_mojado, w_mojada, w_salgo, w_llama]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit95.lesson01.order.001
-  lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
-  type: word_order
-  frame: {text: 'Estaba {item} mucho.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_lloviendo}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Estaba {item} mucho.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is lloviendo (raining (gerund))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson02.order.001
-  lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
-  type: word_order
-  frame: {text: 'Mateo, ¿qué estabas {item} cuando empezó a llover?', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_haciendo}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Mateo, ¿qué estabas {item} cuando empezó a llover?', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is haciendo (doing; making (gerund))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson03.order.001
-  lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
-  type: word_order
-  frame: {text: 'De repente {item} el teléfono.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_sonó}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'De repente {item} el teléfono.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is sonó (rang; sounded (past))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson05.fill.001
-  lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
-  type: fill_in_blank
-  frame:
-    text: ¡Estaba muy {item} cuando llegué a casa! ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_mojada}
-    hint:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_mojada}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is mojada, which means wet (fem.).', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson02.fill.001
-  lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
-  type: fill_in_blank
-  frame:
-    text: Estaba {item} al perro. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_paseando}
-    hint:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_paseando}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is paseando, which means walking; strolling (gerund).', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit95.lesson04.fill.001
-  lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
-  type: fill_in_blank
-  frame:
-    text: Estaba esperando el autobús De {item} empezó a llover ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_repente}
-    hint:
-      language_code: es
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_repente}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is repente, which means suddenness (de repente: suddenly).', language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.choose.001
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Past progressive using imperfect *estaba*/*estabas*/*estábamos*/*estaban* plus *-ando*/*-iendo* gerunds.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.listen.001
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on irregular *-yendo* in *leyendo* and vowel shifts in *durmiendo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.match.001
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking imperfect *estar* auxiliaries with progressive gerunds.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.001
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous infinitives and present *yo* form *espero* from background scenes.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.choose.001
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Everyday verbs and progressive gerunds (*duchando*, *paseando*, *viendo*, *haciendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.listen.001
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken present forms vs gerunds (*ducha*/*duchando*, *pasea*/*paseando*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.match.001
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Infinitives, present forms, and gerunds paired from morning routines.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.001
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear infinitives and *yo* present form *hablo* paired with routine verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.choose.001
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Interrupting preterite events (*llegué*, *salí*, *llamó*, *sonó*, *salió*, *vio*, *empezó*) and *mientras*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.listen.001
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on stressed *-ó* and *-é*/*-í* preterite endings vs *mientras*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.match.001
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Event infinitives paired with preterite forms for sudden interruptions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.001
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitives and *yo* preterite *llegué* (*g -> gu* before *-é*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.choose.001
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Incident nouns and transitions: *atasco*, *de repente* ('suddenly'), and *va*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.listen.001
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues for *atasco*, *de repente*, and *va* in traffic stories.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.match.001
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Incident vocabulary paired with ongoing-action verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.translate.001
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine noun *atasco* describes a traffic jam (*un atasco*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.choose.001
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Message verbs (*salgo*, *llama*) and contrasting adjectives (*mojado*, *mojada*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.listen.001
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between masculine *mojado* and feminine *mojada*, plus *salgo* and *llama*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.match.001
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5a_match, second: *l5a_match, third: *l5a_match, fourth: *l5a_match, fifth: *l5a_match, sixth: *l5a_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Rain-day verbs and adjectives paired with key unit vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.choose.002
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Message verbs (*salgo*, *llama*) and contrasting adjectives (*mojado*, *mojada*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.listen.002
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between masculine *mojado* and feminine *mojada*, plus *salgo* and *llama*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.match.002
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5b_match, second: *l5b_match, third: *l5b_match, fourth: *l5b_match, fifth: *l5b_match, sixth: *l5b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Rain-day verbs and adjectives paired with key unit vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.choose.003
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5c_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Message verbs (*salgo*, *llama*) and contrasting adjectives (*mojado*, *mojada*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.listen.003
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5c_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between masculine *mojado* and feminine *mojada*, plus *salgo* and *llama*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.match.003
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5c_match, second: *l5c_match, third: *l5c_match, fourth: *l5c_match, fifth: *l5c_match, sixth: *l5c_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Rain-day verbs and adjectives paired with key unit vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.translate.001
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear verb *salgo* ('I leave'), plus contextual sentences for *mojado*/*mojada* and *llama*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.001
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Tengo que {item} el autobús", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_esperar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo que {item} el autobús", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Esperar* stays in the infinitive after *tengo que*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.001
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Hoy va a {item} (to rain) mucho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llover}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Ir a* + infinitive (*va a llover*) expresses an expected weather event.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.002
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Elena {item} en la oficina", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_trabaja}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} en la oficina", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person present *trabaja* agrees with *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.002
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "Mateo works at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_trabaja}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} en casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person present *trabaja* agrees with *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.002
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Yo {item} (I wait) el autobús en la calle.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_espero}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Espero* is the *yo* present form of *esperar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.003
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Estaba {item} cuando sonó el teléfono", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cocinando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaba {item} cuando sonó el teléfono", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Regular *-ar* verbs form the gerund with *-ando* (*cocinando*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.003
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "I was cooking when Mateo arrived.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cocinando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaba {item} cuando llegó Mateo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Regular *-ar* verbs form the gerund with *-ando* (*cocinando*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.003
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Estaba {item} (waiting) el autobús cuando empezó a llover.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_esperando}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Gerund *esperando* combines with *estaba* for a past background action.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.004
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "We were waiting for the bus.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_esperando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estábamos {item} el autobús.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Gerund *esperando* combines with *estaba* for a past background action.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.004
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Mateo estaba {item} en casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_trabajando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo estaba {item} en casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Gerund *trabajando* ends in *-ando* and never changes for gender or number.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.005
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "Mateo was working when the phone rang.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_trabajando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo estaba {item} cuando sonó el teléfono.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Gerund *trabajando* ends in *-ando* and never changes for gender or number.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.004
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Estábamos {item} (eating) cuando llegó Elena.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_comiendo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Regular *-er* verbs form the gerund with *-iendo* (*comiendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.006
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "They were eating at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_comiendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaban {item} en casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Regular *-er* verbs form the gerund with *-iendo* (*comiendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.005
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Yo estaba {item} un correo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_escribiendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo estaba {item} un correo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Escribir* drops *-ir* and adds *-iendo* (*escribiendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.007
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "I was writing an email.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_escribiendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaba {item} un correo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Escribir* drops *-ir* and adds *-iendo* (*escribiendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.005
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Estaba {item} (reading) un libro en el jardín.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_leyendo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "When an *-er* stem ends in a vowel (*le-*), the gerund uses *-yendo* (*leyendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.008
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "She was reading a book.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_leyendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ella estaba {item} un libro.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "When an *-er* stem ends in a vowel (*le-*), the gerund uses *-yendo* (*leyendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.006
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "El niño estaba {item} temprano", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_durmiendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El niño estaba {item} temprano", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Dormir* changes *o -> u* in the gerund *durmiendo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.009
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "The dog was sleeping on the bed.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_durmiendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El perro estaba {item} en la cama.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Dormir* changes *o -> u* in the gerund *durmiendo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.006
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Cuando salí de casa estaba {item} (raining) mucho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_lloviendo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Estaba lloviendo* describes ongoing rain in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.010
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "It was raining a lot this morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_lloviendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Esta mañana estaba {item} mucho.", language_code: es, direction: ltr}, accepted_variants: ["Estaba {item} mucho esta mañana."]}
+    feedback_frame: {text: "*Estaba lloviendo* describes ongoing rain in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.007
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Elena {item} comiendo en casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} comiendo en casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estaba* is the imperfect of *estar* used for *yo*, *él*, and *ella*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.011
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "I was at home when it started to rain.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} en casa cuando empezó a llover.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estaba* is the imperfect of *estar* used for *yo*, *él*, and *ella*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.007
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "¿Qué {item} (were you doing, informal) cuando llamó Mateo?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estabas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal *tú* uses *estabas* in the imperfect of *estar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.012
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "What were you doing yesterday? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estabas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué {item} haciendo ayer?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *estabas* in the imperfect of *estar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.order.008
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: word_order
+    frame: {text: "Nosotros {item} esperando el autobús", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_estábamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nosotros {item} esperando el autobús", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estábamos* takes a written accent on *-á-* for *nosotros*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.013
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "We were waiting in the street.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_estábamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} esperando en la calle.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estábamos* takes a written accent on *-á-* for *nosotros*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.fill.008
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: fill_in_blank
+    frame: {text: "Ellos {item} (were) hablando en la oficina.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estaban}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *estaban* agrees with *ellos* in the past progressive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson01.translate.014
+    lesson_content_key: es.a2.unit95.lesson01.estaba_cocinando
+    type: translation
+    frame: {text: "They were working in the morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estaban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} trabajando por la mañana.", language_code: es, direction: ltr}, accepted_variants: ["Por la mañana ellos {item} trabajando."]}
+    feedback_frame: {text: "Plural *estaban* agrees with *ellos* in the past progressive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.order.001
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: word_order
+    frame: {text: "Me gusta {item} con mi perro", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasear}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me gusta {item} con mi perro", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pasear* stays in the infinitive after *me gusta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.fill.001
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: fill_in_blank
+    frame: {text: "Necesito {item} (to speak) con Mateo hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hablar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Hablar* remains in the infinitive after *necesito*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.order.002
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: word_order
+    frame: {text: "Mateo se {item} por la mañana", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ducha}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo se {item} por la mañana", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person present *se ducha* describes a daily routine.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.002
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "Mateo showers early.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ducha}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo se {item} temprano.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person present *se ducha* describes a daily routine.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.fill.002
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: fill_in_blank
+    frame: {text: "Elena {item} (walks) al perro por el parque.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasea}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Pasear* takes personal *a* (*al perro*) when walking a pet.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.003
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "Elena walks the dog.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasea}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} al perro.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pasear* takes personal *a* (*al perro*) when walking a pet.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.order.003
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: word_order
+    frame: {text: "Yo {item} con Elena ahora", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hablo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo {item} con Elena ahora", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hablo* is the present *yo* form of *hablar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.fill.003
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: fill_in_blank
+    frame: {text: "Estaba {item} (walking) al perro cuando empezó a llover.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_paseando}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Gerund *paseando* expresses the background action in progress.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.004
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "Elena was walking the dog in the park.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_paseando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena estaba {item} al perro en el parque.", language_code: es, direction: ltr}, accepted_variants: ["En el parque Elena estaba {item} al perro."]}
+    feedback_frame: {text: "Gerund *paseando* expresses the background action in progress.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.order.004
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: word_order
+    frame: {text: "Estaban {item} en la cocina", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hablando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaban {item} en la cocina", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hablando* ends in *-ando* as a regular *-ar* gerund.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.005
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "They were talking on the street.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hablando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaban {item} en la calle.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hablando* ends in *-ando* as a regular *-ar* gerund.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.fill.004
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: fill_in_blank
+    frame: {text: "Iba {item} (walking) por el parque esta mañana.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_caminando}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Caminando* is the gerund of *caminar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.006
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "We were walking in the park.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_caminando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estábamos {item} por el parque.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Caminando* is the gerund of *caminar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.order.005
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: word_order
+    frame: {text: "Estábamos {item} la tele juntos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estábamos {item} la tele juntos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ver* forms the gerund *viendo* regularly on *v-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.007
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "I was watching TV.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estaba {item} la tele.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ver* forms the gerund *viendo* regularly on *v-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.fill.005
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: fill_in_blank
+    frame: {text: "¿Qué estabas {item} (doing) cuando llegué?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_haciendo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Hacer* drops *-er* and adds *-iendo* (*haciendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.008
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "What were you doing at eight? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_haciendo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué estabas {item} a las ocho?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacer* drops *-er* and adds *-iendo* (*haciendo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.order.006
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: word_order
+    frame: {text: "Me estaba {item} cuando llamó Elena", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duchando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me estaba {item} cuando llamó Elena", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Pronoun *me* precedes *estaba* in *me estaba duchando*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson02.translate.009
+    lesson_content_key: es.a2.unit95.lesson02.me_estaba_duchando
+    type: translation
+    frame: {text: "I was showering when the phone rang.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duchando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me estaba {item} cuando sonó el teléfono.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Pronoun *me* precedes *estaba* in *me estaba duchando*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.fill.001
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: fill_in_blank
+    frame: {text: "Voy a {item} (to call) a mi tío hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llamar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Llamar a* introduces the person called.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.order.001
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: word_order
+    frame: {text: "Empezó a {item} el teléfono", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sonar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Empezó a {item} el teléfono", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Empezar a* takes the infinitive *sonar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.fill.002
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: fill_in_blank
+    frame: {text: "Va a {item} (to start) a llover pronto.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_empezar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Empezar* stays in the infinitive after *va a*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.order.002
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: word_order
+    frame: {text: "Cuando {item} ya estaba lloviendo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llegué"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cuando {item} ya estaba lloviendo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llegar* changes *g -> gu* before *-é* in *llegué*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.fill.003
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: fill_in_blank
+    frame: {text: "Esta mañana {item} (I left) de casa a las ocho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_salí"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Salí* is the *yo* preterite of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.002
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "I left home at eight.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_salí"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de casa a las ocho.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Salí* is the *yo* preterite of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.order.003
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: word_order
+    frame: {text: "Mi tío {item} por teléfono", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llamó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi tío {item} por teléfono", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llamó* marks a sudden completed call in the preterite.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.003
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "My uncle from Barcelona called.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llamó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} mi tío de Barcelona.", language_code: es, direction: ltr}, accepted_variants: ["Mi tío de Barcelona {item}."]}
+    feedback_frame: {text: "*Llamó* marks a sudden completed call in the preterite.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.fill.004
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: fill_in_blank
+    frame: {text: "De repente {item} (rang) el teléfono.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_sonó"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Sonó* is the third-person preterite of *sonar* with no stem change.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.004
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "The phone rang early.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_sonó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El teléfono {item} temprano.", language_code: es, direction: ltr}, accepted_variants: ["Temprano {item} el teléfono."]}
+    feedback_frame: {text: "*Sonó* is the third-person preterite of *sonar* with no stem change.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.order.004
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: word_order
+    frame: {text: "El autobús {item} muy tarde", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llegó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El autobús {item} muy tarde", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llegó* is the third-person preterite of *llegar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.005
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "The bus arrived late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llegó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El autobús {item} tarde.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llegó* is the third-person preterite of *llegar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.fill.005
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: fill_in_blank
+    frame: {text: "Elena {item} (left) de la oficina temprano.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_salió"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Salió* is the third-person preterite of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.006
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "Elena left at eight.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_salió"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} a las ocho.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Salió* is the third-person preterite of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.order.005
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: word_order
+    frame: {text: "Mateo {item} a su tío", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vio}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} a su tío", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Short one-syllable preterite *vio* takes no accent mark.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.007
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "She saw Mateo in the park.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vio}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ella {item} a Mateo en el parque.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Short one-syllable preterite *vio* takes no accent mark.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.fill.006
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: fill_in_blank
+    frame: {text: "De repente {item} (it started) a llover mucho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_empezó"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Empezó* (*empezar a*) marks the onset of an interrupting event.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.008
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "The course started yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_empezó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El curso {item} ayer.", language_code: es, direction: ltr}, accepted_variants: ["Ayer {item} el curso."]}
+    feedback_frame: {text: "*Empezó* (*empezar a*) marks the onset of an interrupting event.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.order.006
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: word_order
+    frame: {text: "Mateo comía {item} Elena leía", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_mientras}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo comía {item} Elena leía", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Mientras* ('while') introduces simultaneous ongoing background actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson03.translate.009
+    lesson_content_key: es.a2.unit95.lesson03.cuando_y_mientras
+    type: translation
+    frame: {text: "I was reading while Elena was eating.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_mientras}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo estaba leyendo {item} Elena estaba comiendo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Mientras* ('while') introduces simultaneous ongoing background actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.fill.001
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: fill_in_blank
+    frame: {text: "Hoy hay un {item} (traffic jam) en la calle.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_atasco}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Atasco* is masculine singular (*un atasco*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.order.001
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: word_order
+    frame: {text: "De {item} empezó a llover", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_repente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De {item} empezó a llover", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*De repente* is the fixed adverbial phrase meaning 'suddenly'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.translate.002
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: translation
+    frame: {text: "Suddenly Mateo called.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_repente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De {item} llamó Mateo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*De repente* is the fixed adverbial phrase meaning 'suddenly'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.fill.002
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: fill_in_blank
+    frame: {text: "Elena {item} (goes) en bici a la oficina.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_va}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Va* is the third-person present form of *ir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson04.translate.003
+    lesson_content_key: es.a2.unit95.lesson04.un_pequeno_incidente
+    type: translation
+    frame: {text: "Mateo goes to the office by bike.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_va}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} a la oficina en bici.", language_code: es, direction: ltr}, accepted_variants: ["Mateo {item} en bici a la oficina."]}
+    feedback_frame: {text: "*Va* is the third-person present form of *ir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.order.001
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: word_order
+    frame: {text: "Mateo está muy {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mojado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo está muy {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *mojado* agrees with masculine *Mateo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.translate.002
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: translation
+    frame: {text: "Mateo was very wet. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mojado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo estaba muy {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *mojado* agrees with masculine *Mateo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.fill.001
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: fill_in_blank
+    frame: {text: "Cuando llegué, Elena estaba muy {item} (wet, feminine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mojada}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *mojada* agrees with feminine *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.translate.003
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: translation
+    frame: {text: "Elena was very wet. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mojada}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena estaba muy {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *mojada* agrees with feminine *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.order.002
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: word_order
+    frame: {text: "Hoy {item} a las ocho", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_salgo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} a las ocho", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Salgo* is the irregular *-go* *yo* present form of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.fill.002
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: fill_in_blank
+    frame: {text: "Siempre me {item} (calls) mi tío los domingos.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llama}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Llama* is the third-person present form of *llamar* ('he/she calls').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit95.lesson05.translate.004
+    lesson_content_key: es.a2.unit95.lesson05.el_mensaje_de_mateo
+    type: translation
+    frame: {text: "My uncle calls every Sunday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llama}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi tío {item} todos los domingos.", language_code: es, direction: ltr}, accepted_variants: ["Todos los domingos {item} mi tío."]}
+    feedback_frame: {text: "*Llama* is the third-person present form of *llamar* ('he/she calls').", language_code: en, direction: ltr}
