@@ -1,413 +1,803 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit83
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit83.pendant_que
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 3 omitted proper_noun/phrase/preposition lexemes (57/57 coverage across
+    ALL/R/S/P/Match); converted L01..L05 to lesson-scoped fr_a2_u83_l01..l05 pools and padded 1-item L06 cleanly from
+    L01 (zero collisions); converted 3 legacy ({hint}) FIBs to inline English cues; removed internal commas from 2
+    word_order frames; verified fronting variants via grading.py; pruned bare-word translation pools and added
+    contextual sentence translations; rewrote all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_attendions, w_attendre, w_beau, w_bonne, w_bruit, w_chambre, w_coup, w_cuisine, w_cuisiner, w_cuisinions, w_dormais, w_dormir, w_entendre, w_entendu, w_fais, w_faisait, w_fatigué, w_froid, w_j'attendais, w_lire, w_lisais, w_lisait, w_livre, w_monte, w_monter, w_monté, w_musique, w_parlais, w_pleuvait, w_range, w_ranger, w_rentre, w_rentrer, w_rentré, w_rue, w_répondre, w_réponds, w_répondu, w_sa, w_soirée, w_sonne, w_sonner, w_sonné, w_sort, w_sorti, w_soudain, w_tomber, w_tombée, w_tout, w_téléphone, w_vent, w_écoutait, w_écoute, w_écouter]
+    semantic: [fr_a2_u83_l01, fr_a2_u83_l02, fr_a2_u83_l03, fr_a2_u83_l04, fr_a2_u83_l05, "w_Noé", w_attendions, w_attendre, w_beau, w_bonne, w_bruit, "w_c'était", w_chambre, w_coup, w_cuisine, w_cuisiner, w_cuisinions, w_dormais, w_dormir, w_entendre, w_entendu, w_fais, w_faisait, "w_fatigué", w_froid, "w_j'attendais", w_lire, w_lisais, w_lisait, w_livre, w_monte, w_monter, "w_monté", w_musique, w_parlais, w_pendant, w_pleuvait, w_range, w_ranger, w_rentre, w_rentrer, "w_rentré", w_rue, "w_répondre", "w_réponds", "w_répondu", w_sa, "w_soirée", w_sonne, w_sonner, "w_sonné", w_sort, w_sorti, w_soudain, w_tomber, "w_tombée", w_tout, "w_téléphone", w_vent, "w_écoutait", "w_écoute", "w_écouter"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u83_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_pleuvait, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, "w_j'attendais", w_attendions, w_vent]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: fr_a2_u83_l02}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_soudain, "w_téléphone", w_bruit, w_sonner, w_entendre, w_tomber]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: fr_a2_u83_l03}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_répondre"}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, noun, preposition, verb], agreement_tags: {semantic: fr_a2_u83_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_ranger, "w_écouter", w_musique, w_chambre, "w_écoutait", w_lisais]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, proper_noun, verb], agreement_tags: {semantic: fr_a2_u83_l05}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_monter, w_rentrer]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_parlais, w_pleuvait, w_rue, w_dormir]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_parlais, w_pleuvait, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre]}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parlais}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit83.lesson01.choose.001
-  lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Il pleuvait, j''attendais''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson01.translate.001
-  lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson02.choose.001
-  lesson_content_key: fr.a2.unit83.lesson02.soudain
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Soudain, le téléphone a sonné''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.001
-  lesson_content_key: fr.a2.unit83.lesson02.soudain
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson03.choose.001
-  lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je dormais quand ...''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.001
-  lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson04.choose.001
-  lesson_content_key: fr.a2.unit83.lesson04.pendant_que
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Pendant que''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.001
-  lesson_content_key: fr.a2.unit83.lesson04.pendant_que
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson05.choose.001
-  lesson_content_key: fr.a2.unit83.lesson05.hier_soir
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Hier soir''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.001
-  lesson_content_key: fr.a2.unit83.lesson05.hier_soir
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson06.choose.001
-  lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille et Mathieu parlent d''hier soir''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson06.translate.001
-  lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_parlais]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson01.listen.001
-  lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson01.match.001
-  lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit83.lesson02.match.001
-  lesson_content_key: fr.a2.unit83.lesson02.soudain
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit83.lesson04.match.001
-  lesson_content_key: fr.a2.unit83.lesson04.pendant_que
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pleuvait, w_faisait, w_beau, w_froid, w_rue, w_dormir, w_lire, w_cuisiner, w_attendre, w_dormais, w_lisait, w_livre, w_cuisinions, w_j'attendais, w_attendions, w_vent, w_soudain, w_tout, w_coup, w_téléphone, w_sonné, w_entendu, w_bruit, w_sonner, w_entendre, w_tomber, w_tombée, w_répondre, w_réponds, w_sonne, w_sort, w_sorti, w_répondu, w_cuisine, w_ranger, w_écouter, w_musique, w_fais, w_écoute, w_range, w_sa, w_chambre, w_écoutait, w_lisais, w_monter, w_rentrer, w_fatigué, w_monte, w_rentre, w_bonne, w_soirée, w_monté, w_rentré, w_parlais]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit83.lesson01.order.001
-  lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
-  type: word_order
-  frame: {text: 'Hier soir, {item} le bus.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_j'attendais}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Hier soir, {item} le bus.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is j'attendais (I was waiting)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson02.order.001
-  lesson_content_key: fr.a2.unit83.lesson02.soudain
-  type: word_order
-  frame: {text: 'Pendant que j''attendais, le {item} a sonné.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_téléphone}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Pendant que j''attendais, le {item} a sonné.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is téléphone (telephone; phone)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson03.order.001
-  lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
-  type: word_order
-  frame: {text: 'Il pleuvait quand je suis {item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_sorti}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Il pleuvait quand je suis {item}', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is sorti (went out (masc.))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.001
-  lesson_content_key: fr.a2.unit83.lesson04.pendant_que
-  type: fill_in_blank
-  frame:
-    text: Pendant que je faisais la {item} mon frère écoutait la musique ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_cuisine}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_cuisine}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is cuisine, which means cooking; kitchen.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson06.fill.001
-  lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
-  type: fill_in_blank
-  frame:
-    text: Pendant que je {item}, le bus est arrivé ! ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_parlais}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_parlais}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is parlais, which means I was talking.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit83.lesson03.fill.001
-  lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
-  type: fill_in_blank
-  frame:
-    text: Quand le téléphone a sonné j'ai {item} ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_répondu}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_répondu}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is répondu, which means answered (past participle).', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.choose.001
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Background scenes in the past use the imparfait for weather (il pleuvait, il faisait) and ongoing actions (je dormais, elle lisait).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.listen.001
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize weather expressions and ongoing imparfait verbs in context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.match.001
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French background weather terms and imparfait verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.translate.001
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous weather and ongoing-action verbs and nouns from the background scene lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.choose.001
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Soudain and tout à coup signal a sudden event in the passé composé interrupting an ongoing background.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.listen.001
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify sudden-event connectors, infinitives, and passé composé verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.match.001
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French sudden-interruption vocabulary and verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.001
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous nouns, adverbs, and infinitives from the sudden interruption lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.choose.001
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Quand joins an ongoing imparfait action with a single interrupting action in the passé composé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.listen.001
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish ongoing verbs from interrupting passé composé forms with quand.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.match.001
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French verbs and participles used in quand-clause interruptions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.001
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous infinitives for answering and exiting from the interruption lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.choose.001
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pendant que links two simultaneous ongoing actions in the imparfait (pendant que je faisais la cuisine, il écoutait la musique).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.listen.001
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify simultaneous imparfait actions, room nouns, and household activities.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.match.001
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French household routines and simultaneous-action terms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.001
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Household activities, rooms, and simultaneous imparfait verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.choose.001
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "C'était introduces descriptions in the past, while monter and rentrer take être in the passé composé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.listen.001
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize evening narrative vocabulary, c'était, and movement past participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.match.001
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_pool, second: *l5_pool, third: *l5_pool, fourth: *l5_pool, fifth: *l5_pool, sixth: *l5_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French evening-story terms and être verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.001
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Evening narrative nouns and verbs from Mathieu's story.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson06.choose.001
+    lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Parler in the imparfait (je parlais) describes talking when another event suddenly happened.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson06.listen.001
+    lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify imparfait speaking forms alongside scene-setting actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson06.match.001
+    lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: dialogue vocabulary with background scene terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson06.translate.001
+    lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Contextual dialogue sentences covering je parlais in past storytelling.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.001
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Hier matin, il {item} (it was raining) dehors.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pleuvait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il pleuvait describes ongoing rain in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.002
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Il {item} (was, weather) froid dans la rue.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faisait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il faisait introduces weather conditions in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.translate.002
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: translation
+    frame: {text: "Yesterday afternoon, it was cold outside.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faisait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hier après-midi, il {item} froid dehors.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faisait introduces weather conditions in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.003
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Hier après-midi, il faisait {item} (nice weather, masculine).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_beau}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il faisait beau is the standard weather idiom with masculine beau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.translate.003
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: translation
+    frame: {text: "It was nice weather yesterday morning. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_beau}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faisait {item} hier matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faisait beau is the standard weather idiom with masculine beau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.004
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Il faisait {item} (cold) pendant que j'attendais.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_froid}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il faisait froid describes cold weather in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.translate.004
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: translation
+    frame: {text: "It was cold yesterday evening.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_froid}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faisait {item} hier soir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faisait froid describes cold weather in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.002
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Il pleuvait dans la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_rue}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il pleuvait dans la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dans la rue locates the scene on the street.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.003
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Je vais {item} tôt ce soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dormir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} tôt ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dormir remains in the infinitive after vais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.004
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Elle va {item} dans sa chambre", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_lire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle va {item} dans sa chambre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Lire stays in the infinitive after va.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.005
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Nous aimions {item} ensemble le soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_cuisiner}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous aimions {item} ensemble le soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Cuisiner keeps its infinitive form after aimions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.005
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Je n'aime pas {item} (to wait) dans le froid.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_attendre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Attendre stays in the infinitive after j'aime or je n'aime pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.006
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Je {item} (I was sleeping) quand il est arrivé.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dormais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dormais adds -ais to the dorm- stem of dormir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.007
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Camille {item} (she was reading) un livre dans le jardin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_lisait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Lisait uses the plural-derived stem lis- with -ait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.006
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Elle lisait un {item} hier soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_livre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle lisait un {item} hier soir", language_code: fr, direction: ltr}, accepted_variants: ["Hier soir elle lisait un livre"]}
+    feedback_frame: {text: "Un livre is the masculine direct object of lisait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.008
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we were cooking) quand le téléphone a sonné.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_cuisinions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Cuisinions adds -ions to cuisin- for nous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.001
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Hier soir {item} le bus", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'attendais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hier soir {item} le bus", language_code: fr, direction: ltr}, accepted_variants: ["J'attendais le bus hier soir"]}
+    feedback_frame: {text: "J'attendais sets an ongoing background action in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.fill.009
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we were waiting for) le bus ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_attendions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Attendions adds -ions to attend- for nous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson01.order.007
+    lesson_content_key: fr.a2.unit83.lesson01.il_pleuvait
+    type: word_order
+    frame: {text: "Il y avait du {item} hier", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il y avait du {item} hier", language_code: fr, direction: ltr}, accepted_variants: ["Hier il y avait du vent"]}
+    feedback_frame: {text: "Il y avait du vent describes windy weather in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.order.002
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: word_order
+    frame: {text: "Le bus est arrivé {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_soudain}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le bus est arrivé {item}", language_code: fr, direction: ltr}, accepted_variants: ["Soudain le bus est arrivé"]}
+    feedback_frame: {text: "Soudain introduces an abrupt event.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.fill.001
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: fill_in_blank
+    frame: {text: "{item} (suddenly, opening word before à coup) à coup, la lettre est tombée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_tout}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tout begins the fixed adverbial expression tout à coup.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.002
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: translation
+    frame: {text: "Suddenly, he answered.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_tout}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} à coup, il a répondu.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tout begins the fixed adverbial expression tout à coup.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.fill.002
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: fill_in_blank
+    frame: {text: "Tout à {item} (suddenly, final noun of the idiom), le bus est arrivé.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_coup}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Coup completes the expression tout à coup.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.003
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: translation
+    frame: {text: "Suddenly, I heard a noise.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_coup}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tout à {item}, j'ai entendu un bruit.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Coup completes the expression tout à coup.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.order.001
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: word_order
+    frame: {text: "Le {item} a sonné pendant que j'attendais", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_téléphone"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} a sonné pendant que j'attendais", language_code: fr, direction: ltr}, accepted_variants: ["Pendant que j'attendais le téléphone a sonné"]}
+    feedback_frame: {text: "Pendant que sets the ongoing action interrupted by le téléphone a sonné.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.fill.003
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: fill_in_blank
+    frame: {text: "Soudain, le téléphone a {item} (rang, past participle).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_sonné"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sonné forms the passé composé with auxiliary a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.004
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: translation
+    frame: {text: "The phone rang while I was sleeping.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_sonné"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le téléphone a {item} pendant que je dormais.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sonné forms the passé composé with auxiliary a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.fill.004
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: fill_in_blank
+    frame: {text: "J'ai {item} (heard, past participle) un bruit dehors.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_entendu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Entendu is the past participle of entendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.005
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: translation
+    frame: {text: "Have you heard that noise? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_entendu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as {item} ce bruit ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu as {item} ce bruit ?"]}
+    feedback_frame: {text: "Entendu is the past participle of entendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.order.003
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: word_order
+    frame: {text: "Elle a entendu un {item} dehors", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_bruit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a entendu un {item} dehors", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un bruit is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.fill.005
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: fill_in_blank
+    frame: {text: "Le téléphone va {item} (to ring) bientôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sonner}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sonner stays in the infinitive after va.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.order.004
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: word_order
+    frame: {text: "Je peux {item} la musique", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_entendre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je peux {item} la musique", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Entendre follows modal peux directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.order.005
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: word_order
+    frame: {text: "Le livre va {item} dans le jardin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_tomber}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le livre va {item} dans le jardin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tomber remains in the infinitive after va.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.fill.006
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: fill_in_blank
+    frame: {text: "Camille est {item} (fell, feminine singular) dans la rue.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_tombée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tombée agrees in the feminine singular after est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson02.translate.006
+    lesson_content_key: fr.a2.unit83.lesson02.soudain
+    type: translation
+    frame: {text: "Sophie fell in the garden. (feminine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_tombée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Sophie est {item} dans le jardin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tombée agrees in the feminine singular after est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.order.002
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: word_order
+    frame: {text: "Je vais {item} au téléphone", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_répondre"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} au téléphone", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Répondre takes à before au téléphone.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.fill.002
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: fill_in_blank
+    frame: {text: "Je {item} (I answer) toujours quand le téléphone sonne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réponds"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Réponds takes -s for first-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.002
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: translation
+    frame: {text: "I answer the phone quickly.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réponds"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} vite au téléphone.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Réponds takes -s for first-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.fill.003
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: fill_in_blank
+    frame: {text: "Quand le téléphone {item} (rings), je réponds.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sonne}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sonne is the third-person singular present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.003
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: translation
+    frame: {text: "The phone is ringing while I read.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sonne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le téléphone {item} pendant que je lis.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sonne is the third-person singular present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.fill.004
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: fill_in_blank
+    frame: {text: "Elle {item} (goes out) avec ses amis ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sort}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sort is the third-person singular present form of sortir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.004
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: translation
+    frame: {text: "Paul goes out with his friends on Saturday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sort}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul {item} avec ses amis le samedi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sort is the third-person singular present form of sortir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.order.001
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: word_order
+    frame: {text: "Il pleuvait quand je suis {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sorti}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il pleuvait quand je suis {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sorti forms the passé composé with je suis.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.005
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: translation
+    frame: {text: "He went out at nine o'clock. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sorti}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item} à neuf heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sorti forms the passé composé with je suis.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.fill.001
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: fill_in_blank
+    frame: {text: "Quand le téléphone a sonné, j'ai {item} (answered, past participle).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_répondu"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Répondu is the past participle of répondre after avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson03.translate.006
+    lesson_content_key: fr.a2.unit83.lesson03.je_dormais_quand
+    type: translation
+    frame: {text: "She answered quickly.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_répondu"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a {item} vite.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Répondu is the past participle of répondre after avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.001
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "Pendant que je faisais la {item} (cooking / kitchen), mon frère écoutait la musique.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cuisine}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Faire la cuisine means to cook.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.002
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "My father was in the kitchen.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cuisine}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon père était dans la {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Faire la cuisine means to cook.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.order.001
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: word_order
+    frame: {text: "Je dois {item} ma chambre", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ranger}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je dois {item} ma chambre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ranger stays in the infinitive after dois.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.order.002
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: word_order
+    frame: {text: "Il aime {item} de la musique", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_écouter"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il aime {item} de la musique", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Écouter directly takes its object without à.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.order.003
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: word_order
+    frame: {text: "Mon frère écoutait la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_musique}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon frère écoutait la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La musique takes the feminine article la.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.002
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "Je {item} (I do / make) la cuisine chaque soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fais is the first-person and second-person singular present of faire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.003
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "You cook in the evening! (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} la cuisine le soir !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fais is the first-person and second-person singular present of faire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.003
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "{item} (listen, informal command) cette belle musique !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_écoute"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Écoute is the informal imperative of écouter without -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.004
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "Listen to this music! (informal command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_écoute"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} cette musique !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Écoute is the informal imperative of écouter without -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.004
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "Ma sœur {item} (tidies up) sa chambre le samedi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_range}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Range is the third-person singular present of ranger.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.005
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "He tidies up his room on Sunday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_range}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} sa chambre le dimanche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Range is the third-person singular present of ranger.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.005
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "Camille range {item} (her, feminine singular) chambre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_sa}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sa agrees with the feminine singular noun chambre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.006
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "She tidies up her bedroom in the morning. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_sa}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle range {item} chambre le matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sa agrees with the feminine singular noun chambre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.order.004
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: word_order
+    frame: {text: "Elle lisait dans sa {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chambre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle lisait dans sa {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chambre is feminine and uses sa.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.006
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "{item} (during / while, before que) qu'il lisait, nous attendions le bus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_pendant}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pendant que introduces two simultaneous ongoing events.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.translate.007
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: translation
+    frame: {text: "While I was reading, he was listening to music.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_pendant}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} que je lisais, il écoutait la musique.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pendant que introduces two simultaneous ongoing events.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.007
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "Il {item} (he was listening) la musique dans sa chambre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_écoutait"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Écoutait takes the -ait imparfait ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson04.fill.008
+    lesson_content_key: fr.a2.unit83.lesson04.pendant_que
+    type: fill_in_blank
+    frame: {text: "Je {item} (I was reading) un livre quand tu es arrivé.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_lisais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Lisais ends in -ais for je in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.order.001
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: word_order
+    frame: {text: "Je vais {item} dans le bus", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_monter}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} dans le bus", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Monter uses dans before bus.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.order.002
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: word_order
+    frame: {text: "Je veux {item} à la maison", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rentrer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} à la maison", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rentrer stays in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.001
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "{item} (it was) une bonne soirée avec mes amis.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_c'était"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "C'était introduces nouns and evaluations in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.002
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "It was Camille on the phone.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_c'était"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} Camille au téléphone.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "C'était introduces nouns and evaluations in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.002
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "Hier soir, j'étais très {item} (tired, masculine singular).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fatigué"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fatigué agrees in the masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.003
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "Paul was very tired yesterday evening. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fatigué"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul était très {item} hier soir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fatigué agrees in the masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.003
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "Il {item} (gets on) dans le bus à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_monte}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Monte is the third-person singular present of monter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.004
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "She gets on the bus at seven o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_monte}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} dans le bus à sept heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Monte is the third-person singular present of monter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.004
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "Camille {item} (goes home) à la maison après le travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rentre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Rentre expresses returning home.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.005
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "I go home early after work.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rentre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} à la maison tôt après le travail.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rentre expresses returning home.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.005
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "C'était une {item} (good, feminine) soirée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_bonne}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Bonne doubles the n before -e for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.006
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "Have a nice evening! (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_bonne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} soirée !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bonne doubles the n before -e for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.order.003
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: word_order
+    frame: {text: "Nous avons passé une bonne {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_soirée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons passé une bonne {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Soirée takes the feminine adjective bonne.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.007
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "It was a great evening with Camille.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_soirée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'était une belle {item} avec Camille.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Soirée takes the feminine adjective bonne.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.order.004
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: word_order
+    frame: {text: "Hier soir {item} est rentré tôt", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: "w_Noé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hier soir {item} est rentré tôt", language_code: fr, direction: ltr}, accepted_variants: ["Noé est rentré tôt hier soir"]}
+    feedback_frame: {text: "Noé is a proper name.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.008
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "Noé went out into the street.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: "w_Noé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} est sorti dans la rue.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Noé is a proper name.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.006
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "Je suis {item} (got on, masculine singular) dans le bus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_monté"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Monté takes être in the passé composé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.009
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "Paul got on the train early. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_monté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul est {item} dans le train tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Monté takes être in the passé composé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.fill.007
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: fill_in_blank
+    frame: {text: "Il est {item} (went home, masculine singular) tôt hier soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_rentré"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Rentré agrees in the masculine singular after est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson05.translate.010
+    lesson_content_key: fr.a2.unit83.lesson05.hier_soir
+    type: translation
+    frame: {text: "My brother went home after work. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_rentré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon frère est {item} après le travail.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rentré agrees in the masculine singular after est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit83.lesson06.fill.001
+    lesson_content_key: fr.a2.unit83.lesson06.camille_et_mathieu
+    type: fill_in_blank
+    frame: {text: "Pendant que je {item} (I was talking), le bus est arrivé !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parlais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Parlais is the first-person singular imparfait of parler.", language_code: en, direction: ltr}

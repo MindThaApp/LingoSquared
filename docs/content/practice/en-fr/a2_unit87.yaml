@@ -1,413 +1,689 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit87
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit87.est_ce_que_je_peux
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 2 omitted pronoun/particle lexemes n'est and on (45/45 coverage across
+    ALL/R/S/P/Match); split L01 into disjoint sub-pools l01_a (with peux) and l01_b (with pouvez, padded with L02 bien
+    for Match) eliminating DG_COLLISION; separated L02 désolé and L06 désolée by padding 1-item L06 cleanly from L04;
+    eliminated remaining cross-level gloss drift on peux vs B1_REGLOSS note (B1_REGLOSS applies solely to en-fr-b1);
+    converted 3 legacy ({hint}) FIBs to inline English cues; stripped internal commas and trailing punctuation from
+    word_order frames; pruned French gloss leak rendre and other disallowed items from bare-word translations and added
+    contextual sentence translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_avoir, w_besoin, w_bibliothèque, w_bien, w_carte, w_devez, w_devons, w_dois, w_doit, w_doivent, w_donc, w_doucement, w_désolé, w_désolée, w_emprunter, w_entrer, w_faut, w_fenêtre, w_fort, w_fumer, w_gratuit, w_ici, w_interdit, w_livres, w_montrer, w_n'as, w_n'avez, w_ouvrir, w_parler, w_payer, w_permis, w_peut, w_peuvent, w_peux, w_place, w_possible, w_pouvez, w_pouvons, w_rendre, w_réserver, w_sûr, w_ta, w_utiliser]
+    semantic: [fr_a2_u87_l02, fr_a2_u87_l03, fr_a2_u87_l04, fr_a2_u87_l05, w_avoir, w_besoin, "w_bibliothèque", w_bien, w_carte, w_devez, w_devons, w_dois, w_doit, w_doivent, w_donc, w_doucement, "w_désolé", "w_désolée", w_emprunter, w_entrer, w_faut, "w_fenêtre", w_fort, w_fumer, w_gratuit, w_ici, w_interdit, w_livres, w_montrer, "w_n'as", "w_n'avez", "w_n'est", w_on, w_ouvrir, w_parler, w_payer, w_permis, w_peut, w_peuvent, w_peux, w_place, w_possible, w_pouvez, w_pouvons, w_rendre, "w_réserver", "w_sûr", w_ta, w_utiliser]
+slot_presets:
+  l01_a_pool: &l01_a_pool {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_peux, w_entrer, w_ouvrir, w_utiliser, "w_fenêtre", w_ici]}}
+  l01_b_pool: &l01_b_pool {language_code: fr, part_of_speech: [pronoun, verb], agreement_tags: {semantic: [w_pouvez, w_pouvons, w_on, w_peut, w_peuvent]}}
+  l01_b_match: &l01_b_match {language_code: fr, part_of_speech: [adverb, pronoun, verb], agreement_tags: {semantic: [w_pouvez, w_pouvons, w_on, w_peut, w_peuvent, w_bien]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_entrer, w_ouvrir, w_utiliser, "w_fenêtre", w_ici, w_pouvons]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, adverb, particle, verb], agreement_tags: {semantic: fr_a2_u87_l02}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, verb], agreement_tags: {semantic: [w_bien, w_fumer]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: fr_a2_u87_l03}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_montrer, w_carte, w_doucement, w_faut, w_parler, w_livres, w_devons, w_doivent]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: fr_a2_u87_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_avoir, w_besoin, w_payer, "w_réserver", w_place, w_donc]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u87_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_bibliothèque", w_emprunter, w_ta, w_bien, w_fumer, w_possible]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_bibliothèque", w_emprunter]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_désolée", w_avoir, w_besoin, w_payer]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_désolée", w_avoir, w_besoin, w_payer, "w_réserver", w_place, w_donc]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit87.lesson01.choose.001
-  lesson_content_key: fr.a2.unit87.lesson01.je_peux
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Est-ce que je peux ?''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.001
-  lesson_content_key: fr.a2.unit87.lesson01.je_peux
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson02.choose.001
-  lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Oui, bien sûr''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.001
-  lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson03.choose.001
-  lesson_content_key: fr.a2.unit87.lesson03.il_faut
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Il faut, on doit''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.001
-  lesson_content_key: fr.a2.unit87.lesson03.il_faut
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson04.choose.001
-  lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Pas besoin de payer''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson04.translate.001
-  lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson05.choose.001
-  lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_bibliothèque, w_emprunter, w_ta]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le message de Camille''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson05.translate.001
-  lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_bibliothèque, w_emprunter, w_ta]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson06.choose.001
-  lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''À la bibliothèque''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson06.translate.001
-  lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_désolée]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson03.listen.001
-  lesson_content_key: fr.a2.unit87.lesson03.il_faut
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson03.match.001
-  lesson_content_key: fr.a2.unit87.lesson03.il_faut
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit87.lesson01.match.001
-  lesson_content_key: fr.a2.unit87.lesson01.je_peux
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit87.lesson04.match.001
-  lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_entrer, w_ouvrir, w_utiliser, w_fenêtre, w_ici, w_peux, w_pouvons, w_pouvez, w_peut, w_peuvent, w_bien, w_sûr, w_désolé, w_interdit, w_permis, w_fumer, w_possible, w_rendre, w_montrer, w_carte, w_doucement, w_faut, w_dois, w_parler, w_livres, w_doit, w_devons, w_devez, w_doivent, w_fort, w_avoir, w_besoin, w_payer, w_réserver, w_place, w_gratuit, w_n'as, w_n'avez, w_donc, w_bibliothèque, w_emprunter, w_ta, w_désolée]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit87.lesson01.order.001
-  lesson_content_key: fr.a2.unit87.lesson01.je_peux
-  type: word_order
-  frame: {text: 'Camille, est-ce que je {item} manger ici ?', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_peux}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Camille, est-ce que je {item} manger ici ?', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is peux (you can (informal))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson02.order.001
-  lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
-  type: word_order
-  frame: {text: 'Non, désolée, c''est {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_interdit}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Non, désolée, c''est {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is interdit (forbidden (masc.))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson03.order.001
-  lesson_content_key: fr.a2.unit87.lesson03.il_faut
-  type: word_order
-  frame: {text: 'Il {item} parler doucement.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_faut}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Il {item} parler doucement.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is faut (it is necessary)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.001
-  lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
-  type: fill_in_blank
-  frame:
-    text: Je dois {item} ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_payer}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_payer}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is payer, which means to pay.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson05.fill.001
-  lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
-  type: fill_in_blank
-  frame:
-    text: Tu dois montrer {item} carte. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_ta}
-    hint:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_ta}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is ta, which means your (informal, fem.).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.002
-  lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
-  type: fill_in_blank
-  frame:
-    text: Non, tu {item} pas besoin de payer. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_n'as}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_n'as}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is n''as, which means you have not (informal).', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.choose.001
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pouvoir conjugates as je peux, tu peux, il/elle/on peut, nous pouvons, vous pouvez, ils/elles peuvent before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.listen.001
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize permission verbs and classroom/library actions with pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.match.001
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l01_a_pool, second: *l01_a_pool, third: *l01_a_pool, fourth: *l01_a_pool, fifth: *l01_a_pool, sixth: *l01_a_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French pouvoir forms and permission actions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.choose.002
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pouvoir conjugates as je peux, tu peux, il/elle/on peut, nous pouvons, vous pouvez, ils/elles peuvent before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.listen.002
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize permission verbs and classroom/library actions with pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.match.002
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l01_b_match, second: *l01_b_match, third: *l01_b_match, fourth: *l01_b_match, fifth: *l01_b_match, sixth: *l01_b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French pouvoir forms and permission actions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.001
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Permission infinitives, nouns, and pouvoir forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.choose.001
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Il est interdit de and il est permis de use masculine singular adjectives before de + infinitive, while ce n'est pas possible refuses politely.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.listen.001
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish permission expressions, apologies, and polite refusals.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.match.001
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French permission and refusal adjectives with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.001
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adverbs and infinitives from the permission-replies lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.choose.001
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Il faut expresses general necessity without a person subject, while devoir conjugates for each subject (dois, doit, devons, devez, doivent).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.listen.001
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify necessity forms with falloir and devoir in library rules.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.match.001
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: obligation verbs, library nouns, and manner adverbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.001
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous obligation infinitives, nouns, and plural devoir forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.choose.001
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Avoir besoin de expresses need and drops the article in the negative (tu n'as pas besoin de, vous n'avez pas besoin de).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.listen.001
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize need expressions, negated avoir forms, and cost adjectives.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.match.001
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French expressions of need, booking, and cost with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.translate.001
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Nouns, infinitives, and connectors from the no-need-to-pay lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.choose.001
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Ta agrees with feminine singular nouns like carte, while emprunter means to borrow books from la bibliothèque.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.listen.001
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify library terms, emprunter, and possessive adjective ta.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.match.001
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: library vocabulary and polite permission terms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.translate.001
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Library nouns and infinitives from Camille's message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson06.choose.001
+    lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Désolée adds -e when a female speaker apologizes politely.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson06.listen.001
+    lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify feminine agreement on désolée alongside booking and payment terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson06.match.001
+    lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: polite apology form désolée with related need and library terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.order.002
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: word_order
+    frame: {text: "Je peux {item} maintenant", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_entrer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je peux {item} maintenant", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Entrer remains in the infinitive after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.order.003
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: word_order
+    frame: {text: "Nous pouvons {item} la fenêtre", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ouvrir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous pouvons {item} la fenêtre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ouvrir keeps its infinitive form after pouvons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.order.004
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: word_order
+    frame: {text: "Vous pouvez {item} le téléphone", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_utiliser}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous pouvez {item} le téléphone", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Utiliser stays in the infinitive after pouvez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.order.005
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: word_order
+    frame: {text: "Il va ouvrir la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_fenêtre"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il va ouvrir la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La fenêtre takes the feminine article la.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.order.006
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: word_order
+    frame: {text: "On peut manger {item} aujourd'hui", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_ici}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On peut manger {item} aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ici specifies the current location.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.order.001
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: word_order
+    frame: {text: "Est-ce que je {item} manger ici", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_peux}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que je {item} manger ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Est-ce que je peux asks politely whether something is allowed.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.002
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: translation
+    frame: {text: "Can I open the window? (informal / 1sg)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_peux}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que je {item} ouvrir la fenêtre ?", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} ouvrir la fenêtre ?"]}
+    feedback_frame: {text: "Est-ce que je peux asks politely whether something is allowed.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.fill.001
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we can) emprunter trois livres.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pouvons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pouvons pairs with nous in the present tense of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.fill.002
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you can, formal or plural) entrer maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pouvez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pouvez pairs with vous to ask or grant polite permission.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.003
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: translation
+    frame: {text: "Can you show your card? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pouvez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} montrer votre carte ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous {item} montrer votre carte ?"]}
+    feedback_frame: {text: "Pouvez pairs with vous to ask or grant polite permission.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.fill.003
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: fill_in_blank
+    frame: {text: "{item} (we / one) ne peut pas fumer ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_on}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "On takes third-person singular verb agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.004
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: translation
+    frame: {text: "Can we eat in the library?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_on}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} peut manger à la bibliothèque ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce qu'{item} peut manger à la bibliothèque ?"]}
+    feedback_frame: {text: "On takes third-person singular verb agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.fill.004
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: fill_in_blank
+    frame: {text: "Il {item} (can / is able to) utiliser le téléphone ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_peut}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Peut is the third-person singular present of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.005
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: translation
+    frame: {text: "She can borrow three books today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_peut}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} emprunter trois livres aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Peut is the third-person singular present of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.fill.005
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they can) attendre dans le parc.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_peuvent}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Peuvent is the third-person plural form of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson01.translate.006
+    lesson_content_key: fr.a2.unit87.lesson01.je_peux
+    type: translation
+    frame: {text: "They can use the phone here. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_peuvent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils {item} utiliser le téléphone ici.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Peuvent is the third-person plural form of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.order.002
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: word_order
+    frame: {text: "Oui {item} sûr je peux venir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_bien}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Oui {item} sûr je peux venir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bien sûr is a fixed expression for of course.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.fill.001
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: fill_in_blank
+    frame: {text: "Oui, bien {item} (sure / of course), vous pouvez entrer.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_sûr"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Bien sûr takes a circumflex accent on sûr.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.002
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "Can I come in? Yes, of course!", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_sûr"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je peux entrer ? Oui, bien {item} !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bien sûr takes a circumflex accent on sûr.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.fill.002
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: fill_in_blank
+    frame: {text: "Non, {item} (sorry, masculine), c'est interdit ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_désolé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Désolé stays masculine singular for a male speaker.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.003
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "I am sorry, that is not possible. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_désolé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item}, ce n'est pas possible.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Désolé stays masculine singular for a male speaker.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.order.001
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: word_order
+    frame: {text: "Il est {item} de fumer ici", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_interdit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item} de fumer ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il est interdit de states a rule prohibiting an action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.004
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "It is forbidden to eat here.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_interdit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item} de manger ici.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il est interdit de states a rule prohibiting an action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.fill.003
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: fill_in_blank
+    frame: {text: "Est-il {item} (allowed, masculine) de manger dans ce jardin ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_permis}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il est permis de introduces allowed actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.005
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "Is it allowed to smoke in the park?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_permis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce qu'il est {item} de fumer dans le parc ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il est permis de introduces allowed actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.order.003
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: word_order
+    frame: {text: "Tu ne peux pas {item} ici", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fumer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu ne peux pas {item} ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fumer keeps its infinitive form after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.fill.004
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: fill_in_blank
+    frame: {text: "Non, ce {item} (is not) pas possible aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_n'est"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ce n'est pas wraps ne ... pas around est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.006
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "No, it is not free.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_n'est"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Non, ce {item} pas gratuit.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ce n'est pas wraps ne ... pas around est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.fill.005
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: fill_in_blank
+    frame: {text: "Ce n'est pas {item} (feasible / doable) d'entrer sans carte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_possible}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Possible ends in -e in both masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson02.translate.007
+    lesson_content_key: fr.a2.unit87.lesson02.oui_bien_sur
+    type: translation
+    frame: {text: "It is not possible to reserve a seat today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_possible}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce n'est pas {item} de réserver une place aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Possible ends in -e in both masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.001
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Il faut {item} (to give back / return) le livre à la bibliothèque.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rendre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Rendre stays in the infinitive after il faut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.002
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: translation
+    frame: {text: "They must return this book tomorrow. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rendre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils doivent {item} ce livre demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rendre stays in the infinitive after il faut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.order.002
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: word_order
+    frame: {text: "Je dois {item} ma carte", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_montrer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je dois {item} ma carte", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Montrer stays in the infinitive after dois.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.order.003
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: word_order
+    frame: {text: "Elle doit montrer sa {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_carte}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle doit montrer sa {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La carte is a feminine singular noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.order.004
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: word_order
+    frame: {text: "Vous devez parler {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_doucement}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous devez parler {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Doucement specifies speaking softly or gently.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.order.001
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: word_order
+    frame: {text: "Il {item} parler doucement", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faut}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} parler doucement", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faut states a general obligation with an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.002
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Je {item} (I must) rendre ces livres demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dois}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dois is the first-person and second-person singular present of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.003
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: translation
+    frame: {text: "You must show your card today. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} montrer ta carte aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dois is the first-person and second-person singular present of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.order.005
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: word_order
+    frame: {text: "Nous devons {item} doucement ici", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parler}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous devons {item} doucement ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Parler follows devons in the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.order.006
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: word_order
+    frame: {text: "On peut emprunter trois {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_livres}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On peut emprunter trois {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Livres takes -s in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.003
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Camille {item} (must / has to) montrer sa carte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_doit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Doit is the third-person singular present of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.004
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: translation
+    frame: {text: "Everyone must speak softly here.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_doit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On {item} parler doucement ici.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Doit is the third-person singular present of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.004
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we must) rendre les livres demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devons is the first-person plural present of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.005
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you must, formal or plural) payer avant de partir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devez is the second-person plural or formal form of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.005
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: translation
+    frame: {text: "You must show your card here. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} montrer votre carte ici.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Devez is the second-person plural or formal form of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.006
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they must) partir avant huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_doivent}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Doivent is the third-person plural present of devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.fill.007
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: fill_in_blank
+    frame: {text: "Ce café est très {item} (strong, masculine).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_fort}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fort agrees with masculine singular café.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson03.translate.006
+    lesson_content_key: fr.a2.unit87.lesson03.il_faut
+    type: translation
+    frame: {text: "This coffee is strong. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_fort}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce café est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fort agrees with masculine singular café.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.003
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: fill_in_blank
+    frame: {text: "Il faut {item} (to have) sa carte pour entrer.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avoir}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avoir stays in the infinitive after il faut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.order.001
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: word_order
+    frame: {text: "J'ai {item} de ma carte", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_besoin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} de ma carte", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avoir besoin de expresses needing something.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.001
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: fill_in_blank
+    frame: {text: "Je dois {item} (to pay) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_payer}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Payer stays in the infinitive after je dois.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.order.002
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: word_order
+    frame: {text: "On peut {item} une place", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réserver"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On peut {item} une place", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Réserver keeps its infinitive form after peut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.order.003
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: word_order
+    frame: {text: "Tu peux réserver une {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_place}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu peux réserver une {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une place is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.004
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: fill_in_blank
+    frame: {text: "Ce billet est {item} (free of charge, masculine) le dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gratuit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Gratuit agrees in the masculine singular with billet.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.translate.002
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: translation
+    frame: {text: "It is free on Sunday! (masculine / impersonal 'c'est')", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gratuit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est {item} le dimanche !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Gratuit agrees in the masculine singular with billet.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.002
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: fill_in_blank
+    frame: {text: "Non, tu {item} (you have not, informal) pas besoin de payer.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'as"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "N'as contracts ne before as in negative expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.translate.003
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: translation
+    frame: {text: "You do not need to pay today. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'as"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} pas besoin de payer aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'as contracts ne before as in negative expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.fill.005
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you do not have, formal or plural) pas besoin de réserver.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'avez"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "N'avez contracts ne before avez in negative expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.translate.004
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: translation
+    frame: {text: "You do not need to show your card. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'avez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} pas besoin de montrer votre carte.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'avez contracts ne before avez in negative expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson04.order.004
+    lesson_content_key: fr.a2.unit87.lesson04.pas_besoin
+    type: word_order
+    frame: {text: "C'est gratuit {item} pas besoin de payer", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_donc}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est gratuit {item} pas besoin de payer", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Donc links a reason to its logical consequence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.order.001
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: word_order
+    frame: {text: "Je suis à la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_bibliothèque"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis à la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La bibliothèque is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.order.002
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: word_order
+    frame: {text: "Tu peux {item} trois livres", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_emprunter}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu peux {item} trois livres", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Emprunter stays in the infinitive after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.fill.001
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: fill_in_blank
+    frame: {text: "Tu dois montrer {item} (your, informal feminine) carte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ta}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ta pairs with feminine singular carte.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson05.translate.002
+    lesson_content_key: fr.a2.unit87.lesson05.message_de_camille
+    type: translation
+    frame: {text: "Where is your card? (informal, feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ta}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Où est {item} carte ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ta pairs with feminine singular carte.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson06.fill.001
+    lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
+    type: fill_in_blank
+    frame: {text: "Non, {item} (sorry, feminine), ce n'est pas possible.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_désolée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Désolée adds -e when a female speaker apologizes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit87.lesson06.translate.001
+    lesson_content_key: fr.a2.unit87.lesson06.camille_et_mathieu
+    type: translation
+    frame: {text: "No, I am sorry, it is forbidden here. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_désolée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Non, je suis {item}, c'est interdit ici.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Désolée adds -e when a female speaker apologizes.", language_code: en, direction: ltr}
