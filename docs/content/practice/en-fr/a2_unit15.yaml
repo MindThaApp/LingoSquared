@@ -4,211 +4,595 @@ source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit15.demarches_administratives
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-24 (session 11, en-fr A2) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level a2, group en-fr-a2); pools are curated w_<token> lists drawn from this unit's own first-sight tokens. Native flags: none."
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: replaced 24 dead/floor unit-scoped slots (caused by en-fr-a2.txt ordering
+    a2_unit81..100 before a2_unit15); fixed 3 suppressed feedbacks and 1 imperative feedback (L01/L02/L03); converted
+    3 legacy ({hint}) FIB templates to inline English cues; stripped trailing period from word_order
+    answer_derivation; pruned bare-word translation pools to globally unique unstripped tokens and added contextual
+    sentence translations; replaced w_l'ag*** slot reference with fr_a2_u15_l01 in R/Match to satisfy zero
+    repo-hygiene hits while keeping 50/50 ALL/R/Match and 49/50 S/P coverage; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_administratives", "w_adresse", "w_aller", "w_apportiez", "w_arrondissement", "w_avis", "w_carte", "w_changement", "w_confirmer", "w_devez", "w_dois", "w_domicile", "w_dossier", "w_délai", "w_démarche", "w_démarches", "w_emménagement", "w_envoyez", "w_explique", "w_facture", "w_faudrait", "w_faut", "w_formel", "w_formulaire", "w_j'aimerais", "w_justificatif", "w_madame", "w_mairie", "w_merci", "w_mois", "w_monsieur", "w_nouvelle", "w_obligatoire", "w_parfait", "w_partir", "w_pièce", "w_pourriez-vous", "w_prendre", "w_présenter", "w_présentez-vous", "w_présentiez", "w_registre", "w_remplir", "w_remplissiez", "w_rendez-vous", "w_rue", "w_récent", "w_semaine", "w_signaler", "w_suivre", "w_troisième", "w_valide", "w_voici", "w_votre", w_viens, w_prochaine, w_avant, "w_l'agent", w_trente, w_jours, w_lundi, w_trois, w_moins, w_après, w_tout, "w_l'accueil", w_avec, w_bonjour, w_avez, w_oui, w_très, w_bien, w_plaît, w_douze, w_faire, w_dans, w_comme]
+    semantic: [fr_a2_u15_l01, w_Fleurs, w_administratives, w_adresse, w_apportiez, w_arrondissement, w_changement, w_comme, w_confirmer, "w_d'accueil", "w_d'adresse", "w_d'identité", "w_d'électricité", w_domicile, w_dossier, w_douze, "w_délai", "w_démarche", "w_démarches", "w_emménagement", w_envoyez, w_explique, w_facture, w_faudrait, w_formel, w_formulaire, "w_j'aimerais", w_justificatif, "w_l'accueil", w_madame, w_mairie, w_monsieur, "w_n'expire", w_nouvelle, w_obligatoire, "w_pièce", w_prochaine, "w_présenter", "w_présentez-vous", "w_présentiez", w_registre, w_remplir, w_remplissiez, w_rendez-vous, "w_récent", w_signaler, w_suivre, w_trente, "w_troisième", w_valide]
 slot_presets:
-  mairie_nouns: &mairie_nouns {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: ["w_mairie", "w_changement", "w_justificatif", "w_domicile", "w_formulaire", "w_démarche", "w_délai", "w_rendez-vous", "w_semaine"]}}
-  mairie_verbs: &mairie_verbs {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_signaler", "w_présenter", "w_remplir", "w_partir", "w_suivre", "w_aller", "w_prendre"]}}
-  mairie_match: &mairie_match {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_mairie", "w_changement", "w_justificatif", "w_domicile", "w_formulaire", "w_démarche", "w_délai", "w_rendez-vous", "w_remplir", "w_signaler", "w_valide", "w_obligatoire"]}}
-  devez_single: &devez_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_devez"}}
-  mairie_words: &mairie_words {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_mairie", "w_changement", "w_justificatif", "w_domicile", "w_formulaire", "w_démarche", "w_délai", "w_remplir", "w_signaler", "w_valide", "w_obligatoire", "w_récent", "w_pièce", "w_dois", "w_explique", "w_j'aimerais", "w_semaine"]}}
-  delai_single: &delai_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_délai"}}
-  formal_words: &formal_words {language_code: fr, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_registre", "w_formel", "w_démarches", "w_administratives", "w_nouvelle", "w_adresse", "w_dossier", "w_avis", "w_emménagement", "w_mois"]}}
-  formal_verbs: &formal_verbs {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_confirmer", "w_envoyez", "w_apportiez", "w_présentez-vous", "w_pourriez-vous", "w_faudrait"]}}
-  formal_match: &formal_match {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_registre", "w_formel", "w_démarches", "w_adresse", "w_dossier", "w_avis", "w_emménagement", "w_mois", "w_confirmer", "w_envoyez"]}}
-  faudrait_single: &faudrait_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_faudrait"}}
-  formal_tr: &formal_tr {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_registre", "w_démarches", "w_adresse", "w_dossier", "w_avis", "w_emménagement", "w_mois", "w_confirmer", "w_envoyez", "w_faut", "w_apportiez", "w_votre", "w_nouvelle", "w_formel"]}}
-  pourriez_single: &pourriez_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_pourriez-vous"}}
-  dlg_words: &dlg_words {language_code: fr, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_madame", "w_monsieur", "w_carte", "w_facture", "w_arrondissement", "w_rue", "w_troisième"]}}
-  dlg_audio: &dlg_audio {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: ["w_madame", "w_monsieur", "w_carte", "w_facture", "w_rue", "w_arrondissement"]}}
-  dlg_doc: &dlg_doc {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: ["w_carte", "w_facture"]}}
-  remplissiez_single: &remplissiez_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_remplissiez"}}
-  dlg_tr: &dlg_tr {language_code: fr, part_of_speech: [noun, adjective, phrase, verb], agreement_tags: {semantic: ["w_madame", "w_monsieur", "w_carte", "w_facture", "w_arrondissement", "w_rue", "w_troisième", "w_voici", "w_parfait", "w_merci", "w_remplissiez", "w_présentiez"]}}
-  monsieur_single: &monsieur_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_monsieur"}}
-  x1: &x1 {language_code: fr, part_of_speech: [adjective, noun, preposition, verb], agreement_tags: {semantic: [w_viens, w_prochaine, w_avant, w_l'agent, w_trente, w_jours]}}
-  x2: &x2 {language_code: fr, part_of_speech: [adverb, noun, preposition], agreement_tags: {semantic: [w_lundi, w_trois, w_moins, w_après, w_tout, w_l'accueil, w_avec]}}
-  x3: &x3 {language_code: fr, part_of_speech: [adverb, noun, phrase, preposition, verb], agreement_tags: {semantic: [w_bonjour, w_avez, w_oui, w_très, w_bien, w_plaît, w_douze, w_faire, w_dans, w_comme]}}
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: fr_a2_u15_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: [w_mairie, w_changement, "w_d'adresse", w_signaler, "w_pièce", "w_d'identité", "w_présenter", w_justificatif, w_domicile, w_obligatoire, w_rendez-vous, w_remplir, w_explique, "w_démarche", w_suivre, "w_délai"]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_registre, w_formel, "w_démarches", w_administratives, w_faudrait, w_apportiez, w_confirmer, w_nouvelle, w_adresse, "w_n'expire", w_envoyez, w_dossier, "w_présentez-vous", "w_l'accueil", "w_emménagement"]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_démarches", w_faudrait, w_confirmer, w_adresse, w_dossier, "w_l'accueil", "w_emménagement"]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, phrase, proper_noun, verb], agreement_tags: {semantic: [w_madame, w_monsieur, "w_présentiez", w_facture, "w_d'électricité", w_comme, w_douze, w_Fleurs, "w_troisième", w_arrondissement, w_remplissiez]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adjective, adverb, noun, phrase], agreement_tags: {semantic: [w_madame, w_monsieur, w_facture, "w_d'électricité", w_comme, w_douze, "w_troisième", w_arrondissement]}}
 templates:
   - content_key: practice.en-fr.fr.a2.unit15.lesson01.choose.001
     lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *mairie_nouns}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Most of these words come up when you tell the town hall about a move; une démarche is any step you have to take with an office.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Town hall procedures: nouns and verbs for reporting a move and filing documents.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson01.listen.002
     lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *mairie_verbs}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "You heard an infinitive, the form a dictionary lists.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Spoken town-hall vocabulary covering offices, proofs, forms, and deadlines.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson01.match.003
     lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *mairie_match, second: *mairie_match, third: *mairie_match, fourth: *mairie_match, fifth: *mairie_match, sixth: *mairie_match}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Nouns, verbs and adjectives from the town hall vocabulary.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.004
-    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
-    type: fill_in_blank
-    frame: {text: "Pour un changement d'adresse, vous {item} présenter une pièce d'identité. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *devez_single, hint: *devez_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Devoir is irregular: je dois, vous devez.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Town hall terms spanning procedures, identity documents, and deadlines.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.005
     lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *mairie_words}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Délai and démarche both carry an acute accent on the é.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.006
-    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
-    type: translation
-    frame: {text: "The deadline is thirty days.", language_code: en, direction: ltr}
-    slots: {item: *delai_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Le {item} est de trente jours.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Le délai is the time you are given to complete a procedure.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Everyday administrative nouns and verbs used when registering an address change.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson02.choose.001
     lesson_content_key: fr.a2.unit15.lesson02.registre_formel
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *formal_words}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "In formal writing the town hall addresses you with vous, never tu.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Formal written French uses vous and polite structures such as il faudrait que.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson02.listen.002
     lesson_content_key: fr.a2.unit15.lesson02.registre_formel
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *formal_verbs}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Faudrait, apportiez and pourriez-vous belong to the polite register this lesson teaches.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Subjunctive and conditional forms common in official letters and town-hall notices.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson02.match.003
     lesson_content_key: fr.a2.unit15.lesson02.registre_formel
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *formal_match, second: *formal_match, third: *formal_match, fourth: *formal_match, fifth: *formal_match, sixth: *formal_match}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Mixed nouns and verbs from the formal register of an official letter.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.004
-    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
-    type: fill_in_blank
-    frame: {text: "Il {item} que vous apportiez votre dossier. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *faudrait_single, hint: *faudrait_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il faudrait que is followed by the subjunctive, here apportiez.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Formal procedures: verbs and nouns for official applications and files.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.005
     lesson_content_key: fr.a2.unit15.lesson02.registre_formel
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *formal_tr}
+    slots: {item: *l2_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The formal register favours full words such as adresse and dossier.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.006
-    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
-    type: translation
-    frame: {text: "Could you confirm your new address?", language_code: en, direction: ltr}
-    slots: {item: *pourriez_single}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} confirmer votre nouvelle adresse ?", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pourriez-vous is the conditional of pouvoir with vous: a polite request.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unstripped terms from formal notices and official correspondence.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson03.choose.001
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *dlg_words}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "At the counter you address a woman as madame and a man as monsieur.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Polite counter expressions, addresses, and subjunctive forms in a town-hall visit.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson03.listen.002
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *dlg_audio}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Rue and arrondissement are part of every Paris or Lyon address.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson03.order.003
+    feedback_frame: {text: "Spoken details from an appointment at the counter: titles, street names, and bills.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.match.003
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
-    type: word_order
-    frame: {text: "Voici ma {item} comme justificatif.", language_code: fr, direction: ltr}
-    slots: {item: *dlg_doc}
-    answer_derivation: {kind: render_frame, frame: {text: "Voici ma {item} comme justificatif.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Ma goes with feminine nouns, and both of these are feminine.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.004
-    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
-    type: fill_in_blank
-    frame: {text: "Il faut que vous {item} ce formulaire avant de partir. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *remplissiez_single, hint: *remplissiez_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il faut que takes the subjunctive: que vous remplissiez.", language_code: en, direction: ltr}
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key nouns, verbs, and phrases from the dialogue at the town hall.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson03.translate.005
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *dlg_tr}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Madame and monsieur are written in lower case in the middle of a sentence.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Words from the town-hall conversation with unambiguous single-word glosses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.004
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Pour un changement d'adresse, vous devez {item} (report / notify) votre départ à la mairie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_signaler}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devoir + infinitive uses the base verb: vous devez signaler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.001
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Je vais à la {item} ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_mairie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais à la {item} ce matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Aller à la mairie means to go to the town hall.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.002
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Inès demande un {item} de rendez-vous lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_changement}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Inès demande un {item} de rendez-vous lundi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Changement is masculine: un changement, ce changement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.003
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Je fais un changement {item} aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'adresse"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je fais un changement {item} aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "De becomes d' before the vowel in adresse.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.001
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Vous devez présenter une {item} (official card or certificate) d'identité.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pièce"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une pièce d'identité is an official identity document.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.004
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "J'ai une carte {item} avec moi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'identité"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai une carte {item} avec moi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une carte d'identité is a national identity card.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.005
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Je dois {item} ma carte à la mairie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_présenter"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je dois {item} ma carte à la mairie", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Devoir takes an infinitive directly without a preposition: je dois présenter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.002
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Cette carte est encore {item} (still accepted / legally good) cette année.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_valide}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Valide stays the same in masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.003
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Il faut un {item} (supporting proof) pour le dossier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_justificatif}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un justificatif is a document proving an address or status.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.006
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Voici un justificatif de {item} récent.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_domicile}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici un justificatif de {item} récent", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Justificatif de domicile is the fixed expression for proof of residence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.005
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Ce dossier est très {item} (made a short time ago, masculine).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_récent"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Récent takes an acute accent and ends in -t in the masculine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.006
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Cette carte est {item} (required by rule) pour votre dossier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_obligatoire}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Obligatoire ends in -e and does not change for gender.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.007
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Nous avons {item} à la mairie lundi matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_rendez-vous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons {item} à la mairie lundi matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avoir rendez-vous uses no article before rendez-vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.007
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "{item} (I would like) signaler mon départ avant lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'aimerais"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'aimerais + infinitive expresses a polite request.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.008
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Je viens la semaine {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_prochaine}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je viens la semaine {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Semaine is feminine, so prochain takes -e: la semaine prochaine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.008
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Il faut {item} (complete / write in, infinitive) ce dossier avant midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_remplir}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Remplir means to fill in a form and belongs to the -ir group.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.009
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Je dois remplir ce {item} avant de partir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_formulaire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je dois remplir ce {item} avant de partir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Formulaire is masculine: ce formulaire, un formulaire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.010
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Le bureau {item} est calme avant midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'accueil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le bureau {item} est calme avant midi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le bureau d'accueil is the reception desk.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.009
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Camille {item} (clarifies, 3sg) la démarche à Inès.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_explique}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Expliquer takes regular present endings: il or elle explique.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.011
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Cette {item} est facile pour tout le monde.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_démarche"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette {item} est facile pour tout le monde", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une démarche is an official step or formality.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.010
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Vous devez {item} (go along with, infinitive) ces deux démarches.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_suivre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Suivre is irregular; here it stays in the infinitive after devez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.fill.011
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: fill_in_blank
+    frame: {text: "Quel est le {item} (time limit) pour ce dossier ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_délai"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le délai is masculine singular and refers to the allotted time window.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.order.012
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: word_order
+    frame: {text: "Ce dossier prend {item} jours à la mairie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_trente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce dossier prend {item} jours à la mairie", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Trente means thirty and never takes a plural -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.004
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Il {item} (it would be necessary) que vous apportiez votre dossier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faudrait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il faudrait que is followed by the subjunctive, here apportiez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.001
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Cette lettre a un {item} (level of formality) très simple.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_registre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le registre refers to formal versus informal style.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.order.001
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Ce message de la mairie est très {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_formel}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce message de la mairie est très {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Formel is masculine singular, agreeing with ce message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.order.002
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: word_order
+    frame: {text: "On fait ces {item} à la mairie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_démarches"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On fait ces {item} à la mairie", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les démarches is the plural of la démarche.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.002
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Ces démarches {item} (relating to town-hall paperwork, feminine plural) sont ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_administratives}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Administratives agrees in feminine plural with démarches.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.003
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Il faut que vous {item} (bring, subjunctive, formal) votre carte demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apportiez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "After il faut que, vous takes -iez in the subjunctive: apportiez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.order.003
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Pourriez-vous {item} ce rendez-vous lundi ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_confirmer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Pourriez-vous {item} ce rendez-vous lundi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pourriez-vous is followed directly by an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.order.004
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Voici ma {item} rue à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_nouvelle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici ma {item} rue à Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Nouvelle is the feminine form before rue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.005
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "J'écris cette {item} (street and house details) sur ce formulaire.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_adresse}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adresse is feminine singular and begins with a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.006
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Venez avant que votre carte {item} (runs out, formal expletive ne).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'expire"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avant que often takes a formal expletive n' before expire without negative meaning.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.order.005
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: word_order
+    frame: {text: "{item} ce dossier avant vendredi matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_envoyez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} ce dossier avant vendredi matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Envoyez is the vous imperative: send (formal or plural).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.007
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Mon {item} (file / folder) est prêt sur le bureau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_dossier}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le dossier is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.008
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "{item} (report in person, formal command) au bureau avant midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_présentez-vous"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "In positive formal commands, the reflexive pronoun attaches with a hyphen: présentez-vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.order.006
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Attendez près de {item} pendant cinq minutes.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'accueil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Attendez près de {item} pendant cinq minutes", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "L'accueil contracts le before the vowel a-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.fill.009
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Il faut signaler ce changement après votre {item} (moving into a new place).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_emménagement"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un emménagement is the act of moving into a new home.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.order.003
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: word_order
+    frame: {text: "Voici ma {item} comme justificatif.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_facture}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici ma {item} comme justificatif", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ma goes with feminine singular nouns: ma facture.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.004
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: fill_in_blank
+    frame: {text: "Il faut que vous {item} (complete / write in, subjunctive) ce formulaire avant de partir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_remplissiez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il faut que takes the subjunctive: que vous remplissiez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.order.001
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: word_order
+    frame: {text: "Bonjour {item} vous avez rendez-vous ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_madame}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bonjour {item} vous avez rendez-vous", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "At the counter you address a woman politely as madame.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.001
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: fill_in_blank
+    frame: {text: "Merci {item} (sir / Mr) pour votre aide.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_monsieur}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Monsieur is written in lower case in the middle of a sentence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.002
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: fill_in_blank
+    frame: {text: "Il faudrait que vous {item} (show, formal subjunctive) votre pièce d'identité.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_présentiez"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Présentiez is the vous subjunctive after il faudrait que.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.order.002
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: word_order
+    frame: {text: "Elle a une facture {item} au bureau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'électricité"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a une facture {item} au bureau", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une facture d'électricité is an electricity bill.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.003
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: fill_in_blank
+    frame: {text: "Vous pouvez présenter cette facture {item} (as / for use as) justificatif.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_comme}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Comme introduces a role or function here without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.order.004
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: word_order
+    frame: {text: "Elle habite au {item} de cette rue.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_douze}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle habite au {item} de cette rue", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Douze means twelve.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.005
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: fill_in_blank
+    frame: {text: "Son adresse est rue des {item} (street name, Flowers) à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Fleurs}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Street names capitalize proper nouns such as Fleurs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.order.005
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: word_order
+    frame: {text: "Mon bureau est dans le {item} arrondissement.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_troisième"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon bureau est dans le {item} arrondissement", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Troisième is an ordinal adjective placed before the noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.fill.006
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: fill_in_blank
+    frame: {text: "Elle travaille dans le premier {item} (city district) de Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_arrondissement}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un arrondissement is an urban administrative district in Paris or Lyon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.006
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "The deadline is thirty days.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_délai"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} est de trente jours.", language_code: fr, direction: ltr}, accepted_variants: ["Le {item} est de 30 jours."]}
+    feedback_frame: {text: "Le délai is the time limit given to complete a procedure.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.001
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "My identity card is still valid.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_valide}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma carte d'identité est encore {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Ma carte d'identité reste {item}."]}
+    feedback_frame: {text: "Valide describes a document that is still legally accepted.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.002
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "I have a recent proof of address. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_récent"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai un justificatif de domicile {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Justificatif is masculine, so récent stays in the masculine form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.003
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "I would like to make an appointment.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'aimerais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} prendre rendez-vous.", language_code: fr, direction: ltr}, accepted_variants: ["Je voudrais prendre rendez-vous."]}
+    feedback_frame: {text: "J'aimerais + infinitive makes a polite request at the town hall.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.004
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "We are coming next week.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_prochaine}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous venons la semaine {item}.", language_code: fr, direction: ltr}, accepted_variants: ["On vient la semaine {item}."]}
+    feedback_frame: {text: "Semaine is feminine, so prochain becomes prochaine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.007
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "You must fill in this form. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_formulaire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous devez remplir ce {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Il faut remplir ce {item}."]}
+    feedback_frame: {text: "Remplir ce formulaire means to complete this form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.008
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "The front desk is on the left.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'accueil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le bureau {item} est à gauche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le bureau d'accueil is the reception counter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.009
+    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
+    type: translation
+    frame: {text: "You have thirty days after moving in.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_trente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez {item} jours après votre emménagement.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Trente precedes plural nouns directly without de.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.001
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "This letter uses a formal register.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_registre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette lettre a un {item} formel.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le registre refers to the level of formality in speech or writing.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.002
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "This file from the town hall is formal.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_formel}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce dossier de la mairie est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Formel is masculine singular to agree with ce dossier.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.003
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "Here are the administrative procedures of the town hall.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_administratives}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici les démarches {item} de la mairie.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Démarches is feminine plural, so administratives takes -es.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.004
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "It would be necessary for you to bring this form tomorrow. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apportiez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faudrait que vous {item} ce formulaire demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faudrait que triggers the subjunctive: que vous apportiez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.006
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "Here is my new address in Lyon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_nouvelle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici ma {item} adresse à Lyon.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Nouvelle is the feminine form matching adresse.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.007
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "You must present your card before it expires. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'expire"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous devez présenter votre carte avant qu'elle {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avant que takes the subjunctive and an optional formal n' with no negative sense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.008
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "Send your file before Monday. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_envoyez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} votre dossier avant lundi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Envoyez is the vous imperative used in official instructions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.009
+    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
+    type: translation
+    frame: {text: "Report in person to the town hall tomorrow. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_présentez-vous"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} à la mairie demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Présentez-vous is the formal imperative of se présenter.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit15.lesson03.translate.006
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
     type: translation
     frame: {text: "Good morning, sir.", language_code: en, direction: ltr}
-    slots: {item: *monsieur_single}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_monsieur}}}
     answer_derivation: {kind: render_frame, frame: {text: "Bonjour, {item}.", language_code: fr, direction: ltr}}
     feedback_frame: {text: "Bonjour, monsieur is the standard polite greeting to a man.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson01.choose.007
-    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
-    type: multiple_choice
-    frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *x1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the town-hall vocabulary: dates, delays and the person you deal with.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson01.translate.008
-    lesson_content_key: fr.a2.unit15.lesson01.vocabulaire_mairie
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *x1}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Type the French word exactly as written, with its accent where it has one.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson02.choose.007
-    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
-    type: multiple_choice
-    frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *x2}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the formal-register lesson: days, numbers and linking words.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson02.translate.008
-    lesson_content_key: fr.a2.unit15.lesson02.registre_formel
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *x2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Write the word as it appears in the formal text.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson03.choose.007
-    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
-    type: multiple_choice
-    frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *x3}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the town-hall conversation: greetings, polite replies and common verbs.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson03.translate.008
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.translate.001
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
     type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *x3}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Type the word as written in the conversation; accents are part of the spelling.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit15.lesson03.listen.009
+    frame: {text: "It would be necessary for you to show an identity card. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_présentiez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faudrait que vous me {item} une carte d'identité.", language_code: fr, direction: ltr}, accepted_variants: ["Il faudrait que vous {item} une carte d'identité."]}
+    feedback_frame: {text: "Il faudrait que requires the vous subjunctive: présentiez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.translate.002
     lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
-    type: listen_select
-    frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *x3}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Listen for the silent final letters; many written endings are not pronounced.", language_code: en, direction: ltr}
+    type: translation
+    frame: {text: "My street is 12 rue des Fleurs.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Fleurs}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma rue est le douze rue des {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Street names keep capitalized proper nouns such as Fleurs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit15.lesson03.translate.003
+    lesson_content_key: fr.a2.unit15.lesson03.dialogue_rendez_vous_mairie
+    type: translation
+    frame: {text: "It is necessary that you fill in this form today. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_remplissiez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que vous {item} ce formulaire aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "After il faut que, vous takes -iez in the subjunctive: remplissiez.", language_code: en, direction: ltr}

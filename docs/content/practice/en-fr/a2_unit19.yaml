@@ -4,160 +4,546 @@ source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit19.probleme_logement
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-24 (session 11, en-fr A2) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level a2, group en-fr-a2); pools are curated w_<token> lists drawn from this unit's own first-sight tokens. Native flags: none."
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: fixed 2 DEAD slots (lesson03.fill.004 chez -> entre; lesson03.match.003 expanded
+    to full lesson03 14-item pool >=6); converted 3 legacy ({hint}) FIB templates to inline English cues; removed
+    trailing question mark from word_order answer_derivation; included proper_noun, preposition, symbol (9h/12h),
+    pronoun (quelqu'un), and phrase (d'entendre/n'y/j'en) cleanly; pruned bare-word translation pools to globally
+    unique unstripped tokens and added contextual sentence translations for 100% ALL/R/S/P/Match coverage; synced L10
+    and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_appartement", "w_appeler", "w_bain", "w_chauffage", "w_chauffe", "w_chez", "w_commence", "w_cuisine", "w_demain", "w_devrait", "w_dès", "w_désolé", "w_entre", "w_envoyer", "w_fonctionne", "w_four", "w_froid", "w_fuir", "w_fuit", "w_fuite", "w_l'évier", "w_locataire", "w_m'appeliez", "w_marche", "w_matinée", "w_midi", "w_n'y", "w_neuf", "w_panne", "w_passer", "w_passera", "w_pourrez", "w_problème", "w_problèmes", "w_propriétaire", "w_quand", "w_rappeler", "w_robinet", "w_réparation", "w_réparer", "w_réparé", "w_salle", "w_savoir", "w_serai", "w_serait", "w_technicien", "w_utiliser", "w_venir", "w_vienne", "w_vingt", "w_vite", "w_vraiment", "w_week-end", "w_écris", "w_étage"]
+    semantic: [w_12h, w_9h, w_Girard, w_ai, w_appartement, w_bain, w_chauffage, w_chauffe, "w_d'entendre", "w_dès", w_entre, w_fonctionne, w_four, w_fuir, w_fuit, w_fuite, "w_j'en", "w_l'appartement", "w_l'évier", w_locataire, "w_m'appeliez", "w_n'hésitez", "w_n'y", w_panne, w_passer, w_passera, w_pourrez, "w_problème", "w_problèmes", "w_propriétaire", "w_pâtisseries", "w_quelqu'un", w_rapidement, w_rappeler, w_robinet, "w_réparation", "w_réparer", "w_réparé", w_salle, w_serait, w_tant, w_technicien, w_vers, w_vienne, w_vingt, w_vraiment, "w_écris", "w_étage"]
 slot_presets:
-  home_nouns: &home_nouns {language_code: fr, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_panne", "w_four", "w_chauffage", "w_froid", "w_fuite", "w_l'évier", "w_cuisine", "w_robinet", "w_réparation", "w_propriétaire", "w_locataire", "w_problèmes", "w_salle", "w_bain"]}}
-  home_audio: &home_audio {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_utiliser", "w_fuir", "w_fuit", "w_réparer", "w_envoyer", "w_fonctionne", "w_marche", "w_commence"]}}
-  home_match: &home_match {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_panne", "w_four", "w_chauffage", "w_froid", "w_fuite", "w_l'évier", "w_robinet", "w_réparation", "w_propriétaire", "w_locataire", "w_réparer", "w_utiliser"]}}
-  fuit_single: &fuit_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_fuit"}}
-  home_tr: &home_tr {language_code: fr, part_of_speech: [noun, adjective, verb, adverb], agreement_tags: {semantic: ["w_panne", "w_four", "w_chauffage", "w_froid", "w_fuite", "w_l'évier", "w_robinet", "w_réparation", "w_propriétaire", "w_locataire", "w_réparer", "w_utiliser", "w_vite", "w_salle", "w_bain"]}}
-  panne_single: &panne_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_panne"}}
-  polite_words: &polite_words {language_code: fr, part_of_speech: [verb, noun, adverb, preposition], agreement_tags: {semantic: ["w_passer", "w_venir", "w_réparé", "w_week-end", "w_problème", "w_appartement", "w_savoir", "w_quand", "w_vraiment", "w_dès", "w_chauffe", "w_écris"]}}
-  polite_audio: &polite_audio {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_serait", "w_passer", "w_vienne", "w_réparé", "w_m'appeliez", "w_écris", "w_pourrez", "w_chauffe"]}}
-  passer_single: &passer_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_passer"}}
-  vienne_single: &vienne_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_vienne"}}
-  polite_match: &polite_match {language_code: fr, part_of_speech: [verb, noun, adverb, preposition], agreement_tags: {semantic: ["w_passer", "w_venir", "w_réparé", "w_week-end", "w_problème", "w_appartement", "w_savoir", "w_quand", "w_vraiment", "w_dès", "w_chauffe", "w_écris"]}}
-  ny_single: &ny_single {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_n'y"}}
-  call_words: &call_words {language_code: fr, part_of_speech: [noun, adjective, adverb, preposition, verb], agreement_tags: {semantic: ["w_étage", "w_désolé", "w_technicien", "w_demain", "w_midi", "w_matinée", "w_vingt", "w_neuf", "w_entre", "w_chez", "w_appeler", "w_rappeler"]}}
-  call_audio: &call_audio {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_étage", "w_désolé", "w_technicien", "w_appeler", "w_rappeler", "w_passera", "w_serai", "w_devrait"]}}
-  call_match: &call_match {language_code: fr, part_of_speech: [noun, adjective, adverb, preposition, verb], agreement_tags: {semantic: ["w_étage", "w_désolé", "w_technicien", "w_demain", "w_midi", "w_matinée", "w_vingt", "w_neuf", "w_entre", "w_chez", "w_appeler", "w_rappeler"]}}
-  chez_single: &chez_single {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_chez"}}
-  call_tr: &call_tr {language_code: fr, part_of_speech: [noun, adjective, adverb, preposition, verb], agreement_tags: {semantic: ["w_étage", "w_désolé", "w_technicien", "w_demain", "w_midi", "w_matinée", "w_vingt", "w_neuf", "w_entre", "w_chez", "w_appeler", "w_rappeler", "w_serai", "w_passera"]}}
-  technicien_single: &technicien_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_technicien"}}
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adverb, noun, pronoun, verb], agreement_tags: {semantic: [w_panne, w_four, "w_pâtisseries", w_chauffage, w_fonctionne, w_salle, w_bain, w_fuite, w_fuir, w_fuit, "w_l'évier", w_robinet, "w_réparer", "w_réparation", "w_propriétaire", w_locataire, "w_quelqu'un", w_tant, "w_problèmes", w_rapidement]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, pronoun, verb], agreement_tags: {semantic: [w_panne, w_four, "w_pâtisseries", w_chauffage, w_fonctionne, w_salle, w_fuite, w_fuir, w_fuit, "w_l'évier", w_robinet, "w_réparer", "w_réparation", "w_propriétaire", w_locataire, "w_quelqu'un", w_tant, "w_problèmes"]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adverb, noun, phrase, preposition, verb], agreement_tags: {semantic: [w_serait, w_passer, w_vienne, "w_réparé", "w_dès", "w_m'appeliez", "w_problème", "w_écris", w_appartement, "w_n'y", w_pourrez, w_chauffe, w_vraiment, "w_l'appartement"]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, noun, preposition, verb], agreement_tags: {semantic: [w_serait, w_passer, "w_dès", "w_problème", w_appartement, w_chauffe, w_vraiment, "w_l'appartement"]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [noun, phrase, preposition, proper_noun, symbol, verb], agreement_tags: {semantic: [w_Girard, "w_étage", "w_d'entendre", w_vers, w_vingt, "w_j'en", w_ai, w_technicien, w_entre, "w_n'hésitez", w_rappeler, w_passera, w_9h, w_12h]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [noun, phrase, preposition, proper_noun, symbol, verb], agreement_tags: {semantic: [w_Girard, "w_étage", "w_d'entendre", w_vers, "w_j'en", w_technicien, w_entre, w_rappeler, w_passera, w_9h]}}
 templates:
   - content_key: practice.en-fr.fr.a2.unit19.lesson01.choose.001
     lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *home_nouns}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Le propriétaire owns the flat and le locataire rents it.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Housing problems: broken appliances, water leaks, landlord, and tenant terms.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson01.listen.002
     lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *home_audio}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Fuir is the infinitive; fuit is the form after a singular subject.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Nouns, verbs, and adverbs for reporting household faults and repairs.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson01.match.003
     lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *home_match, second: *home_match, third: *home_match, fourth: *home_match, fifth: *home_match, sixth: *home_match}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Household faults and the people involved in fixing them.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.004
-    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
-    type: fill_in_blank
-    frame: {text: "L'eau {item} sous l'évier. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *fuit_single, hint: *fuit_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Fuir is irregular: il fuit, ils fuient.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Vocabulary for describing breakdowns and leaks at home.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson01.translate.005
     lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *home_tr}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Salle de bain is written as three words.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson01.translate.006
-    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
-    type: translation
-    frame: {text: "The heating is out of order.", language_code: en, direction: ltr}
-    slots: {item: *panne_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Le chauffage est en {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "En panne is the standard way to say a machine is out of order.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words for household problems and repairs.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson02.choose.001
     lesson_content_key: fr.a2.unit19.lesson02.demande_polie
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *polite_words}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Dès que possible means as soon as possible.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Polite conditional and subjunctive forms for requesting repairs from a landlord.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson02.listen.002
     lesson_content_key: fr.a2.unit19.lesson02.demande_polie
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *polite_audio}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Vienne and m'appeliez are subjunctive forms used after il faudrait que.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.003
-    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
-    type: word_order
-    frame: {text: "Pourriez-vous {item} cette semaine pour réparer le four ?", language_code: fr, direction: ltr}
-    slots: {item: *passer_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Pourriez-vous {item} cette semaine pour réparer le four ?", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Passer here means to come by, a visit rather than a pass.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.004
-    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
-    type: fill_in_blank
-    frame: {text: "Il faudrait que quelqu'un {item} demain. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *vienne_single, hint: *vienne_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il faudrait que is followed by the subjunctive of venir: vienne.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson02.match.005
+    feedback_frame: {text: "Verbs, prepositions, and phrases for writing or calling politely about a flat.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.match.003
     lesson_content_key: fr.a2.unit19.lesson02.demande_polie
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *polite_match, second: *polite_match, third: *polite_match, fourth: *polite_match, fifth: *polite_match, sixth: *polite_match}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Vocabulary for politely reporting a problem.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.006
+    feedback_frame: {text: "Vocabulary from the polite repair-request lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.005
     lesson_content_key: fr.a2.unit19.lesson02.demande_polie
     type: translation
-    frame: {text: "There is no more hot water.", language_code: en, direction: ltr}
-    slots: {item: *ny_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Il {item} a plus d'eau chaude.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il n'y a plus de means there is no more; before a vowel de becomes d'.", language_code: en, direction: ltr}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Words from the polite request lesson with unique single-word glosses.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson03.choose.001
     lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *call_words}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The landlord gives a time window with entre ... et ....", language_code: en, direction: ltr}
+    feedback_frame: {text: "Phone call details: floors, times, technician visits, and polite closings.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson03.listen.002
     lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *call_audio}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Passera is future; devrait is conditional and softens the promise to should.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Verbs, prepositions, and time expressions from the landlord phone call.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson03.match.003
     lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *call_match, second: *call_match, third: *call_match, fourth: *call_match, fifth: *call_match, sixth: *call_match}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Words from the phone call with the landlord.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.004
-    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
-    type: fill_in_blank
-    frame: {text: "Je serai {item} moi toute la matinée. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *chez_single, hint: *chez_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Chez moi means at my place.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Vocabulary from the phone conversation with M. Girard.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson03.translate.005
     lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *call_tr}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Matinée stresses the whole length of the morning, matin just the time of day.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words from the phone call with the landlord.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.004
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "L'eau {item} (drips / escapes, 3sg) sous l'évier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fuit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fuir is irregular: il fuit, ils fuient.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.001
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Le four est en {item} depuis hier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_panne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le four est en {item} depuis hier", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Être en panne means to be out of order.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.001
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Le {item} (kitchen appliance for baking) ne chauffe plus du tout.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_four}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le four is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.002
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Elle prépare des {item} pour demain matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtisseries"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle prépare des {item} pour demain matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des pâtisseries is plural and means pastries.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.002
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Il fait froid sans {item} (home warming system) en hiver.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chauffage}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le chauffage is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.003
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Mon téléphone {item} bien aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fonctionne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon téléphone {item} bien aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fonctionner means to work or operate properly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.003
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Il y a de l'eau dans la {item} (room) de bain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_salle}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La salle de bain is the bathroom.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.004
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "La salle de {item} est propre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_bain}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La salle de {item} est propre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Salle de bain uses singular bain.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.005
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Nous avons une grande {item} (escaping water) dans la cuisine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_fuite}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une fuite is a leak.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.005
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Le robinet commence à {item} ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fuir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le robinet commence à {item} ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Commencer à takes the infinitive: commencer à fuir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.006
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Il y a beaucoup d'eau sous {item} (kitchen basin).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'évier"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'évier contracts le before a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.006
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Le {item} de la cuisine reste ouvert.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_robinet}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} de la cuisine reste ouvert", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le robinet is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.007
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Il faut {item} (fix, infinitive) le four avant samedi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réparer"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Réparer is a regular -er verb meaning to repair.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.007
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "La {item} du four est nécessaire demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_réparation"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} du four est nécessaire demain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une réparation is feminine: la réparation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.008
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "J'appelle le {item} (building owner) pour signaler la panne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_propriétaire"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le ou la propriétaire owns the apartment.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.008
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "La nouvelle {item} habite au premier étage.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_locataire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La nouvelle {item} habite au premier étage", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Locataire stays the same spelling for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.009
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Est-ce que {item} (a person / anybody) peut passer demain ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: "w_quelqu'un"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Quelqu'un takes a third-person singular verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.009
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Il y a {item} de problèmes cette semaine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_tant}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il y a {item} de problèmes cette semaine", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tant de means so much or so many.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.fill.010
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: fill_in_blank
+    frame: {text: "Nous avons deux {item} (issues, plural) dans l'appartement.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_problèmes"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Problèmes is masculine plural: deux problèmes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.order.010
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: word_order
+    frame: {text: "Le technicien vient {item} réparer l'évier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_rapidement}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le technicien vient {item} réparer l'évier", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rapidement is an adverb meaning quickly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.003
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Pourriez-vous {item} cette semaine pour réparer le four ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_passer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Pourriez-vous {item} cette semaine pour réparer le four", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Passer here means to come by or stop in.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.004
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "Il faudrait que quelqu'un {item} (arrive / drop by, subjunctive) demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vienne}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il faudrait que is followed by the subjunctive of venir: vienne.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.001
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Est-ce qu'il {item} possible de venir mardi ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_serait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce qu'il {item} possible de venir mardi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il serait possible de uses the conditional for a polite question.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.001
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "J'ai {item} (fixed, past participle) le robinet ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réparé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Réparé is the past participle used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.002
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Le technicien arrive {item} huit heures demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_dès"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le technicien arrive {item} huit heures demain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dès means from or as early as.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.002
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "Il faudrait que vous {item} (phone me, subjunctive) vers midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'appeliez"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "M'appeliez is the vous subjunctive of appeler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.004
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Je voudrais signaler un petit {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_problème"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je voudrais signaler un petit {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Problème is masculine despite ending in -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.003
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "Je vous {item} (write, 1sg) ce message au sujet du chauffage.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_écris"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'écris is the 1st-person singular present of écrire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.005
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Il fait très froid dans mon {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_appartement}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il fait très froid dans mon {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Appartement is masculine despite starting with a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.005
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "Il {item} (there, after negative ne) a plus d'eau chaude ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_n'y"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il n'y a plus de means there is no more.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.006
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Quand est-ce que vous {item} venir voir le four ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pourrez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand est-ce que vous {item} venir voir le four", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pourrez is the vous future tense of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.006
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "Le chauffage ne {item} (warms up, 3sg) plus du tout.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_chauffe}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Chauffer means to heat; ne ... plus du tout means not at all anymore.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.order.007
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: word_order
+    frame: {text: "Il fait {item} froid dans la cuisine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_vraiment}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il fait {item} froid dans la cuisine", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vraiment is an adverb modifying adjectives like froid.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.fill.007
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: fill_in_blank
+    frame: {text: "Tout va bien dans {item} (the flat) maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'appartement"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'appartement uses l' because appartement begins with a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.004
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "Un technicien passera {item} (within the window of) neuf heures et midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_entre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Entre ... et ... defines a time window.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.001
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "Bonjour Monsieur {item} vous allez bien ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Girard}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bonjour Monsieur {item} vous allez bien", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Proper surnames follow Monsieur or Madame without translation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.001
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "J'habite au troisième {item} (building level) à gauche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_étage"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un étage is masculine: au troisième étage.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.002
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "Je suis désolé {item} cette nouvelle.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'entendre"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis désolé {item} cette nouvelle", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Désolé de becomes désolé d' before entendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.002
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "Le technicien arrive {item} (around / about) dix heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_vers}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vers expresses an approximate time.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.003
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "La panne a commencé à {item} heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vingt}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La panne a commencé à {item} heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vingt means twenty.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.003
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "{item} (I ... of it) ai besoin pour mon travail dès demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_j'en"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "En replaces de + noun and precedes avoir: j'en ai besoin.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.004
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "J'{item} vraiment besoin de ce four.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ai}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'{item} vraiment besoin de ce four", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'ai is the 1st-person singular present of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.005
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "Un {item} (repair specialist) vient demain matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_technicien}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le technicien is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.005
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "{item} pas à rappeler si nécessaire.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'hésitez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pas à rappeler si nécessaire", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'hésitez pas à is a polite invitation meaning do not hesitate to.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.006
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "Je peux vous {item} (phone again, infinitive) vers midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rappeler}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Rappeler means to call back.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.006
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "Mon propriétaire {item} demain après-midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_passera}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon propriétaire {item} demain après-midi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Passera is the future tense of passer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.fill.007
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: fill_in_blank
+    frame: {text: "Le bureau ouvre à {item} (nine in the morning, short form) chaque jour.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: symbol, agreement_tags: {semantic: w_9h}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "9h writes nine o'clock compactly with h.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.order.007
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: word_order
+    frame: {text: "Le technicien vient entre neuf heures et {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: symbol, agreement_tags: {semantic: w_12h}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le technicien vient entre neuf heures et {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "12h represents twelve o'clock noon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.translate.006
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: translation
+    frame: {text: "The heating is out of order.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_panne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le chauffage est en {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "En panne is the standard way to say a machine is out of order.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.translate.001
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: translation
+    frame: {text: "There is a leak in the bathroom.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_bain}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il y a une fuite dans la salle de {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La salle de bain is the standard phrase for the bathroom.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson01.translate.002
+    lesson_content_key: fr.a2.unit19.lesson01.vocabulaire_probleme
+    type: translation
+    frame: {text: "We must repair the oven quickly.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_rapidement}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut réparer le four {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rapidement is an adverb meaning quickly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.006
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: translation
+    frame: {text: "There is no more hot water.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_n'y"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} a plus d'eau chaude.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il n'y a plus de means there is no more; de becomes d' before eau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.001
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: translation
+    frame: {text: "I want someone to come tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vienne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux que quelqu'un {item} demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je veux que triggers the subjunctive of venir: vienne.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.002
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: translation
+    frame: {text: "I have repaired the tap.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réparé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} le robinet.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Réparé is the past participle used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.003
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: translation
+    frame: {text: "I would need you to call me today. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'appeliez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faudrait que vous {item} aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "M'appeliez is the vous subjunctive after il faudrait que.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.004
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: translation
+    frame: {text: "I am writing to the landlord.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_écris"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'{item} au propriétaire.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je becomes j' before écris.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson02.translate.007
+    lesson_content_key: fr.a2.unit19.lesson02.demande_polie
+    type: translation
+    frame: {text: "When will you be able to come? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pourrez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand est-ce que vous {item} venir ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pourrez is the formal future form of pouvoir.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit19.lesson03.translate.006
     lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
     type: translation
     frame: {text: "A technician will come by tomorrow morning.", language_code: en, direction: ltr}
-    slots: {item: *technicien_single}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_technicien}}}
     answer_derivation: {kind: render_frame, frame: {text: "Un {item} passera demain matin.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Passera is the future of passer.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Passera is the future tense of passer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.translate.001
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: translation
+    frame: {text: "The fault started around eight in the evening. (20h, spelled out)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vingt}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La panne a commencé vers {item} heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Twenty hours (vingt heures) expresses 8:00 PM on the 24-hour clock.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.translate.002
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: translation
+    frame: {text: "I really need the oven.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ai}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'{item} vraiment besoin du four.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'ai besoin de means I need.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.translate.003
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: translation
+    frame: {text: "Do not hesitate to call back. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'hésitez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pas à rappeler.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'hésitez pas à + infinitive is the formal command meaning do not hesitate to.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit19.lesson03.translate.004
+    lesson_content_key: fr.a2.unit19.lesson03.dialogue_appeler_proprietaire
+    type: translation
+    frame: {text: "The technician is coming between 9 AM and noon. (digit format)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: symbol, agreement_tags: {semantic: w_12h}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le technicien passe entre 9h et {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "9h and 12h are standard abbreviated French clock notations.", language_code: en, direction: ltr}

@@ -4,159 +4,730 @@ source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit17.compte_bancaire
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-24 (session 11, en-fr A2) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level a2, group en-fr-a2); pools are curated w_<token> lists drawn from this unit's own first-sight tokens. The shared A1 gloss for frais (fresh) is overridden in the backfill for this unit (fees; charges). Native flags: none."
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: replaced 3 dead slots (ouvrir L01, combien L02, plus pool leaks); resolved
+    within-slot display_gloss collisions (conseiller/conseillère in L01 split pools l1_a/l1_b; courant/courants across
+    L01/L02; premier/première across L02/L03); converted 3 legacy ({hint}) FIB templates to inline English cues;
+    removed trailing question mark from word_order answer_derivation; pruned bare-word translation pools to globally
+    unique unstripped tokens and added contextual sentence translations for 100% ALL/R/S/P/Match coverage; synced L10
+    and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_actif", "w_actuellement", "w_agence", "w_année", "w_apprentissage", "w_aurez", "w_aussi", "w_bancaire", "w_banque", "w_centre-ville", "w_cents", "w_combien", "w_compte", "w_comptes", "w_conditionnel", "w_conseiller", "w_conseillère", "w_contrat", "w_courants", "w_deux", "w_dire", "w_donc", "w_découvert", "w_employeur", "w_euros", "w_faut-il", "w_fiche", "w_frais", "w_félicitations", "w_gratuit", "w_gratuite", "w_habitez", "w_ici", "w_m'expliquer", "w_marge", "w_ouvrir", "w_paie", "w_payer", "w_politesse", "w_pourriez", "w_pouvez", "w_première", "w_prouve", "w_pâtissière", "w_questions", "w_raisonnables", "w_receviez", "w_renseignements", "w_restent", "w_retirer", "w_revenus", "w_répond", "w_salaire", "w_sera", "w_signer", "w_soit", "w_sûr", "w_temps", "w_tenue", "w_travail", "w_virement", "w_voudrais", "w_élevés"]
+    semantic: [w_Lyon, w_actif, w_actuellement, w_agence, "w_apporté", w_apprentissage, w_aurez, "w_autorisé", w_bancaire, w_centre-ville, w_cents, w_chaque, w_compte, w_comptes, w_conditionnel, w_conseiller, "w_conseillère", w_contrat, w_courant, w_courants, "w_découvert", w_employeur, w_faut-il, w_fiche, w_frais, "w_félicitations", w_gratuite, w_habitez, w_laisse, "w_m'expliquer", w_marge, w_notre, w_ou, w_paie, w_politesse, w_pourriez, w_premier, "w_première", w_prouve, "w_prête", "w_pâtissière", w_questions, w_raisonnables, w_receviez, w_renseignements, w_restent, w_revenus, w_salaire, w_sera, w_signer, w_soit, w_sur, w_tenue, w_toutes, w_virement, "w_zéro", "w_élevés"]
 slot_presets:
-  bank_nouns: &bank_nouns {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: ["w_compte", "w_contrat", "w_travail", "w_revenus", "w_fiche", "w_paie", "w_virement", "w_employeur", "w_salaire", "w_découvert", "w_marge", "w_agence", "w_centre-ville", "w_questions"]}}
-  bank_verbs: &bank_verbs {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_ouvrir", "w_payer", "w_retirer", "w_voudrais", "w_pouvez", "w_habitez", "w_prouve", "w_répond"]}}
-  bank_match: &bank_match {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_compte", "w_contrat", "w_revenus", "w_virement", "w_employeur", "w_salaire", "w_découvert", "w_agence", "w_ouvrir", "w_payer", "w_retirer", "w_bancaire"]}}
-  ouvrir_single: &ouvrir_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_ouvrir"}}
-  bank_tr: &bank_tr {language_code: fr, part_of_speech: [noun, verb, adverb, adjective], agreement_tags: {semantic: ["w_compte", "w_contrat", "w_revenus", "w_fiche", "w_virement", "w_employeur", "w_salaire", "w_découvert", "w_marge", "w_agence", "w_conseiller", "w_conseillère", "w_ouvrir", "w_payer", "w_retirer", "w_actuellement", "w_bancaire"]}}
-  agence_single: &agence_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_agence"}}
-  fees_words: &fees_words {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_renseignements", "w_comptes", "w_courants", "w_frais", "w_signer", "w_actif", "w_temps", "w_tenue", "w_gratuit", "w_première", "w_année", "w_conditionnel", "w_politesse"]}}
-  fees_audio: &fees_audio {language_code: fr, part_of_speech: [verb, adverb, adjective], agreement_tags: {semantic: ["w_pourriez", "w_m'expliquer", "w_signer", "w_soit", "w_faut-il", "w_combien", "w_gratuite", "w_première"]}}
-  frais_single: &frais_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_frais"}}
-  gratuite_single: &gratuite_single {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_gratuite"}}
-  fees_tr: &fees_tr {language_code: fr, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_renseignements", "w_comptes", "w_frais", "w_signer", "w_actif", "w_temps", "w_tenue", "w_gratuit", "w_année", "w_conditionnel", "w_politesse", "w_combien"]}}
-  combien_single: &combien_single {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_combien"}}
-  talk_words: &talk_words {language_code: fr, part_of_speech: [noun, adjective, adverb], agreement_tags: {semantic: ["w_banque", "w_apprentissage", "w_pâtissière", "w_félicitations", "w_élevés", "w_raisonnables", "w_euros", "w_cents", "w_ici", "w_aussi", "w_donc", "w_sûr"]}}
-  talk_audio: &talk_audio {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_banque", "w_apprentissage", "w_pâtissière", "w_félicitations", "w_restent", "w_aurez", "w_sera", "w_receviez"]}}
-  talk_match: &talk_match {language_code: fr, part_of_speech: [noun, adjective, verb, adverb], agreement_tags: {semantic: ["w_banque", "w_apprentissage", "w_pâtissière", "w_félicitations", "w_élevés", "w_restent", "w_raisonnables", "w_euros", "w_cents", "w_ici", "w_donc", "w_deux"]}}
-  sera_single: &sera_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_sera"}}
-  talk_tr: &talk_tr {language_code: fr, part_of_speech: [noun, adjective, adverb, verb], agreement_tags: {semantic: ["w_banque", "w_apprentissage", "w_pâtissière", "w_félicitations", "w_élevés", "w_raisonnables", "w_euros", "w_cents", "w_ici", "w_aussi", "w_donc", "w_sûr", "w_dire", "w_restent"]}}
-  felic_single: &felic_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_félicitations"}}
+  l1_rec_a: &l1_rec_a {language_code: fr, part_of_speech: [adjective, adverb, noun, proper_noun, verb], agreement_tags: {semantic: ["w_conseillère", w_compte, w_prouve, w_actuellement, w_revenus, w_fiche, w_bancaire, w_employeur, w_salaire, "w_autorisé", w_marge, w_agence, w_Lyon, w_questions]}}
+  l1_rec_b: &l1_rec_b {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_conseiller, w_courant, w_habitez, w_contrat, "w_apporté", w_paie, w_virement, w_chaque, "w_découvert", w_laisse, "w_zéro", w_centre-ville, w_toutes]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adjective, adverb, noun, proper_noun, verb], agreement_tags: {semantic: [w_compte, w_prouve, w_actuellement, w_contrat, w_revenus, w_fiche, w_bancaire, w_virement, w_employeur, w_chaque, w_salaire, "w_découvert", w_laisse, w_marge, "w_zéro", w_agence, w_centre-ville, w_Lyon, w_questions]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, noun, preposition, verb], agreement_tags: {semantic: [w_renseignements, w_sur, w_comptes, w_courants, w_pourriez, "w_m'expliquer", w_frais, w_signer, w_soit, w_actif, w_faut-il, "w_prête", w_tenue, w_gratuite, "w_première", w_conditionnel, w_politesse]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, preposition, verb], agreement_tags: {semantic: [w_sur, w_comptes, "w_m'expliquer", w_frais, w_signer, w_tenue, w_politesse]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, noun, particle, verb], agreement_tags: {semantic: [w_premier, w_notre, w_apprentissage, "w_pâtissière", "w_félicitations", "w_élevés", w_restent, w_raisonnables, w_aurez, w_cents, w_sera, w_receviez, w_ou]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [noun, particle, verb], agreement_tags: {semantic: [w_apprentissage, "w_félicitations", w_cents, w_sera, w_ou]}}
 templates:
   - content_key: practice.en-fr.fr.a2.unit17.lesson01.choose.001
     lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *bank_nouns}
+    slots: {item: *l1_rec_a}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Une fiche de paie is a payslip, and un virement is a bank transfer.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Banking terms: accounts, employment documents, overdrafts, and bank staff.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson01.listen.002
     lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *bank_verbs}
+    slots: {item: *l1_rec_a}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Ouvrir, payer and retirer are the infinitives you use with a bank card or account.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Verbs and nouns for opening an account and receiving income.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson01.match.003
     lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *bank_match, second: *bank_match, third: *bank_match, fourth: *bank_match, fifth: *bank_match, sixth: *bank_match}
+    slots: {first: *l1_rec_a, second: *l1_rec_a, third: *l1_rec_a, fourth: *l1_rec_a, fifth: *l1_rec_a, sixth: *l1_rec_a}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Nouns, verbs and one adjective from the vocabulary of opening an account.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.004
+    feedback_frame: {text: "Core banking vocabulary including transfers, payslips, and branch services.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.choose.007
     lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
-    type: fill_in_blank
-    frame: {text: "Je voudrais {item} un compte courant. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *ouvrir_single, hint: *ouvrir_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Ouvrir un compte means to open an account; un compte courant is a checking account.", language_code: en, direction: ltr}
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_rec_b}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Banking terms: accounts, employment documents, overdrafts, and bank staff.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.listen.008
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_rec_b}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Verbs and nouns for opening an account and receiving income.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.match.009
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_rec_b, second: *l1_rec_b, third: *l1_rec_b, fourth: *l1_rec_b, fifth: *l1_rec_b, sixth: *l1_rec_b}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Core banking vocabulary including transfers, payslips, and branch services.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.005
     lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *bank_tr}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Conseiller is masculine and conseillère is feminine.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.006
-    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
-    type: translation
-    frame: {text: "The branch is in the town centre.", language_code: en, direction: ltr}
-    slots: {item: *agence_single}
-    answer_derivation: {kind: render_frame, frame: {text: "L'{item} est au centre-ville.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Une agence is a branch of a bank; l' replaces la before a vowel.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words from the banking vocabulary lesson.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson02.choose.001
     lesson_content_key: fr.a2.unit17.lesson02.registre_formel
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *fees_words}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Gratuit is masculine; the feminine form adds an -e.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Polite conditional and subjunctive forms used when asking about bank fees.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson02.listen.002
     lesson_content_key: fr.a2.unit17.lesson02.registre_formel
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *fees_audio}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Pourriez and faut-il are the polite and the inverted question forms used with vous.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.003
+    feedback_frame: {text: "Verbs, adjectives, and nouns for inquiring about checking-account terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.match.003
     lesson_content_key: fr.a2.unit17.lesson02.registre_formel
-    type: word_order
-    frame: {text: "Pourriez-vous m'expliquer les {item} du compte ?", language_code: fr, direction: ltr}
-    slots: {item: *frais_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Pourriez-vous m'expliquer les {item} du compte ?", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Les frais is always plural, like the English fees.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.004
-    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
-    type: fill_in_blank
-    frame: {text: "La carte est {item} la première année. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *gratuite_single, hint: *gratuite_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Carte is feminine, so gratuit takes an -e.", language_code: en, direction: ltr}
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Formal expressions for asking how long account activation takes.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.005
     lesson_content_key: fr.a2.unit17.lesson02.registre_formel
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *fees_tr}
+    slots: {item: *l2_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Combien is the question word for how much and how many.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.006
-    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
-    type: translation
-    frame: {text: "How many accounts do you have? (Formal.)", language_code: en, direction: ltr}
-    slots: {item: *combien_single}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} de comptes avez-vous ?", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Combien de is followed by a plural noun without an article.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Single-word terms from the polite banking-inquiry lesson.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson03.choose.001
     lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *talk_words}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Élevés is masculine plural, agreeing with les frais.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Dialogue terms at the bank counter: apprenticeship, fees, and account activation.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson03.listen.002
     lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *talk_audio}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Sera and aurez are future forms: the account will be active, you will have a card.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Verbs and adjectives from the bank clerk's explanation of account rules.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson03.match.003
     lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *talk_match, second: *talk_match, third: *talk_match, fourth: *talk_match, fifth: *talk_match, sixth: *talk_match}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Words from the dialogue at the bank counter.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.004
-    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
-    type: fill_in_blank
-    frame: {text: "Le compte {item} actif avant que vous ne receviez votre carte. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *sera_single, hint: *sera_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Sera is the future of être; the clause after avant que takes the subjunctive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Words from the counter conversation on opening a first account.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.005
     lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *talk_tr}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous words from the bank-counter dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.004
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Je voudrais ouvrir un {item} (bank balance record) courant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_compte}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un compte courant is a checking account.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.001
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Elle ouvre un compte {item} à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_courant}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle ouvre un compte {item} à Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Courant follows compte as an adjective: un compte courant.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.001
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Ce dossier {item} (shows to be true, 3sg) mon adresse à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prouve}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prouver takes regular present endings: il or ce dossier prouve.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.002
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Vous {item} près de cette agence ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habitez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} près de cette agence", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "With vous, habiter ends in -ez: vous habitez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.002
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Vous êtes où {item} (at this time / right now) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_actuellement}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Actuellement means currently, not actually.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.003
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Mon {item} de travail est prêt aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_contrat}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon {item} de travail est prêt aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un contrat de travail is an employment contract.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.003
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Voici un justificatif de {item} (earnings / money coming in) pour la banque.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_revenus}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Revenus is normally plural when referring to income.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.004
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "J'ai {item} ma carte bancaire aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_apporté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} ma carte bancaire aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Apporté is the past participle used after j'ai.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.005
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Voici ma {item} (printed slip / sheet) de paie du mois dernier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_fiche}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une fiche de paie is a payslip.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.005
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Inès a sa fiche de {item} avec elle.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_paie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Inès a sa fiche de {item} avec elle", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La paie refers to wages or pay.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.006
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Cette carte {item} (relating to a bank) est valide trois ans.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_bancaire}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Bancaire has the same form in masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.006
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Mon employeur fait un {item} chaque mois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_virement}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon employeur fait un {item} chaque mois", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Faire un virement means to make a bank transfer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.007
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Mon {item} (company hiring me) fait un virement lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_employeur}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'employeur is the employer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.007
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Je regarde mon compte {item} lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_chaque}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je regarde mon compte {item} lundi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chaque is always followed by a singular noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.008
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Son {item} (monthly pay) arrive sur son compte mardi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_salaire}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le salaire is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.008
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "La banque donne un {item} de deux cents euros.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_découvert"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La banque donne un {item} de deux cents euros", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un découvert is a bank overdraft.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.009
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Vous avez un découvert {item} (officially permitted, masculine) sur ce compte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_autorisé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Autorisé agrees in gender with masculine le découvert.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.009
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Cette marge me {item} un peu de temps.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_laisse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette marge me {item} un peu de temps", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Laisser means to leave or allow.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.010
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Ce découvert donne une petite {item} (extra room / cushion) en fin de mois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_marge}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une marge is a safety margin or leeway.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.010
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Mon compte est à {item} euro ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_zéro"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon compte est à {item} euro ce matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Zéro takes an acute accent on the é.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.011
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Cette {item} (local bank branch) est ouverte aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_agence}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une agence is feminine and takes l' before a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.011
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "La banque est au {item} de Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_centre-ville}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La banque est au {item} de Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Centre-ville is joined by a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.012
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Inès travaille dans une pâtisserie à {item} (French city).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Lyon}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "City names take à in French: à Lyon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.012
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "La {item} explique les frais du compte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_conseillère"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} explique les frais du compte", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Conseillère is the feminine noun for an advisor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.013
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Merci pour {item} (every / all, feminine plural) vos questions.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_toutes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Questions is feminine plural, so toutes agrees with it.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.order.013
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: word_order
+    frame: {text: "Vous avez des {item} sur votre compte ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_questions}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez des {item} sur votre compte", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Questions takes a plural -s after des.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.fill.014
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: fill_in_blank
+    frame: {text: "Le {item} (bank staff member, masculine) explique le contrat.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_conseiller}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Conseiller is the masculine noun for an advisor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.003
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Pourriez-vous m'expliquer les {item} du compte ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_frais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Pourriez-vous m'expliquer les {item} du compte", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les frais is always plural, like English fees.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.004
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "La carte est {item} (no charge, feminine) la première année.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gratuite}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Carte is feminine, so gratuit takes an -e: gratuite.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.001
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "J'aimerais des {item} sur vos comptes.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_renseignements}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aimerais des {item} sur vos comptes", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des renseignements means information and is commonly plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.001
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Elle a une question {item} (about / regarding) les comptes.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_sur}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sur means on or about a topic here.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.002
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Nous avons deux {item} courants ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_comptes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons deux {item} courants ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Comptes takes -s in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.002
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Quels frais ont ces comptes {item} (everyday / checking, masculine plural) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_courants}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Courants agrees in masculine plural with comptes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.004
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Est-ce que vous {item} confirmer cette heure ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pourriez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que vous {item} confirmer cette heure", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pourriez is the polite conditional of pouvoir with vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.003
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Pouvez-vous {item} (make clear to me) ce contrat ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'expliquer"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "M'expliquer places me before the infinitive and drops -e before e-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.005
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Vous devez {item} ce dossier aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_signer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous devez {item} ce dossier aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Signer means to sign.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.005
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Combien de temps faut-il pour que le compte {item} (be, subjunctive) prêt ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_soit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pour que is followed by the subjunctive, here soit.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.006
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Le nouveau compte est {item} depuis lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_actif}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le nouveau compte est {item} depuis lundi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Actif is masculine singular; the feminine form is active.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.006
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Combien de jours {item} (is needed, inverted question) pour ce dossier ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faut-il}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Inversion places -il after faut with a hyphen: faut-il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.007
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "Ma carte bancaire est {item} à l'agence.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_prête"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma carte bancaire est {item} à l'agence", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Prête agrees in gender with feminine ma carte.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.007
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "Les frais de {item} (maintenance / upkeep) de compte restent raisonnables.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_tenue}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La tenue de compte refers to account maintenance.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.008
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "C'est gratuit pendant la {item} année.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_première"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est gratuit pendant la {item} année", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Année is feminine, so premier becomes première.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.fill.008
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: fill_in_blank
+    frame: {text: "On utilise le {item} (polite verb mood) pour demander.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_conditionnel}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le conditionnel softens requests in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.order.009
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: word_order
+    frame: {text: "La {item} est très utile à la banque.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_politesse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} est très utile à la banque", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La politesse means politeness.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.004
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Le compte {item} (will be) actif avant que vous ne receviez votre carte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sera}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sera is the future tense of être; avant que takes the subjunctive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.order.001
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: word_order
+    frame: {text: "C'est mon {item} compte bancaire ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_premier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est mon {item} compte bancaire ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Compte is masculine, so premier stays in the masculine form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.001
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Bienvenue dans {item} (belonging to us, singular) banque à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_notre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Notre is the possessive adjective for one singular thing belonging to us.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.order.002
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: word_order
+    frame: {text: "Elle commence son {item} la semaine prochaine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_apprentissage}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle commence son {item} la semaine prochaine", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un apprentissage is an apprenticeship.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.002
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Inès travaille comme {item} (pastry maker, feminine) dans ce quartier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtissière"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pâtissière is the feminine form corresponding to pâtissier.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.order.003
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: word_order
+    frame: {text: "Toutes mes {item} pour ce nouveau travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_félicitations"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Toutes mes {item} pour ce nouveau travail", language_code: fr, direction: ltr}}
     feedback_frame: {text: "Félicitations is always plural in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.003
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Les frais ne sont pas très {item} (steep / costly, masculine plural) ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_élevés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Élevés agrees in masculine plural with les frais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.order.004
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: word_order
+    frame: {text: "Ces tarifs {item} raisonnables cette année.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_restent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ces tarifs {item} raisonnables cette année", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avec les tarifs, rester takes -ent: ils restent.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.005
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Les frais restent {item} (moderate / fair, plural) cette année.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_raisonnables}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Raisonnable adds -s in the plural for both masculine and feminine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.order.005
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: word_order
+    frame: {text: "Vous {item} votre nouvelle carte mardi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aurez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} votre nouvelle carte mardi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Aurez is the vous future tense of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.006
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Elle a un découvert de deux {item} (hundred, plural after deux) euros.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cents}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Cent takes an -s after deux when not followed by another number.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.007
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Le compte est actif avant que vous ne {item} (get, subjunctive) la carte.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_receviez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Receviez is the vous subjunctive form of recevoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.fill.008
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: fill_in_blank
+    frame: {text: "Vous venez mardi {item} (alternative choice) vendredi ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_ou}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ou without an accent means or; où with an accent means where.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.006
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "The branch is in the town centre.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_agence}}}
+    answer_derivation: {kind: render_frame, frame: {text: "L'{item} est au centre-ville.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une agence is a bank branch; l' replaces la before a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.001
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "I would like to open a checking account.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_courant}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aimerais ouvrir un compte {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un compte courant is a checking account.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.002
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "Do you live near Lyon? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habitez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que vous {item} près de Lyon ?", language_code: fr, direction: ltr}, accepted_variants: ["Vous {item} près de Lyon ?"]}
+    feedback_frame: {text: "Habitez is the formal vous form of habiter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.003
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "I have brought my identity card.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_apporté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} ma carte d'identité.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Apporté is the past participle used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.004
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "Here is my payslip.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_paie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici ma fiche de {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une fiche de paie is a payslip.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.007
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "You have an authorised overdraft.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_autorisé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez un découvert {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Autorisé agrees in masculine singular with découvert.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.008
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "The female advisor is available today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_conseillère"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} est disponible aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Conseillère is the feminine form with la.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.009
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "Here are all the questions for the bank.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_toutes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici {item} les questions pour la banque.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Toutes agrees in feminine plural with les questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson01.translate.010
+    lesson_content_key: fr.a2.unit17.lesson01.vocabulaire_bancaire
+    type: translation
+    frame: {text: "The male advisor works at the branch.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_conseiller}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} travaille à l'agence.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Conseiller is the masculine noun with le.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.001
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "I would like information about your accounts.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_renseignements}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je voudrais des {item} sur vos comptes.", language_code: fr, direction: ltr}, accepted_variants: ["J'aimerais des {item} sur vos comptes."]}
+    feedback_frame: {text: "Des renseignements means information and is normally plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.002
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "What are the fees for checking accounts?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_courants}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quels sont les frais des comptes {item} ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Courants adds -s to agree with plural comptes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.003
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "Could you confirm the fees? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pourriez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que vous {item} confirmer les frais ?", language_code: fr, direction: ltr}, accepted_variants: ["Vous {item} confirmer les frais ?"]}
+    feedback_frame: {text: "Pourriez is the conditional used to make a polite request.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.004
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "The account must be active.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_soit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que le compte {item} actif.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faut que triggers the subjunctive: que le compte soit.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.006
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "My bank account is active.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_actif}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon compte bancaire est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Actif is masculine singular matching mon compte.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.007
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "How many days does it take for the card?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faut-il}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Combien de jours {item} pour la carte ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Combien de jours faut-il asks how many days are required.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.008
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "Is my card ready today?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_prête"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma carte est {item} aujourd'hui ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que ma carte est {item} aujourd'hui ?"]}
+    feedback_frame: {text: "Prête takes an -e to agree with feminine ma carte.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.009
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "The bank card is free the first year.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gratuite}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La carte bancaire est {item} la première année.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Gratuite agrees in gender with la carte bancaire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.010
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "It is free during the first year.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_première"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est gratuit la {item} année.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Année is feminine, so premier becomes première.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson02.translate.011
+    lesson_content_key: fr.a2.unit17.lesson02.registre_formel
+    type: translation
+    frame: {text: "One uses the conditional with vous.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_conditionnel}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On utilise le {item} avec vous.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le conditionnel is the polite mood used for requests.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.006
     lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
     type: translation
     frame: {text: "Congratulations on your apprenticeship.", language_code: en, direction: ltr}
-    slots: {item: *felic_single}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_félicitations"}}}
     answer_derivation: {kind: render_frame, frame: {text: "{item} pour votre apprentissage.", language_code: fr, direction: ltr}}
     feedback_frame: {text: "Félicitations pour followed by a noun congratulates someone on it.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.001
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "This is my first bank account.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_premier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est mon {item} compte bancaire.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Compte is masculine, so premier has no -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.002
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "Welcome to our branch in Lyon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_notre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bienvenue dans {item} agence à Lyon.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Notre stays the same before masculine and feminine singular nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.003
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "She is a pastry chef in Lyon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtissière"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est {item} à Lyon.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Professions after être take no article: elle est pâtissière.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.004
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "The account fees are not high.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_élevés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les frais du compte ne sont pas {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Élevés is masculine plural to match les frais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.007
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "The fees remain very reasonable.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_restent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les frais {item} très raisonnables.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "With plural les frais, rester takes -ent: restent.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.008
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "These rates are reasonable.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_raisonnables}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ces frais sont {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Raisonnable takes -s in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.009
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "You will have your card tomorrow. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aurez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} votre carte demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Aurez is the vous future tense of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit17.lesson03.translate.010
+    lesson_content_key: fr.a2.unit17.lesson03.dialogue_ouverture_compte
+    type: translation
+    frame: {text: "Come before you receive the card. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_receviez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Venez avant que vous ne {item} la carte.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avant que takes the subjunctive: que vous ne receviez.", language_code: en, direction: ltr}

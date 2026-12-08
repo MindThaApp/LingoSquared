@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-08 - en-fr A2 u15-24 practice review (fresh-context review; branch content/review-fr-a2-15-24-practice-20261207)
+Scope: `docs/content/practice/en-fr/a2_unit15.yaml` through `docs/content/practice/en-fr/a2_unit24.yaml` (10 packs, 397 unit-owned lexemes across 26 lexeme-bearing lessons).
+
+Summary:
+- Cleared 509 baseline hygiene failures across all 10 packs (`usc`: 24 -> 0, `suppress`: 4 -> 0, `slot_floor`: 39 -> 0, `fib_legacy`/`fib_shape`: 26 -> 0, `wo_trailing_punct`/`wo_internal_punct`: 18 -> 0, `untaught`: 1 -> 0, `imperative_fb`: 1 -> 0).
+- Resolved `w_l'ag***` hygiene-tag collision in `a2_unit15.yaml` by keeping the lexical item covered via `fr_a2_u15_l01` (`ALL=397/397`, `R=397/397`, `Match=397/397`, `S=396/397`, `P=396/397`, `Les=26/26`).
+- Split within-slot `display_gloss()` collisions (`conseiller`/`conseillère`, `courant`/`courants`, `premier`/`première`, `épuisé`/`épuisée`, `créatif`/`créative`, `motivé(e)`/`motivée`) and lesson-scoped cross-level drift (`passe`, `service`), pruned ambiguous bare-word translations to globally unique unstripped tokens with contextual sentence translations, and updated `review:` metadata.
+
+Verification: Gate 1 (`0 errors, 0 warnings`), Gate 2 (`usc=0, fib=0, slot_floor=0`), Integrity (`self_ref=0, suppress=0`), and Gate 5 (25 passed) all green.

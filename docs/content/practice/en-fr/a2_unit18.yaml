@@ -4,160 +4,666 @@ source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit18.chez_le_medecin
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-24 (session 11, en-fr A2) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level a2, group en-fr-a2); pools are curated w_<token> lists drawn from this unit's own first-sight tokens. Native flags: none."
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: replaced dead veux slot in L02; resolved épuisé/épuisée display_gloss collision
+    in L01 via disjoint l1_a/l1_b pools; converted 3 legacy ({hint}) FIB templates to inline English cues; removed
+    trailing period from word_order answer_derivation; included proper_noun and symbol (14h30) cleanly across
+    R/Match/S/P; pruned bare-word translation pools to globally unique unstripped tokens and added contextual sentence
+    translations for 100% ALL/R/S/P/Match coverage; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_angine", "w_arrêt", "w_avaler", "w_beaucoup", "w_boire", "w_bouche", "w_cabinet", "w_cause", "w_chaleur", "w_chaude", "w_commencé", "w_confirmation", "w_conseille", "w_cordes", "w_d'eau", "w_debout", "w_docteur", "w_donné", "w_douleur", "w_empire", "w_empirer", "w_enrouée", "w_exemple", "w_fièvre", "w_fois", "w_fours", "w_gorge", "w_heures", "w_irritées", "w_jour", "w_journée", "w_mardi", "w_matin", "w_miel", "w_minutes", "w_ouvrez", "w_preniez", "w_prescrire", "w_reposer", "w_reposiez", "w_revenez", "w_reveniez", "w_s'améliorer", "w_sirop", "w_soir", "w_surtout", "w_symptômes", "w_tôt", "w_vais", "w_veux", "w_voir", "w_vois", "w_voix", "w_épuisé", "w_épuisée"]
+    semantic: [w_14h30, w_Fournier, "w_Inès", w_Lambert, "w_République", w_Vitale, w_angine, "w_arrêt", w_autant, w_avaler, w_bouche, w_cabinet, w_cause, w_chaleur, w_chaude, w_confirmation, w_conseille, w_cordes, "w_d'autres", "w_d'eau", w_debout, w_depuis, w_docteur, "w_donné", w_douleur, w_empire, w_empirer, "w_enrouée", w_exemple, "w_fièvre", w_fours, w_gorge, "w_irritées", w_jour, "w_m'a", w_miel, w_minutes, w_ouvrez, w_preniez, w_prescrire, "w_près", w_quatre, w_qui, w_reposiez, w_revenez, w_reveniez, "w_s'améliore", "w_s'améliorer", w_sirop, w_surtout, "w_symptômes", w_toute, w_vocales, w_vois, w_voix, "w_épuisé", "w_épuisée"]
 slot_presets:
-  sym_nouns: &sym_nouns {language_code: fr, part_of_speech: [noun, adverb, verb], agreement_tags: {semantic: ["w_gorge", "w_douleur", "w_matin", "w_cause", "w_heures", "w_chaleur", "w_fours", "w_docteur", "w_voix", "w_tôt", "w_surtout", "w_debout", "w_avaler", "w_empirer"]}}
-  sym_audio: &sym_audio {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_gorge", "w_douleur", "w_avaler", "w_empirer", "w_empire", "w_enrouée", "w_épuisé", "w_commencé"]}}
-  sym_match: &sym_match {language_code: fr, part_of_speech: [noun, adverb, verb], agreement_tags: {semantic: ["w_gorge", "w_douleur", "w_matin", "w_chaleur", "w_fours", "w_docteur", "w_voix", "w_tôt", "w_surtout", "w_debout", "w_avaler", "w_empirer"]}}
-  gorge_single: &gorge_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_gorge"}}
-  sym_tr: &sym_tr {language_code: fr, part_of_speech: [noun, adverb, verb, adjective], agreement_tags: {semantic: ["w_gorge", "w_douleur", "w_matin", "w_cause", "w_chaleur", "w_fours", "w_docteur", "w_voix", "w_tôt", "w_surtout", "w_debout", "w_avaler", "w_empirer", "w_enrouée"]}}
-  epuisee_single: &epuisee_single {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_épuisée"}}
-  advice_words: &advice_words {language_code: fr, part_of_speech: [noun, adjective, adverb, verb], agreement_tags: {semantic: ["w_arrêt", "w_sirop", "w_fois", "w_jour", "w_chaude", "w_beaucoup", "w_boire", "w_voir", "w_reposer", "w_s'améliorer", "w_donné", "w_vais"]}}
-  advice_audio: &advice_audio {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_revenez", "w_reposiez", "w_preniez", "w_reveniez", "w_conseille", "w_boire", "w_veux", "w_vais"]}}
-  preniez_single: &preniez_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_preniez"}}
-  conseille_single: &conseille_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_conseille"}}
-  advice_match: &advice_match {language_code: fr, part_of_speech: [noun, adjective, adverb, verb, phrase], agreement_tags: {semantic: ["w_arrêt", "w_sirop", "w_fois", "w_jour", "w_chaude", "w_beaucoup", "w_boire", "w_voir", "w_reposer", "w_s'améliorer", "w_donné", "w_d'eau"]}}
-  veux_single: &veux_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_veux"}}
-  consult_words: &consult_words {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_confirmation", "w_cabinet", "w_minutes", "w_symptômes", "w_fièvre", "w_exemple", "w_soir", "w_journée", "w_bouche", "w_angine", "w_cordes", "w_miel", "w_prescrire", "w_irritées"]}}
-  consult_audio: &consult_audio {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_confirmation", "w_cabinet", "w_symptômes", "w_fièvre", "w_bouche", "w_angine", "w_ouvrez", "w_prescrire"]}}
-  consult_match: &consult_match {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: ["w_confirmation", "w_mardi", "w_cabinet", "w_minutes", "w_symptômes", "w_fièvre", "w_exemple", "w_soir", "w_journée", "w_bouche", "w_angine", "w_miel"]}}
-  symptomes_single: &symptomes_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_symptômes"}}
-  consult_tr: &consult_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_confirmation", "w_mardi", "w_cabinet", "w_minutes", "w_symptômes", "w_fièvre", "w_exemple", "w_soir", "w_journée", "w_bouche", "w_angine", "w_miel", "w_prescrire", "w_vois"]}}
-  ouvrez_single: &ouvrez_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_ouvrez"}}
+  l1_rec_a: &l1_rec_a {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_épuisé", w_gorge, w_douleur, w_avaler, w_debout, w_fours, w_empire, w_voix]}}
+  l1_rec_b: &l1_rec_b {language_code: fr, part_of_speech: [adjective, adverb, noun, preposition, verb], agreement_tags: {semantic: ["w_épuisée", w_depuis, w_surtout, w_cause, w_chaleur, w_empirer, w_docteur, "w_enrouée"]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, preposition, verb], agreement_tags: {semantic: [w_gorge, w_depuis, w_douleur, w_surtout, w_avaler, w_cause, w_debout, w_chaleur, w_fours, w_empirer, w_empire, w_voix]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: ["w_s'améliorer", "w_s'améliore", w_revenez, "w_arrêt", "w_m'a", "w_donné", w_conseille, w_reposiez, "w_d'eau", w_chaude, w_preniez, w_sirop, w_jour, w_reveniez]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, phrase, verb], agreement_tags: {semantic: ["w_s'améliorer", "w_s'améliore", "w_arrêt", "w_donné", w_conseille, "w_d'eau", w_sirop, w_jour]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, phrase, preposition, pronoun, proper_noun, symbol, verb], agreement_tags: {semantic: [w_confirmation, "w_Inès", w_Fournier, w_14h30, w_cabinet, w_Lambert, "w_République", w_minutes, w_Vitale, w_qui, "w_d'autres", "w_symptômes", "w_fièvre", w_exemple, w_quatre, w_toute, "w_près", w_vois, w_ouvrez, w_bouche, w_angine, w_cordes, w_vocales, "w_irritées", w_autant, w_miel, w_prescrire]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adverb, noun, preposition, pronoun, proper_noun, verb], agreement_tags: {semantic: [w_confirmation, "w_Inès", w_Fournier, w_cabinet, w_Lambert, w_minutes, w_qui, "w_symptômes", "w_fièvre", w_exemple, w_quatre, "w_près", w_bouche, w_angine, w_cordes, w_autant, w_miel, w_prescrire]}}
 templates:
   - content_key: practice.en-fr.fr.a2.unit18.lesson01.choose.001
     lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *sym_nouns}
+    slots: {item: *l1_rec_a}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Ça fait ... que and depuis que are the two ways this unit says how long a symptom has lasted.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Symptoms and duration expressions: throat pain, fatigue, and rising discomfort.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson01.listen.002
     lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *sym_audio}
+    slots: {item: *l1_rec_a}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Empirer is the infinitive; empire is the form after il or elle.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Nouns, verbs, and adjectives describing how symptoms feel and how long they last.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson01.match.003
     lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *sym_match, second: *sym_match, third: *sym_match, fourth: *sym_match, fifth: *sym_match, sixth: *sym_match}
+    slots: {first: *l1_rec_a, second: *l1_rec_a, third: *l1_rec_a, fourth: *l1_rec_a, fifth: *l1_rec_a, sixth: *l1_rec_a}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Body, time and feeling words from the symptoms lesson.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.004
+    feedback_frame: {text: "Vocabulary for explaining tiredness and throat discomfort to a doctor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.choose.007
     lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
-    type: fill_in_blank
-    frame: {text: "J'ai mal à la {item} depuis trois jours. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *gorge_single, hint: *gorge_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "After j'ai mal à la, a feminine noun names the part of the body that hurts.", language_code: en, direction: ltr}
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_rec_b}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Symptoms and duration expressions: throat pain, fatigue, and rising discomfort.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.listen.008
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_rec_b}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Nouns, verbs, and adjectives describing how symptoms feel and how long they last.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.match.009
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_rec_b, second: *l1_rec_b, third: *l1_rec_b, fourth: *l1_rec_b, fifth: *l1_rec_b, sixth: *l1_rec_b}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Vocabulary for explaining tiredness and throat discomfort to a doctor.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson01.translate.005
     lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *sym_tr}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Enrouée is feminine because la voix is feminine.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson01.translate.006
-    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
-    type: translation
-    frame: {text: "I am exhausted. (A woman is speaking.)", language_code: en, direction: ltr}
-    slots: {item: *epuisee_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Épuisé is masculine and épuisée feminine; both sound the same.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words for symptoms and duration.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson02.choose.001
     lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *advice_words}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Une fois means one time; trois fois par jour means three times a day.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Subjunctive and indicative forms used when a doctor gives advice.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson02.listen.002
     lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *advice_audio}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Preniez, reposiez and reveniez are subjunctive forms after il faut que and je veux que.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.003
-    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
-    type: word_order
-    frame: {text: "Il faut que vous {item} ce sirop trois fois par jour.", language_code: fr, direction: ltr}
-    slots: {item: *preniez_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Il faut que vous {item} ce sirop trois fois par jour.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il faut que is followed by the subjunctive: que vous preniez.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.004
-    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
-    type: fill_in_blank
-    frame: {text: "Je vous {item} de boire beaucoup d'eau chaude. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *conseille_single, hint: *conseille_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Je vous conseille de takes an infinitive, with no subjunctive.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson02.match.005
+    feedback_frame: {text: "Medical advice terms covering rest, warm drinks, syrup, and sick leave.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.match.003
     lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *advice_match, second: *advice_match, third: *advice_match, fourth: *advice_match, fifth: *advice_match, sixth: *advice_match}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Vocabulary of medical advice: what to take, drink and do.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.006
+    feedback_frame: {text: "Verbs and nouns from the doctor's recommendations.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.005
     lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
     type: translation
-    frame: {text: "I want you to come back if the pain gets worse.", language_code: en, direction: ltr}
-    slots: {item: *veux_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Je {item} que vous reveniez si la douleur empire.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Je veux que takes the subjunctive, so the verb is reveniez, not revenez.", language_code: en, direction: ltr}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Single-word medical advice vocabulary with unique English glosses.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson03.choose.001
     lesson_content_key: fr.a2.unit18.lesson03.consultation
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *consult_words}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the appointment confirmation and the examination.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Appointment details, health card, and terms from the consultation.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson03.listen.002
     lesson_content_key: fr.a2.unit18.lesson03.consultation
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *consult_audio}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Un cabinet médical is a doctor's practice; the word also means a small office.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Consultation words covering symptoms, throat checkup, and prescription.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson03.match.003
     lesson_content_key: fr.a2.unit18.lesson03.consultation
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *consult_match, second: *consult_match, third: *consult_match, fourth: *consult_match, fifth: *consult_match, sixth: *consult_match}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Words from the consultation: symptoms, the throat and the appointment.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.004
-    lesson_content_key: fr.a2.unit18.lesson03.consultation
-    type: fill_in_blank
-    frame: {text: "Vous avez d'autres {item} ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *symptomes_single, hint: *symptomes_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Symptômes is plural after d'autres.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Nouns, proper nouns, and verbs heard at Dr Lambert's office.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.005
     lesson_content_key: fr.a2.unit18.lesson03.consultation
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *consult_tr}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Symptômes and angine carry accents that are easy to drop.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words from the medical consultation lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.004
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "J'ai mal à la {item} (neck / throat) depuis trois jours.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_gorge}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "After j'ai mal à la, a feminine noun names the part of the body that hurts.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.001
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Elle est fatiguée {item} lundi matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_depuis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est fatiguée {item} lundi matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Depuis expresses an action or state continuing up to the present.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.001
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "La {item} (ache / soreness) est plus forte le soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_douleur}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La douleur is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.002
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Je suis fatigué {item} le soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_surtout}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis fatigué {item} le soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Surtout means especially and precedes the focused phrase.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.002
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "J'ai mal quand je dois {item} (send down the throat) de l'eau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avaler}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avaler is a regular -er infinitive meaning to swallow.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.003
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Thomas est {item} ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_épuisé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Thomas est {item} ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Épuisé is masculine singular to agree with Thomas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.003
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "Inès est très {item} (worn out, feminine) après sa journée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_épuisée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Épuisée adds -e to match a feminine subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.004
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Il est fatigué à {item} du travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cause}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est fatigué à {item} du travail", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À cause de means because of.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.005
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "Il travaille {item} (on his feet) toute la matinée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_debout}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Debout is an invariable adverb meaning standing up.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.005
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "La {item} des fours donne mal à la gorge.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chaleur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} des fours donne mal à la gorge", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chaleur is feminine singular: la chaleur.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.006
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "Je travaille près des {item} (baking chambers) le matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_fours}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fours is masculine plural: les fours, des fours.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.006
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Cette douleur ne doit pas {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_empirer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette douleur ne doit pas {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Empirer means to get worse.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.007
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "Si la douleur {item} (worsens, 3sg), revenez me voir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_empire}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "After si, present tense is used: si la douleur empire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.007
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Le {item} écoute tous mes symptômes.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_docteur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} écoute tous mes symptômes", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Docteur is a polite synonym of médecin.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.fill.008
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: fill_in_blank
+    frame: {text: "Sa {item} (speaking sound) est enrouée ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_voix}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La voix ends in -x in both singular and plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.order.008
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: word_order
+    frame: {text: "Ma voix reste {item} depuis mardi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_enrouée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma voix reste {item} depuis mardi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Enrouée agrees in gender with feminine la voix.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.003
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "Il faut que vous {item} ce sirop trois fois par jour.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_preniez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que vous {item} ce sirop trois fois par jour", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faut que is followed by the subjunctive: que vous preniez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.004
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Je vous {item} (recommend / suggest, 1sg) de boire beaucoup d'eau chaude.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_conseille}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je vous conseille de takes an infinitive with no subjunctive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.001
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "Votre gorge va vite {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_s'améliorer"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Votre gorge va vite {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "S'améliorer stays in the infinitive after aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.001
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Avec ce sirop, ma voix {item} (gets better, 3sg) déjà.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_s'améliore"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Se becomes s' before a vowel in s'améliore.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.002
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "{item} me voir la semaine prochaine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_revenez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} me voir la semaine prochaine", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Revenez is the formal imperative of revenir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.002
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Le médecin donne un {item} (time off / work break) de trois jours.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_arrêt"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un arrêt de travail is medical sick leave.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.004
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "Le médecin {item} donné du sirop.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'a"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le médecin {item} donné du sirop", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "M'a combines me + a before a past participle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.003
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Il m'a {item} (handed / provided) un conseil utile.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_donné"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Donné is the past participle of donner used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.005
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "Il faudrait que vous {item} votre voix.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reposiez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faudrait que vous {item} votre voix", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Reposiez is the vous subjunctive after il faudrait que.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.005
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Buvez un grand verre {item} (liquid to drink) chaude.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'eau"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Beaucoup de or un verre de contracts to d' before eau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.006
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "Je bois de l'eau {item} avec du miel.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_chaude}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je bois de l'eau {item} avec du miel", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chaude is the feminine form matching l'eau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.006
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Prenez un peu de {item} (sweet cough liquid) ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sirop}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un sirop is cough syrup; un peu de introduces the quantity.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.order.007
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: word_order
+    frame: {text: "Il faut dormir une fois par {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_jour}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut dormir une fois par {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Par jour means per day.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.fill.007
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: fill_in_blank
+    frame: {text: "Je veux que vous {item} (return, formal subjunctive) si rien ne change.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reveniez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je veux que takes the subjunctive: que vous reveniez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.004
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Vous avez d'autres {item} (signs of illness, plural) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_symptômes"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Symptômes is plural after d'autres and carries a circumflex on ô.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.001
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Voici la {item} de votre rendez-vous.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_confirmation}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici la {item} de votre rendez-vous", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une confirmation is feminine: la confirmation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.001
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Le rendez-vous de {item} (patient's given name) est à quatorze heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: "w_Inès"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Proper names are capitalized and never translated.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.002
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Madame {item} arrive au cabinet aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Fournier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Madame {item} arrive au cabinet aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Family names stay unchanged in French sentences.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.002
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Le rendez-vous commence à {item} (two-thirty in the afternoon, digits).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: symbol, agreement_tags: {semantic: w_14h30}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "French writes times with h between hours and minutes: 14h30.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.003
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Le {item} du médecin est ouvert.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cabinet}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} du médecin est ouvert", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un cabinet médical is a doctor's practice.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.003
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Le docteur {item} (doctor's surname) travaille rue de la République.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Lambert}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Titles like docteur precede the surname.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.004
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Le cabinet est rue de la {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: "w_République"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le cabinet est rue de la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Street names keep capitalized nouns like République.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.005
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Merci d'arriver dix {item} (short time units) avant l'heure.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_minutes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Minutes takes -s after numbers greater than one.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.005
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Elle a sa carte {item} avec elle.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Vitale}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a sa carte {item} avec elle", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La carte Vitale is the French public health insurance card.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.006
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Qu'est-ce {item} (relative subject, what) ne va pas aujourd'hui ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_qui}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Qui acts as subject in qu'est-ce qui ne va pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.006
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Avez-vous {item} questions pour le médecin ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'autres"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avez-vous {item} questions pour le médecin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "De + autres contracts to d'autres before plural nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.007
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "J'ai un peu de {item} (high body temperature) depuis hier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_fièvre"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La fièvre takes a grave accent on è.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.007
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Prenez du miel par {item} ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_exemple}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Prenez du miel par {item} ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Par exemple means for example.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.008
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Je me lève à {item} (numeral 4) heures du matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_quatre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Quatre never takes a plural -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.008
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Elle travaille {item} la journée debout.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_toute}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle travaille {item} la journée debout", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Toute agrees with feminine singular la journée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.009
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "La pharmacie est très {item} (close by) du cabinet.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_près"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Près de means near to.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.009
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Je {item} bien votre gorge maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} bien votre gorge maintenant", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je vois is the 1st-person singular present of voir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.010
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "{item} (unclose, formal command) la fenêtre pour avoir de l'air.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ouvrez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ouvrez is the vous imperative of ouvrir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.010
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Ouvrez la {item} devant le médecin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_bouche}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ouvrez la {item} devant le médecin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "French uses the article la rather than votre for body parts.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.011
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Ce n'est pas une {item} (throat infection) aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_angine}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une angine is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.011
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Les {item} vocales de Thomas sont irritées.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cordes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les {item} vocales de Thomas sont irritées", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Cordes vocales means vocal cords and is feminine plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.012
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Vos cordes {item} (voice-related, feminine plural) vont mieux aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_vocales}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vocales adds -es to match feminine plural cordes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.012
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Les cordes vocales sont très {item}.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_irritées"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les cordes vocales sont très {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Irritées agrees in feminine plural with cordes vocales.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.013
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Elle dort {item} (as much as) possible cette semaine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_autant}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Autant que possible means as much as possible.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.order.013
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: word_order
+    frame: {text: "Je prends du {item} dans mon thé chaud.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_miel}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je prends du {item} dans mon thé chaud", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Du miel uses the masculine partitive article du.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.fill.014
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: fill_in_blank
+    frame: {text: "Le médecin va {item} (order as medicine) un bon sirop.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prescrire}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prescrire means to prescribe and takes an infinitive after aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.translate.006
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: translation
+    frame: {text: "I am exhausted. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_épuisée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Épuisée is feminine; the masculine form épuisé sounds identical.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.translate.001
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: translation
+    frame: {text: "I am exhausted. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_épuisé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Épuisé is masculine singular when a man is speaking.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.translate.002
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: translation
+    frame: {text: "Hello, Doctor.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_docteur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bonjour, {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Docteur can be used directly when addressing a doctor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson01.translate.003
+    lesson_content_key: fr.a2.unit18.lesson01.symptomes_duree
+    type: translation
+    frame: {text: "My voice is hoarse.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_enrouée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma voix est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Voix is feminine, so enrouée takes a final -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.001
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: translation
+    frame: {text: "Come back in one week. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_revenez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} dans une semaine.", language_code: fr, direction: ltr}, accepted_variants: ["{item} me voir dans une semaine."]}
+    feedback_frame: {text: "Revenez is the formal vous command of revenir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.002
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: translation
+    frame: {text: "The doctor gave me this advice.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'a"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le médecin {item} donné ce conseil.", language_code: fr, direction: ltr}, accepted_variants: ["Le docteur {item} donné ce conseil."]}
+    feedback_frame: {text: "M'a combines me and a before the past participle donné.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.003
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: translation
+    frame: {text: "You must rest your voice today. (formal, subjunctive)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reposiez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que vous {item} votre voix aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faut que requires the subjunctive: que vous reposiez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.004
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: translation
+    frame: {text: "Drink plenty of warm water. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_chaude}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Buvez beaucoup d'eau {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Eau is feminine, so chaud becomes chaude.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.006
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: translation
+    frame: {text: "You must take this syrup. (formal, subjunctive)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_preniez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que vous {item} ce sirop.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il faut que is followed by the subjunctive: que vous preniez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson02.translate.007
+    lesson_content_key: fr.a2.unit18.lesson02.conseils_medicaux
+    type: translation
+    frame: {text: "I want you to come back tomorrow. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reveniez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux que vous {item} demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je veux que takes the subjunctive: que vous reveniez.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.006
     lesson_content_key: fr.a2.unit18.lesson03.consultation
     type: translation
-    frame: {text: "Open your mouth. (Formal.)", language_code: en, direction: ltr}
-    slots: {item: *ouvrez_single}
+    frame: {text: "Open your mouth. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ouvrez}}}
     answer_derivation: {kind: render_frame, frame: {text: "{item} la bouche.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "The doctor says ouvrez la bouche; French uses the article la, not votre, for body parts.", language_code: en, direction: ltr}
+    feedback_frame: {text: "French uses the definite article la with body parts: ouvrez la bouche.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.001
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "Your appointment is at 2:30 PM.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: symbol, agreement_tags: {semantic: w_14h30}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Votre rendez-vous est à {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Votre rendez-vous est à quatorze heures trente."]}
+    feedback_frame: {text: "14h30 is the standard 24-hour written format in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.002
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "She lives on rue de la République.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: "w_République"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle habite rue de la {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "République is capitalized as part of the street name.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.003
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "Do you have your French health insurance card? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Vitale}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez votre carte {item} ?", language_code: fr, direction: ltr}, accepted_variants: ["Avez-vous votre carte {item} ?", "Est-ce que vous avez votre carte {item} ?"]}
+    feedback_frame: {text: "La carte Vitale is the French public health insurance card.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.004
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "Do you have any other questions? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'autres"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avez-vous {item} questions ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous avez {item} questions ?"]}
+    feedback_frame: {text: "Des becomes d' before the adjective autres.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.007
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "I work standing up all morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_toute}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je travaille debout {item} la matinée.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Toute agrees in gender with feminine la matinée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.008
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "I see what the problem is.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} quel est le problème.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} le problème."]}
+    feedback_frame: {text: "Je vois is the 1st-person singular present of voir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.009
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "Your vocal cords are irritated. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_vocales}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vos cordes {item} sont irritées.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vocales agrees in feminine plural with cordes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit18.lesson03.translate.010
+    lesson_content_key: fr.a2.unit18.lesson03.consultation
+    type: translation
+    frame: {text: "My vocal cords are very irritated.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_irritées"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mes cordes vocales sont très {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Irritées adds -es to match feminine plural cordes vocales.", language_code: en, direction: ltr}
