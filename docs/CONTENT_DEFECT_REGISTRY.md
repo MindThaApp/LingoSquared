@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-08 - Practice pack review wave 71 (`en-ro` A2 Units 74-83)
+
+Fresh-context practice review and remediation of the next 10 `en-ro` A2 packs (`docs/content/practice/en-ro/a2_unit{74..83}.yaml`, manifest positions 11-20 in `scripts/manifest.d/content/en-ro-a2.txt`):
+
+- **Coverage & strict lesson parity:** raised coverage across all 415 unit-owned lexemes and 56 lexeme-bearing lessons from `386/415` ALL / `386/415` R / `63/415` S / `386/415` P / `386/415` Match to `415/415 (100%)` across all modes and `56/56` lexeme-bearing lessons (`Les(R/S/P/M) = 56/56 56/56 56/56 56/56`), preserving exact upstream realization keys (`ro.a2.unit75.vakantieplannen`, `ro.a2.unit76.afspraak_verzetten`, `ro.a2.unit81.trenul_plecase_deja`), omitting the 4 zero-lexeme lessons (`ZERO_LEX_LESSON_TMPL=0`), and eliminating all 983 baseline findings and all 24 baseline answer-suppression findings.
+- **Disambiguation, scoping & format normalization:** split within-lesson imperfect and pluperfect `'you ...'` collisions (`U77 L02`, `U78 L01/L02/L04`, `U81 L01/L02`) and isolated colliding forms (`rămânem`/`stăm`, `mare`, `dată`, `scriu`) into disjoint pools, eliminated cross-lesson leaks (`SAME_LEVEL_LEAK=0`), padded small lessons within unit scope (`w_șase` excluded), migrated all 30 legacy fill-in-the-blank templates to `kind: slot_text` with inline English cues, stripped punctuation from `word_order` frames/variants, added `slot_rendering: {item: english_gloss}` on unambiguous bare-word translation pools, replaced boilerplate/echoing/imperative feedback with Romanian grammar notes, and enforced strictly comma-below Romanian diacritics (`ș`/`ț`) and straight ASCII quotes.
+
