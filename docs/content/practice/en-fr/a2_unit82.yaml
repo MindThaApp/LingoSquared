@@ -1,413 +1,1132 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit82
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit82.comme_avant
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. '}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: eliminated cross-unit fr_family leak and added 9 missing
+    preposition/pronoun/particle/phrase lexemes (95/95 coverage across ALL/R/S/P/Match); converted all 6 lessons to pure
+    lesson-scoped fr_a2_u82_l01..l06 slots with zero collisions; converted 3 legacy ({hint}) FIBs to inline English
+    cues; removed internal commas and trailing punctuation from 3 word_order frames; verified fronting variants via
+    grading.py; pruned bare-word translation pools and added contextual sentence translations; rewrote all feedback
+    frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [fr_family, w_aimer, w_aimions, w_allions, w_aujourd'hui, w_autrefois, w_avaient, w_avais, w_avait, w_aviez, w_avions, w_beaucoup, w_bonbons, w_campagne, w_chat, w_chocolat, w_content, w_dehors, w_faisais, w_faisions, w_faisons, w_finissais, w_finissons, w_gentil, w_gentille, w_grand, w_grande, w_habitais, w_habiter, w_habitiez, w_j'aimais, w_j'aime, w_j'allais, w_j'avais, w_j'habitais, w_j'étais, w_jardin, w_jouaient, w_jouais, w_joue, w_jouer, w_jouions, w_jouons, w_jours, w_l'école, w_ma, w_maintenant, w_mange, w_mangeais, w_mangeons, w_mangions, w_mes, w_mon, w_où, w_parfois, w_petit, w_petite, w_pied, w_plus, w_prenaient, w_prenais, w_quand, w_regardais, w_regardait, w_regarder, w_regardions, w_soir, w_souvent, w_toujours, w_tous, w_travaillait, w_travaille, w_télé, w_venais, w_ville, w_voyais, w_week-end, w_étaient, w_étais, w_était, w_étiez, w_étions]
+    semantic: [fr_a2_u82_l01, fr_a2_u82_l02, fr_a2_u82_l03, fr_a2_u82_l04, fr_a2_u82_l05, fr_a2_u82_l06, w_aimer, w_aimions, w_allions, "w_aujourd'hui", w_autrefois, w_avaient, w_avais, w_avait, w_avant, w_avec, w_aviez, w_avions, w_beaucoup, w_bonbons, w_campagne, w_chat, w_chez, w_chocolat, w_content, w_dans, w_dehors, w_des, w_faisais, w_faisions, w_faisons, w_finissais, w_finissons, "w_frère", w_gentil, w_gentille, w_grand, w_grande, w_grands-parents, w_habitais, w_habiter, w_habitiez, "w_j'aimais", "w_j'aime", "w_j'allais", "w_j'avais", "w_j'habitais", "w_j'habite", "w_j'étais", w_jardin, w_jouaient, w_jouais, w_joue, w_jouer, w_jouions, w_jouons, w_jours, "w_l'école", w_ma, w_maintenant, w_mange, w_mangeais, w_mangeons, w_mangions, w_mes, w_mon, "w_mère", "w_où", w_parents, w_parfois, w_petit, w_petite, w_pied, w_plus, w_prenaient, w_prenais, "w_père", "w_qu'est-ce", w_quand, w_que, w_regardais, w_regardait, w_regarder, w_regardions, w_soir, w_souvent, w_toujours, w_tous, w_travaillait, w_travaille, "w_télé", w_venais, w_ville, w_voyais, w_week-end, w_y, "w_étaient", "w_étais", "w_était", "w_étiez", "w_étions"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, preposition, verb], agreement_tags: {semantic: fr_a2_u82_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_autrefois, w_souvent, w_jours, "w_j'habitais", w_campagne, w_jouions, w_dehors, w_regardais, "w_télé", "w_j'aimais", w_jouer, w_regarder, w_aimer, "w_frère", w_regardait, w_chocolat, w_aimions, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisais]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: fr_a2_u82_l02}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_jardin, w_chat, w_quand, "w_j'étais", "w_j'avais", "w_étions", w_avions, w_avaient, w_faisions]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adverb, noun, phrase, preposition, verb], agreement_tags: {semantic: fr_a2_u82_l03}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_maintenant, "w_aujourd'hui", w_toujours, w_ville, "w_j'aime", w_mange, w_bonbons, w_mangeons, w_mangeais, w_mangions]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, preposition, verb], agreement_tags: {semantic: fr_a2_u82_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_l'école", w_week-end, w_parfois, w_pied, "w_j'allais", w_regardions, w_allions, w_grands-parents, w_prenais, w_venais, w_voyais, w_prenaient]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, preposition, pronoun, verb], agreement_tags: {semantic: fr_a2_u82_l05}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_mère", "w_père", w_beaucoup, w_travaillait]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adjective, adverb, particle, phrase, preposition, verb], agreement_tags: {semantic: fr_a2_u82_l06}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_où"}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit82.lesson01.choose.001
-  lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Avant, j''habitais à la campagne''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.001
-  lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson02.choose.001
-  lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Quand j''étais petit''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.001
-  lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson03.choose.001
-  lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Avant et maintenant''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.001
-  lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson04.choose.001
-  lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Tous les jours et le week-end''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson04.translate.001
-  lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson05.choose.001
-  lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Quand Camille était petite''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.001
-  lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson06.choose.001
-  lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_habitais, w_où, w_grande]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Mathieu et Camille parlent de l''enfance''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.001
-  lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_habitais, w_où, w_grande]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson01.listen.001
-  lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson01.match.001
-  lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit82.lesson02.match.001
-  lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit82.lesson04.match.001
-  lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_autrefois, w_souvent, w_tous, w_jours, w_j'habitais, w_campagne, w_jouions, w_dehors, w_regardais, w_télé, w_j'aimais, w_jouer, w_habiter, w_regarder, w_aimer, w_mon, fr_family, w_regardait, w_chocolat, w_jouais, w_aimions, w_habitiez, w_jouaient, w_jouons, w_finissons, w_finissais, w_faisons, w_faisais, w_petit, w_content, w_jardin, w_chat, w_quand, w_j'étais, w_j'avais, w_était, w_grand, w_étais, w_étions, w_étiez, w_étaient, w_avais, w_avait, w_avions, w_aviez, w_avaient, w_faisions, w_maintenant, w_aujourd'hui, w_toujours, w_ville, w_travaille, w_joue, w_j'aime, w_mange, w_plus, w_bonbons, w_mangeons, w_mangeais, w_mangions, w_l'école, w_soir, w_week-end, w_parfois, w_pied, w_j'allais, w_regardions, w_allions, w_mes, fr_family, w_prenais, w_venais, w_voyais, w_prenaient, fr_family, w_ma, fr_family, fr_family, w_gentil, w_beaucoup, w_gentille, w_travaillait, w_petite, w_habitais, w_où, w_grande]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit82.lesson01.order.001
-  lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
-  type: word_order
-  frame: {text: 'Quand j''étais petite, {item} à la campagne.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_j'habitais}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Quand j''étais petite, {item} à la campagne.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is j'habitais (I used to live)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson03.order.001
-  lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
-  type: word_order
-  frame: {text: 'Maintenant, j''habite en {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_ville}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Maintenant, j''habite en {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is ville (city; town)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson04.order.001
-  lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
-  type: word_order
-  frame: {text: 'Qu''est-ce que tu faisais le {item} ?', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_week-end}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Qu''est-ce que tu faisais le {item} ?', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is week-end (weekend)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson06.fill.001
-  lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
-  type: fill_in_blank
-  frame:
-    text: Camille, tu {item} où quand tu étais petite ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_habitais}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_habitais}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is habitais, which means I used to live; you used to live (informal).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.001
-  lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
-  type: fill_in_blank
-  frame:
-    text: Et {item} ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_maintenant}
-    hint:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_maintenant}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is maintenant, which means now.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.001
-  lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
-  type: fill_in_blank
-  frame:
-    text: Nous {item} chez mes grands-parents. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_allions}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_allions}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is allions, which means we used to go.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.choose.001
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Imparfait verbs describe past habits using the nous present stem plus -ais, -ais, -ait, -ions, -iez, -aient.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.listen.001
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize imparfait verbs, rural vocabulary, and past-habit expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.match.001
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French imparfait verbs and childhood nouns with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.001
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous imparfait forms, infinitives, and nouns from the countryside lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.choose.001
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Être and avoir in the imparfait use the stems ét- and av-, while faire uses fais- (nous faisions).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.listen.001
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify imparfait forms of être, avoir, and faire alongside childhood descriptions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.match.001
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: imparfait être/avoir/faire forms and descriptive words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.001
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous imparfait forms and childhood nouns from the quand j'étais petit lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.choose.001
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Present-tense verbs contrast with imparfait forms to compare past habits with today using maintenant and ne ... plus.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.listen.001
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish present habits from imparfait past habits and ne ... plus negation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.match.001
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French present/imparfait contrasts and city-life words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.001
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Time adverbs and eating verbs contrasting past and present.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.choose.001
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Verbs like aller, venir, prendre, voir, and regarder express recurring routines in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.listen.001
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify recurring routine verbs, transportation, and family-visit vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.match.001
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: routine imparfait verbs and weekend nouns with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.translate.001
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Routine nouns and 1sg/1pl/3pl imparfait verbs from the weekend lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.choose.001
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Il y avait introduces what used to exist in the past, and adjectives agree with feminine singular nouns like petite and gentille.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.listen.001
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize family nouns, feminine agreement, and past existence structures.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.match.001
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_pool, second: *l5_pool, third: *l5_pool, fourth: *l5_pool, fifth: *l5_pool, sixth: *l5_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French family nouns, adjectives, and connectors with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.001
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Family nouns and routine expressions from Camille's childhood text.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.choose.001
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Questions about childhood combine qu'est-ce que or où with imparfait verb forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.listen.001
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify question words, prepositions, and feminine adjective forms in dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.match.001
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_pool, second: *l6_pool, third: *l6_pool, fourth: *l6_pool, fifth: *l6_pool, sixth: *l6_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French question words and descriptive terms from childhood dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.001
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Question adverbs from Mathieu and Camille's childhood conversation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.001
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "{item} (before / previously), j'habitais à la campagne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_avant}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avant marks the earlier period before present time.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.002
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "Before, I used to play outside often.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_avant}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, je jouais souvent dehors.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avant marks the earlier period before present time.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.002
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Nous jouions dehors {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_autrefois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous jouions dehors {item}", language_code: fr, direction: ltr}, accepted_variants: ["Autrefois nous jouions dehors"]}
+    feedback_frame: {text: "Autrefois means in the past and pairs naturally with the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.003
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Je regardais {item} la télé", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_souvent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je regardais {item} la télé", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Frequency adverbs like souvent appear right after the conjugated verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.002
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "{item} (every, masculine plural) les jours, j'allais à l'école à pied.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_tous}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tous agrees with masculine plural les jours.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.003
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "We played outside every day. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_tous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous jouions dehors {item} les jours.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tous agrees with masculine plural les jours.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.004
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Tous les {item} je jouais dehors", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_jours}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tous les {item} je jouais dehors", language_code: fr, direction: ltr}, accepted_variants: ["Je jouais dehors tous les jours"]}
+    feedback_frame: {text: "Tous les jours expresses a daily past routine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.001
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Quand j'étais petite {item} à la campagne", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'habitais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand j'étais petite {item} à la campagne", language_code: fr, direction: ltr}, accepted_variants: ["J'habitais à la campagne quand j'étais petite"]}
+    feedback_frame: {text: "Quand j'étais petite introduces a past-state clause paired with imparfait j'habitais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.005
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Autrefois j'habitais à la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_campagne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Autrefois j'habitais à la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À la campagne describes living in the countryside.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.003
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Autrefois, nous {item} (used to play) dans le jardin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_jouions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Jouions adds the -ions imparfait ending to the stem jou-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.006
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Les amis jouaient {item} le soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_dehors}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les amis jouaient {item} le soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dehors sits after the verb to mean outside.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.004
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Avant, je {item} (used to watch) la télé le soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_regardais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je regardais uses the -ais first-person singular imparfait ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.007
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Mon frère regardait la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_télé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon frère regardait la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La télé is the everyday feminine noun for TV.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.008
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Quand j'étais petit {item} le chocolat", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'aimais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand j'étais petit {item} le chocolat", language_code: fr, direction: ltr}, accepted_variants: ["J'aimais le chocolat quand j'étais petit"]}
+    feedback_frame: {text: "J'aimais contracts je before aimais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.009
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "J'aimais {item} dans le jardin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_jouer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aimais {item} dans le jardin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Jouer remains in the infinitive after j'aimais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.005
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Il veut {item} (to live) à la campagne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habiter}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Habiter stays in the infinitive after veut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.004
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "She wants to live in a big house.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habiter}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle veut {item} dans une grande maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Habiter stays in the infinitive after veut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.010
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Nous aimions {item} la télé", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_regarder}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous aimions {item} la télé", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Regarder keeps its infinitive form after aimions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.006
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Il est facile d'{item} (to like / love) ce chocolat.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aimer}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Aimer follows de as d'aimer in the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.007
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "{item} (my, masculine singular) frère était à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_mon}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mon pairs with the masculine singular noun frère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.005
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "My brother used to work in the city. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_mon}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} frère travaillait en ville.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mon pairs with the masculine singular noun frère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.011
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Mon {item} est très gentil", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_frère"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon {item} est très gentil", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Frère takes the masculine possessive mon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.008
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Ma mère {item} (used to watch) la télé après le repas.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_regardait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Regardait takes the -ait ending for third-person singular subjects.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.order.012
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: word_order
+    frame: {text: "Tous les jours je mangeais du {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chocolat}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tous les jours je mangeais du {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Du chocolat is the masculine partitive phrase.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.009
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you used to play, informal) dehors après l'école.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_jouais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu jouais uses the -ais imparfait ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.006
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "When I was small, I played outside.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_jouais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand j'étais petit, je {item} dehors.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu jouais uses the -ais imparfait ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.010
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we used to like) habiter à la campagne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aimions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Aimions takes the first-person plural imparfait ending -ions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.011
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you used to live, formal or plural) en ville avant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habitiez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Habitiez takes the -iez ending with vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.007
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "You used to live in this town. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habitiez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} dans cette ville.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Habitiez takes the -iez ending with vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.012
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they used to play) dans le jardin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_jouaient}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Jouaient takes the -aient ending with third-person plural subjects.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.013
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Maintenant, nous {item} (we play) ensemble à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_jouons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Jouons is the present-tense nous form that gives the imparfait stem jou-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.014
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we finish) le travail tôt aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_finissons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Finissons gives the stem finiss- used in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.015
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Avant, je {item} (I used to finish) le travail tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_finissais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Finissais builds on the finiss- plural stem with -ais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.016
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Le week-end, nous {item} (we do / make) un gâteau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faisons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Faisons gives the irregular stem fais- for the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.translate.008
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: translation
+    frame: {text: "We do the work in the morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faisons}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous {item} le travail le matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Faisons gives the irregular stem fais- for the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson01.fill.017
+    lesson_content_key: fr.a2.unit82.lesson01.avant_j_habitais
+    type: fill_in_blank
+    frame: {text: "Avant, je {item} (I used to do) du vélo dehors.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faisais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Faisais uses the stem fais- plus the -ais ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.001
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Quand j'étais {item} (small, masculine), nous avions un chat.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_petit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Petit stays masculine singular with a male speaker.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.002
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "When Paul was small, he had a cat. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_petit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand Paul était {item}, il avait un chat.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Petit stays masculine singular with a male speaker.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.002
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Mon frère était {item} (happy / glad, masculine) de jouer dehors.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_content}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Content agrees in the masculine singular with frère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.003
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "I was happy at my grandparents' house. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_content}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'étais {item} chez mes grands-parents.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Content agrees in the masculine singular with frère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.order.001
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: word_order
+    frame: {text: "Nous avions un grand {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_jardin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avions un grand {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Jardin is masculine and takes grand before it.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.order.002
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: word_order
+    frame: {text: "Le petit {item} était content", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chat}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le petit {item} était content", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chat is masculine singular with le petit.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.003
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "{item} (when) il était petit, il avait un chat.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_quand}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Quand introduces the background imparfait clause.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.004
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "{item} (I was) content à la campagne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'étais"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'étais contracts je before étais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.order.003
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: word_order
+    frame: {text: "Avant {item} un petit chat", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'avais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant {item} un petit chat", language_code: fr, direction: ltr}, accepted_variants: ["J'avais un petit chat avant"]}
+    feedback_frame: {text: "J'avais is the first-person singular imparfait of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.005
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "La maison {item} (was) grande avec un jardin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_était"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Était agrees with the third-person singular subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.004
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "Our garden was very large.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_était"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Notre jardin {item} très grand.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Était agrees with the third-person singular subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.006
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Mon frère avait un {item} (big, masculine) sac pour l'école.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_grand}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Grand goes before the masculine noun sac.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.005
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "There was a big dog in the garden. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_grand}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il y avait un {item} chien dans le jardin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Grand goes before the masculine noun sac.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.007
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you were, informal) souvent dehors le samedi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étais"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Étais ends in -ais for both je and tu.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.006
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "You were at school yesterday afternoon. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} à l'école hier après-midi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Étais ends in -ais for both je and tu.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.008
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we were) toujours dehors le week-end.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étions"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Étions adds -ions to the imparfait stem ét-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.009
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you were, formal) à la campagne hier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étiez"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Étiez adds -iez to ét- for vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.007
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "Were you at the countryside on Sunday? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étiez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} à la campagne dimanche ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous {item} à la campagne dimanche ?"]}
+    feedback_frame: {text: "Étiez adds -iez to ét- for vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.010
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they were) à la campagne dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étaient"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Étaient takes -aient for third-person plural subjects.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.008
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "My parents were in the countryside on Sunday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_étaient"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mes parents {item} à la campagne dimanche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Étaient takes -aient for third-person plural subjects.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.011
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you had, informal) un petit chat autrefois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avais adds -ais to the av- imparfait stem.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.009
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "When you were small, you had a cat. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand tu étais petit, tu {item} un chat.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avais adds -ais to the av- imparfait stem.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.012
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Elle {item} (she had) beaucoup de livres.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avait adds -ait to av- for il/elle/on.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.010
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "Camille had a cat and a garden.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille {item} un chat et un jardin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avait adds -ait to av- for il/elle/on.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.013
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we had) un jardin à la campagne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avions is the first-person plural imparfait of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.014
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you had, formal) une belle maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aviez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Aviez is the formal or plural second-person imparfait of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.translate.011
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: translation
+    frame: {text: "You had a house in the countryside. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aviez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} une maison à la campagne.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Aviez is the formal or plural second-person imparfait of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.015
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they had) beaucoup de travail avant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avaient}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avaient is the third-person plural imparfait of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson02.fill.016
+    lesson_content_key: fr.a2.unit82.lesson02.quand_j_etais_petit
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we used to do / make) un gâteau le dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faisions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Faisions uses the fais- stem plus -ions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.001
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Et {item} (now) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_maintenant}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Maintenant shifts the conversation back to the present.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.order.002
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: word_order
+    frame: {text: "Il travaille en ville {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_aujourd'hui"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il travaille en ville {item}", language_code: fr, direction: ltr}, accepted_variants: ["Aujourd'hui il travaille en ville"]}
+    feedback_frame: {text: "Aujourd'hui introduces a present contrast.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.order.003
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: word_order
+    frame: {text: "J'aime {item} le chocolat", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_toujours}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aime {item} le chocolat", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Toujours follows the conjugated verb aime.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.order.001
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: word_order
+    frame: {text: "Maintenant j'habite en {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_ville}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Maintenant j'habite en {item}", language_code: fr, direction: ltr}, accepted_variants: ["J'habite en ville maintenant"]}
+    feedback_frame: {text: "En ville is the fixed expression for living in the city.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.002
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "{item} (I live) dans une grande ville maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_j'habite"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'habite uses present-tense habiter after je.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.002
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: translation
+    frame: {text: "Today I live in the city.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_j'habite"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Aujourd'hui, {item} en ville.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'habite uses present-tense habiter after je.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.003
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Mon père {item} (works) en ville aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travaille}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Travaille is the present singular form of travailler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.003
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: translation
+    frame: {text: "Today I work in the city.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travaille}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Aujourd'hui, je {item} en ville.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Travaille is the present singular form of travailler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.004
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Le chat {item} (plays) dans la chambre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_joue}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Joue is the third-person singular present form of jouer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.004
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: translation
+    frame: {text: "She no longer plays outside.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_joue}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle ne {item} plus dehors.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Joue is the third-person singular present form of jouer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.order.004
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: word_order
+    frame: {text: "Maintenant {item} beaucoup cette ville", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'aime"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Maintenant {item} beaucoup cette ville", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'aime contracts je before aime.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.005
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Je {item} (I eat) du fromage le soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mange}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mange is the first-person singular present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.006
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Je ne joue {item} (no longer) dehors tous les jours.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_plus}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ne ... plus expresses no longer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.005
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: translation
+    frame: {text: "I no longer eat sweets.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_plus}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je ne mange {item} de bonbons.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ne ... plus expresses no longer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.order.005
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: word_order
+    frame: {text: "Avant je mangeais des {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_bonbons}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant je mangeais des {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bonbons takes the plural article des.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.007
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Nous ne {item} (we eat) plus de bonbons maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mangeons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mangeons keeps the -e- after g before -ons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.008
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Quand j'étais petit, je {item} (I used to eat) des bonbons.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mangeais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mangeais preserves the soft g with -e- before -ais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.009
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we used to eat) souvent du pain chaud.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mangions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mangions keeps the -e- after g before -ions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.fill.010
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: fill_in_blank
+    frame: {text: "Il mange {item} (some, plural) bonbons après l'école.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_des}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Des is the plural indefinite article before bonbons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson03.translate.006
+    lesson_content_key: fr.a2.unit82.lesson03.avant_et_maintenant
+    type: translation
+    frame: {text: "Before, we used to eat sweets. (some, plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_des}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant, nous mangions {item} bonbons.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des is the plural indefinite article before bonbons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.order.002
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: word_order
+    frame: {text: "Tous les jours j'allais à {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'école"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tous les jours j'allais à {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À l'école contractions combine feminine école with l'.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.order.003
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: word_order
+    frame: {text: "Nous regardions la télé le {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_soir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous regardions la télé le {item}", language_code: fr, direction: ltr}, accepted_variants: ["Le soir nous regardions la télé"]}
+    feedback_frame: {text: "Le soir marks regular evening habits.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.translate.002
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: translation
+    frame: {text: "In the evening, I used to watch TV.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_soir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item}, je regardais la télé.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le soir marks regular evening habits.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.order.001
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: word_order
+    frame: {text: "Qu'est-ce que tu faisais le {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_week-end}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Qu'est-ce que tu faisais le {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le week-end expresses what happened on weekends.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.order.004
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: word_order
+    frame: {text: "Je prenais le bus {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_parfois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je prenais le bus {item}", language_code: fr, direction: ltr}, accepted_variants: ["Parfois je prenais le bus"]}
+    feedback_frame: {text: "Parfois means sometimes and moves freely at clause edges.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.002
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "J'allais à l'école à {item} (on foot).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_pied}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "À pied is the fixed phrase for walking on foot.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.order.005
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: word_order
+    frame: {text: "Autrefois {item} chez mes grands-parents", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'allais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Autrefois {item} chez mes grands-parents", language_code: fr, direction: ltr}, accepted_variants: ["J'allais chez mes grands-parents autrefois"]}
+    feedback_frame: {text: "J'allais uses the stem all- of aller in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.003
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Le soir, nous {item} (we used to watch) un film ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_regardions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Regardions takes -ions for nous in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.001
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we used to go) chez mes grands-parents.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_allions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Allions adds -ions to the regular stem all- of aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.004
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Le dimanche, j'allais {item} (at/to the home of) mes grands-parents.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_chez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Chez introduces a person's home or family residence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.translate.003
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: translation
+    frame: {text: "On weekends, we used to go to my grandparents' home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_chez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le week-end, nous allions {item} mes grands-parents.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chez introduces a person's home or family residence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.005
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "J'aimais aller chez {item} (my, plural) grands-parents.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_mes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mes agrees with plural nouns regardless of gender.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.translate.004
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: translation
+    frame: {text: "I played with my brothers. (plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_mes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je jouais avec {item} frères.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mes agrees with plural nouns regardless of gender.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.order.006
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: word_order
+    frame: {text: "Je venais chez mes {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_grands-parents}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je venais chez mes {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Grands-parents is always plural with mes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.006
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Parfois, je {item} (I used to take) le train pour aller à Paris.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prenais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prenais adds -ais to the stem pren-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.007
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Je {item} (I used to come) chez toi le samedi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_venais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Venais uses the stem ven- of venir in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.008
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Je {item} (I used to see) mon frère tous les jours.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_voyais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Voyais uses the voy- stem of voir before -ais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson04.fill.009
+    lesson_content_key: fr.a2.unit82.lesson04.tous_les_jours
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they used to take) le bus ensemble le matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prenaient}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prenaient takes -aient on the plural stem pren-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.order.001
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: word_order
+    frame: {text: "J'habitais avec mes {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_parents}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'habitais avec mes {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mes parents refers to both parents in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.002
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "You used to live with your parents. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_parents}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu habitais avec tes {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mes parents refers to both parents in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.001
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "{item} (my, feminine singular) mère regardait la télé.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ma}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ma pairs with feminine singular nouns like mère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.003
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "My mother worked a lot. (feminine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ma}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} mère travaillait beaucoup.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ma pairs with feminine singular nouns like mère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.order.002
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: word_order
+    frame: {text: "Ma {item} travaillait à la maison", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_mère"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma {item} travaillait à la maison", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mère takes feminine possessive ma.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.order.003
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: word_order
+    frame: {text: "Mon {item} travaillait beaucoup", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_père"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon {item} travaillait beaucoup", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Père takes masculine possessive mon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.002
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "Mon grand-père était très {item} (kind, masculine).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gentil}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Gentil agrees in the masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.004
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "My father was very kind. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gentil}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon père était très {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Gentil agrees in the masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.order.004
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: word_order
+    frame: {text: "Mon père travaillait {item} autrefois", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_beaucoup}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon père travaillait {item} autrefois", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Beaucoup follows the verb to express a lot.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.003
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "Je jouais dehors {item} (with) mon frère.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_avec}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avec links companions such as avec mon frère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.005
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "I played outside with my friends.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_avec}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je jouais dehors {item} mes amis.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avec links companions such as avec mon frère.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.004
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "Ma mère était très {item} (kind, feminine).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gentille}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Gentille doubles the l before -e for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.006
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "My sister was kind. (feminine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_gentille}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma sœur était {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Gentille doubles the l before -e for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.005
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "Mon père {item} (used to work) tôt le matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travaillait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Travaillait is the third-person singular imparfait of travailler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.006
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "Il {item} (there, existential pronoun) avait un grand jardin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_y}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il y avait means there was or there were.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.007
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "There used to be a cat in the garden.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_y}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} avait un chat dans le jardin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il y avait means there was or there were.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.fill.007
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: fill_in_blank
+    frame: {text: "Quand Camille était {item} (small, feminine), elle avait un chat.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_petite}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Petite adds -e for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson05.translate.008
+    lesson_content_key: fr.a2.unit82.lesson05.le_texte_de_camille
+    type: translation
+    frame: {text: "When she was small, she had a cat. (feminine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_petite}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand elle était {item}, elle avait un chat.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Petite adds -e for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.fill.001
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: fill_in_blank
+    frame: {text: "Camille, tu {item} (you used to live, informal) où quand tu étais petite ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habitais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Habitais ends in -ais for both je and tu in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.002
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "You used to live in a big house. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habitais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} dans une grande maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Habitais ends in -ais for both je and tu in the imparfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.order.001
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: word_order
+    frame: {text: "Tu habitais {item} quand tu étais petit", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_où"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu habitais {item} quand tu étais petit", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Où asks about a location after the verb or at the start.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.fill.002
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: fill_in_blank
+    frame: {text: "Nous jouions {item} (in) une grande maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_dans}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dans indicates being inside a building or space.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.003
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "They used to play in the garden. (feminine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_dans}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elles jouaient {item} le jardin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dans indicates being inside a building or space.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.fill.003
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: fill_in_blank
+    frame: {text: "Ils avaient une {item} (big, feminine) maison à la campagne.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_grande}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Grande adds -e to match feminine maison.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.004
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "He had a big house. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_grande}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il avait une {item} maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Grande adds -e to match feminine maison.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.fill.004
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: fill_in_blank
+    frame: {text: "{item} (what) que tu regardais le soir ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_qu'est-ce"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Qu'est-ce que introduces a direct wh-question about actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.005
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "What did you use to do in the evening? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_qu'est-ce"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} que tu faisais le soir ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Qu'est-ce que introduces a direct wh-question about actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.fill.005
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: fill_in_blank
+    frame: {text: "Qu'est-ce {item} (that / what, question linker) tu mangeais ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_que}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Que completes the question frame qu'est-ce que.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit82.lesson06.translate.006
+    lesson_content_key: fr.a2.unit82.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "What did you use to watch on TV? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_que}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Qu'est-ce {item} tu regardais à la télé ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Que completes the question frame qu'est-ce que.", language_code: en, direction: ltr}

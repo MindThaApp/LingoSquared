@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-08 - en-fr A2 u81-90 practice review (fresh-context review; branch content/review-fr-a2-81-90-practice-20261207)
+Scope: `docs/content/practice/en-fr/a2_unit81.yaml` through `docs/content/practice/en-fr/a2_unit90.yaml` (10 packs, 552 owned lexemes across 59 lexeme-bearing lessons; positions 1-10 in `en-fr-a2.txt`).
+
+Summary:
+- Cleared 1,104 baseline hygiene failures across all 10 packs (`DG_COLLISION`: 390 -> 0, `SAME_LEVEL_LEAK`: 117 -> 0, `SUPPRESS`: 30 -> 0, `FIB_LEGACY`/`FIB_SHAPE`: 30 -> 0, `FIB_AMBIG`: 1 -> 0, `WO_TRAILING_PUNCT`/`WO_INTERNAL_PUNCT`: 34 -> 0, `IMPERATIVE_FB`: 30 -> 0, `POST_PERIOD_TYPO`: 1 -> 0), reaching `ALL/R/S/P/Match=552/552` (100%) and `Les(R/S/P)=59/59` (100%).
+- Replaced cross-unit category tags (`fr_number`, `fr_family`, `fr_weekday`) with lesson-scoped or unit-owned `w_*` pools across all 10 POS types, split colliding `display_gloss()` pools (`une`/`un`, `tu`/`vous`, `as`/`avez`, `parti`/`partis`, `arrivé`/`arrivée`/`arrivés`/`arrivées`, `peux`/`pouvez`, `bois`/`buvez`), and lesson-scoped `a2_unit90` (`w_avis`).
+- Fixed `a2_unit84.lesson05.fill.001` (`fr_number` -> `w_deux`) and `a2_unit85.lesson04.fill.001` word-salad template, aligned gloss senses (`rentrée`, `sortie`, `partie`, `part`, `fort`, `rendre`, `porte`, `commandes`, `marche`, `demande`), pruned bare-word translations with contextual sentence translations, and updated `review:` metadata.
+
+Verification: Gate 1 (`0 error(s), 0 warning(s)`), Gate 2 (`usc=0, fib=0, slot_floor=0`), Integrity (`self_ref=0, suppress=0`), and Gate 5 (25 passed) all green.

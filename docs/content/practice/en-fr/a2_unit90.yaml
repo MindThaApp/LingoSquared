@@ -1,413 +1,578 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit90
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit90.tu_devrais
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson06 has 2 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added omitted particle bravo (33/33 coverage across ALL/R/S/P/Match); split L03
+    into disjoint sub-pools l03_a (bois) and l03_b (buvez) padded cleanly from L04 (excluding avis) eliminating
+    DG_COLLISION; used fr_a2_u90_l04 lesson scoping on L04 R/Match and contextual sentence translation for avis to
+    eliminate cross-level gloss drift cleanly (A2 vs B1_REGLOSS); padded L02 (4 items), L05 (3 items), and L06 (3 items)
+    cleanly from L01 for Match >= 6; converted 3 legacy ({hint}) FIBs to inline English cues; stripped internal comma
+    and exclamation/period punctuation from word_order frames; pruned bare-word translation pools and added contextual
+    sentence translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_avis, w_bois, w_buvez, w_conseil, w_demande, w_devraient, w_devrais, w_devrait, w_devriez, w_devrions, w_difficile, w_dormez, w_dors, w_idée, w_l'avis, w_l'eau, w_l'idée, w_mal, w_mangez, w_marche, w_marcher, w_marchez, w_mieux, w_moins, w_médecin, w_raison, w_repose-toi, w_semaine, w_sors, w_ton, w_très, w_vaut]
+    semantic: [fr_a2_u90_l01, fr_a2_u90_l02, fr_a2_u90_l04, fr_a2_u90_l05, fr_a2_u90_l06, w_avis, w_bois, w_bravo, w_buvez, w_conseil, w_demande, w_devraient, w_devrais, w_devrait, w_devriez, w_devrions, w_difficile, w_dormez, w_dors, "w_idée", "w_l'avis", "w_l'eau", "w_l'idée", w_mal, w_mangez, w_marche, w_marcher, w_marchez, w_mieux, w_moins, "w_médecin", w_raison, w_repose-toi, w_semaine, w_sors, w_ton, "w_très", w_vaut]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: fr_a2_u90_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_moins, "w_l'eau", w_devrions, w_devraient]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: fr_a2_u90_l02}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_médecin", w_vaut, w_mieux, w_sors, w_moins, "w_l'eau", w_devrions]}}
+  l03_a_pool: &l03_a_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_bois, w_marcher, w_marche, w_dors]}}
+  l03_a_match: &l03_a_match {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_bois, w_marcher, w_marche, w_dors, w_conseil, w_raison, w_difficile]}}
+  l03_b_pool: &l03_b_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_buvez, w_mangez, w_marchez, w_dormez]}}
+  l03_b_match: &l03_b_match {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_buvez, w_mangez, w_marchez, w_dormez, "w_l'idée", "w_l'avis", w_ton]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_marcher, w_dors]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, noun], agreement_tags: {semantic: fr_a2_u90_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_conseil, "w_l'idée", "w_l'avis", w_raison, w_difficile, "w_idée"]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adverb, noun], agreement_tags: {semantic: fr_a2_u90_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_très", w_mal, w_semaine, w_moins, "w_l'eau", w_devrions]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: [adverb, noun], agreement_tags: {semantic: ["w_très", w_mal, w_semaine]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [particle, verb], agreement_tags: {semantic: fr_a2_u90_l06}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adverb, noun, particle, verb], agreement_tags: {semantic: [w_demande, w_bravo, w_repose-toi, w_moins, "w_l'eau", w_devrions]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit90.lesson01.choose.001
-  lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Tu devrais dormir plus''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson01.translate.001
-  lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson02.choose.001
-  lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_médecin, w_vaut, w_mieux, w_sors]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Il vaut mieux rester''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson02.translate.001
-  lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_médecin, w_vaut, w_mieux, w_sors]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson03.choose.001
-  lesson_content_key: fr.a2.unit90.lesson03.imperatif
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Bois de l''eau !''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.001
-  lesson_content_key: fr.a2.unit90.lesson03.imperatif
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson04.choose.001
-  lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Bonne idée !''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson04.translate.001
-  lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson05.choose.001
-  lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_très, w_mal, w_semaine]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''La réponse de Camille''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson05.translate.001
-  lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_très, w_mal, w_semaine]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson06.choose.001
-  lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille conseille Mathieu''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson06.translate.001
-  lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_demande, w_repose-toi]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson03.listen.001
-  lesson_content_key: fr.a2.unit90.lesson03.imperatif
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson03.match.001
-  lesson_content_key: fr.a2.unit90.lesson03.imperatif
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit90.lesson04.match.001
-  lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit90.lesson01.match.001
-  lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_moins, w_l'eau, w_devrais, w_devrait, w_devriez, w_devrions, w_devraient, w_médecin, w_vaut, w_mieux, w_sors, w_marcher, w_marche, w_dors, w_bois, w_mangez, w_marchez, w_dormez, w_buvez, w_conseil, w_l'idée, w_l'avis, w_raison, w_difficile, w_idée, w_ton, w_avis, w_très, w_mal, w_semaine, w_demande, w_repose-toi]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit90.lesson01.order.001
-  lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
-  type: word_order
-  frame: {text: 'Tu {item} dormir plus et boire moins de café.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_devrais}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Tu {item} dormir plus et boire moins de café.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is devrais (I should; you should (informal))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson02.order.001
-  lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
-  type: word_order
-  frame: {text: 'Et demain, va chez le {item} !', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_médecin}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Et demain, va chez le {item} !', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is médecin (doctor)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson03.order.001
-  lesson_content_key: fr.a2.unit90.lesson03.imperatif
-  type: word_order
-  frame: {text: 'Ne {item} pas trop de café', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_bois}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Ne {item} pas trop de café', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is bois (drink (informal command))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson04.fill.001
-  lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
-  type: fill_in_blank
-  frame:
-    text: Tu as {item}. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_raison}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_raison}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is raison, which means reason; being right.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson05.fill.001
-  lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
-  type: fill_in_blank
-  frame:
-    text: Camille, je suis {item} fatigué. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_très}
-    hint:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_très}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is très, which means very.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit90.lesson06.fill.001
-  lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
-  type: fill_in_blank
-  frame:
-    text: Alors va chez le médecin et {item} conseil. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_demande}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_demande}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is demande, which means requires; asks for.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.choose.001
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Conditionnel devoir (devrais, devrait, devrions, devriez, devraient) gives polite advice alongside moins and l'eau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.listen.001
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize conditional devoir advice forms and health terms in context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.match.001
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French devoir advice forms and health words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.translate.001
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Health terms and plural devoir conditional forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.choose.001
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Il vaut mieux + infinitive recommends a better course of action without conjugating for a person.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.listen.001
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify il vaut mieux, médecin, and sors in health advice.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.match.001
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: il vaut mieux expressions and health terms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.choose.001
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Imperative commands omit subject pronouns and drop final -s on tu-commands like marche, while formal/plural uses -ez (buvez, dormez).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.listen.001
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish informal and formal/plural imperative commands in health tips.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.match.001
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l03_a_match, second: *l03_a_match, third: *l03_a_match, fourth: *l03_a_match, fifth: *l03_a_match, sixth: *l03_a_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French health commands and lifestyle words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.choose.002
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Imperative commands omit subject pronouns and drop final -s on tu-commands like marche, while formal/plural uses -ez (buvez, dormez).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.listen.002
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish informal and formal/plural imperative commands in health tips.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.match.002
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l03_b_match, second: *l03_b_match, third: *l03_b_match, fourth: *l03_b_match, fifth: *l03_b_match, sixth: *l03_b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French health commands and lifestyle words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.001
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Health infinitives and 1sg dors from the imperative lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.choose.001
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "À ton avis asks for someone's opinion, while tu as raison agrees with good advice.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.listen.001
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize advice nouns (conseil, idée, avis, raison) and adjective difficile.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.match.001
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French advice-asking vocabulary and expressions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.translate.001
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Advice nouns and difficile from the giving-opinions lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.choose.001
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Adverbs très and mal intensify states and describe sleeping or eating habits across cette semaine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.listen.001
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify adverbs très and mal alongside semaine in Camille's advice.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.match.001
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: frequency and intensity words with advice vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.translate.001
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adverbs très, mal, and semaine from Camille's message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.choose.001
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Bravo congratulates good decisions, while reflexive repose-toi links the pronoun after the imperative verb with a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.listen.001
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize praise particle bravo, demande, and reflexive command repose-toi.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.match.001
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: friendly advice expressions with core health terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.order.002
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: word_order
+    frame: {text: "Tu devrais boire {item} de café aujourd'hui", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_moins}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu devrais boire {item} de café aujourd'hui", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Moins de reduces a quantity before a noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.order.003
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: word_order
+    frame: {text: "Tu devrais boire de {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'eau"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu devrais boire de {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "De l'eau combines de with elided l'eau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.order.001
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: word_order
+    frame: {text: "Tu {item} dormir plus et boire moins de café", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devrais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} dormir plus et boire moins de café", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu devrais offers friendly informal advice using conditional devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.translate.002
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: translation
+    frame: {text: "You should sleep more! (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devrais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} dormir plus !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu devrais offers friendly informal advice using conditional devoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.fill.001
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: fill_in_blank
+    frame: {text: "Camille {item} (should / ought to) dormir plus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devrait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devrait adds -ait to devr- for il and elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.translate.003
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: translation
+    frame: {text: "He should drink less coffee.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devrait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} boire moins de café.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Devrait adds -ait to devr- for il and elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.fill.002
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you should, formal or plural) boire plus d'eau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devriez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devriez adds -iez to devr- for vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.translate.004
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: translation
+    frame: {text: "You should stay at home. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devriez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} rester à la maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Devriez adds -iez to devr- for vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.fill.003
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we should) marcher un peu tous les jours.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devrions}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devrions adds -ions to devr- for nous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson01.fill.004
+    lesson_content_key: fr.a2.unit90.lesson01.tu_devrais
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they should) dormir huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_devraient}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Devraient adds -aient to devr- for ils and elles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.order.001
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: word_order
+    frame: {text: "Va chez le {item} demain", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_médecin"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Va chez le {item} demain", language_code: fr, direction: ltr}, accepted_variants: ["Demain va chez le médecin"]}
+    feedback_frame: {text: "Chez le médecin is the French idiom for going to the doctor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.translate.001
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: translation
+    frame: {text: "You should ask the doctor tomorrow. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_médecin"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu devrais demander au {item} demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chez le médecin is the French idiom for going to the doctor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.fill.001
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: fill_in_blank
+    frame: {text: "Il {item} (is worth / better) mieux rester à la maison ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vaut}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il vaut mieux expresses what is better to do.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.translate.002
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: translation
+    frame: {text: "It is better to walk a little every day.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vaut}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} mieux marcher un peu tous les jours.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il vaut mieux expresses what is better to do.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.order.002
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: word_order
+    frame: {text: "Il vaut {item} ne pas sortir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_mieux}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il vaut {item} ne pas sortir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mieux immediately follows il vaut before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.translate.003
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: translation
+    frame: {text: "It is better not to work in the evening.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_mieux}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il vaut {item} ne pas travailler le soir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mieux immediately follows il vaut before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.fill.002
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: fill_in_blank
+    frame: {text: "Je ne {item} (I go out) pas ce soir parce que je suis fatigué.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sors}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sors ends in -s for je and tu in the present of sortir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson02.translate.004
+    lesson_content_key: fr.a2.unit90.lesson02.il_vaut_mieux
+    type: translation
+    frame: {text: "I do not go out when it rains.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sors}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je ne {item} pas quand il pleut.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sors ends in -s for je and tu in the present of sortir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.order.002
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: word_order
+    frame: {text: "Tu devrais {item} un peu demain", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_marcher}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu devrais {item} un peu demain", language_code: fr, direction: ltr}, accepted_variants: ["Demain tu devrais marcher un peu"]}
+    feedback_frame: {text: "Marcher stays in the infinitive after devrais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.fill.001
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: fill_in_blank
+    frame: {text: "Il {item} (walks) un peu chaque matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_marche}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Marche is the third-person singular present of marcher.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.002
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "Camille walks slowly today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_marche}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille {item} lentement aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Marche is the third-person singular present of marcher.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.fill.002
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: fill_in_blank
+    frame: {text: "Je {item} (I sleep) bien aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dors}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dors ends in -s for je and tu in the present of dormir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.order.001
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: word_order
+    frame: {text: "Ne {item} pas trop de café", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_bois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ne {item} pas trop de café", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bois is the informal singular imperative of boire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.003
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "Drink some water! (informal command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_bois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de l'eau !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bois is the informal singular imperative of boire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.fill.003
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: fill_in_blank
+    frame: {text: "{item} (eat, formal or plural command) moins de bonbons !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mangez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mangez serves as the formal or plural imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.004
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "Eat bread and cheese! (formal or plural command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mangez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} du pain et du fromage !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mangez serves as the formal or plural imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.fill.004
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: fill_in_blank
+    frame: {text: "{item} (walk, formal or plural command) un peu après le travail !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_marchez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Marchez gives a polite command with -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.005
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "Walk a little every day! (formal or plural command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_marchez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} un peu tous les jours !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Marchez gives a polite command with -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.fill.005
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: fill_in_blank
+    frame: {text: "{item} (sleep, formal or plural command) huit heures ce soir !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dormez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dormez gives a polite command with -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.006
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "Sleep well tonight! (formal or plural command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dormez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} bien ce soir !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dormez gives a polite command with -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.fill.006
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: fill_in_blank
+    frame: {text: "{item} (drink, formal or plural command) plus d'eau demain !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_buvez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Buvez is the formal or plural imperative of boire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson03.translate.007
+    lesson_content_key: fr.a2.unit90.lesson03.imperatif
+    type: translation
+    frame: {text: "Drink tea in the morning! (formal or plural command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_buvez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} du thé le matin !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Buvez is the formal or plural imperative of boire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.order.001
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: word_order
+    frame: {text: "Il vaut mieux demander {item} au médecin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_conseil}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il vaut mieux demander {item} au médecin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Demander conseil uses conseil without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.fill.002
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: fill_in_blank
+    frame: {text: "J'aime {item} (the idea) de marcher demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'idée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'idée contracts la before vowel-initial idée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.fill.003
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: fill_in_blank
+    frame: {text: "Quel est {item} (the opinion) de Camille ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'avis"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'avis contracts le before vowel-initial avis.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.fill.001
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: fill_in_blank
+    frame: {text: "Tu as {item} (reason / being right).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_raison}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avoir raison means to be right without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.order.002
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: word_order
+    frame: {text: "Mais le travail est très {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_difficile}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mais le travail est très {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Difficile stays the same in masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.order.003
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: word_order
+    frame: {text: "Tu as une bonne {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_idée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as une bonne {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une bonne idée uses feminine bonne before idée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.fill.004
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: fill_in_blank
+    frame: {text: "À {item} (your, informal masculine) avis, qu'est-ce que je dois faire ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ton}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ton pairs with vowel-initial avis even if feminine nouns elsewhere use ta.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.translate.002
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: translation
+    frame: {text: "In your opinion, should we stay? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ton}}}
+    answer_derivation: {kind: render_frame, frame: {text: "À {item} avis, nous devrions rester ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ton pairs with vowel-initial avis even if feminine nouns elsewhere use ta.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.fill.005
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: fill_in_blank
+    frame: {text: "À mon {item} (opinion), tu devrais dormir plus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_avis}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "À mon avis expresses in my opinion.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson04.translate.003
+    lesson_content_key: fr.a2.unit90.lesson04.bonne_idee
+    type: translation
+    frame: {text: "What is your opinion? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_avis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quel est votre {item} ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À mon avis expresses in my opinion.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.fill.001
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: fill_in_blank
+    frame: {text: "Camille, je suis {item} (very) fatigué.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_très"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Très intensifies adjectives like fatigué directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.order.001
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: word_order
+    frame: {text: "Je dors {item} cette semaine", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_mal}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je dors {item} cette semaine", language_code: fr, direction: ltr}, accepted_variants: ["Cette semaine je dors mal"]}
+    feedback_frame: {text: "Mal follows the verb dormir directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson05.order.002
+    lesson_content_key: fr.a2.unit90.lesson05.reponse_de_camille
+    type: word_order
+    frame: {text: "Cette {item} je reste à la maison", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_semaine}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette {item} je reste à la maison", language_code: fr, direction: ltr}, accepted_variants: ["Je reste à la maison cette semaine"]}
+    feedback_frame: {text: "Cette semaine uses feminine demonstrative cette.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.fill.001
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: fill_in_blank
+    frame: {text: "Alors va chez le médecin et {item} (ask for) conseil.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_demande}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Demande is the informal imperative without -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.translate.001
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: translation
+    frame: {text: "She is asking for a piece of advice.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_demande}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} un conseil.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Demande is the informal imperative without -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.fill.002
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: fill_in_blank
+    frame: {text: "{item} (well done), tu sais bien travailler !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_bravo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Bravo offers warm praise without changing form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.translate.002
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: translation
+    frame: {text: "Well done, Mathieu! You arrived on time.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_bravo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} Mathieu ! Tu es arrivé à l'heure.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bravo offers warm praise without changing form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.fill.003
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: fill_in_blank
+    frame: {text: "{item} (rest, informal command) bien ce week-end !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_repose-toi}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Repose-toi attaches stressed pronoun toi after an affirmative command.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit90.lesson06.translate.003
+    lesson_content_key: fr.a2.unit90.lesson06.conseils_entre_amis
+    type: translation
+    frame: {text: "Rest well tonight! (informal command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_repose-toi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} bien ce soir !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Repose-toi attaches stressed pronoun toi after an affirmative command.", language_code: en, direction: ltr}
