@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-08 - en-es A2 u100-109 practice review (fresh-context review; branch content/review-es-a2-100-109-practice-20261207)
+Scope: `docs/content/practice/en-es/a2_unit100.yaml` through `docs/content/practice/en-es/a2_unit109.yaml` (10 packs, 161 unit-owned lexemes across 45 lexeme-bearing lessons; completes all `en-es` A2 packs).
+
+Summary:
+- Cleared 437 baseline hygiene failures across all 10 packs (`DG_COLLISION`: 46 -> 0, `SUPPRESS`: 30 -> 0, `FIB_LEGACY`/`FIB_SHAPE`: 21 -> 0, `WO_TRAILING_PUNCT`/`WO_INTERNAL_PUNCT`: 34 -> 0, `IMPERATIVE_FB`: 30 -> 0, `RESTATES_FB`: 64 -> 0), reaching `ALL/R/S/P/Match=161/161` (100%) and `Les(R/S/P)=45/45` (100%) with pan-Hispanic `usted`/`ustedes`/`tú` register, `curly=0`, and `banned=0`.
+- Restored 4 omitted unit lexemes (`nada`, `contigo`, `conmigo`, `ti`), split colliding `display_gloss()` pools (`ocupado`/`ocupados` in `U100`, `cansado`/`cansada` in `U102`), excluded 15 zero-lexeme lessons cleanly, and accommodated upstream POS/gloss shifts (`corto`, `llamo`, `ven`, `U103` verb-chain items) via `fill_in_blank` + contextual sentence translations.
+- Migrated all 21 legacy FIBs to `{item}` + inline cues, stripped `word_order` punctuation, checked `accepted_variants` via `grading.py`, pruned bare-word translations with contextual sentence translations, and updated `review:` metadata.
+
+Verification: Gate 1 (`0 error(s), 0 warning(s)`), Gate 2 (`usc=0, fib=0, slot_floor=0`), Integrity (`self_ref=0, suppress=0`), and Gate 5 (25 passed) all green.

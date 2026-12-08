@@ -1,413 +1,521 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-es.a2.unit102
 source_language: en
 target_language: es
 unit_content_key: es.a2.unit102.un_consejo
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson02 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson05 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: expanded coverage to 26/26 unit-owned lexemes across ALL/R/S/P/Match and 6/6
+    lessons; split L01 into l1a/l1b to resolve cansado/cansada display_gloss collision and padded L01b, L02, L04,
+    L05, and L06 cleanly for MC/Match floors; replaced legacy ({hint}) FIBs with clean inline cues; stripped
+    word_order punctuation; pruned bare-word translations and added contextual sentence translations; updated review
+    metadata and feedback.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_ahorras, w_bebe, w_bebes, w_buena, w_cansada, w_cansado, w_comes, w_consejo, w_debería, w_deberíamos, w_deberías, w_descansas, w_difícil, w_dinero, w_duerme, w_duermes, w_estudias, w_estudio, w_examen, w_horas, w_idea, w_intentaré, w_médico, w_salud, w_tanto, w_viaje]
+    semantic: [es_a2_u102_l03, es_a2_u102_l04, w_ahorras, w_bebe, w_bebes, w_buena, w_cansada, w_cansado, w_comes, w_consejo, "w_debería", "w_deberíamos", "w_deberías", w_descansas, "w_difícil", w_dinero, w_duerme, w_duermes, w_estudias, w_estudio, w_examen, w_horas, w_idea, "w_intentaré", "w_médico", w_salud, w_tanto, w_viaje]
+slot_presets:
+  l1a_pool: &l1a_pool {language_code: es, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_debería", "w_deberías", "w_deberíamos", w_cansado, w_dinero, w_examen, w_viaje, w_duermes, w_tanto]}}
+  l1b_pool: &l1b_pool {language_code: es, part_of_speech: [noun, adjective], agreement_tags: {semantic: [w_cansada, w_dinero, w_examen]}}
+  l1b_match: &l1b_match {language_code: es, part_of_speech: [noun, adjective], agreement_tags: {semantic: [w_cansada, w_dinero, w_examen, w_viaje, w_horas, w_salud]}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_deberíamos", w_dinero, w_examen, w_viaje]}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: noun, agreement_tags: {semantic: ["w_médico", w_horas, w_consejo]}}
+  l2_match: &l2_match {language_code: es, part_of_speech: noun, agreement_tags: {semantic: ["w_médico", w_horas, w_consejo, w_dinero, w_examen, w_salud]}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_horas]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u102_l03}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_estudias, w_salud, w_estudio]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: es_a2_u102_l04}}
+  l4_match: &l4_match {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: [w_buena, w_idea, "w_intentaré", "w_difícil", w_consejo, w_salud]}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: ["w_intentaré"]}}
+  l5_pool: &l5_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_consejo, w_bebe, w_viaje]}}
+  l5_match: &l5_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_consejo, w_bebe, w_viaje, w_dinero, w_examen, w_horas]}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_consejo]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_comes, w_salud, "w_intentaré"]}}
+  l6_match: &l6_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_comes, w_salud, "w_intentaré", w_horas, w_viaje, w_consejo]}}
 templates:
-- content_key: practice.en-es.es.a2.unit102.lesson01.choose.001
-  lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Deberías descansar''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson01.translate.001
-  lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson02.choose.001
-  lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Es mejor, tienes que''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson02.translate.001
-  lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_médico, w_horas]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson03.choose.001
-  lesson_content_key: es.a2.unit102.lesson03.por_que_no
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''¿Por qué no vas al médico?''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson03.translate.001
-  lesson_content_key: es.a2.unit102.lesson03.por_que_no
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson04.choose.001
-  lesson_content_key: es.a2.unit102.lesson04.tienes_razon
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_buena, w_idea, w_intentaré, w_difícil]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Tienes razón''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson04.translate.001
-  lesson_content_key: es.a2.unit102.lesson04.tienes_razon
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_buena, w_idea, w_intentaré, w_difícil]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson05.choose.001
-  lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''El mensaje de Elena''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson05.translate.001
-  lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_consejo, w_bebe]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson06.choose.001
-  lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Elena y Mateo hablan''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson06.translate.001
-  lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_comes]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson01.listen.001
-  lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
-  type: listen_select
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson01.match.001
-  lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit102.lesson03.match.001
-  lesson_content_key: es.a2.unit102.lesson03.por_que_no
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit102.lesson04.match.001
-  lesson_content_key: es.a2.unit102.lesson04.tienes_razon
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_debería, w_deberías, w_deberíamos, w_cansado, w_cansada, w_dinero, w_examen, w_viaje, w_duermes, w_tanto, w_médico, w_horas, w_descansas, w_bebes, w_estudias, w_ahorras, w_salud, w_estudio, w_duerme, w_buena, w_idea, w_intentaré, w_difícil, w_consejo, w_bebe, w_comes]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit102.lesson01.order.001
-  lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
-  type: word_order
-  frame: {text: 'Estás muy {item}.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_cansado}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Estás muy {item}.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is cansado (tired (masc.))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson02.order.001
-  lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
-  type: word_order
-  frame: {text: 'Deberías dormir ocho {item}.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_horas}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Deberías dormir ocho {item}.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is horas (hours)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson03.order.001
-  lesson_content_key: es.a2.unit102.lesson03.por_que_no
-  type: word_order
-  frame: {text: 'Por qué no {item} agua', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_bebes}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Por qué no {item} agua', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is bebes (you drink (informal))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson04.fill.001
-  lesson_content_key: es.a2.unit102.lesson04.tienes_razon
-  type: fill_in_blank
-  frame:
-    text: Es {item}, pero lo intentaré. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_difícil}
-    hint:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_difícil}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is difícil, which means difficult.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson06.fill.001
-  lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
-  type: fill_in_blank
-  frame:
-    text: ¿Por qué no {item} en casa? ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_comes}
-    hint:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_comes}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is comes, which means you eat (informal).', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit102.lesson02.fill.001
-  lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
-  type: fill_in_blank
-  frame:
-    text: ¿Por qué no vas al {item}? ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_médico}
-    hint:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_médico}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is médico, which means doctor (masc.).', language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.choose.001
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Advice with *debería*/*deberías*/*deberíamos*, gender-agreed *cansado*/*cansada*, and everyday problem nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.listen.001
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast across *debería* forms and *cansado* vs *cansada*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.match.001
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1a_pool, second: *l1a_pool, third: *l1a_pool, fourth: *l1a_pool, fifth: *l1a_pool, sixth: *l1a_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs connecting *deber* advice forms with *dinero*, *examen*, *viaje*, and *tanto*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.choose.002
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Advice with *debería*/*deberías*/*deberíamos*, gender-agreed *cansado*/*cansada*, and everyday problem nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.listen.002
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast across *debería* forms and *cansado* vs *cansada*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.match.002
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1b_match, second: *l1b_match, third: *l1b_match, fourth: *l1b_match, fifth: *l1b_match, sixth: *l1b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs connecting *deber* advice forms with *dinero*, *examen*, *viaje*, and *tanto*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.001
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Deberíamos*, *dinero*, *examen*, and *viaje* carry clear 1-to-1 glosses.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.choose.001
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recommendation noun *médico* ('doctor') and duration noun *horas* ('hours').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.listen.001
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *médico* stress and plural *horas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.match.001
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Health-advice pairs matching *médico* and *horas* with core nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.translate.001
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *horas* takes silent *h-* and matches *hours* directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.choose.001
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Healthy-habit verbs (*descansas*, *bebes*, *estudias*, *ahorras*, *duerme*) and *salud*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.listen.001
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken *tú* vs *yo*/*3sg* verb forms used in advice questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.match.001
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Habit-verb pairs connecting rest, study, saving, and health.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.translate.001
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Estudias*, *estudio*, and *salud* translate directly without ambiguity.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.choose.001
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Reply phrases using *buena* + *idea*, future *intentaré*, and adjective *difícil*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.listen.001
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio recognition of accepting advice with *buena idea* and *intentaré*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.match.001
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Conversation pairs linking *buena*, *idea*, *intentaré*, and *difícil*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.translate.001
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Future 1st-person *intentaré* carries final accented *-é* ('I will try').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.choose.001
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Advice noun *consejo* paired with informal imperative *bebe* ('drink').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.listen.001
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken contrast between *consejo* and imperative *bebe*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.match.001
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking *consejo* and *bebe* with everyday schedule nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.translate.001
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine noun *consejo* translates directly as *advice*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson06.choose.001
+    lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "*Comes* ('you eat', informal *tú*) in *¿Por qué no comes en casa?*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson06.listen.001
+    lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *comes* alongside health and study vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson06.match.001
+    lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Dialogue pairs linking *comes* with healthy-routine nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.fill.001
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: fill_in_blank
+    frame: {text: "Yo {item} (should) dormir más esta noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_debería"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Debería* expresses *should* for *yo* (and *él/ella/usted*) before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.002
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "What should I do today?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_debería"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué {item} hacer hoy?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Debería* expresses *should* for *yo* in advice questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.001
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "Tú {item} descansar un poco hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_deberías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tú {item} descansar un poco hoy", language_code: es, direction: ltr}, accepted_variants: ["Hoy tú deberías descansar un poco"]}
+    feedback_frame: {text: "*Deberías* gives friendly *tú* advice before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.003
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "You should sleep more tonight. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_deberías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} dormir más esta noche.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Deberías* gives polite advice in the informal *tú* register.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.002
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "Nosotros {item} ahorrar dinero este mes", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_deberíamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nosotros {item} ahorrar dinero este mes", language_code: es, direction: ltr}, accepted_variants: ["Este mes nosotros deberíamos ahorrar dinero"]}
+    feedback_frame: {text: "*Deberíamos* makes a shared *we should* suggestion.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.fill.002
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: fill_in_blank
+    frame: {text: "Mateo está muy {item} (tired, masculine) hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cansado}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine *cansado* agrees with *Mateo* after *estar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.004
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "Mateo is tired after the trip. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cansado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo está {item} después del viaje.", language_code: es, direction: ltr}, accepted_variants: ["Después del viaje Mateo está {item}."]}
+    feedback_frame: {text: "Masculine *cansado* pairs with *estar* for *Mateo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.003
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "Elena está muy {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cansada}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena está muy {item} hoy", language_code: es, direction: ltr}, accepted_variants: ["Hoy Elena está muy cansada"]}
+    feedback_frame: {text: "Feminine *cansada* agrees with *Elena* after *estar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.005
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "Elena is very tired after work. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cansada}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena está muy {item} después del trabajo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *cansada* agrees with *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.004
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "Mateo no tiene {item} este mes", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_dinero}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo no tiene {item} este mes", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Dinero* is uncountable masculine singular (*no tiene dinero*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.005
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "El viernes tengo un {item} difícil", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_examen}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El viernes tengo un {item} difícil", language_code: es, direction: ltr}, accepted_variants: ["Tengo un examen difícil el viernes"]}
+    feedback_frame: {text: "Singular *examen* takes no accent, unlike plural *exámenes*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.006
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "Elena está cansada después del {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_viaje}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena está cansada después del {item}", language_code: es, direction: ltr}, accepted_variants: ["Después del viaje Elena está cansada"]}
+    feedback_frame: {text: "*El viaje* ('the trip') combines with *de* -> *del viaje*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.fill.003
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: fill_in_blank
+    frame: {text: "Tú no {item} (sleep, informal) bien por la noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duermes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Duermes* shows the *o -> ue* stem change in the *tú* present tense of *dormir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.006
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "You sleep eight hours on Friday. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duermes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El viernes {item} ocho horas.", language_code: es, direction: ltr}, accepted_variants: ["{item} ocho horas el viernes."]}
+    feedback_frame: {text: "*Duermes* uses the *ue* stem in the *tú* present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.order.007
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: word_order
+    frame: {text: "No deberías trabajar {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_tanto}}}
+    answer_derivation: {kind: render_frame, frame: {text: "No deberías trabajar {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tanto* ('so much') modifies *trabajar* as an invariable adverb.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson01.translate.007
+    lesson_content_key: es.a2.unit102.lesson01.deberias_descansar
+    type: translation
+    frame: {text: "Mateo, you should not work so much.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_tanto}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo, no deberías trabajar {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tanto* stays invariable when modifying a verb (*trabajar tanto*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.order.001
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: word_order
+    frame: {text: "Tienes que ir al {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_médico"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tienes que ir al {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*El médico* ('the doctor') forms *al médico* after *ir a*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.translate.002
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: translation
+    frame: {text: "Elena has to go to the doctor today. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_médico"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena tiene que ir al {item} hoy.", language_code: es, direction: ltr}, accepted_variants: ["Hoy Elena tiene que ir al {item}."]}
+    feedback_frame: {text: "*Al médico* contracts *a + el médico*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson02.fill.001
+    lesson_content_key: es.a2.unit102.lesson02.es_mejor_tienes_que
+    type: fill_in_blank
+    frame: {text: "Es mejor dormir ocho {item} (hours) cada noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_horas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *horas* follows numbers greater than *una* (*ocho horas*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.fill.001
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: fill_in_blank
+    frame: {text: "¿Por qué no {item} (you rest, informal) un poco hoy?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descansas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Descansas* is the informal *tú* form in *¿Por qué no...?* suggestions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.translate.002
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: translation
+    frame: {text: "Why don't you rest at home today? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descansas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Por qué no {item} en casa hoy?", language_code: es, direction: ltr}, accepted_variants: ["¿Por qué no {item} hoy en casa?"]}
+    feedback_frame: {text: "*Descansas* asks *¿Por qué no...?* in informal *tú* speech.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.order.001
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: word_order
+    frame: {text: "Por qué no {item} más agua", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bebes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Por qué no {item} más agua", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*¿Por qué no bebes...?* offers friendly *tú* advice with *beber*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.translate.003
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: translation
+    frame: {text: "You drink a lot of water today. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bebes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} mucha agua.", language_code: es, direction: ltr}, accepted_variants: ["{item} mucha agua hoy."]}
+    feedback_frame: {text: "*Bebes* is the *tú* present form of *beber*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.order.002
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: word_order
+    frame: {text: "Por qué no {item} un poco más", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudias}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Por qué no {item} un poco más", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estudias* is the *tú* present form of *estudiar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.fill.002
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: fill_in_blank
+    frame: {text: "¿Por qué no {item} (you save, informal) dinero este mes?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ahorras}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Ahorras* comes from *ahorrar* ('to save money'), spoken with a silent *-h-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.translate.004
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: translation
+    frame: {text: "You save money every week. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ahorras}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} dinero cada semana.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ahorras* conjugates *ahorrar* for *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.order.003
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: word_order
+    frame: {text: "Dormir bien es bueno para la {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_salud}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Dormir bien es bueno para la {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*La salud* is feminine singular (*para la salud*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.order.004
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: word_order
+    frame: {text: "Hoy {item} español en casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudio}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} español en casa", language_code: es, direction: ltr}, accepted_variants: ["Estudio español en casa hoy"]}
+    feedback_frame: {text: "*Estudio* is the *yo* present form of *estudiar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.fill.003
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: fill_in_blank
+    frame: {text: "Elena {item} (sleeps) ocho horas cada noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duerme}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Duerme* is the 3rd-person singular present of *dormir* (*o -> ue*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson03.translate.005
+    lesson_content_key: es.a2.unit102.lesson03.por_que_no
+    type: translation
+    frame: {text: "Mateo sleeps well at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duerme}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} bien en casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Duerme* is the stem-changing 3rd-person singular form of *dormir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.order.001
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: word_order
+    frame: {text: "Es una {item} idea dormir más", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_buena}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es una {item} idea dormir más", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *buena* precedes feminine noun *idea* (*una buena idea*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.translate.002
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: translation
+    frame: {text: "That is a good idea, Elena.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_buena}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es una {item} idea, Elena.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine singular *buena* matches *una idea*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.fill.001
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: fill_in_blank
+    frame: {text: "¡Buena {item} (plan; thought)! Mañana voy al médico.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_idea}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Buena idea* accepts a friend's suggestion warmly.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.translate.003
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: translation
+    frame: {text: "I have a good idea for the trip.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_idea}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo una buena {item} para el viaje.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Una buena idea* uses singular *idea*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.order.002
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: word_order
+    frame: {text: "Mañana {item} dormir ocho horas", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_intentaré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana {item} dormir ocho horas", language_code: es, direction: ltr}, accepted_variants: ["Intentaré dormir ocho horas mañana"]}
+    feedback_frame: {text: "*Intentaré* is the future *yo* form of *intentar* (*intentar + é*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.fill.002
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: fill_in_blank
+    frame: {text: "Ahorrar dinero es {item} (difficult), pero gracias.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_difícil"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Difícil* carries an accent on the second *-í-* and applies to both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson04.translate.004
+    lesson_content_key: es.a2.unit102.lesson04.tienes_razon
+    type: translation
+    frame: {text: "Studying at night is difficult.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_difícil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estudiar por la noche es {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Difícil* takes a single form for masculine and feminine nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.order.001
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: word_order
+    frame: {text: "Gracias por tu {item} Elena", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_consejo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Gracias por tu {item} Elena", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tu consejo* means *your advice* (singular countable *un consejo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.fill.001
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: fill_in_blank
+    frame: {text: "Elena {item} (drinks) café por la noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bebe}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Bebe* serves as both 3rd-person singular present and informal *tú* imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson05.translate.002
+    lesson_content_key: es.a2.unit102.lesson05.el_mensaje_de_elena
+    type: translation
+    frame: {text: "Drink more water, Mateo! (informal command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bebe}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¡{item} más agua, Mateo!", language_code: es, direction: ltr}}
+    feedback_frame: {text: "The affirmative *tú* command *bebe* matches the 3rd-person singular present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson06.order.001
+    lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
+    type: word_order
+    frame: {text: "Por qué no {item} en casa hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_comes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Por qué no {item} en casa hoy", language_code: es, direction: ltr}, accepted_variants: ["Hoy por qué no comes en casa"]}
+    feedback_frame: {text: "*Comes* is the informal *tú* present form of *comer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit102.lesson06.translate.001
+    lesson_content_key: es.a2.unit102.lesson06.elena_y_mateo
+    type: translation
+    frame: {text: "You eat salad at home today. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_comes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} ensalada en casa.", language_code: es, direction: ltr}, accepted_variants: ["{item} ensalada en casa hoy."]}
+    feedback_frame: {text: "*Comes* is the informal *tú* present form of *comer*.", language_code: en, direction: ltr}
