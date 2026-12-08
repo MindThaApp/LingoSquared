@@ -1,413 +1,912 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-es.a2.unit98
 source_language: en
 target_language: es
 unit_content_key: es.a2.unit98.manana_llovera
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson06 has 2 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: expanded coverage to 64/64 unit-owned lexemes across ALL/R/S/P/Match and 6/6
+    lexeme-bearing lessons; split L04 into l4a/l4b to resolve seguramente/probablemente display_gloss collision and
+    padded L04a, L04b, L05, L06 cleanly for MC/Match floors; replaced legacy ({hint}) FIBs; stripped word_order
+    punctuation; pruned bare-word translations and added contextual sentence translations; updated feedback.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_calor, w_cielo, w_comeremos, w_comerá, w_comerán, w_comerás, w_comeré, w_comprará, w_frío, w_haber, w_hablaremos, w_hablará, w_hablarán, w_hablarás, w_hablaré, w_habrá, w_hará, w_haré, w_llamarás, w_llamaré, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_lloverá, w_mira, w_nevar, w_nevará, w_nubes, w_paseo, w_poder, w_podremos, w_podrá, w_podrán, w_podrás, w_podré, w_prometo, w_saldremos, w_saldrá, w_saldrán, w_saldrás, w_saldré, w_seguramente, w_sol, w_tendremos, w_tendrá, w_tendrán, w_tendrás, w_tendré, w_van, w_vendremos, w_vendrá, w_vendrán, w_vendrás, w_vendré, w_viento, w_viviremos, w_vivirá, w_vivirán, w_vivirás, w_viviré]
+    semantic: [es_a2_u98_l01, es_a2_u98_l02, es_a2_u98_l03, es_a2_u98_l05, w_Madrid, w_calor, w_cielo, w_comeremos, "w_comerá", "w_comerán", "w_comerás", "w_comeré", "w_comprará", "w_frío", w_haber, w_hablaremos, "w_hablará", "w_hablarán", "w_hablarás", "w_hablaré", "w_habrá", "w_hará", "w_haré", "w_llamarás", "w_llamaré", "w_llegaré", w_llevar, "w_llevará", "w_llevarás", "w_llevaré", "w_lloverá", w_mira, w_nevar, "w_nevará", w_nubes, w_paseo, w_poder, w_podremos, "w_podrá", "w_podrán", "w_podrás", "w_podré", w_probablemente, w_prometo, w_saldremos, "w_saldrá", "w_saldrán", "w_saldrás", "w_saldré", w_seguramente, w_sol, w_tendremos, "w_tendrá", "w_tendrán", "w_tendrás", "w_tendré", w_van, w_vendremos, "w_vendrá", "w_vendrán", "w_vendrás", "w_vendré", w_viento, w_viviremos, "w_vivirá", "w_vivirán", "w_vivirás", "w_viviré"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [noun, proper_noun, verb], agreement_tags: {semantic: es_a2_u98_l01}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_hablaré", w_hablaremos, "w_comeré", w_comeremos, "w_viviré", w_viviremos, w_nevar, w_viento, w_sol, w_calor, "w_lloverá", "w_nevará", "w_habrá"]}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: verb, agreement_tags: {semantic: es_a2_u98_l02}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: ["w_haré", "w_tendré", w_poder, "w_podré", "w_saldré", "w_vendré", w_tendremos, w_podremos, w_saldremos, w_vendremos]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u98_l03}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_cielo, w_nubes, "w_llamaré"]}}
+  l4a_pool: &l4a_pool {language_code: es, part_of_speech: [verb, adverb], agreement_tags: {semantic: [w_seguramente, w_prometo, "w_llegaré"]}}
+  l4a_match: &l4a_match {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: [w_seguramente, w_prometo, "w_llegaré", w_cielo, w_nubes, w_paseo]}}
+  l4b_pool: &l4b_pool {language_code: es, part_of_speech: [noun, adverb], agreement_tags: {semantic: [w_probablemente, w_viento, w_sol]}}
+  l4b_match: &l4b_match {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: [w_probablemente, w_viento, w_sol, w_calor, "w_lloverá", w_nevar]}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_prometo, "w_llegaré"]}}
+  l5_pool: &l5_pool {language_code: es, part_of_speech: verb, agreement_tags: {semantic: es_a2_u98_l05}}
+  l5_match: &l5_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_llevar, "w_llevará", "w_llevarás", "w_llevaré", w_viento, w_sol]}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: [w_llevar, "w_llevaré"]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_paseo, "w_llamarás", w_nevar, w_calor]}}
+  l6_match: &l6_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_paseo, "w_llamarás", w_nevar, w_calor, "w_lloverá", w_cielo, w_nubes]}}
+  l6_tr: &l6_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_paseo]}}
 templates:
-- content_key: practice.en-es.es.a2.unit98.lesson01.choose.001
-  lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Hablaré, comeré, viviré''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson01.translate.001
-  lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson02.choose.001
-  lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Tendré, podré, saldré''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson02.translate.001
-  lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson03.choose.001
-  lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Voy a llamar, lloverá''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson03.translate.001
-  lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson04.choose.001
-  lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_seguramente, w_prometo, w_llegaré]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Seguro que, a lo mejor, te lo prometo''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson04.translate.001
-  lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_seguramente, w_prometo, w_llegaré]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson05.choose.001
-  lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_llevar, w_llevará, w_llevarás, w_llevaré]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''El mensaje de Elena''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson05.translate.001
-  lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_llevar, w_llevará, w_llevarás, w_llevaré]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson06.choose.001
-  lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Elena y Mateo hablan''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson06.translate.001
-  lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paseo, w_llamarás]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson01.listen.001
-  lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
-  type: listen_select
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson01.match.001
-  lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit98.lesson02.match.001
-  lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit98.lesson03.match.001
-  lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_hablaré, w_hablarás, w_hablará, w_hablaremos, w_hablarán, w_comeré, w_comerás, w_comerá, w_comeremos, w_comerán, w_viviré, w_vivirás, w_vivirá, w_viviremos, w_vivirán, w_nevar, w_viento, w_sol, w_frío, w_calor, w_lloverá, w_nevará, w_hará, w_habrá, w_haré, w_haber, w_tendré, w_poder, w_podré, w_saldré, w_vendré, w_tendrás, w_tendrá, w_tendremos, w_tendrán, w_podrás, w_podrá, w_podremos, w_podrán, w_saldrás, w_saldrá, w_saldremos, w_saldrán, w_vendrás, w_vendrá, w_vendremos, w_vendrán, w_van, w_cielo, w_nubes, w_mira, w_llamaré, w_comprará, w_seguramente, w_prometo, w_llegaré, w_llevar, w_llevará, w_llevarás, w_llevaré, w_paseo, w_llamarás]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit98.lesson01.order.001
-  lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
-  type: word_order
-  frame: {text: 'El sábado {item} sol.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_hará}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'El sábado {item} sol.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is hará (it will be (weather); he or she will do)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson02.order.001
-  lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
-  type: word_order
-  frame: {text: 'Sí, {item} en bici.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_vendré}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Sí, {item} en bici.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is vendré (I will come)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson03.order.001
-  lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
-  type: word_order
-  frame: {text: 'A las ocho te {item}.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_llamaré}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'A las ocho te {item}.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is llamaré (I will call)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson04.fill.001
-  lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
-  type: fill_in_blank
-  frame:
-    text: Te {item} que llevaré el pan. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_prometo}
-    hint:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_prometo}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is prometo, which means I promise.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson06.fill.001
-  lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
-  type: fill_in_blank
-  frame:
-    text: El sábado voy a salir de {item} con mi perro. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_paseo}
-    hint:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_paseo}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is paseo, which means walk; stroll.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit98.lesson02.fill.001
-  lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
-  type: fill_in_blank
-  frame:
-    text: Entonces el sábado {item} a las nueve. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_saldremos}
-    hint:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_saldremos}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is saldremos, which means we will leave.', language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.choose.001
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Regular simple future endings (*-é*, *-ás*, *-á*, *-emos*, *-án*) attached to infinitives plus weather words.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.listen.001
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on stressed future endings (*hablaré*, *comerás*, *vivirán*) and *lloverá*/*nevará*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.match.001
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs matching regular future forms across *hablar*, *comer*, *vivir*, and weather expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.001
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous *yo* and *nosotros* future verbs plus weather nouns (*sol*, *viento*, *calor*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.choose.001
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Irregular future stems (*har-*, *habr-*, *tendr-*, *podr-*, *saldr-*, *vendr-*) across persons.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.listen.001
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on irregular future stems (*tendré*, *podrás*, *saldremos*, *vendrán*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.match.001
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking irregular future infinitives with *tendr-*, *podr-*, *saldr-*, and *vendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.001
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Irregular *yo* and *nosotros* future forms; future endings never change even when stems do.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.choose.001
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Contrasting near-future plans (*voy a*) and dark-cloud signs (*cielo*, *nubes*, *mira*) with future *llamaré*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.listen.001
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues for *nubes*, *cielo*, *mira*, *llamaré*, and *comprará*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.match.001
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Sky nouns and near-future verbs paired with simple future predictions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.translate.001
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear sky nouns and *yo* future *llamaré* (*nubes* is feminine plural).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.choose.001
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Probability adverbs (*seguramente*, *probablemente*) and promises (*prometo*, *llegaré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.listen.001
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken stress in *seguramente*, *probablemente*, *prometo*, and *llegaré*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.match.001
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4a_match, second: *l4a_match, third: *l4a_match, fourth: *l4a_match, fifth: *l4a_match, sixth: *l4a_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Probability expressions and promise verbs paired with weekend weather nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.choose.002
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Probability adverbs (*seguramente*, *probablemente*) and promises (*prometo*, *llegaré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.listen.002
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken stress in *seguramente*, *probablemente*, *prometo*, and *llegaré*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.match.002
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4b_match, second: *l4b_match, third: *l4b_match, fourth: *l4b_match, fifth: *l4b_match, sixth: *l4b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Probability expressions and promise verbs paired with weekend weather nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.translate.001
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear promise verbs *prometo* and *llegaré* (with *g -> gu* before *-é*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.choose.001
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Future forms of *llevar* ('to bring / take') from Elena's weekend message.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.listen.001
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast across *llevar*, *llevaré*, *llevarás*, and *llevará*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.match.001
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Message future forms of *llevar* paired with weather nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.translate.001
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear infinitive *llevar* and *yo* future *llevaré*; *llevar* adds regular *-é* to the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.choose.001
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Dialogue terms *paseo* ('walk') and informal future question *llamarás*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.listen.001
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *paseo* and stressed *-ás* in *llamarás*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.match.001
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Dialogue nouns and future calls paired with weather vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.translate.001
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear masculine noun *paseo* (*salir de paseo* = 'to go for a walk').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.001
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Mañana {item} con Elena", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablaré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana {item} con Elena", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Simple future adds *-é* directly to the full infinitive (*hablaré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.001
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "¿Tú {item} (will you speak, informal) con Mateo mañana?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablarás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal *tú* adds *-ás* to the infinitive (*hablarás*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.002
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "Will you speak with Elena tomorrow? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablarás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} con Elena mañana?", language_code: es, direction: ltr}, accepted_variants: ["¿{item} mañana con Elena?"]}
+    feedback_frame: {text: "Informal *tú* adds *-ás* to the infinitive (*hablarás*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.002
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Mateo {item} en la oficina", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} en la oficina", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future adds stressed *-á* (*hablará*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.003
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "Mateo will speak with his uncle.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} con su tío.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future adds stressed *-á* (*hablará*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.002
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "El sábado {item} (we will speak) de los planes.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hablaremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Nosotros* is the only simple future ending without a written accent (*hablaremos*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.003
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Ellos {item} con mis padres", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablarán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} con mis padres", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *ellos* adds *-án* with an accent (*hablarán*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.004
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "They will speak with us tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hablarán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} con nosotros mañana.", language_code: es, direction: ltr}, accepted_variants: ["Mañana {item} con nosotros."]}
+    feedback_frame: {text: "Plural *ellos* adds *-án* with an accent (*hablarán*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.003
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "Hoy {item} (I will eat) sopa con pan.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comeré"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Even *-er* verbs keep the whole infinitive before *-é* (*comeré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.004
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Tú {item} pescado con limón", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comerás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tú {item} pescado con limón", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* adds *-ás* to *comer* (*comerás*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.005
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "What will you eat tonight? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comerás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué {item} esta noche?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* adds *-ás* to *comer* (*comerás*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.004
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "Elena {item} (will eat) paella el domingo.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comerá"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Third-person future *comerá* takes an accent on *-á*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.006
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "She will eat at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comerá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ella {item} en casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future *comerá* takes an accent on *-á*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.005
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "El domingo {item} juntos aquí", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_comeremos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El domingo {item} juntos aquí", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Comeremos* keeps no accent mark on *-emos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.005
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "Mis abuelos {item} (will eat) en el jardín.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comerán"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *comerán* adds *-án* to the infinitive *comer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.007
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "They will eat together on Sunday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comerán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} juntos el domingo.", language_code: es, direction: ltr}, accepted_variants: ["El domingo ellos {item} juntos."]}
+    feedback_frame: {text: "Plural *comerán* adds *-án* to the infinitive *comer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.006
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "En julio {item} en Barcelona", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_viviré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "En julio {item} en Barcelona", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Regular *-ir* verbs form the future on the full infinitive (*viviré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.006
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "¿Tú {item} (will you live, informal) en el centro?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivirás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Vivirás* adds *-ás* to *vivir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.008
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "Will you live in Madrid next year? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivirás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} en Madrid el año que viene?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivirás* adds *-ás* to *vivir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.007
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Mi tío {item} en este pueblo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivirá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi tío {item} en este pueblo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivirá* takes stressed *-á* on the infinitive *vivir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.009
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "Elena will live near the park.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivirá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} cerca del parque.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivirá* takes stressed *-á* on the infinitive *vivir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.007
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "El año que viene {item} (we will live) en España.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viviremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Viviremos* has no accent mark on *-emos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.008
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Ellos {item} cerca del mar", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivirán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} cerca del mar", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivirán* takes an accent on *-án* for *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.010
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "My parents will live in a village.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivirán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis padres {item} en un pueblo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivirán* takes an accent on *-án* for *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.008
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "En invierno va a {item} (to snow) en la montaña.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_nevar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Va a nevar* expresses a near-future weather prediction.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.009
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "El domingo hará mucho {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_viento}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El domingo hará mucho {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacer viento* (*hará viento*) expresses windy weather.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.009
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "El sábado hará {item} (sun) todo el día.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_sol}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Hacer sol* means 'to be sunny'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.010
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "En Madrid hará mucho {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_frío"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "En Madrid hará mucho {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacer frío* uses masculine noun *frío* ('cold').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.011
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "Tomorrow it will be very cold.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_frío"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana hará mucho {item}.", language_code: es, direction: ltr}, accepted_variants: ["Hará mucho {item} mañana."]}
+    feedback_frame: {text: "*Hacer frío* uses masculine noun *frío* ('cold').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.010
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "En verano hará mucho {item} (heat) aquí.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_calor}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Hacer calor* uses masculine noun *calor* for hot weather.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.011
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "Mañana {item} en la ciudad", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_lloverá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana {item} en la ciudad", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Future *lloverá* keeps the full infinitive stem *llover-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.012
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "En {item} hará buen tiempo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: w_Madrid}}}
+    answer_derivation: {kind: render_frame, frame: {text: "En {item} hará buen tiempo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*En Madrid* locates a weather forecast in the city.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.012
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "Tomorrow it will rain in Madrid.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: w_Madrid}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana lloverá en {item}.", language_code: es, direction: ltr}, accepted_variants: ["En {item} lloverá mañana."]}
+    feedback_frame: {text: "*En Madrid* locates a weather forecast in the city.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.011
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "Esta noche {item} (it will snow) en la montaña.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_nevará"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Future *nevará* adds *-á* to *nevar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.order.013
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: word_order
+    frame: {text: "El sábado {item} buen tiempo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El sábado {item} buen tiempo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacer* uses the shortened irregular future stem *har-* (*hará*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.translate.013
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: translation
+    frame: {text: "On Saturday it will be sunny.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El sábado {item} sol.", language_code: es, direction: ltr}, accepted_variants: ["{item} sol el sábado."]}
+    feedback_frame: {text: "*Hacer* uses the shortened irregular future stem *har-* (*hará*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson01.fill.012
+    lesson_content_key: es.a2.unit98.lesson01.hablare_comere_vivire
+    type: fill_in_blank
+    frame: {text: "Mañana {item} (there will be) mucho viento.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_habrá"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Habrá* is the future of impersonal *hay* ('there will be').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.001
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Mañana {item} todas las compras", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_haré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana {item} todas las compras", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacer* shortens to *har-* in *haré* ('I will do / make').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.001
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "Va a {item} (to be, existential) mucho sol mañana.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_haber}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Va a haber* means 'there is/are going to be'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.002
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "There is going to be wind tonight.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_haber}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Esta noche va a {item} viento.", language_code: es, direction: ltr}, accepted_variants: ["Va a {item} viento esta noche."]}
+    feedback_frame: {text: "*Va a haber* means 'there is/are going to be'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.002
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "El lunes {item} más tiempo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El lunes {item} más tiempo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tener* adds *-d-* in its irregular future stem *tendr-* (*tendré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.002
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "Quiero {item} (to be able to) salir temprano.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_poder}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Poder* stays in the infinitive after *quiero*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.003
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Mañana {item} ir en bici", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana {item} ir en bici", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Poder* drops *-e-* in its irregular future stem *podr-* (*podré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.003
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "El sábado {item} (I will leave) a las ocho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldré"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Salir* replaces *-i-* with *-d-* in *saldr-* (*saldré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.004
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Te prometo que {item} temprano", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Te prometo que {item} temprano", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Venir* builds the future on *vendr-* (*vendré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.004
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "El domingo {item} (you will have, informal) tiempo libre.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendrás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal *tú* uses *tendrás* on the stem *tendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.003
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Tomorrow you will have time. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendrás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mañana {item} tiempo.", language_code: es, direction: ltr}, accepted_variants: ["{item} tiempo mañana."]}
+    feedback_frame: {text: "Informal *tú* uses *tendrás* on the stem *tendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.005
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Mateo {item} que trabajar mañana", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} que trabajar mañana", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future *tendrá* uses the irregular stem *tendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.004
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Elena will have a free day.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} un día libre.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future *tendrá* uses the irregular stem *tendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.005
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "La semana que viene {item} (we will have) vacaciones.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tendremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tendremos* drops the accent on *-emos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.006
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Ellos {item} mucho trabajo hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} mucho trabajo hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *tendrán* matches *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.005
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "They will have holidays in August.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tendrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} vacaciones en agosto.", language_code: es, direction: ltr}, accepted_variants: ["En agosto ellos {item} vacaciones."]}
+    feedback_frame: {text: "Plural *tendrán* matches *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.006
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "¿{item} (will you be able to, informal) venir mañana?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podrás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Podrás* is the *tú* future of *poder*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.006
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Will you be able to come on Saturday? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podrás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} venir el sábado?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Podrás* is the *tú* future of *poder*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.007
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Elena no {item} ir hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena no {item} ir hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person *podrá* uses stem *podr-* with stressed *-á*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.007
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Mateo will not be able to go.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo no {item} ir.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person *podrá* uses stem *podr-* with stressed *-á*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.007
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "El sábado {item} (we will be able to) caminar por el parque.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_podremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Podremos* is the *nosotros* future of *poder*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.008
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Ellos no {item} salir hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos no {item} salir hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *podrán* matches *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.008
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "They will be able to travel in July.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_podrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} viajar en julio.", language_code: es, direction: ltr}, accepted_variants: ["En julio ellos {item} viajar."]}
+    feedback_frame: {text: "Plural *podrán* matches *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.008
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "¿A qué hora {item} (will you leave, informal) de casa?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldrás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Saldrás* uses irregular stem *saldr-* for *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.009
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Will you leave early? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldrás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} temprano?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Saldrás* uses irregular stem *saldr-* for *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.009
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "El tren {item} a las diez", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El tren {item} a las diez", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Saldrá* is the third-person future of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.010
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "The train will leave at nine.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El tren {item} a las nueve.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Saldrá* is the third-person future of *salir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.009
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "El sábado {item} (we will leave) a las nueve.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_saldremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Saldremos* uses irregular stem *saldr-* with *-emos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.010
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Ellos {item} muy temprano", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} muy temprano", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *saldrán* matches *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.011
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "They will leave by bike.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_saldrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} en bici.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *saldrán* matches *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.010
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "¿{item} (will you come, informal) en bici el sábado?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendrás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Vendrás* uses the irregular stem *vendr-* for *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.012
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Will you come by bike? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendrás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} en bici?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vendrás* uses the irregular stem *vendr-* for *tú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.011
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Mi hermana {item} el domingo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi hermana {item} el domingo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person *vendrá* uses stem *vendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.013
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "Elena will come on Saturday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendrá"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} el sábado.", language_code: es, direction: ltr}, accepted_variants: ["El sábado {item} Elena."]}
+    feedback_frame: {text: "Third-person *vendrá* uses stem *vendr-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.fill.011
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: fill_in_blank
+    frame: {text: "Nosotros {item} (we will come) en tren el sábado.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vendremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Vendremos* uses stem *vendr-* with *-emos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.order.012
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: word_order
+    frame: {text: "Mis padres {item} en julio", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis padres {item} en julio", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *vendrán* matches *mis padres*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson02.translate.014
+    lesson_content_key: es.a2.unit98.lesson02.tendre_podre_saldre
+    type: translation
+    frame: {text: "They will come to my house.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vendrán"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} a mi casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *vendrán* matches *mis padres*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.fill.001
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: fill_in_blank
+    frame: {text: "Ellos {item} (they go) a comprar el billete hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_van}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Van a* + infinitive expresses near-future plans for *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.translate.002
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: translation
+    frame: {text: "They are going to buy the ticket.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_van}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} a comprar el billete.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Van a* + infinitive expresses near-future plans for *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.order.001
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: word_order
+    frame: {text: "Hay muchas nubes en el {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cielo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hay muchas nubes en el {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Cielo* is masculine singular (*el cielo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.fill.002
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: fill_in_blank
+    frame: {text: "Mira, hay muchas {item} (clouds) hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_nubes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Nubes* is feminine plural (*las nubes*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.order.002
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: word_order
+    frame: {text: "{item} va a llover ahora", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_mira}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} va a llover ahora", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Mira* is the informal *tú* command 'look!'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.translate.003
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: translation
+    frame: {text: "Look, it is going to rain! (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_mira}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¡{item}, va a llover!", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Mira* is the informal *tú* command 'look!'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.fill.003
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: fill_in_blank
+    frame: {text: "Esta noche {item} (I will call) a Elena.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llamaré"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Llamaré* is the regular *yo* future of *llamar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.order.003
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: word_order
+    frame: {text: "Mateo {item} el billete mañana", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comprará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} el billete mañana", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Comprará* is the third-person simple future of *comprar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson03.translate.004
+    lesson_content_key: es.a2.unit98.lesson03.voy_a_llamar_y_llovera
+    type: translation
+    frame: {text: "Mateo will buy the bread.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comprará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} el pan.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Comprará* is the third-person simple future of *comprar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.fill.001
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: fill_in_blank
+    frame: {text: "{item} (probably, likely) lloverá este domingo.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_seguramente}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Seguramente* expresses high probability ('most likely / probably').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.translate.002
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: translation
+    frame: {text: "It will most likely rain tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_seguramente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} lloverá mañana.", language_code: es, direction: ltr}, accepted_variants: ["Mañana {item} lloverá."]}
+    feedback_frame: {text: "*Seguramente* expresses high probability ('most likely / probably').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.order.001
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: word_order
+    frame: {text: "{item} hará sol el sábado", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_probablemente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} hará sol el sábado", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Probablemente* ('probably') expresses an uncertain prediction.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.translate.003
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: translation
+    frame: {text: "On Sunday it will probably be cold.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_probablemente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El domingo {item} hará frío.", language_code: es, direction: ltr}, accepted_variants: ["{item} hará frío el domingo."]}
+    feedback_frame: {text: "*Probablemente* ('probably') expresses an uncertain prediction.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.fill.002
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: fill_in_blank
+    frame: {text: "Te {item} (I promise) que no llegaré tarde.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_prometo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Te prometo que...* introduces a promise with the future tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson04.order.002
+    lesson_content_key: es.a2.unit98.lesson04.seguro_que_te_lo_prometo
+    type: word_order
+    frame: {text: "Hoy {item} temprano a casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llegaré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} temprano a casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Note: *llegar* keeps *g* (not *gu*) because the future ending starts with *é* after the *-ar* infinitive (*llegaré*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.fill.001
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: fill_in_blank
+    frame: {text: "Voy a {item} (to bring) pan y queso hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llevar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Llevar* stays in the infinitive after *voy a*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.order.001
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: word_order
+    frame: {text: "Elena {item} el pan mañana", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llevará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} el pan mañana", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future *llevará* adds *-á* to *llevar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.translate.002
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: translation
+    frame: {text: "Elena will bring the bread.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llevará"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} el pan.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person future *llevará* adds *-á* to *llevar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.fill.002
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: fill_in_blank
+    frame: {text: "¿Tú {item} (will you bring, informal) el pan el sábado?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llevarás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Llevarás* is the informal *tú* future of *llevar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.translate.003
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: translation
+    frame: {text: "Will you bring your bike? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llevarás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} tu bici?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llevarás* is the informal *tú* future of *llevar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson05.order.002
+    lesson_content_key: es.a2.unit98.lesson05.el_mensaje_de_elena
+    type: word_order
+    frame: {text: "Te prometo que {item} pan", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llevaré"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Te prometo que {item} pan", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llevaré* is the *yo* future form of *llevar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.fill.001
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: fill_in_blank
+    frame: {text: "Voy a salir de {item} (walk) con mi perro.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_paseo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Salir de paseo* means 'to go out for a walk / stroll'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.order.001
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: word_order
+    frame: {text: "Me {item} mañana a las ocho", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llamarás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me {item} mañana a las ocho", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *llamarás* with stressed *-ás*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit98.lesson06.translate.002
+    lesson_content_key: es.a2.unit98.lesson06.elena_y_mateo
+    type: translation
+    frame: {text: "Will you call me at eight? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_llamarás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Me {item} a las ocho?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *llamarás* with stressed *-ás*.", language_code: en, direction: ltr}

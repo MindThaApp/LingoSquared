@@ -1,385 +1,448 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-es.a2.unit96
 source_language: en
 target_language: es
 unit_content_key: es.a2.unit96.experiencias
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson05 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: expanded coverage to 25/25 unit-owned lexemes across ALL/R/S/P/Match and 5/5
+    lexeme-bearing lessons (excluding zero-lexeme L03); isolated nunca (L01) vs jamás (L02) cleanly and padded L05
+    and L06 cleanly without colliding glosses; replaced legacy ({hint}) FIBs; stripped word_order punctuation;
+    pruned bare-word translations and added contextual sentence translations; updated feedback.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_bonita, w_caballo, w_campo, w_esquiado, w_esquiar, w_estado, w_experiencias, w_helado, w_jamás, w_limón, w_mar, w_montado, w_montaña, w_nadado, w_nadar, w_nunca, w_paella, w_pescado, w_pizza, w_probado, w_sopa, w_vez, w_viaja, w_viajado]
+    semantic: [es_a2_u96_l01, es_a2_u96_l02, es_a2_u96_l04, "w_España", w_bonita, w_caballo, w_campo, w_esquiado, w_esquiar, w_estado, w_experiencias, w_helado, "w_jamás", "w_limón", w_mar, w_montado, "w_montaña", w_nadado, w_nadar, w_nunca, w_paella, w_pescado, w_pizza, w_probado, w_sopa, w_vez, w_viaja, w_viajado]
+slot_presets:
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [noun, proper_noun, verb, adverb], agreement_tags: {semantic: es_a2_u96_l01}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: es_a2_u96_l02}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_esquiar, w_nadar, w_mar]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: noun, agreement_tags: {semantic: es_a2_u96_l04}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_sopa, w_helado, "w_limón", "w_montaña", w_campo]}}
+  l5_pool: &l5_pool {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_experiencias, w_sopa, w_helado]}}
+  l5_match: &l5_match {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_experiencias, w_sopa, w_helado, "w_limón", "w_montaña", w_campo]}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_experiencias]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [noun, adjective], agreement_tags: {semantic: [w_bonita, w_paella, w_pizza]}}
+  l6_match: &l6_match {language_code: es, part_of_speech: [noun, proper_noun, verb, adjective], agreement_tags: {semantic: [w_bonita, w_paella, w_pizza, "w_España", w_mar, w_esquiar]}}
 templates:
-- content_key: practice.en-es.es.a2.unit96.lesson01.choose.001
-  lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''¿Has estado alguna vez?''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson01.translate.001
-  lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson02.choose.001
-  lesson_content_key: es.a2.unit96.lesson02.nunca_he
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Nunca he estado''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson02.translate.001
-  lesson_content_key: es.a2.unit96.lesson02.nunca_he
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson04.choose.001
-  lesson_content_key: es.a2.unit96.lesson04.que_has_probado
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''¿Qué has probado?''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson04.translate.001
-  lesson_content_key: es.a2.unit96.lesson04.que_has_probado
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson05.choose.001
-  lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''La lista de Elena''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson05.translate.001
-  lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_experiencias]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson06.choose.001
-  lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Elena y Mateo hablan''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson06.translate.001
-  lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_bonita]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson01.listen.001
-  lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
-  type: listen_select
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson01.match.001
-  lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit96.lesson02.match.001
-  lesson_content_key: es.a2.unit96.lesson02.nunca_he
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit96.lesson04.match.001
-  lesson_content_key: es.a2.unit96.lesson04.que_has_probado
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_paella, w_pizza, w_viaja, w_estado, w_viajado, w_probado, w_vez, w_nunca, w_esquiar, w_nadar, w_caballo, w_esquiado, w_nadado, w_mar, w_montado, w_jamás, w_pescado, w_sopa, w_helado, w_limón, w_montaña, w_campo, w_experiencias, w_bonita]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit96.lesson01.order.001
-  lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
-  type: word_order
-  frame: {text: 'He {item} en tren muchas veces.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_viajado}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'He {item} en tren muchas veces.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is viajado (travelled (past participle))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson02.order.001
-  lesson_content_key: es.a2.unit96.lesson02.nunca_he
-  type: word_order
-  frame: {text: 'Nunca he {item} a caballo.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_montado}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Nunca he {item} a caballo.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is montado (ridden (past participle of montar))., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson04.order.001
-  lesson_content_key: es.a2.unit96.lesson04.que_has_probado
-  type: word_order
-  frame: {text: 'En la {item} se puede esquiar', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_montaña}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'En la {item} se puede esquiar', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is montaña (mountain)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson06.fill.001
-  lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
-  type: fill_in_blank
-  frame:
-    text: Es una ciudad muy {item}. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_bonita}
-    hint:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_bonita}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is bonita, which means beautiful (feminine).', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson01.fill.001
-  lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
-  type: fill_in_blank
-  frame:
-    text: Mateo, ¿has {item} alguna vez en Barcelona? ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_estado}
-    hint:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_estado}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is estado, which means been (past participle of estar).', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit96.lesson04.fill.001
-  lesson_content_key: es.a2.unit96.lesson04.que_has_probado
-  type: fill_in_blank
-  frame:
-    text: Has probado el {item} alguna vez ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_pescado}
-    hint:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_pescado}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is pescado, which means fish (as food).', language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.choose.001
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Life experiences with present perfect participles (*estado*, *viajado*, *probado*), *alguna vez*, and *nunca*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.listen.001
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues for *paella*, *España*, *vez*, and regular *-ado* participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.match.001
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Travel, food, and experience pairs using *haber* + past participle.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.choose.001
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Outdoor activities (*esquiar*, *nadar*, *montar a caballo*), *mar*, and emphatic *jamás*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.listen.001
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *esquiar*, *esquiado*, *montado*, and final stress in *jamás*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.match.001
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Outdoor sport infinitives paired with participles, places, and *jamás*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.translate.001
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Outdoor infinitives and noun *mar* ('sea'); *esquiar* adds regular *-ado* in *esquiado*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.choose.001
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Food and landscape nouns: *pescado*, *sopa*, *helado*, *limón*, *montaña*, and *campo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.listen.001
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken food and nature nouns including *limón* and *montaña*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.match.001
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Food and landscape vocabulary pairs from talking about experiences.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.translate.001
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous food and landscape nouns; *limón* carries an accent on *-ón*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson05.choose.001
+    lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Plural experience noun *experiencias* from Elena's checklist.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson05.listen.001
+    lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues pairing *experiencias* with food and nature vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson05.match.001
+    lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking *experiencias* with dishes and outdoor places.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson05.translate.001
+    lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear plural noun *experiencias* ('experiences').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson06.choose.001
+    lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Descriptive feminine adjective *bonita* ('pretty, beautiful') from Elena and Mateo's chat.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson06.listen.001
+    lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *bonita* alongside travel and food words.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson06.match.001
+    lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Conversation vocabulary pairing *bonita* with places and dishes.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.order.001
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: word_order
+    frame: {text: "He probado la {item} dos veces", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_paella}}}
+    answer_derivation: {kind: render_frame, frame: {text: "He probado la {item} dos veces", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Paella* is a feminine singular noun (*la paella*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.001
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "I have eaten traditional Spanish rice.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_paella}}}
+    answer_derivation: {kind: render_frame, frame: {text: "He comido la {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Paella* is a feminine singular noun (*la paella*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.order.002
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: word_order
+    frame: {text: "Hemos comido {item} en casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pizza}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hemos comido {item} en casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pizza* is feminine singular (*la pizza*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.002
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "I have never eaten Italian flatbread.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pizza}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nunca he comido {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pizza* is feminine singular (*la pizza*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.fill.001
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: fill_in_blank
+    frame: {text: "Mateo {item} (travels) en tren muchas veces.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viaja}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Third-person present *viaja* agrees with *Mateo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.003
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "Mateo travels a lot by train.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viaja}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} mucho en tren.", language_code: es, direction: ltr}, accepted_variants: ["Mateo {item} en tren mucho."]}
+    feedback_frame: {text: "Third-person present *viaja* agrees with *Mateo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.order.003
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: word_order
+    frame: {text: "Hemos viajado por {item} juntos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: "w_España"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hemos viajado por {item} juntos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Country names like *España* take *por* ('around / through') or *en*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.004
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "We have travelled around Spain.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: "w_España"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hemos viajado por {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Country names like *España* take *por* ('around / through') or *en*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.fill.002
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: fill_in_blank
+    frame: {text: "¿Has {item} (been) en Barcelona alguna vez?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estado}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Estar* forms the regular participle *estado*, which stays invariable.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.005
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "Have you ever been in Madrid? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Has {item} alguna vez en Madrid?", language_code: es, direction: ltr}, accepted_variants: ["¿Alguna vez has {item} en Madrid?"]}
+    feedback_frame: {text: "*Estar* forms the regular participle *estado*, which stays invariable.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.order.004
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: word_order
+    frame: {text: "He {item} en tren muchas veces", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viajado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "He {item} en tren muchas veces", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Viajado* is the regular past participle of *viajar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.006
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "Elena has travelled a lot.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_viajado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena ha {item} mucho.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Viajado* is the regular past participle of *viajar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.fill.003
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: fill_in_blank
+    frame: {text: "Nunca he {item} (tried) la sopa de pescado.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_probado}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Probar* means 'to try / taste' and forms *probado*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.007
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "Have you tried the soup? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_probado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Has {item} la sopa?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Probar* means 'to try / taste' and forms *probado*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.order.005
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: word_order
+    frame: {text: "Has estado alguna {item} allí", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_vez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Has estado alguna {item} allí", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Alguna vez* means 'ever' in questions; *una vez* means 'once'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.008
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "I have tried it once.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_vez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Lo he probado una {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Alguna vez* means 'ever' in questions; *una vez* means 'once'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.fill.004
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: fill_in_blank
+    frame: {text: "{item} (never) he estado en España.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_nunca}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "When *nunca* precedes *he*, no extra *no* is needed.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson01.translate.009
+    lesson_content_key: es.a2.unit96.lesson01.has_estado_alguna_vez
+    type: translation
+    frame: {text: "I have never swum in the sea.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_nunca}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} he nadado en el mar.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "When *nunca* precedes *he*, no extra *no* is needed.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.order.001
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: word_order
+    frame: {text: "En la montaña se puede {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_esquiar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "En la montaña se puede {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Se puede* takes an infinitive like *esquiar* for general possibilities.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.fill.001
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: fill_in_blank
+    frame: {text: "En verano me gusta {item} (to swim) en el mar.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_nadar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Nadar* stays in the infinitive after *me gusta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.order.002
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: word_order
+    frame: {text: "Nunca he montado a {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_caballo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nunca he montado a {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Montar a caballo* is the fixed phrase for riding a horse.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.translate.002
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: translation
+    frame: {text: "Mateo has ridden a horse.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_caballo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo ha montado a {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Montar a caballo* is the fixed phrase for riding a horse.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.fill.002
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: fill_in_blank
+    frame: {text: "Nosotros hemos {item} (skied) en la montaña.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_esquiado}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Esquiado* is the regular past participle of *esquiar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.translate.003
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: translation
+    frame: {text: "Have you ever skied? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_esquiado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Has {item} alguna vez?", language_code: es, direction: ltr}, accepted_variants: ["¿Alguna vez has {item}?"]}
+    feedback_frame: {text: "*Esquiado* is the regular past participle of *esquiar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.order.003
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: word_order
+    frame: {text: "He {item} en el mar hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_nadado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "He {item} en el mar hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Nadado* is the regular past participle of *nadar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.translate.004
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: translation
+    frame: {text: "We have swum in the sea.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_nadado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hemos {item} en el mar.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Nadado* is the regular past participle of *nadar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.fill.003
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: fill_in_blank
+    frame: {text: "El {item} (sea) está muy tranquilo hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_mar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Mar* is normally masculine singular (*el mar*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.order.004
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: word_order
+    frame: {text: "Has {item} en bici este verano", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_montado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Has {item} en bici este verano", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Montado* is the regular past participle of *montar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.translate.005
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: translation
+    frame: {text: "Have you ever ridden a bike? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_montado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Has {item} en bici alguna vez?", language_code: es, direction: ltr}, accepted_variants: ["¿Alguna vez has {item} en bici?"]}
+    feedback_frame: {text: "*Montado* is the regular past participle of *montar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.fill.004
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: fill_in_blank
+    frame: {text: "{item} (never, emphatic) he estado en la montaña.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: "w_jamás"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Jamás* is an emphatic synonym of *nunca* carrying an accent on *-á-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson02.translate.006
+    lesson_content_key: es.a2.unit96.lesson02.nunca_he
+    type: translation
+    frame: {text: "I have never skied in the mountains. (emphatic)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: "w_jamás"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} he esquiado en la montaña.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Jamás* is an emphatic synonym of *nunca* carrying an accent on *-á-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.order.001
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: word_order
+    frame: {text: "Has probado el {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pescado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Has probado el {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*El pescado* refers to fish prepared as food.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.translate.002
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: translation
+    frame: {text: "I have never eaten fish.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pescado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nunca he comido {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*El pescado* refers to fish prepared as food.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.fill.001
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: fill_in_blank
+    frame: {text: "Elena ha comido {item} (soup) hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_sopa}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Sopa* is feminine singular (*la sopa*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.order.002
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: word_order
+    frame: {text: "Nunca he probado este {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_helado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nunca he probado este {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Helado* ('ice cream') is masculine singular (*el helado*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.fill.002
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: fill_in_blank
+    frame: {text: "Me gusta mucho el helado de {item} (lemon).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_limón"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Flavor phrases use *de* (*helado de limón*), with an accent on *-ón*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.order.003
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: word_order
+    frame: {text: "Hemos esquiado en la {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_montaña"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hemos esquiado en la {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Montaña* is feminine singular (*la montaña*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson04.fill.003
+    lesson_content_key: es.a2.unit96.lesson04.que_has_probado
+    type: fill_in_blank
+    frame: {text: "Mis abuelos viven en el {item} (countryside).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_campo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Campo* is masculine singular (*el campo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson05.order.001
+    lesson_content_key: es.a2.unit96.lesson05.la_lista_de_elena
+    type: word_order
+    frame: {text: "Estas son mis {item} nuevas", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_experiencias}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Estas son mis {item} nuevas", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *experiencias* pairs with *estas* and *mis*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson06.fill.001
+    lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
+    type: fill_in_blank
+    frame: {text: "Barcelona es una ciudad muy {item} (beautiful, feminine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_bonita}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *bonita* agrees with feminine singular *ciudad*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit96.lesson06.translate.001
+    lesson_content_key: es.a2.unit96.lesson06.elena_y_mateo
+    type: translation
+    frame: {text: "It is a very beautiful city. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_bonita}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es una ciudad muy {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *bonita* agrees with feminine singular *ciudad*.", language_code: en, direction: ltr}

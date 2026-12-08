@@ -1,413 +1,986 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-es.a2.unit94
 source_language: en
 target_language: es
 unit_content_key: es.a2.unit94.cuando_era_pequeno
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson06 has 2 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: expanded coverage to 70/70 unit-owned lexemes across ALL/R/S/P/Match and 6/6
+    lexeme-bearing lessons; isolated hacía in L05 and eliminated es_family leak via es_a2_u94_lNN presets; padded
+    L03, L04, L06 cleanly for MC/Match floors; replaced legacy ({hint}) FIBs; stripped word_order punctuation;
+    pruned bare-word translations (including ambiguous 1sg/3sg imperfects) and added contextual sentence
+    translations; rewrote feedback and header.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [es_family, w_ahora, w_amiga, w_ayudaba, w_ayudar, w_bailaba, w_bailar, w_bebía, w_bebíamos, w_bebías, w_bonito, w_calle, w_caminaba, w_caminábamos, w_cantaba, w_cantaban, w_cantabas, w_cantar, w_canto, w_cantábamos, w_chocolate, w_ciudad, w_cocina, w_comía, w_comíamos, w_comías, w_diferente, w_eran, w_eras, w_estudiaba, w_estudiaban, w_estudiar, w_feliz, w_fría, w_grande, w_hacía, w_hacías, w_iba, w_iban, w_ibas, w_jardín, w_jugaba, w_jugaban, w_jugabas, w_jugábamos, w_leche, w_leía, w_leíamos, w_niña, w_niño, w_pasaba, w_pasar, w_pequeña, w_perro, w_pueblo, w_tele, w_tomate, w_veranos, w_veía, w_veíamos, w_veían, w_veías, w_vivir, w_vivía, w_vivíamos, w_vivían, w_éramos, w_íbamos]
+    semantic: [es_a2_u94_l01, es_a2_u94_l02, es_a2_u94_l03, es_a2_u94_l04, es_a2_u94_l05, w_abuela, w_abuelos, w_ahora, w_amiga, w_ayudaba, w_ayudar, w_bailaba, w_bailar, "w_bebía", "w_bebíamos", "w_bebías", w_bonito, w_calle, w_caminaba, "w_caminábamos", w_cantaba, w_cantaban, w_cantabas, w_cantar, w_canto, "w_cantábamos", w_chocolate, w_ciudad, w_cocina, "w_comía", "w_comíamos", "w_comías", w_cuando, w_diferente, w_eran, w_eras, w_estudiaba, w_estudiaban, w_estudiar, w_feliz, "w_fría", w_grande, "w_hacía", "w_hacías", w_iba, w_iban, w_ibas, "w_jardín", w_jugaba, w_jugaban, w_jugabas, "w_jugábamos", w_leche, "w_leía", "w_leíamos", "w_niña", "w_niño", w_pasaba, w_pasar, "w_pequeña", w_perro, w_pueblo, w_tele, w_tomate, w_veranos, "w_veía", "w_veíamos", "w_veían", "w_veías", w_vivir, "w_vivía", "w_vivíamos", "w_vivían", "w_éramos", "w_íbamos"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u94_l01}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, "w_caminábamos", w_calle, "w_jugábamos", "w_cantábamos"]}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: es_a2_u94_l02}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_vivir, w_leche, "w_leíamos", w_pueblo, w_ciudad, "w_vivíamos", "w_comíamos", "w_íbamos", "w_veíamos"]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: es_a2_u94_l03}}
+  l3_match: &l3_match {language_code: es, part_of_speech: [noun, verb, adverb], agreement_tags: {semantic: [w_ahora, "w_niño", "w_niña", w_cantaba, w_canto, w_pueblo]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: [verb, adverb], agreement_tags: {semantic: [w_ahora, w_canto]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u94_l04}}
+  l4_match: &l4_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_cocina, "w_jardín", w_chocolate, w_tele, "w_bebía", w_ciudad]}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_cocina, "w_jardín", w_tele]}}
+  l5_pool: &l5_pool {language_code: es, part_of_speech: [noun, verb, adjective, particle], agreement_tags: {semantic: es_a2_u94_l05}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_abuelos, w_abuela, w_tomate, w_veranos, "w_bebíamos", w_perro]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [noun, adjective], agreement_tags: {semantic: [w_bonito, w_diferente, w_abuela, w_perro]}}
+  l6_match: &l6_match {language_code: es, part_of_speech: [noun, adjective], agreement_tags: {semantic: [w_bonito, w_diferente, w_abuela, w_perro, w_calle, w_leche, w_tomate]}}
 templates:
-- content_key: practice.en-es.es.a2.unit94.lesson01.choose.001
-  lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Antes jugaba''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson01.translate.001
-  lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson02.choose.001
-  lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Comía y iba''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson02.translate.001
-  lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson03.choose.001
-  lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_ahora, w_niño, w_niña, w_cantaba, w_canto]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Antes y ahora''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson03.translate.001
-  lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_ahora, w_niño, w_niña, w_cantaba, w_canto]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson04.choose.001
-  lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cocina, w_jardín, w_chocolate, w_tele, w_bebía]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Mi casa de antes''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson04.translate.001
-  lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cocina, w_jardín, w_chocolate, w_tele, w_bebía]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson05.choose.001
-  lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Los veranos de Elena''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson05.translate.001
-  lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson06.choose.001
-  lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
-  type: multiple_choice
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''¿Cómo eras de niña?''.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson06.translate.001
-  lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_bonito, w_diferente]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The Spanish word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson02.listen.001
-  lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
-  type: listen_select
-  frame: {text: '{item}', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson02.match.001
-  lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit94.lesson01.match.001
-  lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit94.lesson05.match.001
-  lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: es, direction: ltr}
-  slots:
-    first:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    second:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    third:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    fourth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    fifth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-    sixth:
-      language_code: es
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_estudiar, w_cantar, w_bailar, w_ayudar, w_jugaba, w_caminábamos, w_amiga, w_bailaba, w_estudiaba, w_calle, w_cantaban, w_caminaba, w_jugabas, w_jugábamos, w_jugaban, w_cantábamos, w_cantabas, w_estudiaban, w_vivir, w_comía, w_bebías, w_leche, w_leíamos, w_vivían, w_pueblo, w_ciudad, w_grande, w_pequeña, w_vivíamos, w_leía, w_iba, w_comías, w_vivía, w_comíamos, w_eras, w_éramos, w_eran, w_ibas, w_íbamos, w_iban, w_veía, w_veías, w_veíamos, w_veían, w_ahora, w_niño, w_niña, w_cantaba, w_canto, w_cocina, w_jardín, w_chocolate, w_tele, w_bebía, w_pasar, es_family, es_family, w_tomate, w_fría, w_feliz, w_pasaba, w_veranos, w_hacía, w_bebíamos, w_hacías, w_perro, w_ayudaba, w_bonito, w_diferente]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each Spanish word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-es.es.a2.unit94.lesson01.order.001
-  lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
-  type: word_order
-  frame: {text: 'Antes {item} todos los días.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_jugaba}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Antes {item} todos los días.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is jugaba (I or he or she used to play)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson02.order.001
-  lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
-  type: word_order
-  frame: {text: 'Mis abuelos {item} en una casa grande.', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: verb
-      agreement_tags: {semantic: w_vivían}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Mis abuelos {item} en una casa grande.', language_code: es, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is vivían (they used to live)., language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson03.order.001
-  lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
-  type: word_order
-  frame: {text: 'Elena, ¿cómo eras de {item}?', language_code: es, direction: ltr}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_niña}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Elena, ¿cómo eras de {item}?', language_code: es, direction: ltr}
-  feedback_frame: {text: 'Put the sentence in order; the word that fits the frame is niña (girl (de niña: as a girl)).', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson04.fill.001
-  lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
-  type: fill_in_blank
-  frame:
-    text: Por la tarde leía en el {item}. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_jardín}
-    hint:
-      language_code: es
-      part_of_speech: noun
-      agreement_tags: {semantic: w_jardín}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is jardín, which means garden.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson03.fill.001
-  lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
-  type: fill_in_blank
-  frame:
-    text: Antes vivía en un pueblo {item} vivo en una ciudad ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_ahora}
-    hint:
-      language_code: es
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_ahora}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is ahora, which means now.', language_code: en, direction: ltr}
-- content_key: practice.en-es.es.a2.unit94.lesson05.fill.001
-  lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
-  type: fill_in_blank
-  frame:
-    text: Era muy {item}. ({hint})
-    language_code: es
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_feliz}
-    hint:
-      language_code: es
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_feliz}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is feliz, which means happy.', language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.choose.001
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Regular *-ar* imperfect forms (*-aba*, *-abas*, *-ábamos*, *-aban*) for childhood habits.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.listen.001
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on the *nosotros* accent in *caminábamos*, *jugábamos*, and *cantábamos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.match.001
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking childhood activities (*estudiar*, *cantar*, *bailar*) with imperfect endings.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.001
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Regular *-ar* imperfect *nosotros* forms and nouns; *calle* is feminine (*la calle*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.choose.001
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Regular *-er*/*-ir* imperfect (*-ía*) and irregular imperfects (*era*, *iba*, *veía*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.listen.001
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between *ía* stems (*comía*, *leía*) and irregular *iba*/*éramos*/*veía*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.match.001
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Habitual past pairs contrasting towns, reading, food, and irregular *ser*/*ir*/*ver*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.001
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Imperfect *nosotros* verbs and clear nouns; *pueblo* means village or small town.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.choose.001
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Contrasting past childhood habits (*de niño*/*de niña*, *cantaba*) with the present (*ahora*, *canto*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.listen.001
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken contrast between past *cantaba* and present *canto* with *ahora*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.match.001
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Before-and-now pairs contrasting childhood descriptions and present habits.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.translate.001
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear contrast terms: *ahora* signals the present tense (*canto*), unlike *cantaba*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.choose.001
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Home descriptions in the past using *cocina*, *jardín*, *chocolate*, *tele*, and *bebía*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.listen.001
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues for home nouns (*cocina*, *jardín*, *tele*) and stress in *bebía*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.match.001
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "House and childhood snack pairs from describing an old home.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.translate.001
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear home nouns; *jardín* carries an accent on *-í-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.choose.001
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Summer memory nouns and imperfect forms (*abuelos*, *abuela*, *pasaba*, *hacía*, *ayudaba*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.listen.001
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues from Elena's childhood summers: *cuando*, *veranos*, *fría*, *feliz*, *hacía*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.match.001
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5_pool, second: *l5_pool, third: *l5_pool, fourth: *l5_pool, fifth: *l5_pool, sixth: *l5_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Family, summer, and imperfect verb pairs from Elena's childhood story.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.001
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear summer nouns and *nosotros* imperfect *bebíamos*; *abuelos* means grandparents.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.choose.001
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Evaluating childhood vs now with *bonito* and *diferente*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.listen.001
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *bonito* and *diferente* from Elena and Mateo's conversation.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.match.001
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Descriptive adjectives paired with Elena's summer memory nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.001
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Antes tenía que {item} mucho", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudiar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Antes tenía que {item} mucho", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Infinitive *estudiar* follows *tenía que* for a past obligation.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.001
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Me gusta {item} (to sing) con mis amigos.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Cantar* stays in the infinitive after *me gusta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.002
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Mi amiga quiere {item} siempre", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bailar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi amiga quiere {item} siempre", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Bailar* remains in the infinitive after *quiere*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.002
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Quiero {item} (to help) en la cocina.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ayudar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Ayudar* follows *quiero* in the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.003
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "De niño {item} en la calle", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_jugaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De niño {item} en la calle", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Jugaba* is the imperfect of *jugar* for both *yo* and *él*/*ella*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.002
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "As a boy, I used to play with my dog.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_jugaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De niño {item} con mi perro.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Jugaba* is the imperfect of *jugar* for both *yo* and *él*/*ella*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.003
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Todos los días {item} (we used to walk) al parque.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_caminábamos"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Nosotros* imperfect *-ar* forms always take an accent mark (*caminábamos*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.004
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Mi {item} jugaba en el parque", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_amiga}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi {item} jugaba en el parque", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine singular *amiga* takes feminine determiners (*una amiga*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.003
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "My friend used to sing well. (female)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_amiga}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi {item} cantaba bien.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine singular *amiga* takes feminine determiners (*una amiga*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.004
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Elena {item} (used to dance) todos los días.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bailaba}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Bailaba* describes a repeated past action in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.004
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "Elena used to dance on Sundays.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bailaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} los domingos.", language_code: es, direction: ltr}, accepted_variants: ["Los domingos Elena {item}."]}
+    feedback_frame: {text: "*Bailaba* describes a repeated past action in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.005
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Mateo {item} en su habitación", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudiaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} en su habitación", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estudiaba* is the singular imperfect form of *estudiar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.005
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "I used to study at home. (used to)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudiaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo {item} en casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Estudiaba* is the singular imperfect form of *estudiar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.005
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Antes jugábamos en la {item} (street).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_calle}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Calle* is feminine singular (*la calle*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.006
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Los niños {item} muy bien", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantaban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los niños {item} muy bien", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *cantaban* agrees with *los niños* in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.006
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "The children used to sing at school.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantaban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los niños {item} en la escuela.", language_code: es, direction: ltr}, accepted_variants: ["En la escuela {item} los niños."]}
+    feedback_frame: {text: "Plural *cantaban* agrees with *los niños* in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.006
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Elena {item} (used to walk) a la escuela.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_caminaba}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Caminaba* describes Elena's habitual walk in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.007
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "Mateo used to walk to school.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_caminaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} a la escuela.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Caminaba* describes Elena's habitual walk in the past.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.007
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Tú {item} con el perro", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_jugabas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tú {item} con el perro", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *-abas* (*jugabas*) in the *-ar* imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.008
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "You used to play in the park. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_jugabas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} en el parque.", language_code: es, direction: ltr}, accepted_variants: ["En el parque {item}."]}
+    feedback_frame: {text: "Informal *tú* uses *-abas* (*jugabas*) in the *-ar* imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.007
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Nosotros {item} (we used to play) en el jardín.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_jugábamos"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Accented *-ábamos* marks *nosotros* in *jugábamos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.008
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Ellos {item} en el parque", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_jugaban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} en el parque", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *ellos* takes *-aban* (*jugaban*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.009
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "They used to play football.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_jugaban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} al fútbol.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *ellos* takes *-aban* (*jugaban*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.008
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "En clase {item} (we used to sing) todos juntos.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_cantábamos"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Cantábamos* takes a written accent on the first *á* of *-ábamos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.order.009
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: word_order
+    frame: {text: "Tú {item} muy bien antes", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantabas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tú {item} muy bien antes", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *-abas* (*cantabas*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.010
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "You used to sing very well. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantabas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} muy bien.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *-abas* (*cantabas*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.fill.009
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: fill_in_blank
+    frame: {text: "Mis amigos {item} (used to study) por la tarde.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudiaban}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Estudiaban* matches plural subjects (*mis amigos*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson01.translate.011
+    lesson_content_key: es.a2.unit94.lesson01.antes_jugaba
+    type: translation
+    frame: {text: "My friends used to study every day.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_estudiaban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis amigos {item} todos los días.", language_code: es, direction: ltr}, accepted_variants: ["Todos los días {item} mis amigos."]}
+    feedback_frame: {text: "*Estudiaban* matches plural subjects (*mis amigos*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.001
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Quiero {item} en este pueblo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_vivir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero {item} en este pueblo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivir* stays in the infinitive after *quiero*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.001
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "De niña {item} (I used to eat) pan con tomate.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comía"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Both *-er* and *-ir* verbs add *-ía* in the singular imperfect (*comía*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.002
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "I used to eat bread with tomato.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pan con tomate.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Both *-er* and *-ir* verbs add *-ía* in the singular imperfect (*comía*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.002
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Tú {item} leche fría siempre", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_bebías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tú {item} leche fría siempre", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* adds *-ías* (*bebías*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.003
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "You used to drink milk in the morning. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_bebías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} leche por la mañana.", language_code: es, direction: ltr}, accepted_variants: ["Por la mañana {item} leche."]}
+    feedback_frame: {text: "Informal *tú* adds *-ías* (*bebías*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.002
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Por la mañana bebía {item} (milk).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_leche}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Leche* is feminine singular (*la leche*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.003
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Nosotros {item} libros en casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_leíamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nosotros {item} libros en casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Leíamos* carries an accent on *-í-* in all *-er*/*-ir* imperfect forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.003
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Mis abuelos {item} (used to live) en un pueblo.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivían"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *vivían* matches *mis abuelos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.004
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "They used to live in a big city.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivían"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} en una ciudad grande.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *vivían* matches *mis abuelos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.004
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "El {item} era muy tranquilo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pueblo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El {item} era muy tranquilo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pueblo* is masculine singular (*el pueblo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.004
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Ahora vivo en una {item} (city) grande.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_ciudad}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Ciudad* is feminine singular (*una ciudad*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.005
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Mi casa era muy {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_grande}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi casa era muy {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Grande* keeps the same form for masculine and feminine nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.005
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "The house is very big.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_grande}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La casa es muy {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Grande* keeps the same form for masculine and feminine nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.005
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Antes mi cocina era {item} (small, feminine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_pequeña"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *pequeña* agrees with feminine *la cocina*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.006
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "My kitchen was small. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_pequeña"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi cocina era {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *pequeña* agrees with feminine *la cocina*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.006
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Antes {item} en este pueblo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivíamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Antes {item} en este pueblo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivíamos* is the *nosotros* imperfect of *vivir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.006
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Por la tarde Mateo {item} (used to read) en el jardín.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_leía"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Leía* keeps the accent on *-í-* to separate the two vowels.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.007
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "Elena used to read in the garden.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_leía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} en el jardín.", language_code: es, direction: ltr}, accepted_variants: ["En el jardín {item} Elena."]}
+    feedback_frame: {text: "*Leía* keeps the accent on *-í-* to separate the two vowels.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.007
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Cada verano {item} al pueblo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_iba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Cada verano {item} al pueblo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ir* has an irregular imperfect stem (*iba*) without *-ía*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.008
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "I used to go to the village by train.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_iba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} al pueblo en tren.", language_code: es, direction: ltr}, accepted_variants: ["En tren {item} al pueblo."]}
+    feedback_frame: {text: "*Ir* has an irregular imperfect stem (*iba*) without *-ía*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.007
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "¿Tú {item} (did you use to eat, informal) muchas verduras?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comías"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal *tú* uses *-ías* (*comías*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.009
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "What did you use to eat for breakfast? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué {item} en el desayuno?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *-ías* (*comías*) in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.008
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Mi tío {item} en Barcelona", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi tío {item} en Barcelona", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Vivía* describes an ongoing past state.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.010
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "Before, I used to live in a city.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_vivía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Antes {item} en una ciudad.", language_code: es, direction: ltr}, accepted_variants: ["{item} en una ciudad antes."]}
+    feedback_frame: {text: "*Vivía* describes an ongoing past state.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.008
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "En verano {item} (we used to eat) tomate fresco.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_comíamos"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Comíamos* is the *nosotros* imperfect of *comer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.009
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "De niña {item} muy feliz", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_eras}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De niña {item} muy feliz", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ser* uses irregular *eras* for informal *tú* in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.011
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "Were you happy as a boy? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_eras}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} feliz de niño?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ser* uses irregular *eras* for informal *tú* in the imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.009
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "De niños {item} (we were) muy buenos amigos.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_éramos"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Irregular *nosotros* imperfect *éramos* carries an accent on *é-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.012
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "We were very good friends.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_éramos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} muy buenos amigos.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Irregular *nosotros* imperfect *éramos* carries an accent on *é-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.010
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Mis abuelos {item} muy buenos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_eran}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis abuelos {item} muy buenos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *eran* is the imperfect of *ser* for *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.013
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "My grandparents were from Madrid.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_eran}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mis abuelos {item} de Madrid.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *eran* is the imperfect of *ser* for *ellos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.010
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "¿Adónde {item} (did you use to go, informal) los sábados?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ibas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal *tú* imperfect of *ir* is *ibas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.014
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "Where did you use to go in summer? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ibas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Adónde {item} en verano?", language_code: es, direction: ltr}, accepted_variants: ["En verano, ¿adónde {item}?"]}
+    feedback_frame: {text: "Informal *tú* imperfect of *ir* is *ibas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.011
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Todos los veranos {item} en tren", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_íbamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Todos los veranos {item} en tren", language_code: es, direction: ltr}}
+    feedback_frame: {text: "The *nosotros* imperfect of *ir* carries an accent on *í-* (*íbamos*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.011
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Ellos {item} (used to go) al cine cada sábado.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_iban}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *iban* matches *ellos* in the imperfect of *ir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.015
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "They used to go to the park.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_iban}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} al parque.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *iban* matches *ellos* in the imperfect of *ir*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.012
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Por la noche {item} la tele", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Por la noche {item} la tele", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ver* keeps the stem *ve-* in the imperfect (*veía*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.016
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "Mateo used to watch TV at night.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} la tele por la noche.", language_code: es, direction: ltr}, accepted_variants: ["Por la noche Mateo {item} la tele."]}
+    feedback_frame: {text: "*Ver* keeps the stem *ve-* in the imperfect (*veía*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.012
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "¿Tú {item} (used to watch, informal) la tele?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veías"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Veías* adds *-ías* to the irregular *ve-* stem.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.017
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "Did you use to watch TV at night? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} la tele por la noche?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Veías* adds *-ías* to the irregular *ve-* stem.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.order.013
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: word_order
+    frame: {text: "Nosotros {item} la tele juntos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veíamos"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nosotros {item} la tele juntos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Veíamos* carries an accent on *-í-* after *ve-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.fill.013
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: fill_in_blank
+    frame: {text: "Mis padres {item} (used to watch) la tele por la noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veían"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Veían* matches plural *mis padres*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson02.translate.018
+    lesson_content_key: es.a2.unit94.lesson02.comia_y_iba
+    type: translation
+    frame: {text: "They used to watch television at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_veían"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ellos {item} la tele en casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Veían* matches plural *mis padres*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.order.001
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: word_order
+    frame: {text: "Pero {item} vivo en Madrid", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_ahora}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Pero {item} vivo en Madrid", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ahora* ('now') switches the comparison from imperfect to present.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.fill.001
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: fill_in_blank
+    frame: {text: "De {item} (as a boy), Mateo jugaba mucho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_niño"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*De niño* is the fixed phrase meaning 'as a boy' or 'as a young child'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.translate.002
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: translation
+    frame: {text: "As a boy, Mateo lived in Madrid.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_niño"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De {item}, Mateo vivía en Madrid.", language_code: es, direction: ltr}, accepted_variants: ["Mateo vivía en Madrid de {item}."]}
+    feedback_frame: {text: "*De niño* is the fixed phrase meaning 'as a boy' or 'as a young child'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.order.002
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: word_order
+    frame: {text: "De {item} Elena cantaba mucho", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_niña"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De {item} Elena cantaba mucho", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*De niña* means 'as a girl'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.translate.003
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: translation
+    frame: {text: "What were you like as a girl? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_niña"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Cómo eras de {item}?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*De niña* means 'as a girl'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.fill.002
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: fill_in_blank
+    frame: {text: "Antes Elena {item} (used to sing) todos los días.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantaba}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Imperfect *cantaba* contrasts past habit with present *canto*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.translate.004
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: translation
+    frame: {text: "Before, she used to sing every day.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cantaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Antes ella {item} todos los días.", language_code: es, direction: ltr}, accepted_variants: ["Ella {item} todos los días antes."]}
+    feedback_frame: {text: "Imperfect *cantaba* contrasts past habit with present *canto*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson03.order.003
+    lesson_content_key: es.a2.unit94.lesson03.antes_y_ahora
+    type: word_order
+    frame: {text: "Ahora yo {item} en casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_canto}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ahora yo {item} en casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Present *canto* expresses what happens now.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.fill.001
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: fill_in_blank
+    frame: {text: "La {item} (kitchen) de mi casa era grande.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cocina}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Cocina* means both 'kitchen' and 'cooking' (*la cocina*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.order.001
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: word_order
+    frame: {text: "La casa tenía un {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_jardín"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La casa tenía un {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Jardín* is masculine (*el jardín*) and carries an accent on *-í-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.order.002
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: word_order
+    frame: {text: "Antes comía pan con {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_chocolate}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Antes comía pan con {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Chocolate* is masculine (*el chocolate*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.translate.002
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: translation
+    frame: {text: "I used to eat bread with chocolate.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_chocolate}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Comía pan con {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Chocolate* is masculine (*el chocolate*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.fill.002
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: fill_in_blank
+    frame: {text: "Por la noche veíamos la {item} (TV).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_tele}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tele* is the short feminine noun for television (*la tele*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.order.003
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: word_order
+    frame: {text: "De niño {item} mucha leche", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_bebía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De niño {item} mucha leche", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Bebía* describes habitual past drinking.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson04.translate.003
+    lesson_content_key: es.a2.unit94.lesson04.mi_casa_de_antes
+    type: translation
+    frame: {text: "She used to drink cold milk.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_bebía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ella {item} leche fría.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Bebía* describes habitual past drinking.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.001
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "{item} (when) era niño, vivía en un pueblo.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_cuando}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Conjunction *cuando* ('when') carries no accent outside questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.002
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "When I was little, I played a lot.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_cuando}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} era pequeño, jugaba mucho.", language_code: es, direction: ltr}, accepted_variants: ["{item} era pequeña, jugaba mucho."]}
+    feedback_frame: {text: "Conjunction *cuando* ('when') carries no accent outside questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.001
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Me gusta {item} el verano allí", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me gusta {item} el verano allí", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pasar* with time expressions means 'to spend' time.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.003
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "I want to spend the summer with my grandmother.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero {item} el verano con mi abuela.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pasar* with time expressions means 'to spend' time.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.002
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "Pasaba los veranos con mis {item} (grandparents).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_abuelos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine plural *abuelos* refers to grandparents.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.002
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Yo ayudaba a mi {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_abuela}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo ayudaba a mi {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Abuela* is feminine singular (*mi abuela*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.003
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "Comíamos pan con {item} (tomato) cada día.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_tomate}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tomate* is masculine singular (*el tomate*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.003
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Bebíamos leche {item} cada mañana", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_fría"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bebíamos leche {item} cada mañana", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *fría* agrees with feminine *leche*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.004
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "We used to drink cold milk. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_fría"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bebíamos leche {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *fría* agrees with feminine *leche*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.004
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "De niña yo era muy {item} (happy).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_feliz}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Singular *feliz* works for both masculine and feminine subjects.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.005
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "Elena was very happy as a girl.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_feliz}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena era muy {item} de niña.", language_code: es, direction: ltr}, accepted_variants: ["De niña Elena era muy {item}."]}
+    feedback_frame: {text: "Singular *feliz* works for both masculine and feminine subjects.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.004
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Elena {item} julio en el pueblo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} julio en el pueblo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pasaba* is the singular imperfect of *pasar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.006
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "I used to spend the summers in the village.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} los veranos en el pueblo.", language_code: es, direction: ltr}, accepted_variants: ["En el pueblo {item} los veranos."]}
+    feedback_frame: {text: "*Pasaba* is the singular imperfect of *pasar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.005
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "Todos los {item} (summers) íbamos al pueblo.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_veranos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Veranos* is masculine plural (*los veranos*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.005
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Mi abuela {item} buen pan", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hacía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi abuela {item} buen pan", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacía* is the singular imperfect of *hacer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.007
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "My grandmother used to make bread.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hacía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi abuela {item} pan.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Hacía* is the singular imperfect of *hacer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.006
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "De niños {item} (we used to drink) leche fría.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_bebíamos"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Bebíamos* carries an accent on *-í-* in the *nosotros* imperfect.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.006
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Qué {item} de niño tú", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hacías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Qué {item} de niño tú", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *hacías* in the imperfect of *hacer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.008
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "What did you use to do in summer? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_hacías"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué {item} en verano?", language_code: es, direction: ltr}, accepted_variants: ["En verano, ¿qué {item}?"]}
+    feedback_frame: {text: "Informal *tú* uses *hacías* in the imperfect of *hacer*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.fill.007
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: fill_in_blank
+    frame: {text: "Por la mañana jugaba con mi {item} (dog).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_perro}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Perro* is masculine singular (*mi perro*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.order.007
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: word_order
+    frame: {text: "Siempre {item} a mi abuela", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ayudaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Siempre {item} a mi abuela", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ayudaba* takes personal *a* before a family member (*a mi abuela*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson05.translate.009
+    lesson_content_key: es.a2.unit94.lesson05.los_veranos_de_elena
+    type: translation
+    frame: {text: "I used to help my grandmother.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_ayudaba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} a mi abuela.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ayudaba* takes personal *a* before a family member (*a mi abuela*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.fill.001
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: fill_in_blank
+    frame: {text: "El pueblo era muy {item} (pretty, masculine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_bonito}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine *bonito* agrees with masculine *el pueblo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.translate.001
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: translation
+    frame: {text: "The garden was very pretty. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_bonito}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El jardín era muy {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *bonito* agrees with masculine *el pueblo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.order.001
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: word_order
+    frame: {text: "Ahora mi casa es {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_diferente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ahora mi casa es {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Diferente* keeps one singular form for masculine and feminine nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit94.lesson06.translate.002
+    lesson_content_key: es.a2.unit94.lesson06.como_eras_de_nina
+    type: translation
+    frame: {text: "Now everything is different.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_diferente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ahora todo es {item}.", language_code: es, direction: ltr}, accepted_variants: ["Todo es {item} ahora."]}
+    feedback_frame: {text: "*Diferente* keeps one singular form for masculine and feminine nouns.", language_code: en, direction: ltr}
