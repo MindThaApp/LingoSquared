@@ -4045,3 +4045,10 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-08 — Wave 64 `en-it` A2 Practice Review (`a2_unit25`..`a2_unit34`)
+
+- Scope: 10 packs (`docs/content/practice/en-it/a2_unit25.yaml` .. `a2_unit34.yaml`), 98 owned lexemes across 19 lexeme-bearing lessons (`it.a2.unit32.lesson02.opinione` owns 0 unit lexemes).
+- Coverage: `98/98` ALL/R/S/P, `93/93` Match across the 9 matchable units (`a2_unit32` has 5 owned lexemes, under the 6-pair Match floor), `19/19` strict `Les(R/S/P)`.
+- Hygiene: Remediated all baseline findings (`836->0`, including `SAME_LEVEL_LEAK`, `SLOT_FLOOR`, `WO_TRAILING_PUNCT`, `DEAD_SLOT`, `FIB_LEGACY`/`FIB_SHAPE`, `DUP_SENT`, `CROSS_LEVEL_GLOSS_DRIFT`, `BARE_WORD_*`, `META_REVIEW`, `L10_FOREIGN`, `DG_COLLISION`, `WO_INTERNAL_PUNCT`, `POST_PERIOD_TYPO`, and coverage gaps); Gate 1 `0/0`, Gate 2 `0/0/0`, Integrity `0/0`, Gate 5 `25 passed`.
+
