@@ -1,357 +1,321 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit96
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit96.avant_apres
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson04 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 3 omitted phrase/preposition lexemes après, d'aller, and d'arriver (15/15
+    coverage across ALL/R/S/P/Match); converted L01 to a lesson-scoped pool and padded L02 (4 items), L04 (1 item),
+    and L06 (4 items) cleanly from L01; converted 3 legacy ({hint}) FIBs to inline English cues; stripped trailing
+    punctuation from word_order frames; pruned bare-word translation pools and added contextual sentence
+    translations (aligning 3sg ferme = closes); rewrote all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_arrives, w_assiettes, w_ferme, w_j'achète, w_j'appelle, w_lave, w_m'appelles, w_mains, w_repose, w_reposer, w_super, w_t'appelle]
+    semantic: [fr_a2_u96_l01, fr_a2_u96_l02, fr_a2_u96_l06, "w_après", w_arrives, w_assiettes, "w_d'aller", "w_d'arriver", w_ferme, "w_j'achète", "w_j'appelle", w_lave, "w_m'appelles", w_mains, w_repose, w_reposer, w_super, "w_t'appelle"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [noun, phrase, verb], agreement_tags: {semantic: fr_a2_u96_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_mains}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [noun, preposition, verb], agreement_tags: {semantic: fr_a2_u96_l02}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [noun, preposition, verb], agreement_tags: {semantic: ["w_après", w_reposer, w_assiettes, w_repose, w_lave, w_ferme]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_reposer, w_assiettes]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: ["w_j'achète", w_lave, w_ferme]}}
+  l4_match: &l4_match {language_code: fr, part_of_speech: [phrase, verb], agreement_tags: {semantic: ["w_j'achète", w_lave, w_ferme, "w_d'arriver", "w_j'appelle", "w_d'aller"]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adjective, verb], agreement_tags: {semantic: fr_a2_u96_l06}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adjective, verb], agreement_tags: {semantic: [w_arrives, "w_m'appelles", "w_t'appelle", w_super, w_lave, w_ferme]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit96.lesson01.choose.001
-  lesson_content_key: fr.a2.unit96.lesson01.avant_de
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Avant de partir''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.001
-  lesson_content_key: fr.a2.unit96.lesson01.avant_de
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson02.choose.001
-  lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_reposer, w_assiettes, w_repose]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Après avoir mangé''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson02.translate.001
-  lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_reposer, w_assiettes, w_repose]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson04.choose.001
-  lesson_content_key: fr.a2.unit96.lesson04.quand
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Quand j''arrive''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson04.translate.001
-  lesson_content_key: fr.a2.unit96.lesson04.quand
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_j'achète]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson06.choose.001
-  lesson_content_key: fr.a2.unit96.lesson06.dialogue
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille et Mathieu organisent le samedi''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson06.translate.001
-  lesson_content_key: fr.a2.unit96.lesson06.dialogue
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson01.listen.001
-  lesson_content_key: fr.a2.unit96.lesson01.avant_de
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson01.match.001
-  lesson_content_key: fr.a2.unit96.lesson01.avant_de
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit96.lesson06.match.001
-  lesson_content_key: fr.a2.unit96.lesson06.dialogue
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit96.lesson02.match.001
-  lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_mains, w_lave, w_ferme, w_j'appelle, w_reposer, w_assiettes, w_repose, w_j'achète, w_arrives, w_m'appelles, w_t'appelle, w_super]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit96.lesson01.order.001
-  lesson_content_key: fr.a2.unit96.lesson01.avant_de
-  type: word_order
-  frame: {text: 'Avant de manger je me {item} les mains', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_lave}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Avant de manger je me {item} les mains', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is lave (wash; washes)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson02.order.001
-  lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
-  type: word_order
-  frame: {text: 'Après avoir mangé je lave les {item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_assiettes}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Après avoir mangé je lave les {item}', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is assiettes (plates)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson04.order.001
-  lesson_content_key: fr.a2.unit96.lesson04.quand
-  type: word_order
-  frame: {text: 'Quand j''arrive à la gare {item} un billet', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_j'achète}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Quand j''arrive à la gare {item} un billet', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is j'achète (I buy)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson06.fill.001
-  lesson_content_key: fr.a2.unit96.lesson06.dialogue
-  type: fill_in_blank
-  frame:
-    text: Et quand tu {item}, tu m'appelles ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_arrives}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_arrives}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is arrives, which means you arrive (informal).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson02.fill.001
-  lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
-  type: fill_in_blank
-  frame:
-    text: Après être rentré je me {item} ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_repose}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_repose}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is repose, which means rest; rests.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit96.lesson01.fill.001
-  lesson_content_key: fr.a2.unit96.lesson01.avant_de
-  type: fill_in_blank
-  frame:
-    text: avant de partir manger travailler la fenêtre les {item} je ferme ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_mains}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_mains}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is mains, which means hands.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.choose.001
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Avant de + infinitive (contracting to avant d' before a vowel like arriver or aller) expresses doing something before another action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.listen.001
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish avant de clauses, present verbs, and body-part nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.match.001
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: avant d' phrases, everyday verbs, and hands with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.001
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural noun mains from the before-doing lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.choose.001
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Après + past infinitive (après avoir mangé, après être rentré) expresses after doing something and precedes reflexive se reposer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.listen.001
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize après constructions, dishes, and rest verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.match.001
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: sequence connectors, verbs, and tableware with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.translate.001
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive reposer and plural noun assiettes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson04.choose.001
+    lesson_content_key: fr.a2.unit96.lesson04.quand
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Quand + present tense (quand j'arrive, j'achète) describes habitual or expected timing.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson04.listen.001
+    lesson_content_key: fr.a2.unit96.lesson04.quand
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify quand time clauses alongside present-tense actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson04.match.001
+    lesson_content_key: fr.a2.unit96.lesson04.quand
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: timing verbs and action phrases with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.choose.001
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Object pronouns m' and t' sit directly before appeler (tu m'appelles, je t'appelle) to mean call me or call you.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.listen.001
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish arrival verbs, object-pronoun calls, and enthusiastic replies.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.match.001
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: arrival, calling phrases, and dialogue reactions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.fill.001
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: fill_in_blank
+    frame: {text: "Après le travail, je me lave les {item} (hands).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_mains}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Les mains uses the definite article with body parts after a reflexive verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.order.001
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: word_order
+    frame: {text: "Avant de cuisiner je me {item} les mains", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_lave}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant de cuisiner je me {item} les mains", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je me lave places reflexive pronoun me before the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.002
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: translation
+    frame: {text: "Before eating, I wash my hands.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_lave}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant de manger, je me {item} les mains.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je me lave places reflexive pronoun me before the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.order.002
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: word_order
+    frame: {text: "Le magasin {item} à six heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ferme}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le magasin {item} à six heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ferme is the third-person singular present form of fermer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.003
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: translation
+    frame: {text: "The shop closes early today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ferme}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le magasin {item} tôt aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ferme is the third-person singular present form of fermer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.fill.002
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: fill_in_blank
+    frame: {text: "Avant {item} (of arriving) au bureau, je bois un café.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'arriver"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avant de elides to d' directly before vowel-initial arriver.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.004
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: translation
+    frame: {text: "Before arriving at the station, I buy a ticket.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'arriver"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant {item} à la gare, j'achète un billet.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avant de elides to d' directly before vowel-initial arriver.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.fill.003
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: fill_in_blank
+    frame: {text: "Avant de partir, {item} (I call) ma sœur.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'appelle"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'appelle doubles the l before silent -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.005
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: translation
+    frame: {text: "When I arrive, I call Camille.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'appelle"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand j'arrive, {item} Camille.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'appelle doubles the l before silent -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.fill.004
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: fill_in_blank
+    frame: {text: "Avant {item} (of going) au travail, je mange du pain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'aller"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avant de contracts to d' before aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson01.translate.006
+    lesson_content_key: fr.a2.unit96.lesson01.avant_de
+    type: translation
+    frame: {text: "Before going to the park, I drink water.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'aller"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant {item} au parc, je bois de l'eau.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avant de contracts to d' before aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.fill.002
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: fill_in_blank
+    frame: {text: "{item} (after) avoir mangé, je pars au travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_après"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Après pairs with the past infinitive avoir mangé or être rentré.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.translate.002
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: translation
+    frame: {text: "After finishing, I go home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_après"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} avoir fini, je rentre.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Après pairs with the past infinitive avoir mangé or être rentré.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.order.002
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: word_order
+    frame: {text: "Tu dois te {item} ce soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reposer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu dois te {item} ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Se reposer uses te before the infinitive after tu dois.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.order.001
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: word_order
+    frame: {text: "Après avoir mangé je lave les {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_assiettes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Après avoir mangé je lave les {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les assiettes takes plural -s after les.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.fill.001
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: fill_in_blank
+    frame: {text: "Après être rentré, je me {item} (relax / rest) dans le salon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_repose}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je me repose keeps reflexive pronoun me directly before the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson02.translate.003
+    lesson_content_key: fr.a2.unit96.lesson02.apres_avoir
+    type: translation
+    frame: {text: "After getting home, she rests.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_repose}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Après être rentrée, elle se {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je me repose keeps reflexive pronoun me directly before the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson04.order.001
+    lesson_content_key: fr.a2.unit96.lesson04.quand
+    type: word_order
+    frame: {text: "Quand j'arrive à la gare {item} un billet", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'achète"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand j'arrive à la gare {item} un billet", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'achète takes a grave accent è on the stem.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson04.translate.001
+    lesson_content_key: fr.a2.unit96.lesson04.quand
+    type: translation
+    frame: {text: "When I arrive at the market, I buy vegetables.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'achète"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand j'arrive au marché, {item} des légumes.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'achète takes a grave accent è on the stem.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.fill.001
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Quand tu {item} (you arrive, informal) à la gare, appelle Camille.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_arrives}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu arrives adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.translate.001
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: translation
+    frame: {text: "When you arrive in Paris, write a note. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_arrives}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand tu {item} à Paris, écris un message.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu arrives adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.fill.002
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Quand tu arrives, tu {item} (you call me, informal) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'appelles"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Me contracts to m' before appelles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.translate.002
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: translation
+    frame: {text: "Before leaving, you call me. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'appelles"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Avant de partir, tu {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Me contracts to m' before appelles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.fill.003
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Avant de partir de la gare, je {item} (I call you, informal).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_t'appelle"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Te contracts to t' before appelle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.translate.003
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: translation
+    frame: {text: "When I get home, I call you. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_t'appelle"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand je rentre, je {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Te contracts to t' before appelle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.order.001
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: word_order
+    frame: {text: "Ce film est {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_super}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce film est {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Super is invariable as a predicate adjective.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit96.lesson06.translate.004
+    lesson_content_key: fr.a2.unit96.lesson06.dialogue
+    type: translation
+    frame: {text: "It is a great Saturday!", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_super}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est un {item} samedi !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Super is invariable as a predicate adjective.", language_code: en, direction: ltr}
