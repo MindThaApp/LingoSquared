@@ -1,413 +1,456 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit98
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit98.si_il_pleut
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson01 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson03 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 3 omitted phrase/pronoun/particle lexemes appelle-moi, qu'on, and si
+    (22/22 coverage across ALL/R/S/P/Match); converted L04 to a lesson-scoped pool and padded L01, L02, L03, L05,
+    and L06 cleanly from L04; converted 3 legacy ({hint}) FIBs to inline English cues; stripped trailing punctuation
+    and internal commas from word_order frames; pruned bare-word translation pools and added contextual sentence
+    translations (aligning noun temps = time); rewrote all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_apporte, w_article, w_faim, w_gâteau, w_j'apporte, w_l'article, w_magasin, w_mauvais, w_mets, w_pique-nique, w_prépare, w_préparerai, w_pull, w_rembourse, w_rembourser, w_restons, w_soif, w_temps, w_ticket]
+    semantic: [fr_a2_u98_l01, fr_a2_u98_l02, fr_a2_u98_l04, fr_a2_u98_l05, "w_appelle-moi", w_apporte, w_article, w_faim, "w_gâteau", "w_j'apporte", "w_l'article", w_magasin, w_mauvais, w_mets, "w_pique-nique", "w_prépare", "w_préparerai", w_pull, "w_qu'on", w_rembourse, w_rembourser, w_restons, w_si, w_soif, w_temps, w_ticket]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [noun, particle], agreement_tags: {semantic: fr_a2_u98_l01}}
+  l1_match: &l1_match {language_code: fr, part_of_speech: [noun, particle, verb], agreement_tags: {semantic: [w_si, w_faim, w_soif, w_magasin, w_pull, w_rembourser]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: [w_faim, w_soif]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u98_l02}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_temps, w_mauvais, w_restons, w_magasin, w_pull, w_rembourser]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_restons}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_gâteau", "w_préparerai", w_magasin]}}
+  l3_match: &l3_match {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_gâteau", "w_préparerai", w_magasin, w_pull, w_rembourser, w_article]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_gâteau", "w_préparerai"]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: fr_a2_u98_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_rembourser, w_pull]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [noun, phrase, verb], agreement_tags: {semantic: fr_a2_u98_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [noun, phrase, verb], agreement_tags: {semantic: ["w_pique-nique", "w_appelle-moi", w_apporte, "w_prépare", w_magasin, w_pull]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pique-nique"}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: ["w_qu'on", "w_j'apporte", w_magasin]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: ["w_qu'on", "w_j'apporte", w_magasin, w_pull, w_rembourser, w_article]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit98.lesson01.choose.001
-  lesson_content_key: fr.a2.unit98.lesson01.si_present
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Si j''ai faim''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson01.translate.001
-  lesson_content_key: fr.a2.unit98.lesson01.si_present
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson02.choose.001
-  lesson_content_key: fr.a2.unit98.lesson02.meteo
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_temps, w_mauvais, w_restons]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''S''il fait beau''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson02.translate.001
-  lesson_content_key: fr.a2.unit98.lesson02.meteo
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_temps, w_mauvais, w_restons]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson03.choose.001
-  lesson_content_key: fr.a2.unit98.lesson03.futur
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Si tu viens, je préparerai''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson03.translate.001
-  lesson_content_key: fr.a2.unit98.lesson03.futur
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gâteau, w_préparerai]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson04.choose.001
-  lesson_content_key: fr.a2.unit98.lesson04.regles
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Si vous avez le ticket''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.001
-  lesson_content_key: fr.a2.unit98.lesson04.regles
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson05.choose.001
-  lesson_content_key: fr.a2.unit98.lesson05.pique_nique
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pique-nique, w_apporte, w_prépare]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le pique-nique de Camille''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson05.translate.001
-  lesson_content_key: fr.a2.unit98.lesson05.pique_nique
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pique-nique, w_apporte, w_prépare]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson06.choose.001
-  lesson_content_key: fr.a2.unit98.lesson06.dialogue
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille et Mathieu organisent le pique-nique''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson06.translate.001
-  lesson_content_key: fr.a2.unit98.lesson06.dialogue
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_j'apporte]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson04.listen.001
-  lesson_content_key: fr.a2.unit98.lesson04.regles
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson04.match.001
-  lesson_content_key: fr.a2.unit98.lesson04.regles
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit98.lesson02.match.001
-  lesson_content_key: fr.a2.unit98.lesson02.meteo
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit98.lesson05.match.001
-  lesson_content_key: fr.a2.unit98.lesson05.pique_nique
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_faim, w_soif, w_temps, w_mauvais, w_restons, w_gâteau, w_préparerai, w_magasin, w_article, w_ticket, w_rembourser, w_pull, w_rembourse, w_l'article, w_mets, w_pique-nique, w_apporte, w_prépare, w_j'apporte]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit98.lesson01.order.001
-  lesson_content_key: fr.a2.unit98.lesson01.si_present
-  type: word_order
-  frame: {text: 'Si j''ai {item} je mange', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_faim}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Si j''ai {item} je mange', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is faim (hunger)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson02.order.001
-  lesson_content_key: fr.a2.unit98.lesson02.meteo
-  type: word_order
-  frame: {text: 'Si j''ai le {item}, j''apporte du pain.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_temps}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Si j''ai le {item}, j''apporte du pain.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is temps (time (to do something))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson03.order.001
-  lesson_content_key: fr.a2.unit98.lesson03.futur
-  type: word_order
-  frame: {text: 'Si tu viens, je prépare un {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_gâteau}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Si tu viens, je prépare un {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is gâteau (cake)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson04.fill.001
-  lesson_content_key: fr.a2.unit98.lesson04.regles
-  type: fill_in_blank
-  frame:
-    text: Si vous avez le {item} on vous rembourse ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_ticket}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_ticket}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is ticket, which means receipt; ticket.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson05.fill.001
-  lesson_content_key: fr.a2.unit98.lesson05.pique_nique
-  type: fill_in_blank
-  frame:
-    text: S'il fait beau, nous faisons un {item} au parc. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_pique-nique}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_pique-nique}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is pique-nique, which means picnic.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit98.lesson03.fill.001
-  lesson_content_key: fr.a2.unit98.lesson03.futur
-  type: fill_in_blank
-  frame:
-    text: Si tu viens samedi je {item} un gâteau ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_préparerai}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_préparerai}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is préparerai, which means I will prepare; I will make.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.choose.001
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Si + present tense introduces real conditions, paired with idioms avoir faim (to be hungry) and avoir soif (to be thirsty).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.listen.001
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish si clauses and avoir idioms for hunger and thirst.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.match.001
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: conditional si and physical needs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.translate.001
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous nouns faim and soif.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.choose.001
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Weather conditions use si + present (si le temps est mauvais), followed by present-tense actions like nous restons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.listen.001
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize time/weather nouns, adjectives, and present-tense verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.match.001
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: condition words, bad adjectives, and staying verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.translate.001
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Verb form restons from the weather-conditions lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson03.choose.001
+    lesson_content_key: fr.a2.unit98.lesson03.futur
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Si + present pairs with the simple future in the result clause (si tu viens, je préparerai).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson03.listen.001
+    lesson_content_key: fr.a2.unit98.lesson03.futur
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify picnic treats and simple-future promises in si clauses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson03.match.001
+    lesson_content_key: fr.a2.unit98.lesson03.futur
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: future préparerai and gâteau with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson03.translate.001
+    lesson_content_key: fr.a2.unit98.lesson03.futur
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Simple-future préparerai and noun gâteau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.choose.001
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Store return rules combine condition si vous avez le ticket with refund verbs rembourser/rembourse and clothing nouns like un pull.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.listen.001
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish store nouns, refund verbs, items, and clothing commands.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.match.001
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: shopping terms, refund verbs, and clothing nouns with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.001
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous infinitive rembourser and noun pull.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.choose.001
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Imperative requests after si use no subject pronoun (apporte du pain, appelle-moi), linking hyphenated moi onto the command.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.listen.001
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize picnic nouns, informal imperatives, and present prépare.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.match.001
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: picnic nouns, commands, and preparation verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.translate.001
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Hyphenated noun pique-nique from Camille's invitation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.choose.001
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Qu'est-ce qu'on fait contracts que before on, and j'apporte states what one plans to bring in conversation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.listen.001
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify conversational qu'on and present j'apporte.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.match.001
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: spoken pronouns and offering verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.order.002
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: word_order
+    frame: {text: "{item} elle vient je reste", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_si}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} elle vient je reste", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Si never elides before elle (only before il/ils as s'il).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.translate.002
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: translation
+    frame: {text: "If you come, I stay at home. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_si}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} tu viens, je reste à la maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Si never elides before elle (only before il/ils as s'il).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.order.001
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: word_order
+    frame: {text: "Si j'ai {item} je mange", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_faim}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'ai {item} je mange", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avoir faim drops the article directly after j'ai.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson01.fill.001
+    lesson_content_key: fr.a2.unit98.lesson01.si_present
+    type: fill_in_blank
+    frame: {text: "Si tu as {item} (thirst), bois de l'eau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_soif}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avoir soif translates to be thirsty without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.order.001
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: word_order
+    frame: {text: "Si j'ai le {item} j'apporte du pain", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_temps}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'ai le {item} j'apporte du pain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avoir le temps uses masculine definite article le.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.translate.002
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: translation
+    frame: {text: "If I have time, I will make a cake.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_temps}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'ai le {item}, je préparerai un gâteau.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avoir le temps uses masculine definite article le.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.fill.001
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: fill_in_blank
+    frame: {text: "Si le temps est {item} (bad, masc.), on reste ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_mauvais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mauvais keeps its final -s in masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.translate.003
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: translation
+    frame: {text: "If the weather is bad, we stay at my place. (masc.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_mauvais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si le temps est {item}, on reste chez moi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mauvais keeps its final -s in masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson02.order.002
+    lesson_content_key: fr.a2.unit98.lesson02.meteo
+    type: word_order
+    frame: {text: "Nous {item} à la maison dimanche", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_restons}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous {item} à la maison dimanche", language_code: fr, direction: ltr}, accepted_variants: ["Dimanche nous restons à la maison"]}
+    feedback_frame: {text: "Nous restons is first-person plural present of rester.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson03.order.001
+    lesson_content_key: fr.a2.unit98.lesson03.futur
+    type: word_order
+    frame: {text: "Si tu viens je prépare un {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_gâteau"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si tu viens je prépare un {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un gâteau takes masculine singular article un.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson03.fill.001
+    lesson_content_key: fr.a2.unit98.lesson03.futur
+    type: fill_in_blank
+    frame: {text: "Si tu viens samedi, je {item} (I will make) une salade.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_préparerai"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Préparerai adds -ai to the infinitive stem préparer-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.order.001
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: word_order
+    frame: {text: "Ce {item} ouvre à neuf heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_magasin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce {item} ouvre à neuf heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le magasin is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.002
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "If you come to the shop, buy some bread. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_magasin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si tu viens au {item}, achète du pain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le magasin is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.order.002
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: word_order
+    frame: {text: "Vous ne pouvez pas rendre cet {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_article}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous ne pouvez pas rendre cet {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Cet article uses cet before vowel-initial masculine article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.003
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "If you have the receipt, you can return an item. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_article}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si vous avez le ticket, vous pouvez rendre un {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Cet article uses cet before vowel-initial masculine article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.fill.001
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: fill_in_blank
+    frame: {text: "Si vous avez le {item} (receipt), on vous rembourse.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_ticket}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le ticket is masculine singular for store receipt.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.004
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "If you do not have the receipt, you cannot return the item. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_ticket}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si vous n'avez pas le {item}, vous ne pouvez pas rendre l'article.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le ticket is masculine singular for store receipt.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.fill.002
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: fill_in_blank
+    frame: {text: "Le magasin peut {item} (to refund) ce pull.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rembourser}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Rembourser remains in the infinitive after peut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.order.003
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: word_order
+    frame: {text: "Si tu as froid mets un {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_pull}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si tu as froid mets un {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un pull is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.fill.003
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: fill_in_blank
+    frame: {text: "On vous {item} (refunds) si vous avez le ticket.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rembourse}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "On takes the third-person singular verb rembourse.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.005
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "If I bring the receipt, they refund me.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rembourse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'apporte le ticket, on me {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "On takes the third-person singular verb rembourse.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.fill.004
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: fill_in_blank
+    frame: {text: "Sans le ticket, je ne peux pas rendre {item} (the item).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'article"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Article elides le to l' before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.006
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "We can refund the item on Saturday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'article"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous pouvons rembourser {item} samedi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Article elides le to l' before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.fill.005
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: fill_in_blank
+    frame: {text: "Si tu as froid, {item} (put on, informal) ton pull.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mets}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mets is the informal singular imperative of mettre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson04.translate.007
+    lesson_content_key: fr.a2.unit98.lesson04.regles
+    type: translation
+    frame: {text: "I put on a sweater when it is cold.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_mets}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} un pull quand il fait froid.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mets is the informal singular imperative of mettre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.fill.001
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: fill_in_blank
+    frame: {text: "Samedi, nous faisons un {item} (outdoor meal) au parc.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pique-nique"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Faire un pique-nique uses masculine singular un.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.order.001
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: word_order
+    frame: {text: "Si tu ne peux pas venir {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_appelle-moi"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Si tu ne peux pas venir {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Affirmative imperatives attach moi with a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.translate.002
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: translation
+    frame: {text: "Call me if you arrive early! (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_appelle-moi"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} si tu arrives tôt !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Affirmative imperatives attach moi with a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.fill.002
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: fill_in_blank
+    frame: {text: "Si tu viens samedi, {item} (bring, informal command) du pain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apporte}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal singular imperative of -er verbs drops final -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.translate.003
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: translation
+    frame: {text: "Bring water to the park! (informal command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apporte}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de l'eau au parc !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Informal singular imperative of -er verbs drops final -s.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.fill.003
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: fill_in_blank
+    frame: {text: "Camille {item} (prepares) un gâteau pour samedi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_prépare"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prépare is third-person singular present of préparer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson05.translate.004
+    lesson_content_key: fr.a2.unit98.lesson05.pique_nique
+    type: translation
+    frame: {text: "I prepare a salad if you come.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_prépare"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} une salade si tu viens.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Prépare is third-person singular present of préparer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.order.001
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: word_order
+    frame: {text: "Qu'est-ce {item} fait demain", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: "w_qu'on"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Qu'est-ce {item} fait demain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Que elides to qu' directly before on.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.translate.001
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: translation
+    frame: {text: "What are we doing on Saturday?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: "w_qu'on"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Qu'est-ce {item} fait samedi ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Que elides to qu' directly before on.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.fill.001
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Quand je viens samedi, {item} (I bring) un gâteau.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'apporte"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'apporte contracts je before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit98.lesson06.translate.002
+    lesson_content_key: fr.a2.unit98.lesson06.dialogue
+    type: translation
+    frame: {text: "If the weather is nice, I bring a cake.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'apporte"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "S'il fait beau, {item} un gâteau.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'apporte contracts je before vowel a.", language_code: en, direction: ltr}

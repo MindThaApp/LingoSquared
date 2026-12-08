@@ -1,385 +1,342 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit100
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit100.il_dit_que
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson02 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 2 omitted phrase lexemes l'appelle and l'appeler (14/14 coverage across
+    ALL/R/S/P/Match); converted L01, L02, L04, L05, and L06 to cleanly padded pools (padding from L01 and L05);
+    fixed ungrammatical word-salad baseline lesson01.order.001; converted 3 legacy ({hint}) FIBs to inline English
+    cues; stripped trailing punctuation from word_order frames; pruned bare-word translation pools and added
+    contextual sentence translations (aligning adjective forte = strong/severe); rewrote all feedback frames; synced
+    L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_baisse, w_baisser, w_disent, w_disons, w_dites, w_forte, w_habites, w_message, w_pouvoir, w_téléphoner, w_téléphoné, w_voisin]
+    semantic: [fr_a2_u100_l01, fr_a2_u100_l04, fr_a2_u100_l05, w_baisse, w_baisser, w_disent, w_disons, w_dites, w_forte, w_habites, "w_l'appeler", "w_l'appelle", w_message, w_pouvoir, "w_téléphoner", "w_téléphoné", w_voisin]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: fr_a2_u100_l01}}
+  l1_match: &l1_match {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_message, w_disent, w_disons, w_dites, "w_téléphoner", "w_téléphoné"]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_disons}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_pouvoir, w_disons, w_dites]}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_pouvoir, w_disons, w_dites, "w_téléphoner", w_baisser, w_habites]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pouvoir}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u100_l04}}
+  l4_match: &l4_match {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_voisin, w_baisser, w_forte, w_disons, w_dites, "w_téléphoner"]}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_baisser}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [phrase, verb], agreement_tags: {semantic: fr_a2_u100_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [phrase, verb], agreement_tags: {semantic: ["w_téléphoner", "w_l'appeler", "w_téléphoné", w_habites, w_disons, w_dites]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_téléphoner"}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [phrase, verb], agreement_tags: {semantic: [w_baisse, "w_l'appelle", w_disons, w_dites]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [phrase, verb], agreement_tags: {semantic: [w_baisse, "w_l'appelle", w_disons, w_dites, "w_téléphoner", w_baisser]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit100.lesson01.choose.001
-  lesson_content_key: fr.a2.unit100.lesson01.dire_que
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Il dit qu''il est en retard''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson01.translate.001
-  lesson_content_key: fr.a2.unit100.lesson01.dire_que
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson02.choose.001
-  lesson_content_key: fr.a2.unit100.lesson02.demander_si
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Il demande si tu peux venir''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson02.translate.001
-  lesson_content_key: fr.a2.unit100.lesson02.demander_si
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pouvoir]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson04.choose.001
-  lesson_content_key: fr.a2.unit100.lesson04.voisin
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_voisin, w_baisser, w_forte]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le message du voisin''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson04.translate.001
-  lesson_content_key: fr.a2.unit100.lesson04.voisin
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_voisin, w_baisser, w_forte]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson05.choose.001
-  lesson_content_key: fr.a2.unit100.lesson05.note
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_téléphoner, w_téléphoné, w_habites]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''La note de Camille''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson05.translate.001
-  lesson_content_key: fr.a2.unit100.lesson05.note
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_téléphoner, w_téléphoné, w_habites]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson06.choose.001
-  lesson_content_key: fr.a2.unit100.lesson06.dialogue
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille transmet les messages''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson06.translate.001
-  lesson_content_key: fr.a2.unit100.lesson06.dialogue
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_baisse]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson01.listen.001
-  lesson_content_key: fr.a2.unit100.lesson01.dire_que
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson01.match.001
-  lesson_content_key: fr.a2.unit100.lesson01.dire_que
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit100.lesson04.match.001
-  lesson_content_key: fr.a2.unit100.lesson04.voisin
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit100.lesson05.match.001
-  lesson_content_key: fr.a2.unit100.lesson05.note
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_message, w_disent, w_disons, w_dites, w_pouvoir, w_voisin, w_baisser, w_forte, w_téléphoner, w_téléphoné, w_habites, w_baisse]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit100.lesson01.order.001
-  lesson_content_key: fr.a2.unit100.lesson01.dire_que
-  type: word_order
-  frame: {text: 'dire il dit ils {item} un message que qu''il', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_disent}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'dire il dit ils {item} un message que qu''il', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is disent (say (they))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson04.order.001
-  lesson_content_key: fr.a2.unit100.lesson04.voisin
-  type: word_order
-  frame: {text: 'Mathieu, ton {item} a téléphoné.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_voisin}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Mathieu, ton {item} a téléphoné.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is voisin (neighbor (male))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson05.order.001
-  lesson_content_key: fr.a2.unit100.lesson05.note
-  type: word_order
-  frame: {text: 'Ta mère a {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_téléphoné}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Ta mère a {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is téléphoné (phoned)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson06.fill.001
-  lesson_content_key: fr.a2.unit100.lesson06.dialogue
-  type: fill_in_blank
-  frame:
-    text: Je {item} la musique maintenant. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_baisse}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_baisse}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is baisse, which means turn down; turns down; lower.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson04.fill.001
-  lesson_content_key: fr.a2.unit100.lesson04.voisin
-  type: fill_in_blank
-  frame:
-    text: Il dit que la musique est trop {item}. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_forte}
-    hint:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_forte}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is forte, which means strong; severe (fem.).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit100.lesson04.fill.002
-  lesson_content_key: fr.a2.unit100.lesson04.voisin
-  type: fill_in_blank
-  frame:
-    text: Il demande si tu peux la {item}. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_baisser}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_baisser}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is baisser, which means to turn down; to lower.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.choose.001
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Reported speech uses dire que (il dit que, ils disent que) with plural forms nous disons and vous dites.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.listen.001
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish dire conjugations and note nouns in reported speech.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.match.001
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: dire conjugations, messages, and phone actions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.translate.001
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "First-person plural verb disons from the reported-speech lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson02.choose.001
+    lesson_content_key: fr.a2.unit100.lesson02.demander_si
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Demander si reports yes/no questions alongside pouvoir (tu peux venir, je crois pouvoir venir).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson02.listen.001
+    lesson_content_key: fr.a2.unit100.lesson02.demander_si
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize pouvoir alongside core reporting verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson02.match.001
+    lesson_content_key: fr.a2.unit100.lesson02.demander_si
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: modal pouvoir and reported-speech verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson02.translate.001
+    lesson_content_key: fr.a2.unit100.lesson02.demander_si
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive pouvoir from the asking-whether lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.choose.001
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Reporting neighbor requests combines le voisin dit que + adjective (forte) with demander si tu peux baisser.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.listen.001
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify neighbor nouns, lowering infinitives, and feminine adjectives.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.match.001
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: neighbor requests, lowering verbs, and adjectives with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.translate.001
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive baisser from the neighbor's note lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.choose.001
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Direct object pronoun l' sits directly before an infinitive (tu peux l'appeler) while habiter agrees as tu habites.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.listen.001
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish telephoning verbs, object pronouns, and habiter forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.match.001
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: phone calls, living verbs, and reporting forms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.translate.001
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive téléphoner from Camille's note.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.choose.001
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "In present replies, direct object l' precedes the conjugated verb (je l'appelle), and baisse turns the volume down.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.listen.001
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize dialogue responses for turning music down and calling back.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.match.001
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: dialogue responses and reporting terms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.order.002
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: word_order
+    frame: {text: "Mathieu écrit un {item} pour Camille", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_message}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mathieu écrit un {item} pour Camille", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un message takes masculine singular article un.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.translate.002
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: translation
+    frame: {text: "He writes a text note for Camille.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_message}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il écrit un {item} pour Camille.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un message takes masculine singular article un.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.order.001
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: word_order
+    frame: {text: "Ils {item} que le train est en retard", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_disent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils {item} que le train est en retard", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ils disent is the third-person plural present form of dire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.translate.003
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: translation
+    frame: {text: "They say that they are arriving tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_disent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils {item} qu'ils arrivent demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ils disent is the third-person plural present form of dire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.fill.001
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we say) que le bus arrive bientôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_disons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Nous disons adds -ons cleanly to stem dis-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.fill.002
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you say, formal or plural) qu'il est en retard.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dites}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vous dites uses the irregular ending -tes instead of -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson01.translate.004
+    lesson_content_key: fr.a2.unit100.lesson01.dire_que
+    type: translation
+    frame: {text: "What do you say? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dites}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Qu'est-ce que vous {item} ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vous dites uses the irregular ending -tes instead of -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson02.order.001
+    lesson_content_key: fr.a2.unit100.lesson02.demander_si
+    type: word_order
+    frame: {text: "Il pense {item} venir demain", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pouvoir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il pense {item} venir demain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pouvoir keeps its infinitive form directly after pense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.order.001
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: word_order
+    frame: {text: "Mathieu ton {item} a téléphoné", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_voisin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mathieu ton {item} a téléphoné", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ton voisin is masculine singular for male neighbor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.translate.002
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: translation
+    frame: {text: "The neighbor says that the music is loud. (male)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_voisin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} dit que la musique est forte.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ton voisin is masculine singular for male neighbor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.fill.002
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: fill_in_blank
+    frame: {text: "Il demande si tu peux {item} (to turn down) la musique.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_baisser}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Baisser stays in the infinitive after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.fill.001
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: fill_in_blank
+    frame: {text: "La pluie est trop {item} (severe / heavy, fem.) ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_forte}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Forte adds -e to match feminine singular la pluie.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson04.translate.003
+    lesson_content_key: fr.a2.unit100.lesson04.voisin
+    type: translation
+    frame: {text: "The rain is very severe today. (fem.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_forte}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La pluie est très {item} aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Forte adds -e to match feminine singular la pluie.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.order.002
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: word_order
+    frame: {text: "Je vais {item} à ma mère ce soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_téléphoner"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} à ma mère ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Téléphoner keeps its infinitive form after vais and takes à before a person.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.fill.001
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: fill_in_blank
+    frame: {text: "Tu peux {item} (to call him or her) ce soir ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_l'appeler"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Direct object pronoun l' attaches directly before infinitive appeler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.translate.002
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: translation
+    frame: {text: "I want to call her tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_l'appeler"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Direct object pronoun l' attaches directly before infinitive appeler.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.order.001
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: word_order
+    frame: {text: "Ta mère a {item} ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_téléphoné"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ta mère a {item} ce matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Téléphoné forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.translate.003
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: translation
+    frame: {text: "Your mother phoned yesterday. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_téléphoné"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ta mère a {item} hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Téléphoné forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.fill.002
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: fill_in_blank
+    frame: {text: "Elle demande où tu {item} (you live, informal) maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habites}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu habites adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson05.translate.004
+    lesson_content_key: fr.a2.unit100.lesson05.note
+    type: translation
+    frame: {text: "Where do you live now? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_habites}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Où est-ce que tu {item} maintenant ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu habites adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.fill.001
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Désolé, je {item} (turn down) la musique maintenant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_baisse}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je baisse uses regular -e ending in first-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.translate.001
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: translation
+    frame: {text: "I am turning the music down.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_baisse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} la musique.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je baisse uses regular -e ending in first-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.fill.002
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Je {item} (I call him or her) ce soir à six heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_l'appelle"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Direct object pronoun l' precedes the conjugated verb appelle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit100.lesson06.translate.002
+    lesson_content_key: fr.a2.unit100.lesson06.dialogue
+    type: translation
+    frame: {text: "I call her on Sunday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_l'appelle"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} dimanche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Direct object pronoun l' precedes the conjugated verb appelle.", language_code: en, direction: ltr}

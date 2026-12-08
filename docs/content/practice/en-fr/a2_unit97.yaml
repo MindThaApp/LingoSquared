@@ -1,413 +1,461 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit97
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit97.pour_faire
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson04 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson05 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 2 omitted proper_noun/pronoun lexemes France and quoi (26/26 coverage
+    across ALL/R/S/P/Match); converted L01, L02, L03 to lesson-scoped pools and padded L04, L05, and L06 (1 item
+    each) cleanly from L01; converted 3 legacy ({hint}) FIBs to inline English cues; stripped trailing punctuation
+    from word_order frames; pruned bare-word translation pools and added contextual sentence translations; rewrote
+    all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_apprend, w_apprendre, w_apprends, w_apprenons, w_banque, w_boulangerie, w_cadeau, w_colis, w_envoyer, w_films, w_français, w_gagner, w_j'apprends, w_j'économise, w_l'argent, w_liste, w_poste, w_retirer, w_supermarché, w_travailles, w_voyager, w_vélo, w_économiser, w_économises]
+    semantic: [fr_a2_u97_l01, fr_a2_u97_l02, fr_a2_u97_l03, w_France, w_apprend, w_apprendre, w_apprends, w_apprenons, w_banque, w_boulangerie, w_cadeau, w_colis, w_envoyer, w_films, "w_français", w_gagner, "w_j'apprends", "w_j'économise", "w_l'argent", w_liste, w_poste, w_quoi, w_retirer, "w_supermarché", w_travailles, w_voyager, "w_vélo", "w_économiser", "w_économises"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: fr_a2_u97_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_gagner, "w_vélo"]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: fr_a2_u97_l02}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_banque, w_poste, w_boulangerie, "w_supermarché", w_retirer, w_envoyer, w_colis]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [noun, proper_noun, verb], agreement_tags: {semantic: fr_a2_u97_l03}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_apprendre, "w_français", w_voyager, w_apprenons]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_cadeau, "w_économiser", w_gagner]}}
+  l4_match: &l4_match {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: [w_cadeau, "w_économiser", w_gagner, "w_vélo", "w_l'argent", w_quoi]}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cadeau}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_liste, "w_économiser", w_gagner]}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: [w_liste, "w_économiser", w_gagner, "w_vélo", "w_l'argent", w_quoi]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_liste}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_travailles, "w_économiser", w_gagner]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: [w_travailles, "w_économiser", w_gagner, "w_vélo", "w_l'argent", w_quoi]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit97.lesson01.choose.001
-  lesson_content_key: fr.a2.unit97.lesson01.pour_inf
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''économise pour acheter''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.001
-  lesson_content_key: fr.a2.unit97.lesson01.pour_inf
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson02.choose.001
-  lesson_content_key: fr.a2.unit97.lesson02.courses
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je vais à la banque''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson02.translate.001
-  lesson_content_key: fr.a2.unit97.lesson02.courses
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson03.choose.001
-  lesson_content_key: fr.a2.unit97.lesson03.apprendre
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''apprends le français''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.001
-  lesson_content_key: fr.a2.unit97.lesson03.apprendre
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson04.choose.001
-  lesson_content_key: fr.a2.unit97.lesson04.pour_nom
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Pour toi, pour ne pas''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson04.translate.001
-  lesson_content_key: fr.a2.unit97.lesson04.pour_nom
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cadeau]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson05.choose.001
-  lesson_content_key: fr.a2.unit97.lesson05.liste
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''La liste de Camille''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson05.translate.001
-  lesson_content_key: fr.a2.unit97.lesson05.liste
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_liste]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson06.choose.001
-  lesson_content_key: fr.a2.unit97.lesson06.dialogue
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille et Mathieu parlent d''argent''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson06.translate.001
-  lesson_content_key: fr.a2.unit97.lesson06.dialogue
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_travailles]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson03.listen.001
-  lesson_content_key: fr.a2.unit97.lesson03.apprendre
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson03.match.001
-  lesson_content_key: fr.a2.unit97.lesson03.apprendre
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit97.lesson02.match.001
-  lesson_content_key: fr.a2.unit97.lesson02.courses
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit97.lesson01.match.001
-  lesson_content_key: fr.a2.unit97.lesson01.pour_inf
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_économiser, w_gagner, w_vélo, w_l'argent, w_j'économise, w_économises, w_banque, w_poste, w_boulangerie, w_supermarché, w_retirer, w_envoyer, w_colis, w_apprendre, w_français, w_voyager, w_j'apprends, w_films, w_apprenons, w_apprends, w_apprend, w_cadeau, w_liste, w_travailles]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit97.lesson01.order.001
-  lesson_content_key: fr.a2.unit97.lesson01.pour_inf
-  type: word_order
-  frame: {text: 'Je vais à la banque pour retirer de {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_l'argent}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je vais à la banque pour retirer de {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is l'argent (the money)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson03.order.001
-  lesson_content_key: fr.a2.unit97.lesson03.apprendre
-  type: word_order
-  frame: {text: 'J''apprends le {item} pour voyager', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_français}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'J''apprends le {item} pour voyager', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is français (French)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson04.order.001
-  lesson_content_key: fr.a2.unit97.lesson04.pour_nom
-  type: word_order
-  frame: {text: 'J''ai aussi un {item} pour toi !', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_cadeau}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'J''ai aussi un {item} pour toi !', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is cadeau (gift)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson06.fill.001
-  lesson_content_key: fr.a2.unit97.lesson06.dialogue
-  type: fill_in_blank
-  frame:
-    text: Mathieu, pourquoi tu {item} beaucoup ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_travailles}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_travailles}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is travailles, which means you work (informal).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson01.fill.001
-  lesson_content_key: fr.a2.unit97.lesson01.pour_inf
-  type: fill_in_blank
-  frame:
-    text: Pour {item} de l'argent. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_gagner}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_gagner}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is gagner, which means to earn; to win.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit97.lesson02.fill.001
-  lesson_content_key: fr.a2.unit97.lesson02.courses
-  type: fill_in_blank
-  frame:
-    text: Moi, je vais à la {item} pour retirer de l'argent. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_banque}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_banque}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is banque, which means bank.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.choose.001
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pour + infinitive states purpose (pour acheter un vélo), while pour quoi faire asks what something is for.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.listen.001
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish saving verbs, money nouns, and purpose questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.match.001
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: money goals, verbs, and purpose questions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.001
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive gagner and noun vélo from the saving lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.choose.001
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Errands use à la before feminine places (à la banque, à la poste, à la boulangerie) and au before masculine supermarché.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.listen.001
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize errand destinations, action infinitives, and mail nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.match.001
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: errand places, infinitives, and parcel nouns with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.translate.001
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Errand destinations and verbs from the bank and shopping lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.choose.001
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Apprendre takes stem appren- in nous apprenons and singular apprend/apprends before nouns or à + infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.listen.001
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify apprendre conjugations, language nouns, and travel verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.match.001
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: learning verbs, languages, and travel words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.001
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous learning verbs, French language, and travel infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson04.choose.001
+    lesson_content_key: fr.a2.unit97.lesson04.pour_nom
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pour + stressed pronoun (pour toi, pour moi) identifies the recipient of a gift such as un cadeau.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson04.listen.001
+    lesson_content_key: fr.a2.unit97.lesson04.pour_nom
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize cadeau alongside purpose vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson04.match.001
+    lesson_content_key: fr.a2.unit97.lesson04.pour_nom
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: gift nouns and goal words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson04.translate.001
+    lesson_content_key: fr.a2.unit97.lesson04.pour_nom
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine noun cadeau from the gifts and purpose lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson05.choose.001
+    lesson_content_key: fr.a2.unit97.lesson05.liste
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Voici la liste introduces an errand list cleanly with feminine article la.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson05.listen.001
+    lesson_content_key: fr.a2.unit97.lesson05.liste
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify liste alongside core purpose vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson05.match.001
+    lesson_content_key: fr.a2.unit97.lesson05.liste
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: list nouns and money-saving words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson05.translate.001
+    lesson_content_key: fr.a2.unit97.lesson05.liste
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine noun liste from Camille's shopping list.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson06.choose.001
+    lesson_content_key: fr.a2.unit97.lesson06.dialogue
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pour gagner de l'argent answers questions about why someone works so hard (pourquoi tu travailles).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson06.listen.001
+    lesson_content_key: fr.a2.unit97.lesson06.dialogue
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish tu travailles in purpose dialogues.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson06.match.001
+    lesson_content_key: fr.a2.unit97.lesson06.dialogue
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: work forms and money-saving terms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.order.002
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: word_order
+    frame: {text: "Tu veux {item} pour voyager", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_économiser"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu veux {item} pour voyager", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Économiser remains in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.002
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: translation
+    frame: {text: "I am going to save money to buy a bike.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_économiser"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} pour acheter un vélo.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Économiser remains in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.fill.001
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: fill_in_blank
+    frame: {text: "Je travaille beaucoup pour {item} (to earn) plus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_gagner}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Gagner keeps its infinitive form after pour.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.order.003
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: word_order
+    frame: {text: "J'économise pour acheter un {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_vélo"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'économise pour acheter un {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un vélo is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.order.001
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: word_order
+    frame: {text: "Je vais à la banque pour retirer de {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'argent"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais à la banque pour retirer de {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "De l'argent takes de + l' without a contraction before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.003
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: translation
+    frame: {text: "I work to earn money. (use l'argent)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'argent"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je travaille pour gagner de {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "De l'argent takes de + l' without a contraction before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.fill.002
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: fill_in_blank
+    frame: {text: "{item} (I save money) chaque mois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'économise"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'économise contracts je before vowel é.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.004
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: translation
+    frame: {text: "I am saving to travel.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'économise"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pour voyager.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'économise contracts je before vowel é.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.fill.003
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: fill_in_blank
+    frame: {text: "Tu économises pour {item} (what) faire ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_quoi}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pour quoi faire asks for the purpose of an action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.005
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: translation
+    frame: {text: "What are you going to the bank for? (literally: for what to do)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_quoi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu vas à la banque pour {item} faire ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pour quoi faire asks for the purpose of an action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.fill.004
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: fill_in_blank
+    frame: {text: "Pourquoi tu {item} (you save money, informal) pour acheter un vélo ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_économises"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu économises adds -s for second-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson01.translate.006
+    lesson_content_key: fr.a2.unit97.lesson01.pour_inf
+    type: translation
+    frame: {text: "You save money to go on holiday. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_économises"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} pour partir en vacances.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu économises adds -s for second-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.fill.001
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: fill_in_blank
+    frame: {text: "Je vais à la {item} (bank) ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_banque}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La banque takes feminine singular article la.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.order.001
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: word_order
+    frame: {text: "Elle va à la {item} pour envoyer une lettre", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_poste}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle va à la {item} pour envoyer une lettre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La poste is feminine for the post office.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.fill.002
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: fill_in_blank
+    frame: {text: "Il va à la {item} (bakery) pour acheter du pain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_boulangerie}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "À la boulangerie marks going to the bakery.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.order.002
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: word_order
+    frame: {text: "Nous allons au {item} samedi", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_supermarché"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous allons au {item} samedi", language_code: fr, direction: ltr}, accepted_variants: ["Samedi nous allons au supermarché"]}
+    feedback_frame: {text: "Au supermarché contracts à + le before masculine supermarché.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.fill.003
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: fill_in_blank
+    frame: {text: "Je vais {item} (to withdraw) vingt euros.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_retirer}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Retirer stays in the infinitive after vais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.fill.004
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: fill_in_blank
+    frame: {text: "Elle va {item} (to send) un message ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_envoyer}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Envoyer keeps its infinitive ending -er after vais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson02.order.003
+    lesson_content_key: fr.a2.unit97.lesson02.courses
+    type: word_order
+    frame: {text: "Je dois envoyer un {item} à Camille", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_colis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je dois envoyer un {item} à Camille", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un colis ends in -s even in the masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.order.002
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: word_order
+    frame: {text: "Tu veux {item} le français", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apprendre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu veux {item} le français", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Apprendre remains in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.order.001
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: word_order
+    frame: {text: "J'apprends le {item} pour voyager", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_français"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'apprends le {item} pour voyager", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le français takes masculine article le for the language.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.fill.001
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: fill_in_blank
+    frame: {text: "J'aime {item} (to travel) en train.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_voyager}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Voyager keeps its infinitive form after j'aime.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.fill.002
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: fill_in_blank
+    frame: {text: "{item} (I learn) à cuisiner cette semaine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'apprends"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'apprends takes -ds in first-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.002
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: translation
+    frame: {text: "I am learning French to speak with my friends.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'apprends"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} le français pour parler avec mes amis.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'apprends takes -ds in first-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.order.003
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: word_order
+    frame: {text: "Je regarde des {item} pour apprendre", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_films}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je regarde des {item} pour apprendre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des films adds -s in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.003
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: translation
+    frame: {text: "I like watching French movies in the evening.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_films}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aime regarder des {item} français le soir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des films adds -s in the plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.fill.003
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we learn) de nouveaux mots ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apprenons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Nous apprenons drops d and keeps single n before -ons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.fill.004
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: fill_in_blank
+    frame: {text: "Pourquoi tu {item} (you learn, informal) le français ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apprends}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu apprends uses the -ds ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.004
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: translation
+    frame: {text: "You are learning French to travel. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apprends}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} le français pour voyager.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu apprends uses the -ds ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.order.004
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: word_order
+    frame: {text: "Elle aime voyager en {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_France}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle aime voyager en {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "En + feminine country France requires no article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.005
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: translation
+    frame: {text: "I would like to visit this European country next summer. (write en France)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_France}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je voudrais aller en {item} l'été prochain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "En + feminine country France requires no article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.fill.005
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: fill_in_blank
+    frame: {text: "Mathieu {item} (learns) à parler vite.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apprend}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il apprend drops -s in the third-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson03.translate.006
+    lesson_content_key: fr.a2.unit97.lesson03.apprendre
+    type: translation
+    frame: {text: "Camille is learning French for her work.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_apprend}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille {item} le français pour son travail.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il apprend drops -s in the third-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson04.order.001
+    lesson_content_key: fr.a2.unit97.lesson04.pour_nom
+    type: word_order
+    frame: {text: "J'ai aussi un {item} pour toi", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cadeau}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai aussi un {item} pour toi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un cadeau is masculine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson05.order.001
+    lesson_content_key: fr.a2.unit97.lesson05.liste
+    type: word_order
+    frame: {text: "Voici ma {item} pour ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_liste}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici ma {item} pour ce matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La liste is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson06.fill.001
+    lesson_content_key: fr.a2.unit97.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Pourquoi tu {item} (you work, informal) beaucoup cette semaine ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travailles}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu travailles adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit97.lesson06.translate.001
+    lesson_content_key: fr.a2.unit97.lesson06.dialogue
+    type: translation
+    frame: {text: "You work to earn money. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travailles}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} pour gagner de l'argent.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu travailles adds -s in second-person singular present tense.", language_code: en, direction: ltr}

@@ -1,413 +1,421 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit95
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit95.parce_que_donc
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson01 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson02 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson04 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson05 has 2 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 4 omitted particle/preposition/phrase lexemes ah, car, qu'elle, and sous
+    (19/19 coverage across ALL/R/S/P/Match); converted L03 to a lesson-scoped pool and padded L01, L02, L04, L05,
+    and L06 cleanly from L03; migrated 3 legacy ({hint}) FIBs to inline English cues; stripped trailing punctuation
+    from word_order frames; pruned bare-word translation pools and added contextual sentence translations; rewrote
+    all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_absent, w_attendu, w_contente, w_fatiguée, w_fête, w_j'arrive, w_malade, w_n'es, w_pauvre, w_restes, w_réunion, w_seul, w_soupe, w_triste, w_vacances]
+    semantic: [fr_a2_u95_l03, fr_a2_u95_l05, fr_a2_u95_l06, w_absent, w_ah, w_attendu, w_car, w_contente, "w_fatiguée", "w_fête", "w_j'arrive", w_malade, "w_n'es", w_pauvre, "w_qu'elle", w_restes, "w_réunion", w_seul, w_soupe, w_sous, w_triste, w_vacances]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, verb], agreement_tags: {semantic: [w_malade, w_restes, w_triste]}}
+  l1_match: &l1_match {language_code: fr, part_of_speech: [adjective, noun, particle, verb], agreement_tags: {semantic: [w_malade, w_restes, w_triste, w_seul, w_car, w_vacances]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_malade}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, verb], agreement_tags: {semantic: ["w_j'arrive", w_triste, w_seul]}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [adjective, noun, particle, verb], agreement_tags: {semantic: ["w_j'arrive", w_triste, w_seul, w_car, w_vacances, w_contente]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, noun, particle, phrase], agreement_tags: {semantic: fr_a2_u95_l03}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_triste, w_vacances]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, noun], agreement_tags: {semantic: ["w_réunion", w_absent, w_triste]}}
+  l4_match: &l4_match {language_code: fr, part_of_speech: [adjective, noun, particle], agreement_tags: {semantic: ["w_réunion", w_absent, w_triste, w_seul, w_car, w_vacances]}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_réunion"}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [noun, preposition, verb], agreement_tags: {semantic: fr_a2_u95_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [adjective, noun, particle, preposition, verb], agreement_tags: {semantic: ["w_fête", w_sous, w_attendu, w_triste, w_seul, w_car]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_fête"}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: fr_a2_u95_l06}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: ["w_n'es", w_ah, w_pauvre, w_soupe, w_triste, w_seul]}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_pauvre, w_soupe]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit95.lesson01.choose.001
-  lesson_content_key: fr.a2.unit95.lesson01.pourquoi
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Pourquoi ? Parce que''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson01.translate.001
-  lesson_content_key: fr.a2.unit95.lesson01.pourquoi
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson02.choose.001
-  lesson_content_key: fr.a2.unit95.lesson02.donc_alors
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Donc, alors''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson02.translate.001
-  lesson_content_key: fr.a2.unit95.lesson02.donc_alors
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_j'arrive]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson03.choose.001
-  lesson_content_key: fr.a2.unit95.lesson03.qu_il
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_triste, w_seul, w_vacances, w_contente, w_fatiguée]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Parce qu''il, parce qu''elle''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.001
-  lesson_content_key: fr.a2.unit95.lesson03.qu_il
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_triste, w_seul, w_vacances, w_contente, w_fatiguée]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson04.choose.001
-  lesson_content_key: fr.a2.unit95.lesson04.excuse
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Une excuse''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson04.translate.001
-  lesson_content_key: fr.a2.unit95.lesson04.excuse
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_réunion, w_absent]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson05.choose.001
-  lesson_content_key: fr.a2.unit95.lesson05.message
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le message de Mathieu''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson05.translate.001
-  lesson_content_key: fr.a2.unit95.lesson05.message
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_fête, w_attendu]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson06.choose.001
-  lesson_content_key: fr.a2.unit95.lesson06.dialogue
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille et Mathieu parlent au téléphone''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson06.translate.001
-  lesson_content_key: fr.a2.unit95.lesson06.dialogue
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson03.listen.001
-  lesson_content_key: fr.a2.unit95.lesson03.qu_il
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson03.match.001
-  lesson_content_key: fr.a2.unit95.lesson03.qu_il
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit95.lesson06.match.001
-  lesson_content_key: fr.a2.unit95.lesson06.dialogue
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit95.lesson01.match.001
-  lesson_content_key: fr.a2.unit95.lesson01.pourquoi
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_malade, w_restes, w_j'arrive, w_triste, w_seul, w_vacances, w_contente, w_fatiguée, w_réunion, w_absent, w_fête, w_attendu, w_n'es, w_pauvre, w_soupe]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit95.lesson01.order.001
-  lesson_content_key: fr.a2.unit95.lesson01.pourquoi
-  type: word_order
-  frame: {text: 'Je suis {item}, donc je reste à la maison.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_malade}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je suis {item}, donc je reste à la maison.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is malade (sick; ill)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson02.order.001
-  lesson_content_key: fr.a2.unit95.lesson02.donc_alors
-  type: word_order
-  frame: {text: 'Le train est en retard donc {item} tard', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_j'arrive}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Le train est en retard donc {item} tard', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is j'arrive (I arrive; I am coming)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson03.order.001
-  lesson_content_key: fr.a2.unit95.lesson03.qu_il
-  type: word_order
-  frame: {text: 'Je viens demain avec une soupe, car tu es {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_seul}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je viens demain avec une soupe, car tu es {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is seul (alone (masc.))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson04.fill.001
-  lesson_content_key: fr.a2.unit95.lesson04.excuse
-  type: fill_in_blank
-  frame:
-    text: Je suis malade donc je ne viens pas à la {item} ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_réunion}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_réunion}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is réunion, which means meeting.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson05.fill.001
-  lesson_content_key: fr.a2.unit95.lesson05.message
-  type: fill_in_blank
-  frame:
-    text: Je ne viens pas à la {item} ce soir. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_fête}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_fête}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is fête, which means party.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit95.lesson06.fill.001
-  lesson_content_key: fr.a2.unit95.lesson06.dialogue
-  type: fill_in_blank
-  frame:
-    text: Mathieu, pourquoi tu {item} pas à la fête ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_n'es}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_n'es}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is n''es, which means you are not (informal).', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.choose.001
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Adjective malade pairs with être without an article (je suis malade), while tu restes describes staying put.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.listen.001
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish health adjectives and rester forms in cause-and-effect clauses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.match.001
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: illness words, staying verbs, and reason expressions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.translate.001
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adjective malade from the why/because lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson02.choose.001
+    lesson_content_key: fr.a2.unit95.lesson02.donc_alors
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Donc links a cause directly to its result (le train est en retard, donc j'arrive tard).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson02.listen.001
+    lesson_content_key: fr.a2.unit95.lesson02.donc_alors
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize result-clause verbs alongside feeling adjectives.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson02.match.001
+    lesson_content_key: fr.a2.unit95.lesson02.donc_alors
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: arrival verbs and feeling words with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.choose.001
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Parce que elides before elle (parce qu'elle), feminine adjectives add -e (contente, fatiguée), and car introduces a formal reason.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.listen.001
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify gender agreement, elided qu'elle, car, and feeling adjectives.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.match.001
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: reason words and emotion adjectives with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.001
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous nouns and adjectives from the reasons lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.choose.001
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "La réunion takes feminine article la, while absent describes missing work or class (masculine singular: absent).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.listen.001
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish meeting nouns and absence adjectives in excuses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.match.001
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: excuse nouns and feeling adjectives with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.translate.001
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Noun réunion from the excuse lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.choose.001
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Sous la pluie describes waiting out in the rain, while j'ai attendu uses auxiliary avoir with attendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.listen.001
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize event nouns, prepositions (sous), and past participles (attendu).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.match.001
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: party nouns, rain prepositions, and participles with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.translate.001
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Noun fête from Mathieu's message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.choose.001
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Tu n'es pas wraps ne ... pas (elided n' before es) around the verb, while pauvre precedes a name to show sympathy.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.listen.001
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify negative être, interjection ah, sympathy adjective pauvre, and soup.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.match.001
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: sympathy expressions, food nouns, and negative verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.translate.001
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous adjective pauvre and noun soupe from the phone dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.order.001
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: word_order
+    frame: {text: "Je suis {item} donc je reste à la maison", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_malade}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item} donc je reste à la maison", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Malade keeps the same form for masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.fill.001
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: fill_in_blank
+    frame: {text: "Pourquoi tu {item} (you stay, informal) à la maison aujourd'hui ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_restes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu restes adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson01.translate.002
+    lesson_content_key: fr.a2.unit95.lesson01.pourquoi
+    type: translation
+    frame: {text: "You stay at home because you are sick. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_restes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} à la maison parce que tu es malade.", language_code: fr, direction: ltr}, accepted_variants: ["Tu {item} à la maison car tu es malade."]}
+    feedback_frame: {text: "Tu restes adds -s in second-person singular present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson02.order.001
+    lesson_content_key: fr.a2.unit95.lesson02.donc_alors
+    type: word_order
+    frame: {text: "Le train est en retard donc {item} tard", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'arrive"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le train est en retard donc {item} tard", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'arrive contracts je before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson02.translate.001
+    lesson_content_key: fr.a2.unit95.lesson02.donc_alors
+    type: translation
+    frame: {text: "My train is late, so I arrive late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'arrive"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon train est en retard, donc {item} en retard.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'arrive contracts je before vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.order.002
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: word_order
+    frame: {text: "Elle est {item} aujourd'hui", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_triste}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est {item} aujourd'hui", language_code: fr, direction: ltr}, accepted_variants: ["Aujourd'hui elle est triste"]}
+    feedback_frame: {text: "Triste ends in -e in both masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.order.001
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: word_order
+    frame: {text: "Je viens demain avec une soupe car tu es {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_seul}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je viens demain avec une soupe car tu es {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Seul agrees in gender and number with the subject tu (masc.).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.002
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: translation
+    frame: {text: "He is sad because he is alone. (masc.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_seul}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est triste parce qu'il est {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Il est triste car il est {item}."]}
+    feedback_frame: {text: "Seul agrees in gender and number with the subject tu (masc.).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.fill.001
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: fill_in_blank
+    frame: {text: "Il reste à la maison, {item} (because, formal) il est malade.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_car}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Car introduces a formal explanation between two clauses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.003
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: translation
+    frame: {text: "She cannot come, because she is tired. (formal connector)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_car}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle ne peut pas venir, {item} elle est fatiguée.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Car introduces a formal explanation between two clauses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.order.003
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: word_order
+    frame: {text: "Je pars en {item} samedi", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vacances}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je pars en {item} samedi", language_code: fr, direction: ltr}, accepted_variants: ["Samedi je pars en vacances"]}
+    feedback_frame: {text: "En vacances is always plural in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.fill.002
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: fill_in_blank
+    frame: {text: "Camille est très {item} (happy / pleased, fem.) de partir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_contente}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Contente adds -e for a feminine singular subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.004
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: translation
+    frame: {text: "Camille is happy because she is going on holiday. (fem.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_contente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille est {item} parce qu'elle part en vacances.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Contente adds -e for a feminine singular subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.fill.003
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: fill_in_blank
+    frame: {text: "Elle part parce {item} (that she / because she) est fatiguée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_qu'elle"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Que elides to qu' directly before subject pronoun elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.005
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: translation
+    frame: {text: "She is happy because she is at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_qu'elle"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est contente parce {item} est à la maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Que elides to qu' directly before subject pronoun elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.fill.004
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: fill_in_blank
+    frame: {text: "Ma sœur est {item} (tired, fem.) ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fatiguée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fatiguée adds a second -e after -é for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson03.translate.006
+    lesson_content_key: fr.a2.unit95.lesson03.qu_il
+    type: translation
+    frame: {text: "She sleeps because she is tired. (fem.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fatiguée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle dort parce qu'elle est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fatiguée adds a second -e after -é for feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.fill.001
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: fill_in_blank
+    frame: {text: "Je ne viens pas à la {item} (meeting) parce que je suis malade.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_réunion"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La réunion takes feminine article la.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.fill.002
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: fill_in_blank
+    frame: {text: "Mathieu est {item} (away / missing, masc.) au bureau aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_absent}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Absent stays in the masculine singular form without final -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson04.translate.002
+    lesson_content_key: fr.a2.unit95.lesson04.excuse
+    type: translation
+    frame: {text: "He is absent today because he is ill. (masc.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_absent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item} aujourd'hui parce qu'il est malade.", language_code: fr, direction: ltr}, accepted_variants: ["Il est {item} aujourd'hui car il est malade."]}
+    feedback_frame: {text: "Absent stays in the masculine singular form without final -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.fill.001
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: fill_in_blank
+    frame: {text: "Nous allons à la {item} (party) samedi soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_fête"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La fête is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.order.001
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: word_order
+    frame: {text: "Hier j'ai attendu le bus {item} la pluie", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_sous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hier j'ai attendu le bus {item} la pluie", language_code: fr, direction: ltr}, accepted_variants: ["J'ai attendu le bus sous la pluie hier"]}
+    feedback_frame: {text: "Sous la pluie literally means under the rain.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.translate.002
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: translation
+    frame: {text: "Mathieu waited in the rain. (literally: under the rain)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_sous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mathieu a attendu {item} la pluie.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sous la pluie literally means under the rain.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.fill.002
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: fill_in_blank
+    frame: {text: "J'ai {item} (waited) le bus pendant vingt minutes.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_attendu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Attendu is the regular -u past participle of attendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson05.translate.003
+    lesson_content_key: fr.a2.unit95.lesson05.message
+    type: translation
+    frame: {text: "I waited for my brother at the station.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_attendu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} mon frère à la gare.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Attendu is the regular -u past participle of attendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.fill.001
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "Mathieu, pourquoi tu {item} (are not, informal) pas à la fête ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'es"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ne elides to n' directly before vowel-initial es.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.translate.002
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: translation
+    frame: {text: "You are not ready yet. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'es"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} pas encore prêt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ne elides to n' directly before vowel-initial es.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.fill.002
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: fill_in_blank
+    frame: {text: "{item} (oh) non, pourquoi es-tu malade ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_ah}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ah expresses surprise or sympathy in spoken French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.translate.003
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: translation
+    frame: {text: "Oh yes, I am coming tomorrow!", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_ah}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} oui, je viens demain !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ah expresses surprise or sympathy in spoken French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.order.001
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: word_order
+    frame: {text: "{item} Mathieu il fait froid", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_pauvre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} Mathieu il fait froid", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pauvre before a name expresses sympathy for someone.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit95.lesson06.order.002
+    lesson_content_key: fr.a2.unit95.lesson06.dialogue
+    type: word_order
+    frame: {text: "Je viens avec une {item} chaude", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_soupe}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je viens avec une {item} chaude", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une soupe takes feminine singular article une.", language_code: en, direction: ltr}
