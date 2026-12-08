@@ -4,143 +4,582 @@ source_language: en
 target_language: es
 unit_content_key: es.a2.unit18.banco
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: 'true'
   notes: >-
-    Authored 2026-10-24 (session 11, en-es A2 set) from scripts/backfill_lexemes_en_es.py lexemes (es_a2_uNN* tags, w_<token> anchors). Bank vocabulary with formal usted. "cuenta" is glossed as account at its first sight in the A2 course (A1 taught bill). NATIVE FLAG: tarjeta de débito and sucursal are standard in both Spain and Latin America; Spain also says oficina for a bank branch.
+    Fresh-context review 2026-12-08: added 6 omitted lexemes bancaria, daremos, gratuitas, las, le, son (30/30
+    coverage across ALL/R/S/P/Match and 6/6 lexeme-bearing lessons); split L05 cleanly into l5a/l5b to resolve
+    gratuita/gratuitas display_gloss collision and padded L01..L04, L05b, L06 cleanly for Match floor; isolated
+    cuenta via es_a2_u18_l01; converted 4 legacy ({hint}) FIBs; stripped word_order punctuation; pruned bare-word
+    translation pools and added contextual sentence translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_banco, w_cuenta, w_identificación, w_tarjeta, w_débito, w_saldo, w_sucursal, w_transferencias, w_teléfono, w_gustaría, w_abrir, w_consultar, w_línea, w_puede, w_cómo, w_o, w_cuentas, w_cualquier, w_entre, w_excelente, w_abrió, w_muchas, w_gratuita, w_mismo]
+    semantic: [es_a2_u18_l01, es_a2_u18_l02, es_a2_u18_l03, es_a2_u18_l04, es_a2_u18_l06, w_abrir, "w_abrió", w_bancaria, w_banco, w_consultar, w_cualquier, w_cuenta, w_cuentas, "w_cómo", w_daremos, "w_débito", w_entre, w_excelente, w_gratuita, w_gratuitas, "w_gustaría", "w_identificación", w_las, w_le, "w_línea", w_mismo, w_muchas, w_o, w_puede, w_saldo, w_son, w_sucursal, w_tarjeta, "w_teléfono", w_transferencias]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_banco, w_cuenta, w_identificación, w_tarjeta, w_débito, w_saldo, w_sucursal, w_transferencias, w_teléfono]}}
-  p2: &p2 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_gustaría]}}
-  p3: &p3 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_abrir]}}
-  p4: &p4 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_identificación]}}
-  p5: &p5 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_banco, w_cuenta, w_identificación, w_tarjeta, w_saldo, w_sucursal, w_transferencias, w_teléfono]}}
-  p6: &p6 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_saldo]}}
-  p7: &p7 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_tarjeta]}}
-  p8: &p8 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_tarjeta, w_débito, w_saldo, w_cuenta, w_banco, w_identificación]}}
-  p9: &p9 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_consultar]}}
-  p10: &p10 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_línea]}}
-  p11: &p11 {language_code: es, part_of_speech: [adverb, noun, particle, verb], agreement_tags: {semantic: [w_consultar, w_puede, w_línea, w_cómo, w_o, w_saldo]}}
-  p12: &p12 {language_code: es, part_of_speech: [adjective, noun, preposition], agreement_tags: {semantic: [w_sucursal, w_transferencias, w_cuentas, w_teléfono, w_cualquier, w_entre]}}
-  p13: &p13 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_sucursal, w_transferencias, w_cuentas, w_teléfono, w_saldo, w_banco]}}
-  p14: &p14 {language_code: es, part_of_speech: [adjective, verb], agreement_tags: {semantic: [w_excelente, w_abrió, w_muchas, w_gratuita, w_cualquier, w_mismo]}}
-  p15: &p15 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_abrió]}}
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: es_a2_u18_l01}}
+  l1_match: &l1_match {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [es_a2_u18_l01, w_tarjeta]}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_abrir}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u18_l02, w_banco, w_abrir]}}
+  l2_match: &l2_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u18_l02, w_banco, w_abrir, w_tarjeta, "w_débito", w_saldo]}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_identificación"}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: es_a2_u18_l03}}
+  l3_match: &l3_match {language_code: es, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: [es_a2_u18_l03, w_banco]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_tarjeta, "w_débito", w_daremos]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [adverb, noun, particle, verb], agreement_tags: {semantic: es_a2_u18_l04}}
+  l4_match: &l4_match {language_code: es, part_of_speech: [adverb, noun, particle, verb], agreement_tags: {semantic: [es_a2_u18_l04, w_saldo]}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_consultar}}
+  l5a_pool: &l5a_pool {language_code: es, part_of_speech: [adjective, noun, particle, preposition, verb], agreement_tags: {semantic: [w_gratuita, "w_teléfono", w_cualquier, w_sucursal, w_las, w_transferencias, w_entre, w_cuentas, w_mismo, w_son]}}
+  l5b_pool: &l5b_pool {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_gratuitas, "w_teléfono", w_sucursal]}}
+  l5b_match: &l5b_match {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_gratuitas, "w_teléfono", w_sucursal, w_transferencias, w_cuentas, w_cualquier]}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: ["w_teléfono", w_transferencias, w_cuentas]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [adjective, verb], agreement_tags: {semantic: es_a2_u18_l06}}
+  l6_match: &l6_match {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [es_a2_u18_l06, w_banco, w_abrir, w_tarjeta]}}
 templates:
   - content_key: practice.en-es.es.a2.unit18.lesson01.choose.001
     lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These nouns come from opening a bank account.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson01.fill.002
-    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
-    type: fill_in_blank
-    frame: {text: "Me {item} abrir una cuenta bancaria. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Me gustaría is the softer, polite way of saying I would like.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson01.translate.003
-    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
-    type: translation
-    frame: {text: "I want to open a bank account.", language_code: en, direction: ltr}
-    slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Quiero {item} una cuenta bancaria.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "After quiero, the verb stays in the infinitive: quiero abrir.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson01.listen.004
+    feedback_frame: {text: "Banking basics and polite *me gustaría* + infinitive (*abrir una cuenta bancaria*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.listen.001
     lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
     type: listen_select
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is a noun from the bank scene.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson02.order.001
+    feedback_frame: {text: "Spoken banking nouns and the polite conditional *me gustaría*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.match.001
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs covering opening a bank account and debit-card vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.translate.001
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Key verbs for opening a bank account; *abrir* stays in the infinitive after *quiero* or *me gustaría*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson02.choose.001
     lesson_content_key: es.a2.unit18.lesson02.que_necesito_para_abrir
-    type: word_order
-    frame: {text: "Traigo mi {item}.", language_code: es, direction: ltr}
-    slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Traigo mi {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Identificación is feminine, but mi does not change before singular nouns.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson02.translate.002
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Requirements for opening an account, pairing *identificación* with core bank nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson02.listen.001
+    lesson_content_key: es.a2.unit18.lesson02.que_necesito_para_abrir
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio cues for *identificación* and core bank terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson02.match.001
+    lesson_content_key: es.a2.unit18.lesson02.que_necesito_para_abrir
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs connecting *identificación* with account and card vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson02.translate.001
     lesson_content_key: es.a2.unit18.lesson02.que_necesito_para_abrir
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p5}
+    slots: {item: *l2_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The bank adviser asks Mateo for these things and services.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson03.fill.001
+    feedback_frame: {text: "Unambiguous noun *identificación*; remember the accent on *-ón*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.choose.001
     lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
-    type: fill_in_blank
-    frame: {text: "¿Cuál es mi {item} actual? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Saldo is the money available in an account; actual means current here.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson03.translate.002
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Debit cards, balances, and the future tense *daremos* with formal *le*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.listen.001
     lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
-    type: translation
-    frame: {text: "We will give you a debit card.", language_code: en, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Le daremos una {item} de débito.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Le means to you (formal); daremos is the future of dar.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson03.match.003
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken words from receiving a debit card; *débito* carries an accent on *é*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.match.001
     lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
-    slots: {first: *p8, second: *p8, third: *p8, fourth: *p8, fifth: *p8, sixth: *p8}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Tarjeta de débito is a debit card; a credit card is tarjeta de crédito.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson04.fill.001
-    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
-    type: fill_in_blank
-    frame: {text: "¿Cómo puedo {item} mi saldo? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p9, hint: *p9}
+    feedback_frame: {text: "Card, balance, and bank-service pairs.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.translate.001
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Consultar means to look something up or check it, not only to consult a person.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson04.order.002
-    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
-    type: word_order
-    frame: {text: "Puede consultar su saldo en {item}.", language_code: es, direction: ltr}
-    slots: {item: *p10}
-    answer_derivation: {kind: render_frame, frame: {text: "Puede consultar su saldo en {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "En línea means online.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson04.choose.003
+    feedback_frame: {text: "Card and balance terms; *daremos* is the future 'we will give'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.choose.001
     lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p11}
+    slots: {item: *l4_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The adviser explains how Mateo can check his balance.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Checking a balance with *consultar*, *en línea*, and *puede*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.listen.001
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio from asking how to check an account balance.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.match.001
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Verbs and expressions for checking your balance online or in person.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.translate.001
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Core terms for checking an account; *cómo* takes an accent in questions.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.choose.001
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Bank leaflet terms including *sucursal*, *transferencias*, and *gratuita*/*gratuitas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.listen.001
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between plural *gratuitas* and singular *gratuita*, plus stress on *teléfono*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit18.lesson05.match.001
     lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
-    slots: {first: *p12, second: *p12, third: *p12, fourth: *p12, fifth: *p12, sixth: *p12}
+    slots: {first: *l5a_pool, second: *l5a_pool, third: *l5a_pool, fourth: *l5a_pool, fifth: *l5a_pool, sixth: *l5a_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Entre means between or among; cualquier means any.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.002
+    feedback_frame: {text: "Pairs from the bank leaflet covering branches, phones, and free transfers.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.choose.002
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Bank leaflet terms including *sucursal*, *transferencias*, and *gratuita*/*gratuitas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.listen.002
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between plural *gratuitas* and singular *gratuita*, plus stress on *teléfono*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.match.002
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5b_match, second: *l5b_match, third: *l5b_match, fourth: *l5b_match, fifth: *l5b_match, sixth: *l5b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs from the bank leaflet covering branches, phones, and free transfers.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.001
     lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p13}
+    slots: {item: *l5_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The leaflet uses these words about services and branches.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Clear leaflet nouns; *transferencias* and *cuentas* take feminine plural agreement.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit18.lesson06.choose.001
     lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p14}
+    slots: {item: *l6_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Mateo and the adviser close the appointment with these words.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Closing phrases from Mateo opening his account, including preterite *abrió*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.listen.001
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken closing phrases: *excelente*, *muchas*, and past-tense *abrió*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.match.001
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Expressions and core bank terms from closing the appointment.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.fill.001
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: fill_in_blank
+    frame: {text: "Voy al {item} (bank) esta tarde.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_banco}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Ir al banco* uses *al* (*a + el*) before masculine *banco*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.translate.002
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: translation
+    frame: {text: "I am going to the bank.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_banco}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voy al {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Ir al banco* uses *al* (*a + el*) before masculine *banco*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.order.001
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: word_order
+    frame: {text: "Necesito abrir una {item} nueva", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cuenta}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesito abrir una {item} nueva", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Cuenta* is feminine singular (*una cuenta*) and means bank account here.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.translate.003
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: translation
+    frame: {text: "I want to open an account.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cuenta}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero abrir una {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Cuenta* is feminine singular (*una cuenta*) and means bank account here.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.fill.003
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: fill_in_blank
+    frame: {text: "Me gustaría abrir una cuenta {item} (bank, feminine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_bancaria}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adjective *bancaria* follows and agrees with feminine *cuenta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.translate.004
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: translation
+    frame: {text: "I want to open a bank account.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_bancaria}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero abrir una cuenta {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Adjective *bancaria* follows and agrees with feminine *cuenta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.order.002
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: word_order
+    frame: {text: "Quiero {item} una cuenta hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_abrir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero {item} una cuenta hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Abrir* stays in the infinitive directly after *quiero*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.fill.002
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: fill_in_blank
+    frame: {text: "Me {item} (would like) consultar mi saldo hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_gustaría"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Me gustaría* is a polite conditional opener followed by an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson01.translate.005
+    lesson_content_key: es.a2.unit18.lesson01.me_gustaria_abrir_cuenta
+    type: translation
+    frame: {text: "I would like to open an account.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_gustaría"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me {item} abrir una cuenta.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Me gustaría* is a polite conditional opener followed by an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson02.order.001
+    lesson_content_key: es.a2.unit18.lesson02.que_necesito_para_abrir
+    type: word_order
+    frame: {text: "Traigo mi {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_identificación"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Traigo mi {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Mi* stays invariant before feminine nouns like *identificación*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.order.001
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: word_order
+    frame: {text: "Recibirá su {item} por correo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_tarjeta}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Recibirá su {item} por correo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tarjeta* is feminine singular (*una tarjeta de débito*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.fill.002
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: fill_in_blank
+    frame: {text: "Le daremos una tarjeta de {item} (debit).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_débito"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tarjeta de débito* carries an accent on the *é* of *débito*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.fill.001
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: fill_in_blank
+    frame: {text: "¿Cuál es mi {item} (balance) actual?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_saldo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Saldo* is masculine singular (*mi saldo*) for an account balance.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.translate.002
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: translation
+    frame: {text: "I want to check my balance.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_saldo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero consultar mi {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Saldo* is masculine singular (*mi saldo*) for an account balance.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.order.002
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: word_order
+    frame: {text: "Nosotros {item} daremos una tarjeta", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_le}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nosotros {item} daremos una tarjeta", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Indirect object pronoun *le* addresses formal *usted* ('to you') before *daremos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.translate.003
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: translation
+    frame: {text: "Today we will give you your new card. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_le}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hoy {item} daremos su tarjeta nueva.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Indirect object pronoun *le* addresses formal *usted* ('to you') before *daremos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson03.fill.003
+    lesson_content_key: es.a2.unit18.lesson03.la_tarjeta_de_debito
+    type: fill_in_blank
+    frame: {text: "Nosotros le {item} (will give) una tarjeta nueva.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_daremos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Daremos* is the *nosotros* future form of *dar* ('we will give').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.fill.002
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: fill_in_blank
+    frame: {text: "Buenos días, ¿{item} (how) puedo consultar mi saldo?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: "w_cómo"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Question word *cómo* carries an accent mark on the first *ó*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.translate.002
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: translation
+    frame: {text: "How can I open an account?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: "w_cómo"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} puedo abrir una cuenta?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Question word *cómo* carries an accent mark on the first *ó*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.fill.001
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: fill_in_blank
+    frame: {text: "¿Cómo puedo {item} (to check) mi saldo?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_consultar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Consultar* means to check or look up information like a balance.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.order.001
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: word_order
+    frame: {text: "Usted {item} consultar su saldo hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_puede}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Usted {item} consultar su saldo hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Formal *usted* pairs with *puede* followed by an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.translate.003
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: translation
+    frame: {text: "You can open an account today. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_puede}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Usted {item} abrir una cuenta hoy.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Formal *usted* pairs with *puede* followed by an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.order.002
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: word_order
+    frame: {text: "Puede consultar su saldo en {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_línea"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Puede consultar su saldo en {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*En línea* is a fixed expression meaning 'online'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.translate.004
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: translation
+    frame: {text: "We can check the balance online.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_línea"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Podemos consultar el saldo en {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*En línea* is a fixed expression meaning 'online'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.fill.003
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: fill_in_blank
+    frame: {text: "Puede consultar en línea {item} (or) en el banco.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_o}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Conjunction *o* means 'or' between alternatives.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson04.translate.005
+    lesson_content_key: es.a2.unit18.lesson04.consultar_el_saldo
+    type: translation
+    frame: {text: "Online or at the bank?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_o}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿En línea {item} en el banco?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Conjunction *o* means 'or' between alternatives.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.fill.001
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: fill_in_blank
+    frame: {text: "Recibirá una tarjeta de débito {item} (free of charge, feminine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_gratuita}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine singular *gratuita* agrees with *una tarjeta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.002
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "You will receive a free card. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_gratuita}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Recibirá una tarjeta {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine singular *gratuita* agrees with *una tarjeta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.order.001
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: word_order
+    frame: {text: "Puede consultar por {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_teléfono"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Puede consultar por {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Por teléfono* means 'by phone'; mind the accent on *teléfono*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.fill.002
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: fill_in_blank
+    frame: {text: "Puede ir a {item} (any) sucursal del banco.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cualquier}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Cualquier* is the shortened form used directly before a singular noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.003
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "You can go to any branch. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cualquier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Puede ir a {item} sucursal.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Cualquier* is the shortened form used directly before a singular noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.order.002
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: word_order
+    frame: {text: "Hay una {item} cerca de aquí", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_sucursal}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hay una {item} cerca de aquí", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Sucursal* is feminine singular (*una sucursal*) for a bank branch.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.004
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "The branch is near my house.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_sucursal}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} está cerca de mi casa.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Sucursal* is feminine singular (*una sucursal*) for a bank branch.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.fill.003
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: fill_in_blank
+    frame: {text: "Aquí {item} (the, feminine plural) transferencias son gratuitas.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_las}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine plural *las* agrees with *transferencias*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.005
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "I have the accounts here.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: w_las}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo {item} cuentas aquí.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *las* agrees with *transferencias*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.order.003
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: word_order
+    frame: {text: "Todas las {item} son gratuitas", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_transferencias}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Todas las {item} son gratuitas", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Transferencias* is feminine plural (*las transferencias*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.fill.004
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: fill_in_blank
+    frame: {text: "Las transferencias {item} (between) cuentas son gratuitas.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: preposition, agreement_tags: {semantic: w_entre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Entre* means 'between' or 'among'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.006
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "We need transfers between accounts.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: preposition, agreement_tags: {semantic: w_entre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesitamos transferencias {item} cuentas.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Entre* means 'between' or 'among'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.order.004
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: word_order
+    frame: {text: "Tengo dos {item} en este banco", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cuentas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo dos {item} en este banco", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *cuentas* means 'accounts'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.fill.005
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: fill_in_blank
+    frame: {text: "Son cuentas del {item} (same) banco.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mismo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine singular *mismo* precedes *banco* (*del mismo banco*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.007
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "I work at the same bank.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mismo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Trabajo en el {item} banco.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine singular *mismo* precedes *banco* (*del mismo banco*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.order.005
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: word_order
+    frame: {text: "Las cuentas {item} gratuitas hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_son}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Las cuentas {item} gratuitas hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *son* (*ser*) describes permanent features like being free of charge.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.008
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "The transfers are free of charge.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_son}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Las transferencias {item} gratuitas.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *son* (*ser*) describes permanent features like being free of charge.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.fill.006
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: fill_in_blank
+    frame: {text: "En este banco las cuentas son {item} (free of charge, feminine plural).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_gratuitas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine plural *gratuitas* agrees with *cuentas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson05.translate.009
+    lesson_content_key: es.a2.unit18.lesson05.leer_el_folleto
+    type: translation
+    frame: {text: "The accounts are free of charge.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_gratuitas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Las cuentas son {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *gratuitas* agrees with *cuentas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.fill.001
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: fill_in_blank
+    frame: {text: "{item} (excellent), muchas gracias por su ayuda.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_excelente}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Excelente* is invariable for gender and expresses strong approval.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.translate.001
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: translation
+    frame: {text: "Excellent, thank you very much.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_excelente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, muchas gracias.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Excelente* is invariable for gender and expresses strong approval.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.order.001
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: word_order
+    frame: {text: "Tengo {item} cuentas en este banco", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_muchas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo {item} cuentas en este banco", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *muchas* agrees with *cuentas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.translate.002
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: translation
+    frame: {text: "Thank you very much for everything.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_muchas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} gracias por todo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *muchas* agrees with *cuentas*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit18.lesson06.fill.002
     lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
     type: fill_in_blank
-    frame: {text: "Mateo {item} una cuenta bancaria. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p15, hint: *p15}
+    frame: {text: "Mateo {item} (opened, past) una cuenta bancaria.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_abrió"}}}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Abrió is the past tense of abrir for he or she.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Abrió* is the third-person preterite of *abrir* ('he/she opened').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit18.lesson06.translate.003
+    lesson_content_key: es.a2.unit18.lesson06.mateo_abre_la_cuenta
+    type: translation
+    frame: {text: "Mateo opened an account yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_abrió"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo {item} una cuenta ayer.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Abrió* is the third-person preterite of *abrir* ('he/she opened').", language_code: en, direction: ltr}
