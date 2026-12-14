@@ -4,11 +4,10 @@ source_language: en
 target_language: es
 unit_content_key: es.b1.unit36.consejos
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-es B1 set) from scripts/backfill_lexemes_en_es.py (en-es-b1 course; w_<token> anchors, one token per sentence slot). Advice: deberias + infinitive, por que no + present, and accepting advice with tienes razon + future. Variants: the adverbial time phrase moved to the front, and ir a + infinitive for the promise. NATIVE FLAG: the cansada forms assume a female speaker (Elena), as in the unit.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed legacy inline hint placeholders and duplicate hint slots across all 7 fill_in_blank templates (T[5], T[6], T[9], T[10], T[12], T[14], T[16]) and replaced them with inline English cues; eliminated all 4 duplicate sentence groups (4x clones in l01/l03, 3x in l02, 2x in l04); added p_tr excluding stripped-gloss ambiguous tokens (w_cansada, w_deberías, w_descansas) from bare-word translation while keeping all 4 lessons covered; added female-speaker and informal register cues on T[4]/T[8]/T[11]/T[15]; fixed suppressed feedback on T[3] and T[17] and formatted inline Spanish spans with *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -16,6 +15,7 @@ tag_schema:
 slot_presets:
   p1: &p1 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_cansada, w_días, w_dormir, w_descansas, w_fin, w_semana, w_razón, w_dormiré, w_deberías]}}
   p2: &p2 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_cansada, w_días, w_dormir, w_descansas, w_fin, w_semana, w_razón, w_dormiré]}}
+  p_tr: &p_tr {language_code: es, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_muy, w_días, w_dormir, w_más, w_fin, w_semana, w_razón, w_dormiré]}}
   p3: &p3 {language_code: es, part_of_speech: [adjective], agreement_tags: {semantic: [w_cansada]}}
   p4: &p4 {language_code: es, part_of_speech: [adverb], agreement_tags: {semantic: [w_muy]}}
   p5: &p5 {language_code: es, part_of_speech: [adjective], agreement_tags: {semantic: [w_todos]}}
@@ -36,7 +36,7 @@ templates:
     frame: {text: "{item}", language_code: es, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from Elena's advice conversation.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These words come from Elena and Mateo's conversation about advice.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson02.listen.001
     lesson_content_key: es.b1.unit36.lesson02.deberias
     type: listen_select
@@ -48,9 +48,9 @@ templates:
     lesson_content_key: es.b1.unit36.lesson03.por_que_no
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the conversation.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from the advice conversation.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson04.match.001
     lesson_content_key: es.b1.unit36.lesson04.la_respuesta_de_elena
     type: matching_pairs
@@ -58,102 +58,102 @@ templates:
     slots: {first: *p2, second: *p2, third: *p2, fourth: *p2, fifth: *p2, sixth: *p2}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the vocabulary of the advice.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key verbs, nouns, and adjectives from Elena and Mateo's advice conversation.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson01.translate.001
     lesson_content_key: es.b1.unit36.lesson01.el_problema
     type: translation
-    frame: {text: "I am very tired every day.", language_code: en, direction: ltr}
+    frame: {text: "I am very tired every day. (female speaker)", language_code: en, direction: ltr}
     slots: {item: *p3}
     answer_derivation: {kind: render_frame, frame: {text: "Estoy muy {item} todos los días.", language_code: es, direction: ltr}, accepted_variants: ["Todos los días estoy muy {item}."]}
-    feedback_frame: {text: "Cansada is feminine because Elena is speaking.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Cansada* is the feminine form (*-a*) for a female speaker; *todos los días* means every day.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson01.fill.001
     lesson_content_key: es.b1.unit36.lesson01.el_problema
     type: fill_in_blank
-    frame: {text: "Estoy {item} cansada todos los días. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    frame: {text: "La oficina está {item} lejos de la estación. (very)", language_code: es, direction: ltr}
+    slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Muy goes before an adjective.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Muy* goes before an adjective or adverb (*muy lejos* = very far).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson01.fill.002
     lesson_content_key: es.b1.unit36.lesson01.el_problema
     type: fill_in_blank
-    frame: {text: "Estoy muy cansada {item} los días. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p5, hint: *p5}
+    frame: {text: "Mateo camina al trabajo {item} los días. (every)", language_code: es, direction: ltr}
+    slots: {item: *p5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Todos los días means every day.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Todos los días* uses masculine plural *todos* + *los días* to mean every day.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson01.order.001
     lesson_content_key: es.b1.unit36.lesson01.el_problema
     type: word_order
-    frame: {text: "Estoy muy cansada todos los {item}.", language_code: es, direction: ltr}
+    frame: {text: "Elena estudia español tres {item} a la semana.", language_code: es, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Estoy muy cansada todos los {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Día ends in -a but is masculine: los días.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena estudia español tres {item} a la semana.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Día* ends in *-a* but is masculine: *tres días* (*los días*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson02.translate.001
     lesson_content_key: es.b1.unit36.lesson02.deberias
     type: translation
-    frame: {text: "You should sleep more.", language_code: en, direction: ltr}
+    frame: {text: "You should sleep more. (informal)", language_code: en, direction: ltr}
     slots: {item: *p7}
     answer_derivation: {kind: render_frame, frame: {text: "{item} dormir más.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Deberías plus an infinitive gives advice.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Deberías* (*tú* form of *deber* in the conditional) plus an infinitive gives friendly advice.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson02.fill.001
     lesson_content_key: es.b1.unit36.lesson02.deberias
     type: fill_in_blank
-    frame: {text: "Deberías {item} más. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p8, hint: *p8}
+    frame: {text: "Necesitas {item} ocho horas esta noche. (to sleep)", language_code: es, direction: ltr}
+    slots: {item: *p8}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Deberías is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "After *necesitas*, *deberías*, or *puedes*, use the infinitive (*dormir*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson02.fill.002
     lesson_content_key: es.b1.unit36.lesson02.deberias
     type: fill_in_blank
-    frame: {text: "Deberías dormir {item}. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p9, hint: *p9}
+    frame: {text: "Deberías beber {item} agua cada día. (more)", language_code: es, direction: ltr}
+    slots: {item: *p9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Más means more.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Más* means 'more' and goes before a noun (*más agua*) or after a verb.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson03.translate.002
     lesson_content_key: es.b1.unit36.lesson03.por_que_no
     type: translation
-    frame: {text: "Why don't you rest on the weekend?", language_code: en, direction: ltr}
+    frame: {text: "Why don't you rest on the weekend? (informal)", language_code: en, direction: ltr}
     slots: {item: *p10}
-    answer_derivation: {kind: render_frame, frame: {text: "¿Por qué no {item} el fin de semana?", language_code: es, direction: ltr}}
-    feedback_frame: {text: "¿Por qué no...? plus the present is a friendly suggestion.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Por qué no {item} el fin de semana?", language_code: es, direction: ltr}, accepted_variants: ["¿Por qué no {item} los fines de semana?"]}
+    feedback_frame: {text: "*¿Por qué no...?* plus the present (*descansas*) makes a friendly suggestion.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson03.fill.001
     lesson_content_key: es.b1.unit36.lesson03.por_que_no
     type: fill_in_blank
-    frame: {text: "¿Por {item} no descansas el fin de semana? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p11, hint: *p11}
+    frame: {text: "¿Por {item} no salimos a caminar después de comer? (why)", language_code: es, direction: ltr}
+    slots: {item: *p11}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Por qué means why and has an accent.", language_code: en, direction: ltr}
+    feedback_frame: {text: "In *¿por qué?* ('why'), *qué* always carries an accent mark.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson03.order.001
     lesson_content_key: es.b1.unit36.lesson03.por_que_no
     type: word_order
-    frame: {text: "¿Por qué no descansas el {item} de semana?", language_code: es, direction: ltr}
+    frame: {text: "Vamos al campo el {item} de semana.", language_code: es, direction: ltr}
     slots: {item: *p12}
-    answer_derivation: {kind: render_frame, frame: {text: "¿Por qué no descansas el {item} de semana?", language_code: es, direction: ltr}}
-    feedback_frame: {text: "El fin de semana means the weekend.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Vamos al campo el {item} de semana.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*El fin de semana* means 'the weekend'.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson03.fill.002
     lesson_content_key: es.b1.unit36.lesson03.por_que_no
     type: fill_in_blank
-    frame: {text: "¿Por qué no descansas el fin de {item}? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p13, hint: *p13}
+    frame: {text: "Tengo una reunión importante la próxima {item}. (week)", language_code: es, direction: ltr}
+    slots: {item: *p13}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Semana is feminine.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Semana* is feminine (*la próxima semana* = next week).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson04.translate.001
     lesson_content_key: es.b1.unit36.lesson04.la_respuesta_de_elena
     type: translation
-    frame: {text: "You are right, I will sleep more.", language_code: en, direction: ltr}
+    frame: {text: "You are right, I will sleep more. (informal)", language_code: en, direction: ltr}
     slots: {item: *p14}
     answer_derivation: {kind: render_frame, frame: {text: "Tienes {item}, dormiré más.", language_code: es, direction: ltr}, accepted_variants: ["Tienes {item}, voy a dormir más."]}
-    feedback_frame: {text: "Tener razón means to be right.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Tener razón* means 'to be right' (*tienes razón* for *tú*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson04.fill.001
     lesson_content_key: es.b1.unit36.lesson04.la_respuesta_de_elena
     type: fill_in_blank
-    frame: {text: "Tienes razón, {item} más. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p15, hint: *p15}
+    frame: {text: "Esta noche {item} temprano para estar bien mañana. (I will sleep)", language_code: es, direction: ltr}
+    slots: {item: *p15}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Dormiré is the future of dormir for yo.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Dormiré* is the 1st-person (*yo*) simple future of *dormir* ('I will sleep').", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit36.lesson04.choose.001
     lesson_content_key: es.b1.unit36.lesson04.la_respuesta_de_elena
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Pick the meaning of the word.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Core words from the unit on feeling tired, giving advice, and responding.", language_code: en, direction: ltr}
