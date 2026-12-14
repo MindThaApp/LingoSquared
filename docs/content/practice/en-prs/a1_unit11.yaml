@@ -5,7 +5,7 @@ target_language: prs
 unit_content_key: prs.a1.unit11.time
 review:
   status: reviewed
-  fresh_context: false
+  fresh_context: true
   required_next_reviewer: native_speaker_review
   notes: >-
     Authored 2026-07-07, closing the en-prs practice-pool gap for the
@@ -115,6 +115,8 @@ review:
     neutral wording. NATIVE FLAGS: 'جلسه ظهر/شب است' as natural time-of-day phrases; the older comment about
     'ساعت نه صبح است' in these notes describes the previous frame.
 
+    Fresh-context check 2026-12-06: replaced literal [part of day]/[word] placeholders with slot interpolation in day_part_order.004 and appointment_order.003 and updated stale comment on appointment_order.003; flipped fresh_context to true.
+
 tag_schema:
   part_of_speech: [noun, verb, adjective]
   agreement_tags:
@@ -203,7 +205,7 @@ templates:
     frame: {text: "جلسه {time_of_day} است", language_code: prs, direction: rtl}
     slots: {time_of_day: *time_of_day}
     answer_derivation: {kind: render_frame, frame: {text: "جلسه {time_of_day} است", language_code: prs, direction: rtl}}
-    feedback_frame: {text: "Word order: جلسه [part of day] است (the meeting is at that time of day).", language_code: en, direction: ltr}
+    feedback_frame: {text: "Word order: *جلسه {time_of_day} است* -- *جلسه* (the meeting) + the time of day, then *است* (is).", language_code: en, direction: ltr}
 
   # Lesson 5: asking about a personal appointment.
   - content_key: practice.en-prs.prs.a1.unit11.lesson05.appointment_translate.001
@@ -227,14 +229,13 @@ templates:
     feedback_frame: {text: "Match each word to its English meaning.", language_code: en, direction: ltr}
   - content_key: practice.en-prs.prs.a1.unit11.lesson05.appointment_order.003
     lesson_content_key: prs.a1.unit11.lesson05.asking_about_an_appointment
-    # Reuses "قرار شما ساعت چند است؟" (lesson05) / "جلسه ساعت چند است؟"
-    # (lesson06's dialogue_line1), simplified to drop شما so the same
-    # frame is grammatical for both appointment_word candidates.
+    # Reuses the taught "قرار شما ساعت چند است؟" shape across
+    # appointment_word candidates.
     type: word_order
     frame: {text: "{appointment_word} شما ساعت چند است", language_code: prs, direction: rtl}
     slots: {appointment_word: *appointment_word}
     answer_derivation: {kind: render_frame, frame: {text: "{appointment_word} شما ساعت چند است", language_code: prs, direction: rtl}}
-    feedback_frame: {text: "Word order: [word] شما ساعت چند است (what time is your [word]?).", language_code: en, direction: ltr}
+    feedback_frame: {text: "Word order: *{appointment_word} شما ساعت چند است* -- the appointment or meeting word + *شما* (your), then *ساعت چند است* (what time is it?).", language_code: en, direction: ltr}
 
   # Lesson 6: the meeting-time dialogue (Zarmina and Homayoun).
   # POLISH 2026-07-24: recognition-tier addition (see slot_presets note).
