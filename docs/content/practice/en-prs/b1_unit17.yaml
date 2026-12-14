@@ -4,16 +4,10 @@ source_language: en
 target_language: prs
 unit_content_key: prs.b1.unit17.regrets
 review:
-  status: unreviewed
-  fresh_context: 'false'
-  notes: >-
-    en-prs B1 practice pack (unit17 regrets), authored 2026-11-06. THIN: 13 lexemes over 5 of 6 lessons (lesson06 wrapup has none). Pool for MC/matching/translation = UNION of lesson01-04 tags (10 content tokens: درس، می‌خواندم، می‌خواند، خوانده، آمده، می‌گذراندم، نگذراندم، نگذراند، متأسفانه، دفعهٔ). Untagged کاش (particle) is outside every pool.
-        MIS-GLOSS EXCLUSION (recipe 0.1): می‌خورد is glossed "eats; takes" but the unit teaches the collocation افسوس می‌خورد = "feels regret"; it is kept out by omitting the lesson05 tag from the broad pool. Same omission drops افسوس and می‌گذراند from MC/matching pools; lesson05 is hosted only by the single-candidate fill (افسوس, lesson05 tag + pos noun) and a single-candidate bare-word translation, so recognition covers lessons 1-4 only (below the all-lesson recognition coverage bar, deliberate). Coordinator: route a backfill gloss fix for می‌خورد.
-        Anchors: درس (lesson01 noun), متأسفانه (lesson03 adverb), دفعهٔ (lesson04 noun), افسوس (lesson05 noun), word_order خوانده/آمده in 'کاش زودتر {item} بودم' (lesson02 verbs, both grammatical). Unit-specific lesson tags so unit = course scope.
-        15 templates: MC x4, fill x4, word_order x1, matching x1, translation x5. No listen_select (no prs TTS).
-        Review 2026-11-06 (author pass, unreviewed): needs the standard
-        fresh-context review before import.
-
+  status: reviewed
+  fresh_context: true
+  required_next_reviewer: native_speaker_review
+  notes: '2026-12-06 fresh-context review (paired with realizations/prs/b1_unit17_regrets.yaml and overlays/en-prs/b1_unit17.yaml). Checked all 15 templates (14 unit specs; 10 in broad pool) cleanly via practice-validate, unit-scope, slot, fill-in-blank, and Dari-register checks. Fixes: fixed static feedback bug on 2-candidate word_order template lesson02.order.001 (slot matches both خوانده and آمده, so replaced hardcoded ''کاش زودتر آمده بودم.'' with parameterized ''کاش زودتر {item} بودم.'' + past-wish grammar note); updated all 4 multiple_choice, 1 matching_pairs, and 5 translation feedback_frames to learner-facing unit feedback. Backfill follow-up outside scope: می‌خورد is glossed ''eats; takes'' instead of the unit''s collocation افسوس می‌خورد ''feels regret'' (kept out via lesson01-04 union on *uw); دفعهٔ is bound ''time (of)''; می‌خواندم is glossed ''I was studying; I used to study'' while also used after باید in the unit. Prior notes: en-prs B1 practice pack (unit17 regrets), authored 2026-11-06. THIN: 13 lexemes over 5 of 6 lessons (lesson06 wrapup has none). Pool for MC/matching/translation = UNION of lesson01-04 tags (10 content tokens: درس، می‌خواندم، می‌خواند، خوانده، آمده، می‌گذراندم، نگذراندم، نگذراند، متأسفانه، دفعهٔ). Untagged کاش (particle) is outside every pool. MIS-GLOSS EXCLUSION (recipe 0.1): می‌خورد is glossed "eats; takes" but the unit teaches the collocation افسوس می‌خورد = "feels regret"; it is kept out by omitting the lesson05 tag from the broad pool. Same omission drops افسوس and می‌گذراند from MC/matching pools; lesson05 is hosted only by the single-candidate fill (افسوس, lesson05 tag + pos noun) and a single-candidate bare-word translation, so recognition covers lessons 1-4 only (below the all-lesson recognition coverage bar, deliberate). Coordinator: route a backfill gloss fix for می‌خورد. Anchors: درس (lesson01 noun), متأسفانه (lesson03 adverb), دفعهٔ (lesson04 noun), افسوس (lesson05 noun), word_order خوانده/آمده in ''کاش زودتر {item} بودم'' (lesson02 verbs, both grammatical). Unit-specific lesson tags so unit = course scope. 15 templates: MC x4, fill x4, word_order x1, matching x1, translation x5. No listen_select (no prs TTS). Review 2026-11-06 (author pass, unreviewed): needs the standard fresh-context review before import.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -50,7 +44,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is from this unit''s vocabulary.'
+    text: '{item} is part of this unit''s regrets and past-wishes vocabulary.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson02.choose.001
@@ -61,7 +55,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is from this unit''s vocabulary.'
+    text: '{item} is part of this unit''s regrets and past-wishes vocabulary.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson03.choose.001
@@ -72,7 +66,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is from this unit''s vocabulary.'
+    text: '{item} is part of this unit''s regrets and past-wishes vocabulary.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson04.choose.001
@@ -83,7 +77,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_gloss, slot: item}
   feedback_frame:
-    text: '{item} is from this unit''s vocabulary.'
+    text: '{item} is part of this unit''s regrets and past-wishes vocabulary.'
     language_code: en
     direction: ltr
 # ---- structured ----
@@ -161,7 +155,7 @@ templates:
     kind: render_frame
     frame: {text: 'کاش زودتر {item} بودم.', language_code: prs, direction: rtl}
   feedback_frame:
-    text: 'کاش زودتر آمده بودم. = I wish I had come earlier.'
+    text: 'کاش زودتر {item} بودم. — کاش + past participle + بودم expresses a past wish ("I wish I had ... earlier").'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson02.match.001
@@ -180,7 +174,7 @@ templates:
     slots: [first, second, third, fourth, fifth, sixth]
   answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
   feedback_frame:
-    text: 'Match each Dari word with its English meaning.'
+    text: 'Each Dari word pairs with its English meaning from the regrets unit.'
     language_code: en
     direction: ltr
 # ---- production ----
@@ -192,7 +186,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: 'Type the Dari word.'
+    text: 'The Dari word is {item}.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson02.translate.001
@@ -203,7 +197,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: 'Type the Dari word.'
+    text: 'The Dari word is {item}.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson03.translate.001
@@ -214,7 +208,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: 'Type the Dari word.'
+    text: 'The Dari word is {item}.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson04.translate.001
@@ -225,7 +219,7 @@ templates:
     item: *uw
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: 'Type the Dari word.'
+    text: 'The Dari word is {item}.'
     language_code: en
     direction: ltr
 - content_key: practice.en-prs.prs.b1.unit17.lesson05.translate.001
@@ -240,6 +234,6 @@ templates:
         semantic: en_prs_b1_unit17_lesson05_words
   answer_derivation: {kind: slot_text, slot: item}
   feedback_frame:
-    text: 'Type the Dari word.'
+    text: 'The Dari word is {item}.'
     language_code: en
     direction: ltr
