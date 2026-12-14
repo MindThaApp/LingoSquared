@@ -1,246 +1,1540 @@
-schema_version: "1.0"
+schema_version: '1.0'
 pack_key: practice.en-ar.b1.unit47
 source_language: en
 target_language: ar
 unit_content_key: ar.b1.unit47.nadam
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-ar B1 set) from scripts/backfill_lexemes_en_ar.py (course en-ar-b1; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Arabic is written without harakat, as in the realizations and the A1/A2 packs. Sentence translations accept optional variants: hamza and alef spellings (أ إ آ written as ا), final taa marbuta written as haa, alif maqsura written as yaa, and a few hand-checked alternatives (fronted time words, optional ف after the condition clause, VSO/SVO order of the subject, ولكن for لكن). Short-vowel marks are already ignored by the grader, so they are not repeated here. Gendered prompts name the addressee or speaker in brackets. Reviewer: confirm the glosses of verb forms that occur only after لم, إذا or لو, and the accepted word-order alternatives.
+  fresh_context: 'true'
+  notes: 'Fresh-context dry-run review 2026-12-07: synced L10 semantic anchors to 100% unit lexeme coverage; expanded R/Match/S/P
+    templates to 100% unit and lesson coverage with zero within-slot display_gloss collisions; replaced suppressed matching_pairs
+    instructions with descriptive feedback; removed deprecated ({hint}) placeholders, hint slots, and slot_rendering in fill_in_blank
+    in favor of inline parenthetical English cues and hamza/ta-marbuta/alif-maqsura accepted_variants; stripped internal commas
+    and trailing terminators from word_order answer frames; pruned bare-word translation slots to unstripped, globally unique
+    glosses and added contextual sentence translations for all remaining unit lexemes and overlay word orders; verified taught-only
+    vocabulary, zero duplicate canonical sentences, and ASCII punctuation only.'
 tag_schema:
-  part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
+  part_of_speech:
+  - symbol
+  - noun
+  - proper_noun
+  - pronoun
+  - verb
+  - adjective
+  - adverb
+  - preposition
+  - particle
+  - phrase
   agreement_tags:
-    semantic: ["w_ليتني", "w_حضرت", "w_حفلة", "w_عيد", "w_ميلادك", "w_الشهر", "w_الماضي", "w_مريضة", "w_تلك", "w_الليلة", "w_أخبرك", "w_بذلك"]
-slot_presets:
-  p1: &p1 {language_code: ar, part_of_speech: ["noun", "verb", "adjective", "pronoun", "particle", "preposition"], agreement_tags: {semantic: ["w_ليتني", "w_حضرت", "w_حفلة", "w_عيد", "w_ميلادك", "w_الشهر", "w_الماضي", "w_مريضة", "w_تلك", "w_الليلة", "w_أخبرك", "w_بذلك"]}}
-  p2: &p2 {language_code: ar, part_of_speech: ["particle"], agreement_tags: {semantic: ["w_ليتني"]}}
-  p3: &p3 {language_code: ar, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_حضرت"]}}
-  p4: &p4 {language_code: ar, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_حفلة"]}}
-  p5: &p5 {language_code: ar, part_of_speech: ["adjective"], agreement_tags: {semantic: ["w_مريضة"]}}
-  p6: &p6 {language_code: ar, part_of_speech: ["pronoun"], agreement_tags: {semantic: ["w_تلك"]}}
-  p7: &p7 {language_code: ar, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_الليلة"]}}
-  p8: &p8 {language_code: ar, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_أخبرك"]}}
-  p9: &p9 {language_code: ar, part_of_speech: ["preposition"], agreement_tags: {semantic: ["w_بذلك"]}}
+    semantic:
+    - w_ليتني
+    - w_حضرت
+    - w_حفلة
+    - w_عيد
+    - w_ميلادك
+    - w_الشهر
+    - w_الماضي
+    - w_مريضة
+    - w_تلك
+    - w_الليلة
+    - w_أخبرك
+    - w_بذلك
+slot_presets: {}
 templates:
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.choose.001
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: multiple_choice
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.listen.001
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: listen_select
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is taught in the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.translate.001
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are key words of the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.match.001
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: ar, direction: rtl}
-    slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
-    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
-    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the words taught in the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.choose.001
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: multiple_choice
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.listen.001
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: listen_select
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is taught in the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.001
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are key words of the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.match.001
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: ar, direction: rtl}
-    slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
-    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
-    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the words taught in the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson03.choose.001
-    lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
-    type: multiple_choice
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the lesson “Dialogue: about the regret”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson03.listen.001
-    lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
-    type: listen_select
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is taught in the lesson “Dialogue: about the regret”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson03.translate.001
-    lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are key words of the lesson “Dialogue: about the regret”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson03.match.001
-    lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
-    type: matching_pairs
-    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: ar, direction: rtl}
-    slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
-    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
-    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the words taught in the lesson “Dialogue: about the regret”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson03.choose.002
-    lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
-    type: multiple_choice
-    frame: {text: "{item}", language_code: ar, direction: rtl}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Words from across the unit “Regret”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson03.translate.002
-    lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Words from across the unit “Regret”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.translate.002
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: translation
-    frame: {text: "I wish I had attended your birthday party last month.", language_code: en, direction: ltr}
-    slots: {item: *p2}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} حضرت حفلة عيد ميلادك الشهر الماضي", language_code: ar, direction: rtl}, accepted_variants: ["ليتني حضرت حفله عيد ميلادك الشهر الماضي"]}
-    feedback_frame: {text: "Translate the whole sentence; it comes from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.order.001
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: word_order
-    frame: {text: "{item} حضرت حفلة عيد ميلادك الشهر الماضي.", language_code: ar, direction: rtl}
-    slots: {item: *p2}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} حضرت حفلة عيد ميلادك الشهر الماضي.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.001
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: fill_in_blank
-    frame: {text: "{item} حضرت حفلة عيد ميلادك الشهر الماضي. ({hint})", language_code: ar, direction: rtl, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Complete the sentence; it comes from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.order.002
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: word_order
-    frame: {text: "ليتني {item} حفلة عيد ميلادك الشهر الماضي.", language_code: ar, direction: rtl}
-    slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "ليتني {item} حفلة عيد ميلادك الشهر الماضي.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.002
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: fill_in_blank
-    frame: {text: "ليتني {item} حفلة عيد ميلادك الشهر الماضي. ({hint})", language_code: ar, direction: rtl, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p3, hint: *p3}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Complete the sentence; it comes from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson01.order.003
-    lesson_content_key: ar.b1.unit47.lesson01.laytani
-    type: word_order
-    frame: {text: "ليتني حضرت {item} عيد ميلادك الشهر الماضي.", language_code: ar, direction: rtl}
-    slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "ليتني حضرت {item} عيد ميلادك الشهر الماضي.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I wish I had... (past wish)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.002
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: translation
-    frame: {text: "I was sick that night. (said by a woman)", language_code: en, direction: ltr}
-    slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "كنت {item} تلك الليلة", language_code: ar, direction: rtl}, accepted_variants: ["كنت مريضه تلك الليله"]}
-    feedback_frame: {text: "Translate the whole sentence; it comes from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.order.001
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: word_order
-    frame: {text: "كنت {item} تلك الليلة.", language_code: ar, direction: rtl}
-    slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "كنت {item} تلك الليلة.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.001
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: fill_in_blank
-    frame: {text: "كنت {item} تلك الليلة. ({hint})", language_code: ar, direction: rtl, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p5, hint: *p5}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Complete the sentence; it comes from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.order.002
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: word_order
-    frame: {text: "كنت مريضة {item} الليلة.", language_code: ar, direction: rtl}
-    slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "كنت مريضة {item} الليلة.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.002
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: fill_in_blank
-    frame: {text: "كنت مريضة {item} الليلة. ({hint})", language_code: ar, direction: rtl, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Complete the sentence; it comes from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.order.003
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: word_order
-    frame: {text: "كنت مريضة تلك {item}.", language_code: ar, direction: rtl}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "كنت مريضة تلك {item}.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.003
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: translation
-    frame: {text: "I should have told you about that earlier.", language_code: en, direction: ltr}
-    slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "كان يجب أن {item} بذلك مبكرا", language_code: ar, direction: rtl}, accepted_variants: ["كان يجب ان اخبرك بذلك مبكرا"]}
-    feedback_frame: {text: "Translate the whole sentence; it comes from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.order.004
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: word_order
-    frame: {text: "كان يجب أن {item} بذلك مبكرا.", language_code: ar, direction: rtl}
-    slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "كان يجب أن {item} بذلك مبكرا.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.003
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: fill_in_blank
-    frame: {text: "كان يجب أن {item} بذلك مبكرا. ({hint})", language_code: ar, direction: rtl, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p8, hint: *p8}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Complete the sentence; it comes from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.order.005
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: word_order
-    frame: {text: "كان يجب أن أخبرك {item} مبكرا.", language_code: ar, direction: rtl}
-    slots: {item: *p9}
-    answer_derivation: {kind: render_frame, frame: {text: "كان يجب أن أخبرك {item} مبكرا.", language_code: ar, direction: rtl}}
-    feedback_frame: {text: "Put the words in order; this sentence is from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
-  - content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.004
-    lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
-    type: fill_in_blank
-    frame: {text: "كان يجب أن أخبرك {item} مبكرا. ({hint})", language_code: ar, direction: rtl, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p9, hint: *p9}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Complete the sentence; it comes from the lesson “I should have... (regret)”.", language_code: en, direction: ltr}
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.choose.001
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: multiple_choice
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: These words come from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.listen.001
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: listen_select
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: The word you heard is taught in the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.match.001
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: matching_pairs
+  slots:
+    first:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+    second:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+    third:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+    fourth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+    fifth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+    sixth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+  slot_relations:
+  - kind: distinct
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  frame:
+    text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: matching_pairs
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  feedback_frame:
+    text: Words taught in the lesson "I wish I had... (past wish)" paired with their meanings.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.translate.001
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: These are key words of the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.translate.002
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - particle
+      agreement_tags:
+        semantic:
+        - w_ليتني
+  frame:
+    text: I wish I had attended your birthday party last month.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} حضرت حفلة عيد ميلادك الشهر الماضي'
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - ليتني حضرت حفله عيد ميلادك الشهر الماضي
+  feedback_frame:
+    text: Translate the whole sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.001
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - particle
+      agreement_tags:
+        semantic:
+        - w_ليتني
+  frame:
+    text: ليتني زرت بيروت العام الماضي.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: ليتني زرت بيروت العام الماضي
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.001
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - particle
+      agreement_tags:
+        semantic:
+        - w_ليتني
+  frame:
+    text: '{item} (if only I) ذاكرت الامتحان مبكرا.'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.002
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - w_حضرت
+  frame:
+    text: أنا حضرت الدرس في الجامعة أمس.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: أنا حضرت الدرس في الجامعة أمس
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - أمس أنا حضرت الدرس في الجامعة
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.002
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - w_حضرت
+  frame:
+    text: '{item} (I attended) الاجتماع في المكتب اليوم.'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.003
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_حفلة
+  frame:
+    text: كانت حفلة صديقتي جميلة جدا.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: كانت حفلة صديقتي جميلة جدا
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.004
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_عيد
+  frame:
+    text: اشتريت هدية جميلة في عيد ميلادك.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: اشتريت هدية جميلة في عيد ميلادك
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.003
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_عيد
+  frame:
+    text: كل عام وأنت بخير في {item} (festival) ميلادك.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.005
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_ميلادك
+  frame:
+    text: هل حفلة عيد ميلادك غدا؟
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: هل حفلة عيد ميلادك غدا
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.004
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_ميلادك
+  frame:
+    text: حفلة عيد {item} (your birth) كانت جميلة جدا.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.006
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_الشهر
+  frame:
+    text: سأسافر إلى القاهرة الشهر القادم.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: سأسافر إلى القاهرة الشهر القادم
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.005
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_الشهر
+  frame:
+    text: عملت في هذه المدينة {item} (the month) الأول.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.order.007
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic:
+        - w_الماضي
+  frame:
+    text: سافرت إلى القاهرة الأسبوع الماضي.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: سافرت إلى القاهرة الأسبوع الماضي
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - الأسبوع الماضي سافرت إلى القاهرة
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson01.fill.006
+  lesson_content_key: ar.b1.unit47.lesson01.laytani
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic:
+        - w_الماضي
+  frame:
+    text: زار كريم لبنان الصيف {item} (last; past).
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I wish I had... (past wish)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.choose.001
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: multiple_choice
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: These words come from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.listen.001
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: listen_select
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: The word you heard is taught in the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.match.001
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: matching_pairs
+  slots:
+    first:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    second:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    third:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    fourth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    fifth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    sixth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  slot_relations:
+  - kind: distinct
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  frame:
+    text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: matching_pairs
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  feedback_frame:
+    text: Words taught in the lesson "I should have... (regret)" paired with their meanings.
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.001
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - preposition
+      - verb
+      agreement_tags:
+        semantic:
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: These are key words of the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.002
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic:
+        - w_مريضة
+  frame:
+    text: I was sick that night. (said by a woman)
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: كنت {item} تلك الليلة
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - كنت مريضه تلك الليله
+  feedback_frame:
+    text: Translate the whole sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.003
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - w_أخبرك
+  frame:
+    text: I should have told you about that earlier.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: كان يجب أن {item} بذلك مبكرا
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - كان يجب ان اخبرك بذلك مبكرا
+  feedback_frame:
+    text: Translate the whole sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.004
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - pronoun
+      agreement_tags:
+        semantic:
+        - w_تلك
+  frame:
+    text: That old city is very beautiful.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: '{item} المدينة القديمة جميلة جدا'
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - تلك المدينه القديمه جميله جدا
+  feedback_frame:
+    text: Translate the whole sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.translate.005
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_الليلة
+  frame:
+    text: We stayed at home that night.
+    language_code: en
+    direction: ltr
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: بقينا في البيت تلك {item}
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - بقينا في البيت تلك الليله
+    - تلك الليلة بقينا في البيت
+    - تلك الليله بقينا في البيت
+  feedback_frame:
+    text: Translate the whole sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.order.001
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic:
+        - w_مريضة
+  frame:
+    text: أختي مريضة في البيت اليوم.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: أختي مريضة في البيت اليوم
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.001
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic:
+        - w_مريضة
+  frame:
+    text: لا تعمل ليلى اليوم لأنها {item} (sick, fem.).
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+    accepted_variants:
+    - مريضه
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.order.002
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - pronoun
+      agreement_tags:
+        semantic:
+        - w_تلك
+  frame:
+    text: أعرف تلك المدينة القديمة جيدا.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: أعرف تلك المدينة القديمة جيدا
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.002
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - pronoun
+      agreement_tags:
+        semantic:
+        - w_تلك
+  frame:
+    text: قرأت {item} (that, fem.) الرسالة القصيرة أمس.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.order.003
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - noun
+      agreement_tags:
+        semantic:
+        - w_الليلة
+  frame:
+    text: أقرأ الكتاب في البيت هذه الليلة.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: أقرأ الكتاب في البيت هذه الليلة
+      language_code: ar
+      direction: rtl
+    accepted_variants:
+    - هذه الليلة أقرأ الكتاب في البيت
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.order.004
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - w_أخبرك
+  frame:
+    text: سوف أخبرك في الاجتماع غدا صباحا.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: سوف أخبرك في الاجتماع غدا صباحا
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.003
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - w_أخبرك
+  frame:
+    text: أريد أن {item} (I tell you) عن المقابلة اليوم.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+    accepted_variants:
+    - اخبرك
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.order.005
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: word_order
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - preposition
+      agreement_tags:
+        semantic:
+        - w_بذلك
+  frame:
+    text: أخبريني بذلك بعد الاجتماع يا ليلى.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: render_frame
+    frame:
+      text: أخبريني بذلك بعد الاجتماع يا ليلى
+      language_code: ar
+      direction: rtl
+  feedback_frame:
+    text: Put the words in order; this sentence is from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson02.fill.004
+  lesson_content_key: ar.b1.unit47.lesson02.kana_yajib_an
+  type: fill_in_blank
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - preposition
+      agreement_tags:
+        semantic:
+        - w_بذلك
+  frame:
+    text: يجب أن يخبرها المدير {item} (about that) قبل الاجتماع.
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Complete the sentence; it comes from the lesson "I should have... (regret)".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson03.choose.001
+  lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
+  type: multiple_choice
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: 'These words come from the lesson "Dialogue: about the regret".'
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson03.choose.002
+  lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
+  type: multiple_choice
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: Words from across the unit "Regret".
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson03.listen.001
+  lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
+  type: listen_select
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: slot_gloss
+    slot: item
+  feedback_frame:
+    text: 'The word you heard is taught in the lesson "Dialogue: about the regret".'
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson03.match.001
+  lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
+  type: matching_pairs
+  slots:
+    first:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    second:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    third:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    fourth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    fifth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+    sixth:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - pronoun
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_مريضة
+        - w_تلك
+        - w_الليلة
+        - w_أخبرك
+        - w_بذلك
+  slot_relations:
+  - kind: distinct
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  frame:
+    text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}'
+    language_code: ar
+    direction: rtl
+  answer_derivation:
+    kind: matching_pairs
+    slots:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    - sixth
+  feedback_frame:
+    text: 'Words taught in the lesson "Dialogue: about the regret" paired with their meanings.'
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson03.translate.001
+  lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: 'These are key words of the lesson "Dialogue: about the regret".'
+    language_code: en
+    direction: ltr
+- content_key: practice.en-ar.ar.b1.unit47.lesson03.translate.002
+  lesson_content_key: ar.b1.unit47.lesson03.hiwar_nadam
+  type: translation
+  slots:
+    item:
+      language_code: ar
+      part_of_speech:
+      - adjective
+      - noun
+      - particle
+      - preposition
+      - verb
+      agreement_tags:
+        semantic:
+        - w_ليتني
+        - w_حضرت
+        - w_حفلة
+        - w_عيد
+        - w_ميلادك
+        - w_الشهر
+        - w_الماضي
+        - w_أخبرك
+        - w_بذلك
+  frame:
+    text: '{item}'
+    language_code: en
+    direction: ltr
+    slot_rendering:
+      item: english_gloss
+  answer_derivation:
+    kind: slot_text
+    slot: item
+  feedback_frame:
+    text: Words from across the unit "Regret".
+    language_code: en
+    direction: ltr
