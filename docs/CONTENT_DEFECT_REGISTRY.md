@@ -5510,4 +5510,9 @@ Verification: Gate 1 (`0 error(s), 0 warning(s)`), Gate 2 (`usc=0, fib=0, slot_f
 - Scope: 10 packs (`docs/content/practice/en-it/a2_unit25.yaml` .. `a2_unit34.yaml`), 98 owned lexemes across 19 lexeme-bearing lessons (`it.a2.unit32.lesson02.opinione` owns 0 unit lexemes).
 - Coverage: `98/98` ALL/R/S/P, `93/93` Match across the 9 matchable units (`a2_unit32` has 5 owned lexemes, under the 6-pair Match floor), `19/19` strict `Les(R/S/P)`.
 - Hygiene: Remediated all baseline findings (`836->0`, including `SAME_LEVEL_LEAK`, `SLOT_FLOOR`, `WO_TRAILING_PUNCT`, `DEAD_SLOT`, `FIB_LEGACY`/`FIB_SHAPE`, `DUP_SENT`, `CROSS_LEVEL_GLOSS_DRIFT`, `BARE_WORD_*`, `META_REVIEW`, `L10_FOREIGN`, `DG_COLLISION`, `WO_INTERNAL_PUNCT`, `POST_PERIOD_TYPO`, and coverage gaps); Gate 1 `0/0`, Gate 2 `0/0/0`, Integrity `0/0`, Gate 5 `25 passed`.
+## 2026-12-08 — Wave 65 `en-it` A2 Practice Review (`a2_unit81`..`a2_unit90`)
+
+- Scope: 10 packs (`docs/content/practice/en-it/a2_unit81.yaml` .. `a2_unit90.yaml`), 553 owned lexemes across 56 lexeme-bearing lessons (`it.a2.unit83.lesson02.un_altro_giorno` and `it.a2.unit87.lesson02/lesson05/lesson06` own 0 unit lexemes).
+- Coverage: `553/553` ALL/R/S/P, `553/553` Match across all 10 units, `56/56` strict `Les(R/S/P)`.
+- Hygiene: Remediated all baseline findings (`1359->0`, including `DG_COLLISION`, `SAME_LEVEL_LEAK`, `BARE_WORD_*`, `LESSON_BOILERPLATE`, `RESTATES_FB`, `CROSS_LEVEL_GLOSS_DRIFT`, `FIB_LEGACY`/`FIB_SHAPE`, `WO_TRAILING_PUNCT`, `POST_PERIOD_TYPO`, `SUPPRESS`, `IMPERATIVE_FB`, `META_REVIEW`, `DEAD_SLOT`, `SLOT_FLOOR`, `BANNED`, `WO_INTERNAL_PUNCT`, and coverage gaps); Gate 1 `0/0`, Gate 2 `0/0/0`, Integrity `0/0`, Gate 5 `25 passed`.
 
