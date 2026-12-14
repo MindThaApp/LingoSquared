@@ -576,3 +576,38 @@ across ~35 agents.**
 Shared rule-set files beat repeating rules in N prompts —
 `docs/content/DARI_REGISTER_REPAIR.md` and `PRACTICE_PACK_RECIPE.md` were
 each written once and read by 10+ agents.
+
+---
+
+## Status note — 2026-12-14
+
+### Content PR batch
+- 216 open content PRs (C1 cross-translation derivations, A1–C1 practice-pack
+  reviews) were triaged and merged into `fix/wsl-handover-followups` together.
+- Each merged cleanly on its own. The only clashes were in the shared
+  translation memories `docs/content/tm/*.json`: 5,999 keys where two
+  derivations translated the same English string differently. The first value
+  was kept. The course content itself is untouched.
+- Spot-checks found these were context differences, not errors. Example:
+  "the board" is *il consiglio direttivo* in one course and *l'asse* (plank)
+  in the French idiom *avoir du pain sur la planche*. Both are right in
+  context.
+- **Tooling follow-up:** the TM is keyed on the English string alone, so a
+  later derivation can pick up the wrong sense of an ambiguous phrase. Key it
+  on context (unit or lesson id), or review TM hits for short glosses and pairs.
+- `human_reviewed: false` with `review.status: reviewed` and
+  `required_next_reviewer: native_speaker_review` is intentional: automated and
+  fresh-context review done, native-speaker review still pending.
+
+### Doc drift (not yet fixed)
+- Several docs point to a root contributor guide that is not in the repo. Restore
+  it or update the pointers.
+- Older text in this file names a previous remote URL. The remote is
+  `github.com/MindThaApp/LingoSquared`.
+
+### Open board items (re-verify before acting)
+1. Live browser check of the 2026-07-22 changes (en-nl, en-fa).
+2. Practice packs for checkpoints, X→en first.
+3. Fresh-context review backlog (~150 files, including 48 Dari files).
+4. `backend/scripts/remove_demo_courses.sql` on dev and live (live needs the owner).
+5. `ADMIN_EMAILS` on live is still a placeholder. Fix it before any external beta invite.
