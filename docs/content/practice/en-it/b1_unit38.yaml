@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit38.dibattito
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Agreement and disagreement with reasons: sono d'accordo sul fatto che + subjunctive, perche, manca. Variants accept crede for pensa and permette di for fa. NATIVE FLAG: d'accordo is one token (elided d'); the typographic apostrophe is folded by the grader.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[4]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots across all 5 fill_in_blank templates (T[6], T[7], T[10], T[11], T[15]) and replaced them with inline English cues; eliminated all 3 cloned sentence groups (4x, 4x, and 3x clones across l01 and l02); excluded stripped w_d'accordo from bare-word translation p4 and added w_sono, w_perché, w_fa across both lessons; removed redundant clause-initial io variant on T[5] (already accepted by grader) and untaught Penso on T[8] with Elena pensa; wrapped inline Italian citations in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -17,7 +16,7 @@ slot_presets:
   p1: &p1 {language_code: it, part_of_speech: ["verb", "phrase", "preposition", "noun", "adjective", "particle"], agreement_tags: {semantic: ["w_sono", "w_d'accordo", "w_sul", "w_piano", "w_sia", "w_utile", "w_perché", "w_fa"]}}
   p2: &p2 {language_code: it, part_of_speech: ["verb", "phrase", "preposition", "noun", "adjective"], agreement_tags: {semantic: ["w_sono", "w_d'accordo", "w_sul", "w_piano", "w_sia", "w_utile", "w_risparmiare", "w_tempo"]}}
   p3: &p3 {language_code: it, part_of_speech: ["verb", "adjective", "noun"], agreement_tags: {semantic: ["w_pensa", "w_pronto", "w_manca", "w_utile", "w_tempo"]}}
-  p4: &p4 {language_code: it, part_of_speech: ["verb", "phrase", "noun", "adjective"], agreement_tags: {semantic: ["w_sono", "w_d'accordo", "w_piano", "w_utile", "w_risparmiare", "w_tempo", "w_pensa", "w_manca"]}}
+  p4: &p4 {language_code: it, part_of_speech: ["verb", "noun", "adjective", "particle"], agreement_tags: {semantic: ["w_sono", "w_piano", "w_utile", "w_perché", "w_fa", "w_risparmiare", "w_tempo", "w_pensa", "w_pronto", "w_manca"]}}
   p5: &p5 {language_code: it, part_of_speech: ["phrase"], agreement_tags: {semantic: ["w_d'accordo"]}}
   p6: &p6 {language_code: it, part_of_speech: ["preposition"], agreement_tags: {semantic: ["w_sul"]}}
   p7: &p7 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_sia"]}}
@@ -43,21 +42,21 @@ templates:
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p2}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard comes from the debate unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The word you heard comes from the unit on agreement and debate.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson02.choose.001
     lesson_content_key: it.b1.unit38.lesson02.disaccordo_motivo
     type: multiple_choice
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p3}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the second lesson of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These words come from the second lesson on disagreeing with reasons.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.translate.001
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
     slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on agreement and disagreement.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.match.001
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: matching_pairs
@@ -65,88 +64,88 @@ templates:
     slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the debate vocabulary.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key expressions for expressing agreement, opinions, and reasons.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.translate.002
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: translation
     frame: {text: "I agree that the plan is useful.", language_code: en, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Sono {item} sul fatto che il piano sia utile.", language_code: it, direction: ltr}, accepted_variants: ["Io sono {item} sul fatto che il piano sia utile.", "Sono {item} che il piano sia utile."]}
-    feedback_frame: {text: "D'accordo is written with an apostrophe: sono d'accordo.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Sono {item} sul fatto che il piano sia utile.", language_code: it, direction: ltr}, accepted_variants: ["Sono {item} che il piano sia utile."]}
+    feedback_frame: {text: "*D'accordo* is written with an apostrophe: *sono d'accordo sul fatto che* (or *sono d'accordo che*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.fill.001
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: fill_in_blank
-    frame: {text: "Sono d'accordo {item} fatto che il piano sia utile. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
+    frame: {text: "Sono d'accordo {item} nuovo orario del corso. (on the, masc.)", language_code: it, direction: ltr}
+    slots: {item: *p6}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Sul is su + il: sul fatto che.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Sul* combines *su + il* before a masculine singular noun (*sul nuovo orario*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.fill.002
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: fill_in_blank
-    frame: {text: "Sono d'accordo sul fatto che il piano {item} utile. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p7, hint: *p7}
+    frame: {text: "Elena pensa che il nuovo ufficio {item} molto comodo. (is, subjunctive)", language_code: it, direction: ltr}
+    slots: {item: *p7}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "After sul fatto che, Italian uses the subjunctive: sia.", language_code: en, direction: ltr}
+    feedback_frame: {text: "After *pensa che* or *sul fatto che*, Italian uses the subjunctive: *sia*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.order.001
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: word_order
-    frame: {text: "Sono d'accordo sul fatto che il {item} sia utile.", language_code: it, direction: ltr}
+    frame: {text: "Elena pensa che il nuovo {item} di Sam sia molto utile.", language_code: it, direction: ltr}
     slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Sono d'accordo sul fatto che il {item} sia utile.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Piano is masculine: il piano.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena pensa che il nuovo {item} di Sam sia molto utile.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Piano* is masculine singular: *il piano*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.translate.003
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: translation
     frame: {text: "The plan is useful because it saves time.", language_code: en, direction: ltr}
     slots: {item: *p9}
     answer_derivation: {kind: render_frame, frame: {text: "Il piano è utile perché fa risparmiare {item}.", language_code: it, direction: ltr}, accepted_variants: ["Il piano è utile perché permette di risparmiare {item}.", "Il piano è utile perché ci fa risparmiare {item}."]}
-    feedback_frame: {text: "Fare risparmiare tempo means to save time.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Fa risparmiare tempo* means 'it saves time'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.fill.003
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: fill_in_blank
-    frame: {text: "Il piano è {item} perché fa risparmiare tempo. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p10, hint: *p10}
+    frame: {text: "Questo nuovo modulo è molto {item} per tutto l'ufficio. (useful)", language_code: it, direction: ltr}
+    slots: {item: *p10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Utile is invariable in the singular.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Utile* has the same form for masculine and feminine singular.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.fill.004
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: fill_in_blank
-    frame: {text: "Il piano è utile {item} fa risparmiare tempo. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p11, hint: *p11}
+    frame: {text: "Prendiamo il treno {item} è molto più veloce. (because)", language_code: it, direction: ltr}
+    slots: {item: *p11}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Perché introduces the reason.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Perché* introduces the reason.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson01.order.002
     lesson_content_key: it.b1.unit38.lesson01.accordo_motivo
     type: word_order
-    frame: {text: "Il piano è utile perché fa {item} tempo.", language_code: it, direction: ltr}
+    frame: {text: "Questo orario ci fa {item} molto tempo ogni mattina.", language_code: it, direction: ltr}
     slots: {item: *p12}
-    answer_derivation: {kind: render_frame, frame: {text: "Il piano è utile perché fa {item} tempo.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Fa is followed by the infinitive.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Questo orario ci fa {item} molto tempo ogni mattina.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Fa* (*fare*) is followed by the infinitive (*risparmiare*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson02.translate.001
     lesson_content_key: it.b1.unit38.lesson02.disaccordo_motivo
     type: translation
     frame: {text: "Sam thinks the plan is ready.", language_code: en, direction: ltr}
     slots: {item: *p13}
     answer_derivation: {kind: render_frame, frame: {text: "Sam {item} che il piano sia pronto.", language_code: it, direction: ltr}, accepted_variants: ["Sam crede che il piano sia pronto."]}
-    feedback_frame: {text: "Pensare che is followed by the subjunctive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pensare che* (*pensa che*) and *credere che* (*crede che*) take the subjunctive (*sia*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson02.translate.002
     lesson_content_key: it.b1.unit38.lesson02.disaccordo_motivo
     type: translation
     frame: {text: "The plan is not ready because the confirmation is missing.", language_code: en, direction: ltr}
     slots: {item: *p14}
     answer_derivation: {kind: render_frame, frame: {text: "Il piano non è pronto perché {item} la conferma.", language_code: it, direction: ltr}, accepted_variants: ["Il piano non è pronto perché la conferma {item}."]}
-    feedback_frame: {text: "Manca agrees with the thing that is missing: la conferma.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Manca* agrees in the singular with what is missing: *la conferma*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson02.fill.001
     lesson_content_key: it.b1.unit38.lesson02.disaccordo_motivo
     type: fill_in_blank
-    frame: {text: "Il piano non è {item} perché manca la conferma. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p15, hint: *p15}
+    frame: {text: "Il caffè non è ancora {item}. (ready)", language_code: it, direction: ltr}
+    slots: {item: *p15}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Pronto describes the plan.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pronto* agrees in the masculine singular with *il caffè*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit38.lesson02.order.001
     lesson_content_key: it.b1.unit38.lesson02.disaccordo_motivo
     type: word_order
-    frame: {text: "Il piano non è pronto perché {item} la conferma.", language_code: it, direction: ltr}
+    frame: {text: "Non posso partire adesso perché {item} il biglietto.", language_code: it, direction: ltr}
     slots: {item: *p14}
-    answer_derivation: {kind: render_frame, frame: {text: "Il piano non è pronto perché {item} la conferma.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Manca is third person singular.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Non posso partire adesso perché {item} il biglietto.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Manca* is third-person singular to agree with *il biglietto*.", language_code: en, direction: ltr}

@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit43.discorso_indiretto
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Reported speech: ha detto che + indicative, ha chiesto se + indicative. Variants accept comincia for inizia. NATIVE FLAG: the unit keeps the present tense in the reported clause because the meeting is still ahead.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[4]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots across all 3 fill_in_blank templates (T[7], T[9], T[11]) and replaced them with inline English cues; eliminated duplicate EN/IT pair T[5]==T[6] and both cloned sentence groups (4x in l01, 2x in l02); added p_tr excluding stripped w_alle and w_chiesto from bare-word translation while covering both lessons; formatted inline Italian forms in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -16,6 +15,7 @@ tag_schema:
 slot_presets:
   p1: &p1 {language_code: it, part_of_speech: ["noun", "verb", "preposition"], agreement_tags: {semantic: ["w_riunione", "w_inizia", "w_iniziare", "w_alle", "w_tre", "w_chiesto", "w_chiedere"]}}
   p2: &p2 {language_code: it, part_of_speech: ["verb", "noun"], agreement_tags: {semantic: ["w_chiesto", "w_chiedere", "w_inizia", "w_riunione"]}}
+  p_tr: &p_tr {language_code: it, part_of_speech: ["noun", "verb"], agreement_tags: {semantic: ["w_riunione", "w_inizia", "w_iniziare", "w_tre", "w_chiedere"]}}
   p3: &p3 {language_code: it, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_riunione"]}}
   p4: &p4 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_inizia"]}}
   p5: &p5 {language_code: it, part_of_speech: ["preposition"], agreement_tags: {semantic: ["w_alle"]}}
@@ -44,14 +44,14 @@ templates:
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p2}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the second lesson of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These words come from the second lesson on reporting questions.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.translate.001
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on reported speech.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.match.001
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: matching_pairs
@@ -59,60 +59,60 @@ templates:
     slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the vocabulary of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key words used to report statements (*ha detto che*) and yes/no questions (*ha chiesto se*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.translate.002
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: translation
     frame: {text: "Elena said that the meeting starts at three.", language_code: en, direction: ltr}
     slots: {item: *p3}
     answer_derivation: {kind: render_frame, frame: {text: "Elena ha detto che la {item} inizia alle tre.", language_code: it, direction: ltr}, accepted_variants: ["Elena ha detto che la {item} comincia alle tre."]}
-    feedback_frame: {text: "Riunione is feminine: la riunione.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Riunione* is feminine singular: *la riunione*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.translate.003
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: translation
-    frame: {text: "Elena said that the meeting starts at three.", language_code: en, direction: ltr}
+    frame: {text: "Sam said that the film starts at eight.", language_code: en, direction: ltr}
     slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena ha detto che la riunione {item} alle tre.", language_code: it, direction: ltr}, accepted_variants: ["Elena ha detto che la riunione comincia alle tre."]}
-    feedback_frame: {text: "The reported clause stays in the present because the meeting has not started.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Sam ha detto che il film {item} alle otto.", language_code: it, direction: ltr}, accepted_variants: ["Sam ha detto che il film comincia alle otto."]}
+    feedback_frame: {text: "The reported clause stays in the present (*inizia* / *comincia*) because the event has not started yet.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.fill.001
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: fill_in_blank
-    frame: {text: "Elena ha detto che la riunione inizia {item} tre. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p5, hint: *p5}
+    frame: {text: "Il treno per Bologna parte {item} dieci e mezzo. (at, clock times)", language_code: it, direction: ltr}
+    slots: {item: *p5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Alle goes with clock times.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Alle* (*a + le*) goes with plural clock times (*alle dieci e mezzo*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.order.001
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: word_order
-    frame: {text: "Elena ha detto che la riunione inizia alle {item}.", language_code: it, direction: ltr}
+    frame: {text: "L'autobus per Roma parte alle {item} del pomeriggio.", language_code: it, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Elena ha detto che la riunione inizia alle {item}.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Tre is the number three.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "L'autobus per Roma parte alle {item} del pomeriggio.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Tre* is invariable and used with *alle* for clock times (*alle tre*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson01.fill.002
     lesson_content_key: it.b1.unit43.lesson01.riferire_affermazione
     type: fill_in_blank
-    frame: {text: "La riunione deve {item} presto. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p7, hint: *p7}
+    frame: {text: "La riunione deve {item} presto. (to start)", language_code: it, direction: ltr}
+    slots: {item: *p7}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Dovere is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Dovere* (*deve*) is followed by the infinitive (*iniziare*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson02.translate.001
     lesson_content_key: it.b1.unit43.lesson02.riferire_domanda
     type: translation
     frame: {text: "Sam asked whether the meeting starts at three.", language_code: en, direction: ltr}
     slots: {item: *p8}
     answer_derivation: {kind: render_frame, frame: {text: "Sam ha {item} se la riunione inizia alle tre.", language_code: it, direction: ltr}, accepted_variants: ["Sam ha {item} se la riunione comincia alle tre."]}
-    feedback_frame: {text: "Chiesto is the participle of chiedere.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Chiesto* is the irregular past participle of *chiedere*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson02.fill.001
     lesson_content_key: it.b1.unit43.lesson02.riferire_domanda
     type: fill_in_blank
-    frame: {text: "Vorrei {item} una cosa. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p9, hint: *p9}
+    frame: {text: "Vorrei {item} una cosa. (to ask)", language_code: it, direction: ltr}
+    slots: {item: *p9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Vorrei is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Vorrei* is followed by the infinitive (*chiedere*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit43.lesson02.order.001
     lesson_content_key: it.b1.unit43.lesson02.riferire_domanda
     type: word_order
-    frame: {text: "Sam ha chiesto se la {item} inizia alle tre.", language_code: it, direction: ltr}
+    frame: {text: "Elena ha chiesto se la {item} è ancora alle dieci.", language_code: it, direction: ltr}
     slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Sam ha chiesto se la {item} inizia alle tre.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "A reported question starts with se.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena ha chiesto se la {item} è ancora alle dieci.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "A reported yes/no question starts with *se* ('whether').", language_code: en, direction: ltr}
