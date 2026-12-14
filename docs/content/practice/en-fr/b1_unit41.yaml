@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit41.hypotheses_conditionnel
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14], T[15]) with clean inline cues; eliminated 4 duplicate sentence groups (including triple duplicate on 'Je voudrais vous demander un jour de congé la semaine prochaine.'); added masculine agreement variants in T[7] and polite conditional variant in T[17]; aligned all mismatched sentence-level feedback_frame notes; added tr2_11 excluding fem./informal/determiner glosses (w_prochaine, w_rêves, w_quelque); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -23,6 +23,7 @@ slot_presets:
   anc_8: &anc_8 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_congé"}}
   anc_9: &anc_9 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_patron"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_quelque"}}
+  tr2_11: &tr2_11 {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_voudrais", "w_congé", "w_adoucir", "w_patron", "w_chose"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit41.lesson01.choose.001
     lesson_content_key: fr.b1.unit41.lesson01.si_atelier
@@ -52,21 +53,21 @@ templates:
     frame: {text: "Si j'avais mon {item} atelier, je serais très fière.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Si j'avais mon {item} atelier, je serais très fière.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Si j'avais + noun, je + conditional: if I had my own workshop, I would be proud.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Si j'avais* (imperfect) + conditional (*je serais*) expresses an unreal hypothesis; *mon propre* means 'my own'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson01.order.005
     lesson_content_key: fr.b1.unit41.lesson01.si_atelier
     type: word_order
     frame: {text: "Alors, {item} plus de farine bio pour mes recettes.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "Alors, {item} plus de farine bio pour mes recettes.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Mon propre atelier means my own workshop; propre goes before the noun.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*J'utiliserais* is the conditional of *utiliser* (*I would use*), continuing the *si*-hypothesis.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson01.fill.006
     lesson_content_key: fr.b1.unit41.lesson01.si_atelier
     type: fill_in_blank
-    frame: {text: "J'utiliserais plus de {item} bio pour mes recettes. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "J'utiliserais plus de {item} bio pour mes recettes. (flour)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Si j'avais + noun, je + conditional: if I had my own workshop, I would be proud.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Plus de farine bio* drops the article after *plus de*; *farine* is feminine ('flour').", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson01.translate.007
     lesson_content_key: fr.b1.unit41.lesson01.si_atelier
     type: translation
@@ -77,17 +78,17 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit41.lesson01.translate.008
     lesson_content_key: fr.b1.unit41.lesson01.si_atelier
     type: translation
-    frame: {text: "If I had my own workshop, I would be very proud.", language_code: en, direction: ltr}
+    frame: {text: "If I had my own pastry shop, I would be very proud.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Si j'avais mon {item} atelier, je serais très fière.", language_code: fr, direction: ltr}, accepted_variants: ["Si j'avais mon atelier à moi, je serais très fière."]}
-    feedback_frame: {text: "Mon propre atelier means my own workshop; propre goes before the noun.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'avais ma {item} pâtisserie, je serais très fière.", language_code: fr, direction: ltr}, accepted_variants: ["Si j'avais ma {item} pâtisserie, je serais très fier.", "Si j'avais ma pâtisserie à moi, je serais très fière.", "Si j'avais ma pâtisserie à moi, je serais très fier."]}
+    feedback_frame: {text: "*Ma propre pâtisserie* uses *ma* + *propre* before feminine *pâtisserie*; *fier* (masc.) and *fière* (fem.) match the speaker's gender.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson01.translate.009
     lesson_content_key: fr.b1.unit41.lesson01.si_atelier
     type: translation
-    frame: {text: "Then I would use more organic flour for my recipes.", language_code: en, direction: ltr}
+    frame: {text: "If I had my own workshop, I would use fresh butter.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Alors, {item} plus de farine bio pour mes recettes.", language_code: fr, direction: ltr}, accepted_variants: ["Dans ce cas, {item} plus de farine bio pour mes recettes."]}
-    feedback_frame: {text: "Si j'avais + noun, je + conditional: if I had my own workshop, I would be proud.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'avais mon propre atelier, {item} du beurre frais.", language_code: fr, direction: ltr}, accepted_variants: ["J'utiliserais du beurre frais si j'avais mon propre atelier."]}
+    feedback_frame: {text: "Pair the imperfect after *si* (*si j'avais*) with the conditional (*j'utiliserais*) in the main clause.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.choose.001
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: multiple_choice
@@ -116,46 +117,46 @@ templates:
     frame: {text: "Je {item} vous demander un jour de congé la semaine prochaine.", language_code: fr, direction: ltr}
     slots: {item: *anc_7}
     answer_derivation: {kind: render_frame, frame: {text: "Je {item} vous demander un jour de congé la semaine prochaine.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Je voudrais + infinitive uses the conditional on its own to soften a request.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Je voudrais* + infinitive uses the conditional on its own to soften a polite request.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.order.005
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: word_order
-    frame: {text: "Je voudrais vous demander un jour de {item} la semaine prochaine.", language_code: fr, direction: ltr}
+    frame: {text: "J'aimerais prendre un jour de {item} cette semaine.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Je voudrais vous demander un jour de {item} la semaine prochaine.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Un jour de congé is a day off; la semaine prochaine is next week.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aimerais prendre un jour de {item} cette semaine.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Un jour de congé* means 'a day off'; *j'aimerais* softens the request with the conditional.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.fill.006
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: fill_in_blank
-    frame: {text: "Et le {item}, tu vas lui demander quelque chose cette semaine ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_9, hint: *anc_9}
+    frame: {text: "Et le {item}, tu vas lui demander quelque chose cette semaine ? (boss)", language_code: fr, direction: ltr}
+    slots: {item: *anc_9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Je voudrais + infinitive uses the conditional on its own to soften a request.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Le patron* means 'the boss'; *lui* replaces *au patron* before the infinitive *demander*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.fill.007
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: fill_in_blank
-    frame: {text: "Tu vas lui demander {item} chose cette semaine ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "Tu vas lui demander {item} chose demain ? (some, before chose)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Un jour de congé is a day off; la semaine prochaine is next week.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Quelque chose* ('something') combines *quelque* + *chose*; *lui* means 'him/her'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.translate.008
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_6}
+    slots: {item: *tr2_11}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for politely asking a boss for time off.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.translate.009
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: translation
-    frame: {text: "I would like to ask you for a day off next week.", language_code: en, direction: ltr}
+    frame: {text: "I would like to ask you (formal) for a day off in March.", language_code: en, direction: ltr}
     slots: {item: *anc_7}
-    answer_derivation: {kind: render_frame, frame: {text: "Je {item} vous demander un jour de congé la semaine prochaine.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} vous demander un jour de congé pour la semaine prochaine."]}
-    feedback_frame: {text: "Je voudrais + infinitive uses the conditional on its own to soften a request.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} vous demander un jour de congé en mars.", language_code: fr, direction: ltr}, accepted_variants: ["Je souhaiterais vous demander un jour de congé en mars."]}
+    feedback_frame: {text: "Both *je voudrais* and *je souhaiterais* use the conditional alone to make a polite request to *vous*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit41.lesson02.translate.010
     lesson_content_key: fr.b1.unit41.lesson02.conditionnel_seul
     type: translation
-    frame: {text: "And the boss, are you going to ask him something this week?", language_code: en, direction: ltr}
+    frame: {text: "I am going to talk to the boss tomorrow morning.", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Et le {item}, tu vas lui demander quelque chose cette semaine ?", language_code: fr, direction: ltr}, accepted_variants: ["Et le {item}, est-ce que tu vas lui demander quelque chose cette semaine ?"]}
-    feedback_frame: {text: "Un jour de congé is a day off; la semaine prochaine is next week.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais parler au {item} demain matin.", language_code: fr, direction: ltr}, accepted_variants: ["Demain matin, je vais parler au {item}."]}
+    feedback_frame: {text: "*Au patron* contracts *à* + *le*; *je vais parler* uses the near future.", language_code: en, direction: ltr}

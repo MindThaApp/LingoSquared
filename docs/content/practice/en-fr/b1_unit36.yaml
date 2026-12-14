@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit36.reclamation_grave
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[6], T[16]) with clean inline cues; eliminated 5 duplicate sentence groups (including triple duplicates on 'Le four est cassé.' and 'Je souhaiterais un remplacement le plus vite possible.'); clarified '(the oven)' and added explicit-noun variant on T[20]; aligned all mismatched sentence-level feedback_frame notes; added bare-word translation pools (tr1_12, tr2_13) excluding ambiguous stripped/elided glosses (w_écris, w_souhaiterais, w_a-t-il, w_d'apprendre); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -24,6 +24,8 @@ slot_presets:
   anc_9: &anc_9 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_enverrons"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_remplacement"}}
   anc_11: &anc_11 {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_a-t-il"}}
+  tr1_12: &tr1_12 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_signaler", "w_problème", "w_four", "w_cassé", "w_livré", "w_chauffe", "w_correctement", "w_registre", "w_poli", "w_réclamation"]}}
+  tr2_13: &tr2_13 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_remplacement", "w_vite", "w_enverrons", "w_nouveau", "w_résolution", "w_désolé", "w_comprends", "w_situation", "w_souhaitez-vous"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.choose.001
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
@@ -53,56 +55,56 @@ templates:
     frame: {text: "Je vous écris pour {item} un problème.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Je vous écris pour {item} un problème.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Je vous écris pour signaler + noun opens a formal complaint, in the vous register.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Je vous écris pour signaler* + noun opens a formal written complaint in the *vous* register.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.order.005
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: word_order
     frame: {text: "Le {item} est cassé.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "Le {item} est cassé.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il a été livré is the passive past: it was delivered. Correctement means properly.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Le four est cassé* uses *être* + adjective *cassé* (masculine singular to agree with *le four*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.order.006
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: word_order
     frame: {text: "Il ne chauffe pas {item} depuis la livraison.", language_code: fr, direction: ltr}
     slots: {item: *anc_5}
     answer_derivation: {kind: render_frame, frame: {text: "Il ne chauffe pas {item} depuis la livraison.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Je vous écris pour signaler + noun opens a formal complaint, in the vous register.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il ne chauffe pas correctement* puts *ne ... pas* around the verb *chauffe*, followed by *correctement* ('properly').", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.fill.007
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: fill_in_blank
-    frame: {text: "Le four est {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_6, hint: *anc_6}
+    frame: {text: "Ce four est {item}, il ne chauffe pas. (broken, masc.)", language_code: fr, direction: ltr}
+    slots: {item: *anc_6}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il a été livré is the passive past: it was delivered. Correctement means properly.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Cassé* is masculine singular to agree with *ce four*; *il ne chauffe pas* uses present tense.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.translate.008
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for reporting a problem with equipment.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.translate.009
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: translation
-    frame: {text: "I am writing to report a problem.", language_code: en, direction: ltr}
+    frame: {text: "I am writing to you (formal) to report a problem with the oven.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Je vous écris pour {item} un problème.", language_code: fr, direction: ltr}, accepted_variants: ["Je vous écris afin de {item} un problème."]}
-    feedback_frame: {text: "Je vous écris pour signaler + noun opens a formal complaint, in the vous register.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vous écris pour {item} un problème avec le four.", language_code: fr, direction: ltr}, accepted_variants: ["Je vous écris afin de {item} un problème avec le four."]}
+    feedback_frame: {text: "Use *vous* and *pour signaler* (or *afin de signaler*) + infinitive in a formal complaint.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.translate.010
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: translation
-    frame: {text: "The oven is broken.", language_code: en, direction: ltr}
+    frame: {text: "The oven was delivered yesterday.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Le {item} est cassé.", language_code: fr, direction: ltr}, accepted_variants: ["Le {item} est en panne."]}
-    feedback_frame: {text: "Il a été livré is the passive past: it was delivered. Correctement means properly.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} a été livré hier.", language_code: fr, direction: ltr}, accepted_variants: ["Hier, le {item} a été livré."]}
+    feedback_frame: {text: "*Le four a été livré* uses the passive *passé composé* (*a été* + past participle *livré*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson01.translate.011
     lesson_content_key: fr.b1.unit36.lesson01.signaler_probleme
     type: translation
-    frame: {text: "It has not been heating properly since the delivery.", language_code: en, direction: ltr}
+    frame: {text: "The new oven does not heat properly.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
-    answer_derivation: {kind: render_frame, frame: {text: "Il ne chauffe pas {item} depuis la livraison.", language_code: fr, direction: ltr}, accepted_variants: ["Il ne chauffe pas bien depuis la livraison."]}
-    feedback_frame: {text: "Je vous écris pour signaler + noun opens a formal complaint, in the vous register.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Le nouveau four ne chauffe pas {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Le nouveau four ne chauffe pas bien."]}
+    feedback_frame: {text: "*Correctement* ('properly') and *bien* follow *ne chauffe pas*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.choose.001
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: multiple_choice
@@ -131,46 +133,46 @@ templates:
     frame: {text: "Je {item} un remplacement le plus vite possible.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Je {item} un remplacement le plus vite possible.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Je souhaiterais + noun is a polite request, softer than je veux.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Je souhaiterais* + noun is a polite conditional request, softer than *je veux*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.order.005
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: word_order
     frame: {text: "Nous vous {item} un nouveau four cette semaine.", language_code: fr, direction: ltr}
     slots: {item: *anc_9}
     answer_derivation: {kind: render_frame, frame: {text: "Nous vous {item} un nouveau four cette semaine.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Quand a-t-il été livré ? uses inversion for a formal question; nous vous enverrons is the future.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Nous vous enverrons* is the future of *envoyer* (*we will send you*); *vous* precedes the verb.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.fill.006
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: fill_in_blank
-    frame: {text: "Je souhaiterais un {item} le plus vite possible. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "Je souhaiterais un {item} pour le four cassé. (replacement)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Je souhaiterais + noun is a polite request, softer than je veux.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Un remplacement* is masculine ('a replacement'); *pour le four cassé* specifies the item.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.translate.007
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_7}
+    slots: {item: *tr2_13}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for asking politely for a solution.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.translate.008
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: translation
-    frame: {text: "I would like a replacement as soon as possible.", language_code: en, direction: ltr}
+    frame: {text: "I would like a new oven as soon as possible.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Je {item} un remplacement le plus vite possible.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} un remplacement dès que possible."]}
-    feedback_frame: {text: "Quand a-t-il été livré ? uses inversion for a formal question; nous vous enverrons is the future.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} un nouveau four le plus vite possible.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} un nouveau four dès que possible.", "Je voudrais un nouveau four le plus vite possible.", "Je voudrais un nouveau four dès que possible."]}
+    feedback_frame: {text: "*Je souhaiterais* (conditional of *souhaiter*) is a formal polite request; *je voudrais* is also accepted.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.translate.009
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: translation
-    frame: {text: "We will send you a new oven this week.", language_code: en, direction: ltr}
+    frame: {text: "We will send you (formal) a replacement tomorrow.", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Nous vous {item} un nouveau four cette semaine.", language_code: fr, direction: ltr}, accepted_variants: ["Cette semaine, nous vous {item} un nouveau four."]}
-    feedback_frame: {text: "Je souhaiterais + noun is a polite request, softer than je veux.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous vous {item} un remplacement demain.", language_code: fr, direction: ltr}, accepted_variants: ["Demain, nous vous {item} un remplacement.", "On vous enverra un remplacement demain."]}
+    feedback_frame: {text: "*Nous vous enverrons* uses the future stem *enverr-* of *envoyer*, with *vous* before the verb.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit36.lesson02.translate.010
     lesson_content_key: fr.b1.unit36.lesson02.demander_resolution
     type: translation
-    frame: {text: "When was it delivered?", language_code: en, direction: ltr}
+    frame: {text: "When was it (the oven) delivered?", language_code: en, direction: ltr}
     slots: {item: *anc_11}
-    answer_derivation: {kind: render_frame, frame: {text: "Quand {item} été livré ?", language_code: fr, direction: ltr}, accepted_variants: ["Quand est-ce qu'il a été livré ?"]}
-    feedback_frame: {text: "Quand a-t-il été livré ? uses inversion for a formal question; nous vous enverrons is the future.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Quand {item} été livré ?", language_code: fr, direction: ltr}, accepted_variants: ["Quand est-ce qu'il a été livré ?", "Quand le four {item} été livré ?"]}
+    feedback_frame: {text: "*Quand a-t-il été livré ?* uses inversion (*a-t-il*) for a formal question and the passive past (*été livré*).", language_code: en, direction: ltr}

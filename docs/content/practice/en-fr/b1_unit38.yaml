@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit38.projets
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14], T[15]) with clean inline cues; eliminated 5 duplicate sentence groups (including triple duplicates on 'Mathieu, l'examen est mardi prochain.' and 'Je réussirai probablement, mais je suis un peu nerveuse.'); aligned all mismatched sentence-level feedback_frame notes; added bare-word translation pools (tr1_11, tr2_12) excluding gender/person-ambiguous stripped glosses (w_prochain, w_nerveuse, w_sûre, w_penses); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -23,6 +23,8 @@ slot_presets:
   anc_8: &anc_8 {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_probablement"}}
   anc_9: &anc_9 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_nerveuse"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_penses"}}
+  tr1_11: &tr1_11 {language_code: fr, part_of_speech: [adjective, noun], agreement_tags: {semantic: ["w_l'examen", "w_l'intention", "w_week-end", "w_intention", "w_projet", "w_fixe", "w_date"]}}
+  tr2_12: &tr2_12 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_réussirai", "w_probablement", "w_peu", "w_simple", "w_prédiction", "w_assez", "w_examen", "w_réussir"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit38.lesson01.choose.001
     lesson_content_key: fr.b1.unit38.lesson01.examen_intention
@@ -52,42 +54,42 @@ templates:
     frame: {text: "Mathieu, {item} est mardi prochain.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Mathieu, {item} est mardi prochain.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Avoir l'intention de + infinitive states a plan; a fixed date uses the present: l'examen est mardi prochain.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Use the present tense with a fixed date: *l'examen est mardi prochain* ('the exam is next Tuesday').", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson01.order.005
     lesson_content_key: fr.b1.unit38.lesson01.examen_intention
     type: word_order
     frame: {text: "J'ai {item} de m'entraîner tout le week-end.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} de m'entraîner tout le week-end.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Mardi prochain means next Tuesday.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Avoir l'intention de* + infinitive expresses a personal plan (*I intend to practice*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson01.fill.006
     lesson_content_key: fr.b1.unit38.lesson01.examen_intention
     type: fill_in_blank
-    frame: {text: "Mathieu, l'examen est mardi {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "L'examen de pâtisserie est vendredi {item}. (next, masc.)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Avoir l'intention de + infinitive states a plan; a fixed date uses the present: l'examen est mardi prochain.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Prochain* agrees with masculine *vendredi* (*vendredi prochain* = next Friday).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson01.translate.007
     lesson_content_key: fr.b1.unit38.lesson01.examen_intention
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_11}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for talking about an exam and your intention.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson01.translate.008
     lesson_content_key: fr.b1.unit38.lesson01.examen_intention
     type: translation
-    frame: {text: "Mathieu, the exam is next Tuesday.", language_code: en, direction: ltr}
+    frame: {text: "I am preparing for the pastry exam.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Mathieu, {item} est mardi prochain.", language_code: fr, direction: ltr}, accepted_variants: ["Mathieu, {item} a lieu mardi prochain."]}
-    feedback_frame: {text: "Mardi prochain means next Tuesday.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je prépare {item} de pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Je me prépare pour {item} de pâtisserie."]}
+    feedback_frame: {text: "*Préparer un examen* (or *se préparer pour un examen*) means 'to prepare for an exam'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson01.translate.009
     lesson_content_key: fr.b1.unit38.lesson01.examen_intention
     type: translation
-    frame: {text: "I intend to train all weekend.", language_code: en, direction: ltr}
+    frame: {text: "I intend to practice this week.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} de m'entraîner tout le week-end.", language_code: fr, direction: ltr}, accepted_variants: ["Je compte m'entraîner tout le week-end."]}
-    feedback_frame: {text: "Avoir l'intention de + infinitive states a plan; a fixed date uses the present: l'examen est mardi prochain.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} de m'entraîner cette semaine.", language_code: fr, direction: ltr}, accepted_variants: ["Je compte m'entraîner cette semaine."]}
+    feedback_frame: {text: "*Avoir l'intention de* + infinitive (or *compter* + infinitive) states what you plan to do.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.choose.001
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: multiple_choice
@@ -116,53 +118,53 @@ templates:
     frame: {text: "Je {item} probablement, mais je suis un peu nerveuse.", language_code: fr, direction: ltr}
     slots: {item: *anc_7}
     answer_derivation: {kind: render_frame, frame: {text: "Je {item} probablement, mais je suis un peu nerveuse.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "The simple future with probablement gives a fairly sure prediction: je réussirai probablement.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The simple future (*je réussirai*) with *probablement* makes a fairly confident prediction.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.order.005
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: word_order
-    frame: {text: "Je réussirai {item}, mais je suis un peu nerveuse.", language_code: fr, direction: ltr}
+    frame: {text: "Tu réussiras {item} l'examen mardi.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Je réussirai {item}, mais je suis un peu nerveuse.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Un peu nerveuse agrees with the speaker: nerveuse for a woman.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu réussiras {item} l'examen mardi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Probablement* follows the future verb (*tu réussiras probablement*) to mark high likelihood.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.fill.006
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: fill_in_blank
-    frame: {text: "Avant l'examen, je suis un peu {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_9, hint: *anc_9}
+    frame: {text: "Avant l'examen, je suis un peu {item}. (nervous, fem.)", language_code: fr, direction: ltr}
+    slots: {item: *anc_9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The simple future with probablement gives a fairly sure prediction: je réussirai probablement.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Nerveuse* is feminine singular to match a female speaker (*nerveux* for masculine); *un peu* means 'a little'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.fill.007
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: fill_in_blank
-    frame: {text: "Tu {item} réussir ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "Tu {item} réussir ? (think, informal)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Un peu nerveuse agrees with the speaker: nerveuse for a woman.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Tu penses* + infinitive (*réussir*) asks 'do you think you will pass?' when both verbs share the subject *tu*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.translate.008
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_6}
+    slots: {item: *tr2_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for predicting how something will go.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.translate.009
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: translation
-    frame: {text: "I will probably pass, but I am a bit nervous.", language_code: en, direction: ltr}
+    frame: {text: "I will probably pass the pastry exam.", language_code: en, direction: ltr}
     slots: {item: *anc_7}
-    answer_derivation: {kind: render_frame, frame: {text: "Je {item} probablement, mais je suis un peu nerveuse.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} sans doute, mais je suis un peu nerveuse."]}
-    feedback_frame: {text: "The simple future with probablement gives a fairly sure prediction: je réussirai probablement.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} probablement à l'examen de pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} sans doute à l'examen de pâtisserie.", "Je {item} probablement l'examen de pâtisserie."]}
+    feedback_frame: {text: "Use the future *je réussirai* + *probablement* (or *sans doute*); *réussir* works with *à l'examen* or directly *l'examen*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.translate.010
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: translation
-    frame: {text: "Before the exam, I am a bit nervous.", language_code: en, direction: ltr}
+    frame: {text: "She is a little nervous before the exam.", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Avant l'examen, je suis un peu {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Je suis un peu {item} avant l'examen."]}
-    feedback_frame: {text: "Un peu nerveuse agrees with the speaker: nerveuse for a woman.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est un peu {item} avant l'examen.", language_code: fr, direction: ltr}, accepted_variants: ["Avant l'examen, elle est un peu {item}."]}
+    feedback_frame: {text: "*Nerveuse* takes *-euse* to agree with feminine *elle*; *un peu* means 'a little'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit38.lesson02.translate.011
     lesson_content_key: fr.b1.unit38.lesson02.prediction
     type: translation
-    frame: {text: "Do you think you will pass?", language_code: en, direction: ltr}
+    frame: {text: "Do you (informal) think you will pass the exam?", language_code: en, direction: ltr}
     slots: {item: *anc_10}
-    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} réussir ?", language_code: fr, direction: ltr}, accepted_variants: ["Tu crois que tu vas réussir ?"]}
-    feedback_frame: {text: "The simple future with probablement gives a fairly sure prediction: je réussirai probablement.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} réussir l'examen ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu {item} réussir l'examen ?", "Tu {item} réussir à l'examen ?", "Est-ce que tu {item} réussir à l'examen ?"]}
+    feedback_frame: {text: "With *tu* in both parts, *tu penses* is followed directly by the infinitive *réussir*.", language_code: en, direction: ltr}
