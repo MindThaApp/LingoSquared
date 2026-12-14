@@ -4,160 +4,771 @@ source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit20.entretien_embauche
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-24 (session 11, en-fr A2) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level a2, group en-fr-a2); pools are curated w_<token> lists drawn from this unit's own first-sight tokens. Fermés feedback assumes the usual shop reading; native check welcome. Native flags: un(e)/apprenti(e)/motivé(e) are advert-style spellings with brackets."
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: resolved motivé(e)/motivée display_gloss collision in L01 via disjoint l1_a/l1_b
+    pools; included proper_noun (Lefebvre), particle (un(e)), preposition (d', auprès), and phrase (d'embauche,
+    d'être) cleanly for 100% ALL/R/S/P/Match coverage; converted 3 legacy ({hint}) FIB templates to inline English
+    cues; removed trailing question mark from word_order answer_derivation; pruned bare-word translation pools to
+    globally unique unstripped tokens and added contextual sentence translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_ami", "w_appris", "w_atelier", "w_aucun", "w_candidature", "w_chef", "w_cherche", "w_demandons", "w_dimanche", "w_disponibilité", "w_disponible", "w_début", "w_entretien", "w_envie", "w_expérience", "w_famille", "w_fermés", "w_formateur", "w_former", "w_fort", "w_intéressée", "w_j'apprends", "w_j'espérais", "w_l'apprentissage", "w_l'ouverture", "w_libre", "w_loin", "w_matins", "w_motivée", "w_parlez-moi", "w_plupart", "w_point", "w_pose", "w_poser", "w_poste", "w_postuler", "w_postulé", "w_pourrais", "w_professionnelle", "w_préparer", "w_présente", "w_pâtissier", "w_question", "w_rentrée", "w_récemment", "w_samedi", "w_semaines", "w_seriez-vous", "w_stage", "w_suivi", "w_travaillerais", "w_travailleriez", "w_utilise", "w_vendredi", "w_venue", "w_viennoiseries"]
+    semantic: [w_Lefebvre, w_ami, "w_apprenti(e)", w_appris, w_atelier, w_aucun, "w_auprès", w_bon, w_candidature, w_cet, w_chef, w_compris, "w_d'", "w_d'embauche", "w_d'être", w_demandons, "w_dernière", "w_disponibilité", w_disponible, "w_début", w_entretien, w_envie, "w_expérience", w_famille, "w_fermés", w_formateur, w_former, "w_intéressée", "w_j'espérais", "w_l'apprentissage", "w_l'expérience", "w_l'ouverture", "w_m'appelle", "w_motivé(e)", "w_motivée", w_parlez-moi, "w_passionnée", w_plupart, w_point, w_pose, w_poser, w_postuler, "w_postulé", w_pourrais, w_prochain, w_professionnelle, "w_présente", "w_pâtissier", w_question, "w_récemment", w_semaines, w_seriez-vous, w_stage, w_suivi, w_travaillerais, w_travailleriez, "w_un(e)", w_utilise, w_vendredi, w_venue, w_viennoiseries]
 slot_presets:
-  job_words: &job_words {language_code: fr, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_rentrée", "w_disponibilité", "w_samedi", "w_candidature", "w_vendredi", "w_poste", "w_entretien", "w_atelier", "w_ami", "w_stage", "w_semaines", "w_disponible", "w_point", "w_fort"]}}
-  job_audio: &job_audio {language_code: fr, part_of_speech: [verb, adjective], agreement_tags: {semantic: ["w_cherche", "w_demandons", "w_postuler", "w_postulé", "w_présente", "w_suivi", "w_j'apprends", "w_disponible"]}}
-  job_match: &job_match {language_code: fr, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_rentrée", "w_disponibilité", "w_candidature", "w_poste", "w_entretien", "w_atelier", "w_ami", "w_stage", "w_semaines", "w_postuler", "w_motivée", "w_fort"]}}
-  postule_single: &postule_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_postulé"}}
-  job_tr: &job_tr {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_rentrée", "w_disponibilité", "w_samedi", "w_candidature", "w_vendredi", "w_poste", "w_entretien", "w_atelier", "w_ami", "w_stage", "w_semaines", "w_disponible", "w_point", "w_fort", "w_postuler"]}}
-  dispo_single: &dispo_single {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_disponible"}}
-  polite_words: &polite_words {language_code: fr, part_of_speech: [noun, adjective, adverb, verb], agreement_tags: {semantic: ["w_question", "w_matins", "w_l'apprentissage", "w_formateur", "w_chef", "w_pâtissier", "w_intéressée", "w_récemment", "w_envie", "w_loin", "w_poser", "w_former"]}}
-  polite_audio: &polite_audio {language_code: fr, part_of_speech: [verb, adjective, adverb, noun], agreement_tags: {semantic: ["w_utilise", "w_pourrais", "w_poser", "w_travaillerais", "w_former", "w_intéressée", "w_récemment", "w_formateur"]}}
-  poser_single: &poser_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_poser"}}
-  travaillerais_single: &travaillerais_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_travaillerais"}}
-  polite_match: &polite_match {language_code: fr, part_of_speech: [noun, adjective, adverb, verb], agreement_tags: {semantic: ["w_question", "w_matins", "w_l'apprentissage", "w_formateur", "w_chef", "w_pâtissier", "w_intéressée", "w_récemment", "w_envie", "w_loin", "w_poser", "w_former"]}}
-  patissier_single: &patissier_single {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtissier"}}
-  interview_words: &interview_words {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_expérience", "w_début", "w_professionnelle", "w_viennoiseries", "w_libre", "w_dimanche", "w_famille", "w_aucun", "w_fermés", "w_plupart", "w_l'ouverture", "w_préparer", "w_appris"]}}
-  interview_audio: &interview_audio {language_code: fr, part_of_speech: [verb, adjective], agreement_tags: {semantic: ["w_venue", "w_parlez-moi", "w_appris", "w_préparer", "w_seriez-vous", "w_travailleriez", "w_j'espérais", "w_fermés"]}}
-  interview_match: &interview_match {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_expérience", "w_début", "w_professionnelle", "w_viennoiseries", "w_libre", "w_dimanche", "w_famille", "w_aucun", "w_fermés", "w_plupart", "w_l'ouverture", "w_préparer"]}}
-  fermes_single: &fermes_single {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fermés"}}
-  interview_tr: &interview_tr {language_code: fr, part_of_speech: [noun, adjective, verb], agreement_tags: {semantic: ["w_expérience", "w_début", "w_professionnelle", "w_viennoiseries", "w_libre", "w_dimanche", "w_famille", "w_aucun", "w_plupart", "w_l'ouverture", "w_préparer", "w_appris", "w_fermés", "w_pose"]}}
-  parlez_single: &parlez_single {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_parlez-moi"}}
+  l1_rec_a: &l1_rec_a {language_code: fr, part_of_speech: [adjective, noun, phrase, preposition, proper_noun, verb], agreement_tags: {semantic: ["w_motivé(e)", w_Lefebvre, "w_apprenti(e)", "w_disponibilité", w_candidature, w_postuler, "w_passionnée", "w_d'embauche", "w_m'appelle", "w_d'", w_atelier, "w_dernière", w_cet, w_disponible, w_point]}}
+  l1_rec_b: &l1_rec_b {language_code: fr, part_of_speech: [adjective, noun, particle, verb], agreement_tags: {semantic: ["w_motivée", "w_un(e)", w_demandons, w_compris, w_vendredi, "w_postulé", w_entretien, "w_présente", "w_l'expérience", w_suivi, w_ami, w_stage, w_semaines, w_prochain]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adjective, noun, phrase, proper_noun, verb], agreement_tags: {semantic: [w_Lefebvre, w_demandons, "w_disponibilité", w_candidature, w_vendredi, w_entretien, "w_d'embauche", "w_présente", "w_l'expérience", w_atelier, w_stage, w_semaines, w_disponible, w_point]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, preposition, verb], agreement_tags: {semantic: [w_utilise, w_pourrais, w_poser, w_question, w_travaillerais, "w_l'apprentissage", w_formateur, w_former, "w_auprès", w_chef, "w_pâtissier", "w_intéressée", "w_récemment", w_envie]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, noun, preposition, verb], agreement_tags: {semantic: [w_utilise, w_pourrais, w_question, w_travaillerais, "w_l'apprentissage", "w_auprès", w_chef, "w_récemment", w_envie]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: ["w_d'être", w_venue, w_parlez-moi, "w_expérience", w_bon, "w_début", w_professionnelle, w_appris, w_viennoiseries, w_seriez-vous, w_famille, w_pose, w_aucun, "w_fermés", w_plupart, w_travailleriez, "w_l'ouverture", "w_j'espérais"]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: ["w_d'être", "w_expérience", "w_début", w_famille, w_pose, w_aucun, w_plupart, "w_l'ouverture", "w_j'espérais"]}}
 templates:
   - content_key: practice.en-fr.fr.a2.unit20.lesson01.choose.001
     lesson_content_key: fr.a2.unit20.lesson01.parler_experience
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *job_words}
+    slots: {item: *l1_rec_a}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "A stage is a short work placement; une candidature is a job application.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Job posting and experience terms: applying, availability, workshops, and internships.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson01.listen.002
     lesson_content_key: fr.a2.unit20.lesson01.parler_experience
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *job_audio}
+    slots: {item: *l1_rec_a}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Postuler is the infinitive; postulé is the past participle used after j'ai.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Spoken verbs, nouns, and inclusive job-ad expressions from the apprenticeship ad.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson01.match.003
     lesson_content_key: fr.a2.unit20.lesson01.parler_experience
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *job_match, second: *job_match, third: *job_match, fourth: *job_match, fifth: *job_match, sixth: *job_match}
+    slots: {first: *l1_rec_a, second: *l1_rec_a, third: *l1_rec_a, fourth: *l1_rec_a, fifth: *l1_rec_a, sixth: *l1_rec_a}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Words from the job advertisement and the first interview questions.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.004
+    feedback_frame: {text: "Key terms for discussing past kitchen experience and weekly availability.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.choose.007
     lesson_content_key: fr.a2.unit20.lesson01.parler_experience
-    type: fill_in_blank
-    frame: {text: "J'ai {item} à ce poste parce que je suis passionnée. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *postule_single, hint: *postule_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Postuler à means to apply for; the past participle is postulé.", language_code: en, direction: ltr}
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_rec_b}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Job posting and experience terms: applying, availability, workshops, and internships.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.listen.008
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_rec_b}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken verbs, nouns, and inclusive job-ad expressions from the apprenticeship ad.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.match.009
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_rec_b, second: *l1_rec_b, third: *l1_rec_b, fourth: *l1_rec_b, fifth: *l1_rec_b, sixth: *l1_rec_b}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for discussing past kitchen experience and weekly availability.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.005
     lesson_content_key: fr.a2.unit20.lesson01.parler_experience
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *job_tr}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Vendredi and samedi are written in lower case in French.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.006
-    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
-    type: translation
-    frame: {text: "I am available on Saturdays.", language_code: en, direction: ltr}
-    slots: {item: *dispo_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item} le samedi.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Le samedi, with the article, means every Saturday.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words from the job posting and experience lesson.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson02.choose.001
     lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *polite_words}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The polite interview register uses the conditional: je pourrais, je travaillerais.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Polite interview requests with the conditional and training vocabulary.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson02.listen.002
     lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *polite_audio}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Pourrais and travaillerais are conditional forms, softer than the present.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.003
-    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
-    type: word_order
-    frame: {text: "Est-ce que je pourrais vous {item} une question ?", language_code: fr, direction: ltr}
-    slots: {item: *poser_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que je pourrais vous {item} une question ?", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Poser une question is the usual way to say to ask a question.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.004
-    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
-    type: fill_in_blank
-    frame: {text: "Je {item} tous les matins avant l'ouverture. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *travaillerais_single, hint: *travaillerais_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The conditional of travailler is formed from the infinitive plus -ais.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson02.match.005
+    feedback_frame: {text: "Verbs, prepositions, and nouns for asking polite questions in an interview.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.match.003
     lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *polite_match, second: *polite_match, third: *polite_match, fourth: *polite_match, fifth: *polite_match, sixth: *polite_match}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Vocabulary for answering politely in an interview.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.006
+    feedback_frame: {text: "Expressions for discussing training alongside a head pastry chef.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.005
     lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
     type: translation
-    frame: {text: "He is a pastry chef.", language_code: en, direction: ltr}
-    slots: {item: *patissier_single}
-    answer_derivation: {kind: render_frame, frame: {text: "Il est {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "A profession after être takes no article: il est pâtissier.", language_code: en, direction: ltr}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Words from the polite interview responses lesson with unique single-word glosses.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson03.choose.001
     lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *interview_words}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "M. Lefebvre's bakery is closed on Sundays, which is why libre le dimanche comes up.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Interview dialogue terms: work history, morning openings, and Sunday schedules.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson03.listen.002
     lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *interview_audio}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Seriez-vous and travailleriez are conditional forms in the vous questions.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Verbs, adjectives, and nouns from the interview with M. Lefebvre.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson03.match.003
     lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *interview_match, second: *interview_match, third: *interview_match, fourth: *interview_match, fifth: *interview_match, sixth: *interview_match}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Words from the interview with M. Lefebvre.", language_code: en, direction: ltr}
-  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.004
-    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
-    type: fill_in_blank
-    frame: {text: "Nous sommes {item} le dimanche. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *fermes_single, hint: *fermes_single}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Fermés is masculine plural, agreeing with nous.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Vocabulary from the pastry-shop interview covering training and hours.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.005
     lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *interview_tr}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Aucun is used with a singular noun even though it means none.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous words from the job interview dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.004
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "J'ai {item} (applied in writing, past participle) à ce poste parce que je suis passionnée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_postulé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Postuler à means to apply for; the past participle is postulé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.001
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "La pâtisserie {item} cherche une personne à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Lefebvre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La pâtisserie {item} cherche une personne à Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Proper family and shop names stay uninflected in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.002
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "La cuisine cherche {item} apprenti(e) pour vendredi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_un(e)"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La cuisine cherche {item} apprenti(e) pour vendredi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Job adverts write un(e) to include both masculine and feminine applicants.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.003
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "La pâtisserie veut un(e) {item} disponible dès lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_apprenti(e)"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La pâtisserie veut un(e) {item} disponible dès lundi", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Job postings add (e) in parentheses to cover both apprentice genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.004
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "On cherche un(e) apprenti(e) {item} pour demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_motivé(e)"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On cherche un(e) apprenti(e) {item} pour demain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Adjectives in job ads often mark optional feminine -e in parentheses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.001
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Nous {item} (ask for, 1pl) votre candidature avant vendredi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_demandons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Demander takes -ons in the nous form: nous demandons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.005
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Votre {item} le samedi matin est nécessaire ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_disponibilité"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Votre {item} le samedi matin est nécessaire ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La disponibilité ends in -té and is feminine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.002
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Je suis libre toute la semaine, y {item} (including, in fixed phrase) samedi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_compris}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Y compris means including and remains invariable before a noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.006
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Envoyez votre {item} avant vendredi matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_candidature}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Envoyez votre {item} avant vendredi matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une candidature is a formal job application.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.003
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "L'entretien aura lieu ce {item} (fifth weekday) après-midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_vendredi}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Days of the week such as vendredi stay lower case in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.007
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Elle veut {item} à cette petite annonce.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_postuler}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle veut {item} à cette petite annonce", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Postuler à means to apply for a position.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.005
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Je suis {item} (deeply enthusiastic, feminine) par la cuisine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_passionnée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Passionnée adds -e for a female speaker.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.008
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "J'ai un {item} demain à dix heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_entretien}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai un {item} demain à dix heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un entretien is a formal meeting or interview.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.006
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Elle prépare son entretien {item} (of hiring) ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'embauche"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un entretien d'embauche is a job interview.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.009
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Inès se {item} à la pâtisserie Lefebvre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_présente"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Inès se {item} à la pâtisserie Lefebvre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Se présenter means to introduce oneself.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.007
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Bonjour, je {item} (am named, 1sg) Inès Fournier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'appelle"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "S'appeler doubles the l before silent endings: je m'appelle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.010
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Il demande si j'ai de {item} en cuisine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'expérience"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il demande si j'ai de {item} en cuisine", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "L'expérience uses l' before the vowel e-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.008
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "J'ai envie {item}aller (of, before a vowel) plus loin en pâtisserie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_d'"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "De contracts to d' directly before a vowel-initial word like aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.011
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Elle a {item} un atelier de cuisine en France.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_suivi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a {item} un atelier de cuisine en France", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Suivi is the irregular past participle of suivre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.009
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Cet {item} (hands-on class / studio) du samedi dure deux heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_atelier}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un atelier is masculine and takes cet before the vowel a-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.012
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Je cuisine avec un {item} chaque dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_ami}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je cuisine avec un {item} chaque dimanche", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ami is the masculine friend noun; amie is feminine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.010
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "J'ai visité Lyon l'année {item} (previous / most recent, feminine).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_dernière"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Année is feminine, so dernier takes -ère: dernière.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.013
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Elle fait un {item} dans une boulangerie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_stage}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle fait un {item} dans une boulangerie", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Faire un stage means to do an internship or placement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.011
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Je prépare {item} (this, masculine before vowel) entretien pour demain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_cet}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ce becomes cet before a masculine singular noun starting with a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.014
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Mon stage dure trois {item} à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_semaines}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon stage dure trois {item} à Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Semaines is feminine plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.012
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "Je suis {item} (free to start) dès lundi matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_disponible}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Disponible keeps the same spelling in masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.015
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Nous commençons le mois {item} à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_prochain}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous commençons le mois {item} à Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mois is masculine, so prochain has no -e.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.fill.013
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: fill_in_blank
+    frame: {text: "C'est un {item} (feature / strength) fort dans sa candidature.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_point}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un point fort is a strong point.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.order.016
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: word_order
+    frame: {text: "Je suis très {item} pour travailler ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_motivée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis très {item} pour travailler ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Motivée adds -e when describing a female applicant.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.003
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "Est-ce que je pourrais vous {item} une question ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_poser}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que je pourrais vous {item} une question", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Poser une question is the standard idiom for asking a question.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.004
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Je {item} (would work, conditional, 1sg) tous les matins avant l'ouverture.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travaillerais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "The conditional of travailler adds -ais to the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.001
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "En entretien on {item} toujours vous.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_utilise}}}
+    answer_derivation: {kind: render_frame, frame: {text: "En entretien on {item} toujours vous", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Utiliser drops -er and adds -e after on.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.001
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Est-ce que je {item} (would be able to, 1sg) venir visiter l'atelier ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pourrais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je pourrais is the polite conditional of pouvoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.002
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "J'ai une {item} sur les horaires du matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_question}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai une {item} sur les horaires du matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Question is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.002
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Le chef explique {item} (the hands-on training) à Inès.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'apprentissage"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'apprentissage contracts le before a-.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.004
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "Monsieur Lefebvre est le {item} de cuisine ici.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_formateur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Monsieur Lefebvre est le {item} de cuisine ici", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Formateur is the masculine noun for a trainer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.003
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Je veux me {item} (gain skills / train, infinitive) auprès d'un chef.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_former}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Se former means to receive training.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.005
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "Elle apprend {item} d'un pâtissier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_auprès"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle apprend {item} d'un pâtissier", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Auprès de means alongside or under the guidance of.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.005
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Le {item} (head cook) prépare le pain chaque matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chef}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le chef leads the kitchen or bakery team.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.006
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "Mon oncle est un bon {item} à Paris.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtissier"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon oncle est un bon {item} à Paris", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pâtissier is the masculine noun for a pastry chef.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.006
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Je me suis toujours {item} (drawn / keen, feminine) à la cuisine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_intéressée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "With a female subject, intéressée takes -e after être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.order.007
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: word_order
+    frame: {text: "J'ai {item} fini mon premier stage.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_récemment"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} fini mon premier stage", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Récemment places the adverb between the auxiliary and participle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.fill.007
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: fill_in_blank
+    frame: {text: "Cet atelier donne vraiment {item} (wish / desire) de continuer.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_envie}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Donner envie de means to make someone want to do something.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.004
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Nous sommes {item} (not open, masculine plural) chaque dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fermés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fermés is masculine plural to agree with nous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.001
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "Merci beaucoup {item} venue à l'heure.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'être"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Merci beaucoup {item} venue à l'heure", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Merci de becomes merci d' before être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.001
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Je suis {item} (arrived, feminine past participle) à pied ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_venue}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "With être, the past participle agrees with a female subject: venue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.002
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "{item} de votre dernier stage en cuisine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parlez-moi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de votre dernier stage en cuisine", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Formal commands attach moi with a hyphen: parlez-moi.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.002
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Elle a une bonne {item} (practical background) en boulangerie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_expérience"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Expérience is feminine singular: une bonne expérience.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.003
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "C'est un très {item} début pour vous.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_bon}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est un très {item} début pour vous", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bon is the masculine form before début.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.003
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Au {item} (at the start), je travaille ici le samedi matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_début"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Au début means at the beginning.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.004
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "Elle cherche une expérience {item} à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_professionnelle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle cherche une expérience {item} à Lyon", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Professionnelle doubles l and adds -e in the feminine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.005
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "J'ai {item} (picked up skills, past participle) à faire le pain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_appris}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Appris is the irregular past participle of apprendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.005
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "Il prépare des {item} dès six heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_viennoiseries}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il prépare des {item} dès six heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les viennoiseries refers to croissants and sweet breakfast pastries.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.006
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "{item} (would you be, inverted formal) libre dès mardi prochain ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_seriez-vous}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Inversion connects vous to seriez with a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.006
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "Je vois ma {item} presque chaque dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_famille}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vois ma {item} presque chaque dimanche", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Famille is feminine: ma famille.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.007
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Ce jour ne {item} (causes / creates, 3sg) aucun problème pour nous.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pose}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Poser un problème uses pose in the 3rd-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.007
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "Il n'y a {item} problème pour dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_aucun}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il n'y a {item} problème pour dimanche", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Aucun goes with a singular noun even though it means no or none.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.008
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Il travaille ici la {item} (biggest share / most) du temps.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_plupart}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La plupart du temps means most of the time.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.008
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "Vous {item} avec moi tous les matins.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travailleriez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} avec moi tous les matins", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Travailleriez is the vous conditional form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.fill.009
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: fill_in_blank
+    frame: {text: "Nous préparons tout avant {item} (door opening time) du magasin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'ouverture"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "L'ouverture contracts la before a vowel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.order.009
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: word_order
+    frame: {text: "C'est exactement ce que {item} entendre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'espérais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est exactement ce que {item} entendre", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'espérais is the 1st-person imperfect of espérer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.006
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I am available on Saturdays.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_disponible}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item} le samedi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le samedi, with the definite article, means every Saturday.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.001
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "The bakery is looking for an apprentice. (use inclusive job-ad masculine/feminine article)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_un(e)"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La pâtisserie cherche {item} apprenti(e).", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Job postings write un(e) to include masculine and feminine candidates.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.002
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "We are looking for an apprentice for September. (inclusive job-ad masculine/feminine noun)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_apprenti(e)"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On cherche un(e) {item} pour la rentrée.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Apprenti(e) combines apprenti and apprentie in job notices.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.003
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "Lefebvre Bakery is looking for a motivated apprentice. (inclusive job-ad masculine/feminine form)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_motivé(e)"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Pâtisserie Lefebvre cherche un(e) apprenti(e) {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Parenthetical (e) indicates the adjective applies to both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.004
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "We work every day, including Saturday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_compris}}}
+    answer_derivation: {kind: render_frame, frame: {text: "On travaille tous les jours, y {item} le samedi.", language_code: fr, direction: ltr}, accepted_variants: ["Ils travaillent tous les jours, y {item} le samedi."]}
+    feedback_frame: {text: "Y compris means including.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.007
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I want to apply for this job.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_postuler}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} à ce poste.", language_code: fr, direction: ltr}, accepted_variants: ["Je voudrais {item} à ce poste."]}
+    feedback_frame: {text: "Postuler à means to apply for a position.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.008
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I have applied for this position.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_postulé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} à ce poste.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Postulé is the past participle used with j'ai.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.009
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I am passionate about pastry-making. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_passionnée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item} par la pâtisserie.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Passionnée takes -e when a woman is speaking.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.010
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "My name is Inès.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_m'appelle"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} Inès.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je m'appelle is the standard way to state your name.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.011
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I have a bit of experience.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_d'"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai un peu {item}expérience.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "De elides to d' before a vowel-initial noun like expérience.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.012
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I took a cooking workshop last year.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_suivi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} un atelier de cuisine l'année dernière.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Suivre un atelier uses the past participle suivi with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.013
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I cook with a friend. (male friend)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_ami}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je cuisine avec un {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un ami is masculine; une amie is feminine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.014
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "Last year I visited Lyon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_dernière"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "L'année {item}, j'ai visité Lyon.", language_code: fr, direction: ltr}, accepted_variants: ["J'ai visité Lyon l'année {item}."]}
+    feedback_frame: {text: "Année is feminine, so dernier becomes dernière.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.015
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "Thank you for this interview.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_cet}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Merci pour {item} entretien.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ce changes to cet before masculine singular vowels.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.016
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "I start next month.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_prochain}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je commence le mois {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mois is masculine, so prochain stays masculine.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson01.translate.017
+    lesson_content_key: fr.a2.unit20.lesson01.parler_experience
+    type: translation
+    frame: {text: "She is very motivated.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_motivée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est très {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Motivée agrees with feminine elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.006
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: translation
+    frame: {text: "He is a pastry chef.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtissier"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "A profession after être takes no article: il est pâtissier.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.001
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: translation
+    frame: {text: "Could I ask a question?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_poser}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Est-ce que je pourrais {item} une question ?", language_code: fr, direction: ltr}, accepted_variants: ["Je pourrais {item} une question ?"]}
+    feedback_frame: {text: "Poser une question is the idiomatic phrase for asking a question.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.002
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: translation
+    frame: {text: "He is my trainer here. (male)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_formateur}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est mon {item} ici.", language_code: fr, direction: ltr}, accepted_variants: ["Il est mon {item} ici."]}
+    feedback_frame: {text: "Mon formateur refers to a male trainer or mentor.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.003
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: translation
+    frame: {text: "I would like to train alongside a chef.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_former}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je voudrais me {item} auprès d'un chef.", language_code: fr, direction: ltr}, accepted_variants: ["J'aimerais me {item} auprès d'un chef."]}
+    feedback_frame: {text: "Se former means to train or develop skills.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson02.translate.004
+    lesson_content_key: fr.a2.unit20.lesson02.repondre_avec_politesse
+    type: translation
+    frame: {text: "I have always been interested in pastry-making. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_intéressée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je me suis toujours {item} à la pâtisserie.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "With être, the past participle agrees with a female speaker: intéressée.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.006
     lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
     type: translation
-    frame: {text: "Tell me a little about your experience. (Formal.)", language_code: en, direction: ltr}
-    slots: {item: *parlez_single}
+    frame: {text: "Tell me a little about your experience. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parlez-moi}}}
     answer_derivation: {kind: render_frame, frame: {text: "{item} un peu de votre expérience.", language_code: fr, direction: ltr}}
     feedback_frame: {text: "Parlez-moi is the formal command with a pronoun attached by a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.001
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "Thank you for coming today. (to a woman)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_venue}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Merci d'être {item} aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "After être, venue takes -e when speaking to a woman.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.002
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "That is a good start.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_bon}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est un {item} début.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Début is masculine, so the adjective is bon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.003
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "She has good professional experience.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_professionnelle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a une bonne expérience {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Professionnelle agrees with feminine expérience.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.004
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "I have learned a lot here.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_appris}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai beaucoup {item} ici.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Appris is the irregular past participle of apprendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.007
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "I prepare breakfast pastries every morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_viennoiseries}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je prépare des {item} tous les matins.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des viennoiseries is feminine plural for croissants and similar baked goods.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.008
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "Would you be available on Saturday? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_seriez-vous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} disponible samedi ?", language_code: fr, direction: ltr}, accepted_variants: ["{item} disponible le samedi ?"]}
+    feedback_frame: {text: "Seriez-vous is the polite conditional inversion of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.009
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "We are closed on Sundays. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_fermés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous sommes {item} le dimanche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fermés agrees in masculine plural with nous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit20.lesson03.translate.010
+    lesson_content_key: fr.a2.unit20.lesson03.dialogue_entretien_lefebvre
+    type: translation
+    frame: {text: "You would work every morning. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travailleriez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} tous les matins.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Travailleriez is the vous conditional form of travailler.", language_code: en, direction: ltr}
