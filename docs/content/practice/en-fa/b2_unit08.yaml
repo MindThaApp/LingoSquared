@@ -4,27 +4,10 @@ source_language: en
 target_language: fa
 unit_content_key: fa.b2.unit08.synthesis
 review:
-  status: unreviewed
-  fresh_context: 'false'
+  status: reviewed
+  fresh_context: true
   required_next_reviewer: native_speaker_review
-  notes: 'Authored 2026-10-19 against docs/content/PRACTICE_PACK_RECIPE.md so the en-fa B2 unit08 checkpoint
-    can generate (before this, en-fa B2 had no lexemes and no packs). Lexemes come from the B2 extension
-    of scripts/backfill_lexemes.py (same branch). Grammar/discourse unit, so the 8.1 pattern is used:
-    unit-wide curated pools, every template anchored to one lesson. 14 templates over all 3 lessons: multiple_choice
-    x3 (nouns / adjectives / verbs+adverbs over b2u08_core), matching_pairs x2 (nouns; adjectives+adverbs+verbs),
-    word_order x6 (two per lesson, each the unit''s own example sentence with one single-member anchor
-    b2u08_<word>_single, exactly 1 course-wide candidate, not a literal of its own frame), translation
-    x3 (bare-word, one per lesson over b2u08_vert_l<N>: nouns/adjectives/adverbs, no verbs, minus tokens
-    with a second common Persian answer). No listen_select (no fa TTS), no fill_in_blank (the runtime
-    shows no English cue for the blank), no fixed-sentence translation. All tags are unit-specific, so
-    course scope == unit scope for every slot. Glosses are English-only, so no MC option or translation
-    prompt contains Persian script. MEASURED (recipe 9 step 4, filter .b2.unit08.): 39/45 fa lexemes hostable;
-    recognition and structured host 39, production 27; 3/3 lessons in every tier; no dead template, every
-    MC pool >=3 distinct glosses, every matching pool >=6. Offline port of generate_checkpoint(): 15/15
-    items on 5 seeds. practice-validate: 0 errors. Native review: khanandeh is re-glossed ''reader'' (earlier
-    levels: ''singer''); kholaseh is kept out of the pools so ''summary'' and jam''bandi ''summing-up;
-    synthesis'' never meet in one matching item. Glosses are draft (backfill), pending native-Persian
-    review together with this pack.'
+  notes: '2026-12-06 fresh-context review (paired with realizations/fa/b2_unit08_synthesis.yaml and overlays/en-fa/b2_unit08.yaml). Checked all 14 templates (73 unit specs) cleanly via practice-validate, unit-scope, slot, and fill-in-blank checks. Fixes: synced lesson02.order.002 frame and English meaning with the reviewed realization and overlay (جمله قبلی -> توضیح قبلی, ''previous sentence'' -> ''previous explanation''); replaced instruction-voiced feedback_frames across all 3 multiple_choice, 2 matching_pairs, and 3 translation templates with learner-facing feedback; replaced all 6 generic word_order feedback_frames with sentence-specific Persian synthesis and grammar notes and normalized the curly apostrophe in lesson03.order.003 to straight ASCII. Backfill follow-up outside scope: خواندن has provenance in unit01 yet carries b2u08_core (cross-unit candidate in Endless Practice); اشاره is a compound-verb fragment (''reference (part of to refer to)''). Prior notes: Authored 2026-10-19 against docs/content/PRACTICE_PACK_RECIPE.md so the en-fa B2 unit08 checkpoint can generate (before this, en-fa B2 had no lexemes and no packs). Lexemes come from the B2 extension of scripts/backfill_lexemes.py (same branch). Grammar/discourse unit, so the 8.1 pattern is used: unit-wide curated pools, every template anchored to one lesson. 14 templates over all 3 lessons: multiple_choice x3 (nouns / adjectives / verbs+adverbs over b2u08_core), matching_pairs x2 (nouns; adjectives+adverbs+verbs), word_order x6 (two per lesson, each the unit''s own example sentence with one single-member anchor b2u08_<word>_single, exactly 1 course-wide candidate, not a literal of its own frame), translation x3 (bare-word, one per lesson over b2u08_vert_l<N>: nouns/adjectives/adverbs, no verbs, minus tokens with a second common Persian answer). No listen_select (no fa TTS), no fill_in_blank (the runtime shows no English cue for the blank), no fixed-sentence translation. All tags are unit-specific, so course scope == unit scope for every slot. Glosses are English-only, so no MC option or translation prompt contains Persian script. MEASURED (recipe 9 step 4, filter .b2.unit08.): 39/45 fa lexemes hostable; recognition and structured host 39, production 27; 3/3 lessons in every tier; no dead template, every MC pool >=3 distinct glosses, every matching pool >=6. Offline port of generate_checkpoint(): 15/15 items on 5 seeds. practice-validate: 0 errors. Native review: khanandeh is re-glossed ''reader'' (earlier levels: ''singer''); kholaseh is kept out of the pools so ''summary'' and jam''bandi ''summing-up; synthesis'' never meet in one matching item. Glosses are draft (backfill), pending native-Persian review together with this pack.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -68,7 +51,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: Choose the English meaning of this noun from the synthesis unit.
+    text: '{item} is a noun from the synthesis unit.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson01.match.002
@@ -134,7 +117,7 @@ templates:
     - fifth
     - sixth
   feedback_frame:
-    text: Match each noun with its English meaning.
+    text: Each Persian noun pairs with its English meaning from the synthesis unit.
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson01.order.003
@@ -157,7 +140,7 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: 'Meaning: Both reports refer to the old garden. Note the verb-final order of the Persian clause.'
+    text: 'Meaning: Both reports refer to the old garden. هر دو ("both") takes singular گزارش with a plural verb (اشاره می‌کنند به).'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson01.order.004
@@ -180,8 +163,7 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: 'Meaning: The sources disagree about implementation timing. Note the verb-final order of the
-      Persian clause.'
+    text: 'Meaning: The sources disagree about implementation timing. درباره زمان اجرا connects via ezafe before اختلاف دارند ("disagree") with plural منابع.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson01.translate.005
@@ -206,7 +188,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: Type the Persian word taught in this lesson for this meaning.
+    text: 'The Persian word is {item}.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson02.choose.001
@@ -227,14 +209,14 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: Choose the English meaning of this adjective from the synthesis unit.
+    text: '{item} is an adjective from the synthesis unit.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson02.order.002
   lesson_content_key: fa.b2.unit08.synthesis.lesson02.evaluate
   type: word_order
   frame:
-    text: این توضیح از جمله قبلی {item} است.
+    text: این توضیح از توضیح قبلی {item} است.
     language_code: fa
     direction: rtl
   slots:
@@ -246,12 +228,11 @@ templates:
   answer_derivation:
     kind: render_frame
     frame:
-      text: این توضیح از جمله قبلی {item} است.
+      text: این توضیح از توضیح قبلی {item} است.
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: 'Meaning: This explanation is more convincing than the previous sentence. Note the verb-final
-      order of the Persian clause.'
+    text: 'Meaning: This explanation is more convincing than the previous explanation. از ... -تر ("more ... than") compares این توضیح against توضیح قبلی.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson02.order.003
@@ -274,8 +255,7 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: 'Meaning: A judgement without a reason is not enough. Note the verb-final order of the Persian
-      clause.'
+    text: 'Meaning: A judgement without a reason is not enough. داوری is qualified by بدون دلیل before predicate کافی نیست.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson02.translate.004
@@ -300,7 +280,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: Type the Persian word taught in this lesson for this meaning.
+    text: 'The Persian word is {item}.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson03.choose.001
@@ -322,7 +302,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: Choose the English meaning of this verb or adverb from the synthesis unit.
+    text: '{item} is a verb or adverb from the synthesis unit.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson03.match.002
@@ -400,7 +380,7 @@ templates:
     - fifth
     - sixth
   feedback_frame:
-    text: Match each adjective, adverb or verb with its English meaning.
+    text: Each Persian adjective, adverb, or verb pairs with its English meaning from the synthesis unit.
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson03.order.003
@@ -423,8 +403,7 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: 'Meaning: The shared point of the two reports is the garden’s importance. Note the verb-final
-      order of the Persian clause.'
+    text: 'Meaning: The shared point of the two reports is the garden''s importance. نقطه مشترک دو گزارش and اهمیت باغ both chain via ezafe around است.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson03.order.004
@@ -447,8 +426,7 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: 'Meaning: New information will be published tomorrow. Note the verb-final order of the Persian
-      clause.'
+    text: 'Meaning: New information will be published tomorrow. اطلاعات تازه links via ezafe as collective subject before passive منتشر می‌شود.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.b2.unit08.lesson03.translate.005
@@ -473,6 +451,6 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: Type the Persian word taught in this lesson for this meaning.
+    text: 'The Persian word is {item}.'
     language_code: en
     direction: ltr
