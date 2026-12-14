@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit27.hypotheses
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14]) with clean inline cues; fixed lowercase sentence-initial variant in T[8] ('j'irai' -> 'J'irai'); eliminated duplicate sentences across word_order/fill_in_blank/translation; aligned T[14] frame and all sentence-level feedback_frame notes; excluded gender/pronoun-ambiguous forms from lesson02 bare-word translation (tr2); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -24,6 +24,7 @@ slot_presets:
   anc_9: &anc_9 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_cours"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_finirais"}}
   anc_11: &anc_11 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_resterais"}}
+  tr2_12: &tr2_12 {language_code: fr, part_of_speech: [adverb, noun, phrase, verb, adjective], agreement_tags: {semantic: ["w_j'avais", "w_passerais", "w_n'avais", "w_cours", "w_resterais", "w_plus", "w_longtemps", "w_régler", "w_finirais", "w_présent", "w_imparfait", "w_conditionnel", "w_soir", "w_c'est", "w_sûr", "w_exactement", "w_journée", "w_libre"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit27.lesson01.choose.001
     lesson_content_key: fr.b1.unit27.lesson01.condition_reelle
@@ -53,21 +54,21 @@ templates:
     frame: {text: "Si j'ai le temps, je {item} à la mairie.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Si j'ai le temps, je {item} à la mairie.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Si + present, future: a possible condition has the present in the si-clause and the future in the result.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Si* + present, future: use the present in the *si*-clause (*j'ai*) and the future in the result (*je passerai*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson01.order.005
     lesson_content_key: fr.b1.unit27.lesson01.condition_reelle
     type: word_order
-    frame: {text: "Si mon service {item} tôt, j'irai.", language_code: fr, direction: ltr}
+    frame: {text: "Si mon service {item} tôt, je passerai à la mairie.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Si mon service {item} tôt, j'irai.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "The si-clause can come first or second; the tenses stay the same.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si mon service {item} tôt, je passerai à la mairie.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "In *si mon service finit tôt, je passerai*, *finit* stays in the present after *si*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson01.fill.006
     lesson_content_key: fr.b1.unit27.lesson01.condition_reelle
     type: fill_in_blank
-    frame: {text: "Si mon service finit tôt, {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "Si j'ai le temps après le service, {item} à la mairie. (I will go)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Si + present, future: a possible condition has the present in the si-clause and the future in the result.", language_code: en, direction: ltr}
+    feedback_frame: {text: "For a real condition (*si j'ai*), the result uses the future (*j'irai*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson01.translate.007
     lesson_content_key: fr.b1.unit27.lesson01.condition_reelle
     type: translation
@@ -78,17 +79,17 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit27.lesson01.translate.008
     lesson_content_key: fr.b1.unit27.lesson01.condition_reelle
     type: translation
-    frame: {text: "If I have time, I will drop by the town hall.", language_code: en, direction: ltr}
+    frame: {text: "If I have time, I will drop by after the pastry shop.", language_code: en, direction: ltr}
     slots: {item: *anc_6}
-    answer_derivation: {kind: render_frame, frame: {text: "Si j'ai le {item}, je passerai à la mairie.", language_code: fr, direction: ltr}, accepted_variants: ["Je passerai à la mairie si j'ai le {item}."]}
-    feedback_frame: {text: "The si-clause can come first or second; the tenses stay the same.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'ai le {item}, je passerai après la pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Je passerai après la pâtisserie si j'ai le {item}."]}
+    feedback_frame: {text: "The *si*-clause can come first or second; the tenses stay *si* + present and future.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson01.translate.009
     lesson_content_key: fr.b1.unit27.lesson01.condition_reelle
     type: translation
     frame: {text: "If my shift finishes early, I will go.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
-    answer_derivation: {kind: render_frame, frame: {text: "Si mon service finit tôt, {item}.", language_code: fr, direction: ltr}, accepted_variants: ["{item} si mon service finit tôt."]}
-    feedback_frame: {text: "Si + present, future: a possible condition has the present in the si-clause and the future in the result.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si mon service finit tôt, {item}.", language_code: fr, direction: ltr}, accepted_variants: ["J'irai si mon service finit tôt."]}
+    feedback_frame: {text: "*Si* + present (*finit*), future (*j'irai*) works in either clause order.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson02.choose.001
     lesson_content_key: fr.b1.unit27.lesson02.condition_irreelle
     type: multiple_choice
@@ -117,39 +118,39 @@ templates:
     frame: {text: "Si j'avais le temps, je {item} à la mairie.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Si j'avais le temps, je {item} à la mairie.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Si + imperfect, conditional: an unreal or unlikely condition has the imperfect in the si-clause and the conditional in the result.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Si* + imperfect, conditional: an unreal condition uses the imperfect after *si* (*j'avais*) and the conditional in the result (*je passerais*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson02.order.005
     lesson_content_key: fr.b1.unit27.lesson02.condition_irreelle
     type: word_order
     frame: {text: "Si je n'avais pas {item}, je resterais plus longtemps.", language_code: fr, direction: ltr}
     slots: {item: *anc_9}
     answer_derivation: {kind: render_frame, frame: {text: "Si je n'avais pas {item}, je resterais plus longtemps.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Never put the conditional after si: say si j'avais le temps, not si j'aurais.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Never put the conditional after *si*: say *si je n'avais pas cours*, not *si je n'aurais pas*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson02.fill.006
     lesson_content_key: fr.b1.unit27.lesson02.condition_irreelle
     type: fill_in_blank
-    frame: {text: "Je {item} tout pour régler le dossier. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "Si j'avais toute la journée libre, je {item} tout. (would finish)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Si + imperfect, conditional: an unreal or unlikely condition has the imperfect in the si-clause and the conditional in the result.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Si* + imperfect (*j'avais*) pairs with the conditional (*je finirais*) for an unreal present condition.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson02.translate.007
     lesson_content_key: fr.b1.unit27.lesson02.condition_irreelle
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_7}
+    slots: {item: *tr2_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for an unreal condition and what you would do.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson02.translate.008
     lesson_content_key: fr.b1.unit27.lesson02.condition_irreelle
     type: translation
-    frame: {text: "If I had time, I would drop by the town hall.", language_code: en, direction: ltr}
+    frame: {text: "If I had time, I would drop by after the pastry shop.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Si j'avais le temps, je {item} à la mairie.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} à la mairie si j'avais le temps."]}
-    feedback_frame: {text: "Never put the conditional after si: say si j'avais le temps, not si j'aurais.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si j'avais le temps, je {item} après la pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} après la pâtisserie si j'avais le temps."]}
+    feedback_frame: {text: "Never put the conditional after *si*: use *si j'avais* (imperfect) + *je passerais* (conditional).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit27.lesson02.translate.009
     lesson_content_key: fr.b1.unit27.lesson02.condition_irreelle
     type: translation
-    frame: {text: "If I had no class, I would stay longer.", language_code: en, direction: ltr}
+    frame: {text: "If I had no class, I would stay longer to settle the file.", language_code: en, direction: ltr}
     slots: {item: *anc_11}
-    answer_derivation: {kind: render_frame, frame: {text: "Si je n'avais pas cours, je {item} plus longtemps.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} plus longtemps si je n'avais pas cours."]}
-    feedback_frame: {text: "Si + imperfect, conditional: an unreal or unlikely condition has the imperfect in the si-clause and the conditional in the result.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Si je n'avais pas cours, je {item} plus longtemps pour régler le dossier.", language_code: fr, direction: ltr}, accepted_variants: ["Je {item} plus longtemps pour régler le dossier si je n'avais pas cours."]}
+    feedback_frame: {text: "*Si* + imperfect (*n'avais pas*) + conditional (*resterais*) expresses an unreal condition and its result.", language_code: en, direction: ltr}

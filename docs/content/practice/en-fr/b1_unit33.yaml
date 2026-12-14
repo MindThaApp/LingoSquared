@@ -4,23 +4,25 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit33.discours_indirect
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14]); removed byte-identical and comma-only no-op variants in T[16] and T[18]; eliminated duplicate sentence groups (including triple-duplicate 'Le chef demande si la salle est prête.'); aligned all sentence-level feedback_frame notes (including false backshift note on present T[14]); split lesson01/lesson02 recognition/translation pools and added w_rien/w_d'autre; pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_concordance", "w_demander", "w_demandé", "w_indicatif", "w_maintenant", "w_rapporter", "w_rien", "w_salle", "w_verbe"]
+    semantic: ["w_concordance", "w_d'autre", "w_demander", "w_demandé", "w_indicatif", "w_maintenant", "w_rapporter", "w_rien", "w_salle", "w_verbe"]
 slot_presets:
-  rec1_1: &rec1_1 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_salle", "w_demander", "w_indicatif", "w_rapporter", "w_demandé", "w_concordance", "w_verbe", "w_maintenant"]}}
+  rec1_1: &rec1_1 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_salle", "w_demander", "w_indicatif", "w_rapporter"]}}
   anc_2: &anc_2 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_salle"}}
   anc_3: &anc_3 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_rapporter"}}
   tr1_4: &tr1_4 {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_salle", "w_demander", "w_indicatif", "w_rapporter"]}}
   anc_5: &anc_5 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_demandé"}}
   anc_6: &anc_6 {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: "w_rien"}}
   anc_7: &anc_7 {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_maintenant"}}
-  tr2_8: &tr2_8 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_demandé", "w_concordance", "w_verbe", "w_maintenant"]}}
+  tr2_8: &tr2_8 {language_code: fr, part_of_speech: [adverb, noun, phrase, pronoun, verb], agreement_tags: {semantic: ["w_demandé", "w_concordance", "w_verbe", "w_rien", "w_d'autre", "w_maintenant"]}}
+  mat_10: &mat_10 {language_code: fr, part_of_speech: [adverb, noun, phrase, pronoun, verb], agreement_tags: {semantic: ["w_salle", "w_demander", "w_indicatif", "w_rapporter", "w_demandé", "w_concordance", "w_verbe", "w_rien", "w_d'autre", "w_maintenant"]}}
+  anc_11: &anc_11 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_demander"}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit33.lesson01.choose.001
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
@@ -40,7 +42,7 @@ templates:
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *rec1_1, second: *rec1_1, third: *rec1_1, fourth: *rec1_1, fifth: *rec1_1, sixth: *rec1_1}
+    slots: {first: *mat_10, second: *mat_10, third: *mat_10, fourth: *mat_10, fifth: *mat_10, sixth: *mat_10}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
     feedback_frame: {text: "These are the words for reporting what someone says right now.", language_code: en, direction: ltr}
@@ -50,21 +52,21 @@ templates:
     frame: {text: "Le chef demande si la {item} est prête.", language_code: fr, direction: ltr}
     slots: {item: *anc_2}
     answer_derivation: {kind: render_frame, frame: {text: "Le chef demande si la {item} est prête.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Dire que + present reports a statement; demander si + present reports a yes-or-no question.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Demander si* + present reports a yes-or-no question when the speaking verb (*demande*) is present.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson01.order.005
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
     type: word_order
     frame: {text: "On peut {item} ce que le chef dit.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "On peut {item} ce que le chef dit.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "When the speaking verb is in the present, the reported verb stays in the present.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Rapporter* means 'to report what someone said'; *ce que* connects it to *le chef dit*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson01.fill.006
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
     type: fill_in_blank
-    frame: {text: "Le chef demande si la {item} est prête. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_2, hint: *anc_2}
+    frame: {text: "Je peux {item} si la salle est prête. (ask)", language_code: fr, direction: ltr}
+    slots: {item: *anc_11}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Dire que + present reports a statement; demander si + present reports a yes-or-no question.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Use *demander si* after *je peux* to report a yes-or-no question.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson01.translate.007
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
     type: translation
@@ -75,36 +77,36 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit33.lesson01.translate.008
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
     type: translation
-    frame: {text: "The chef asks if the room is ready.", language_code: en, direction: ltr}
+    frame: {text: "The chef says that the room is ready.", language_code: en, direction: ltr}
     slots: {item: *anc_2}
-    answer_derivation: {kind: render_frame, frame: {text: "Le chef demande si la {item} est prête.", language_code: fr, direction: ltr}, accepted_variants: ["Le chef veut savoir si la {item} est prête."]}
-    feedback_frame: {text: "When the speaking verb is in the present, the reported verb stays in the present.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Le chef dit que la {item} est prête.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Dire que* + present (*dit que la salle est prête*) reports a statement with no tense shift.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson01.translate.009
     lesson_content_key: fr.b1.unit33.lesson01.discours_present
     type: translation
-    frame: {text: "We can report what the chef says.", language_code: en, direction: ltr}
+    frame: {text: "Can you (informal) report what the chef says?", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "On peut {item} ce que le chef dit.", language_code: fr, direction: ltr}, accepted_variants: ["Nous pouvons {item} ce que le chef dit."]}
-    feedback_frame: {text: "Dire que + present reports a statement; demander si + present reports a yes-or-no question.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu peux {item} ce que le chef dit ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu peux {item} ce que le chef dit ?", "Peux-tu {item} ce que le chef dit ?"]}
+    feedback_frame: {text: "Use *tu peux* + infinitive *rapporter* + *ce que* to ask someone to report what was said.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.choose.001
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: multiple_choice
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *rec1_1}
+    slots: {item: *tr2_8}
     answer_derivation: {kind: slot_gloss, slot: item}
     feedback_frame: {text: "These are the words for reporting what someone said earlier.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.listen.002
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: listen_select
     frame: {text: "{item}", language_code: fr, direction: ltr}
-    slots: {item: *rec1_1}
+    slots: {item: *tr2_8}
     answer_derivation: {kind: slot_gloss, slot: item}
     feedback_frame: {text: "These are the words for reporting what someone said earlier.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.match.003
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
-    slots: {first: *rec1_1, second: *rec1_1, third: *rec1_1, fourth: *rec1_1, fifth: *rec1_1, sixth: *rec1_1}
+    slots: {first: *mat_10, second: *mat_10, third: *mat_10, fourth: *mat_10, fifth: *mat_10, sixth: *mat_10}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
     feedback_frame: {text: "These are the words for reporting what someone said earlier.", language_code: en, direction: ltr}
@@ -114,21 +116,21 @@ templates:
     frame: {text: "Le chef a {item} si la salle était prête.", language_code: fr, direction: ltr}
     slots: {item: *anc_5}
     answer_derivation: {kind: render_frame, frame: {text: "Le chef a {item} si la salle était prête.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "After a past introducing verb (a dit que, a demandé si), the reported verb moves to the imperfect: il fallait, la salle était prête.", language_code: en, direction: ltr}
+    feedback_frame: {text: "After a past reporting verb (*a demandé si*), the reported verb shifts to the imperfect: *la salle était prête*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.order.005
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: word_order
     frame: {text: "Il n'a {item} demandé d'autre.", language_code: fr, direction: ltr}
     slots: {item: *anc_6}
     answer_derivation: {kind: render_frame, frame: {text: "Il n'a {item} demandé d'autre.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Rien goes with ne: il n'a rien demandé d'autre.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Rien* pairs with *ne* around the auxiliary: *il n'a rien demandé d'autre*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.fill.006
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: fill_in_blank
-    frame: {text: "Et {item}, qu'est-ce qu'il dit ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_7, hint: *anc_7}
+    frame: {text: "Et {item}, qu'est-ce qu'il dit ? (now)", language_code: fr, direction: ltr}
+    slots: {item: *anc_7}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "After a past introducing verb (a dit que, a demandé si), the reported verb moves to the imperfect: il fallait, la salle était prête.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Et maintenant, qu'est-ce qu'il dit ?* switches to the present reporting verb *dit*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.translate.007
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: translation
@@ -139,21 +141,21 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.translate.008
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: translation
-    frame: {text: "The chef asked if the room was ready.", language_code: en, direction: ltr}
+    frame: {text: "This morning, the chef asked if the room was ready.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
-    answer_derivation: {kind: render_frame, frame: {text: "Le chef a {item} si la salle était prête.", language_code: fr, direction: ltr}, accepted_variants: ["Le chef a {item} si la salle était prête."]}
-    feedback_frame: {text: "Rien goes with ne: il n'a rien demandé d'autre.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce matin, le chef a {item} si la salle était prête.", language_code: fr, direction: ltr}, accepted_variants: ["Le chef a {item} si la salle était prête ce matin."]}
+    feedback_frame: {text: "With past *a demandé si*, the embedded verb backshifts to the imperfect (*était prête*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.translate.009
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: translation
-    frame: {text: "He did not ask anything else.", language_code: en, direction: ltr}
+    frame: {text: "He did not ask anything else this morning.", language_code: en, direction: ltr}
     slots: {item: *anc_6}
-    answer_derivation: {kind: render_frame, frame: {text: "Il n'a {item} demandé d'autre.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "After a past introducing verb (a dit que, a demandé si), the reported verb moves to the imperfect: il fallait, la salle était prête.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il n'a {item} demandé d'autre ce matin.", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin, il n'a {item} demandé d'autre."]}
+    feedback_frame: {text: "*Ne ... rien d'autre* means 'nothing else'; *rien* sits before the past participle *demandé*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit33.lesson02.translate.010
     lesson_content_key: fr.b1.unit33.lesson02.discours_passe_concordance
     type: translation
     frame: {text: "And now he says that the delivery arrives at noon.", language_code: en, direction: ltr}
     slots: {item: *anc_7}
-    answer_derivation: {kind: render_frame, frame: {text: "Et {item}, il dit que la livraison arrive à midi.", language_code: fr, direction: ltr}, accepted_variants: ["Et {item} il dit que la livraison arrive à midi."]}
-    feedback_frame: {text: "Rien goes with ne: il n'a rien demandé d'autre.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Et {item}, il dit que la livraison arrive à midi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Because the reporting verb (*il dit*) is in the present, *arrive* stays in the present.", language_code: en, direction: ltr}

@@ -4,17 +4,17 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit30.recit
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: excluded confusable w_puis ('then') alongside w_ensuite ('next; then') from recognition/matching/bare-word pools; removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14]); fixed English 'the boss' -> 'the chef' in T[7]; eliminated duplicate sentences (including anchoring T[12] to reported-speech frame); aligned all sentence-level feedback_frame notes; separated bare-word translation pools (tr1/tr2); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_alors", "w_appelé", "w_arrivée", "w_chef", "w_comment", "w_composé", "w_d'abord", "w_ensuite", "w_fallait", "w_fini", "w_fond", "w_livreur", "w_matinée", "w_midi", "w_passé", "w_passée", "w_pendant", "w_principal", "w_préparais", "w_puis", "w_séquence", "w_événement"]
+    semantic: ["w_alors", "w_appelé", "w_arrivée", "w_chef", "w_comment", "w_composé", "w_d'abord", "w_ensuite", "w_fallait", "w_fini", "w_fond", "w_livreur", "w_matinée", "w_midi", "w_passé", "w_passée", "w_pendant", "w_principal", "w_préparais", "w_séquence", "w_événement"]
 slot_presets:
-  rec1_1: &rec1_1 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_préparais", "w_arrivée", "w_chef", "w_appelé", "w_fond", "w_passé", "w_composé", "w_événement", "w_principal", "w_d'abord", "w_ensuite", "w_puis", "w_séquence"]}}
-  mat_2: &mat_2 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_préparais", "w_arrivée", "w_chef", "w_appelé", "w_fond", "w_passé", "w_composé", "w_événement", "w_principal", "w_d'abord", "w_ensuite", "w_puis", "w_séquence", "w_fallait", "w_livreur", "w_alors", "w_comment", "w_passée", "w_matinée", "w_fini", "w_midi"]}}
+  rec1_1: &rec1_1 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_préparais", "w_arrivée", "w_chef", "w_appelé", "w_fond", "w_passé", "w_composé", "w_événement", "w_principal", "w_d'abord", "w_ensuite", "w_séquence"]}}
+  mat_2: &mat_2 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_préparais", "w_arrivée", "w_chef", "w_appelé", "w_fond", "w_passé", "w_composé", "w_événement", "w_principal", "w_d'abord", "w_ensuite", "w_séquence", "w_fallait", "w_livreur", "w_alors", "w_comment", "w_passée", "w_matinée", "w_fini", "w_midi"]}}
   anc_3: &anc_3 {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_pendant"}}
   anc_4: &anc_4 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_préparais"}}
   anc_5: &anc_5 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_appelé"}}
@@ -22,6 +22,8 @@ slot_presets:
   anc_7: &anc_7 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_fallait"}}
   anc_8: &anc_8 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_livreur"}}
   anc_9: &anc_9 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_fini"}}
+  tr1_10: &tr1_10 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_préparais", "w_chef", "w_appelé", "w_fond", "w_passé", "w_composé", "w_événement", "w_principal", "w_d'abord", "w_ensuite", "w_séquence"]}}
+  tr2_11: &tr2_11 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_fallait", "w_livreur", "w_alors", "w_comment", "w_fini", "w_midi"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit30.lesson01.choose.001
     lesson_content_key: fr.b1.unit30.lesson01.fond_evenement
@@ -51,42 +53,42 @@ templates:
     frame: {text: "Le chef a appelé {item} que je préparais.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Le chef a appelé {item} que je préparais.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "The imperfect sets the background (je préparais); the passé composé names the event that interrupts it (le chef a appelé).", language_code: en, direction: ltr}
+    feedback_frame: {text: "The imperfect sets the background (*je préparais*); the passé composé names the interrupting event (*le chef a appelé*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson01.order.005
     lesson_content_key: fr.b1.unit30.lesson01.fond_evenement
     type: word_order
     frame: {text: "D'abord, je {item} les commandes.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "D'abord, je {item} les commandes.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pendant que + imperfect describes what was going on in the background.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*D'abord* opens the narrative; the imperfect (*je préparais*) sets the ongoing background.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson01.fill.006
     lesson_content_key: fr.b1.unit30.lesson01.fond_evenement
     type: fill_in_blank
-    frame: {text: "Pendant que je préparais, le chef a {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "Pendant que je préparais les commandes, le chef a {item}. (called)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The imperfect sets the background (je préparais); the passé composé names the event that interrupts it (le chef a appelé).", language_code: en, direction: ltr}
+    feedback_frame: {text: "*A appelé* is the passé composé event that interrupts the background action (*je préparais les commandes*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson01.translate.007
     lesson_content_key: fr.b1.unit30.lesson01.fond_evenement
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_10}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for setting a scene and linking events in a story.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson01.translate.008
     lesson_content_key: fr.b1.unit30.lesson01.fond_evenement
     type: translation
-    frame: {text: "While I was preparing, the boss called.", language_code: en, direction: ltr}
+    frame: {text: "While I was preparing, the chef called.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
     answer_derivation: {kind: render_frame, frame: {text: "Pendant que je préparais, le chef a {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Le chef a {item} pendant que je préparais."]}
-    feedback_frame: {text: "Pendant que + imperfect describes what was going on in the background.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pendant que* + imperfect (*je préparais*) gives the background while *le chef a appelé* states the event.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson01.translate.009
     lesson_content_key: fr.b1.unit30.lesson01.fond_evenement
     type: translation
-    frame: {text: "First, I was preparing the orders.", language_code: en, direction: ltr}
+    frame: {text: "I was preparing the orders when the delivery arrived late.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "D'abord, je {item} les commandes.", language_code: fr, direction: ltr}, accepted_variants: ["Au début, je {item} les commandes."]}
-    feedback_frame: {text: "The imperfect sets the background (je préparais); the passé composé names the event that interrupts it (le chef a appelé).", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} les commandes quand la livraison est arrivée en retard.", language_code: fr, direction: ltr}, accepted_variants: ["Pendant que je {item} les commandes, la livraison est arrivée en retard."]}
+    feedback_frame: {text: "Contrast imperfect (*je préparais*) for the background with passé composé (*est arrivée*) for the event.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.choose.001
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: multiple_choice
@@ -112,49 +114,49 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.order.004
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: word_order
-    frame: {text: "Il {item} vérifier la liste.", language_code: fr, direction: ltr}
+    frame: {text: "Le chef a dit qu'il {item} vérifier la liste.", language_code: fr, direction: ltr}
     slots: {item: *anc_7}
-    answer_derivation: {kind: render_frame, frame: {text: "Il {item} vérifier la liste.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il a dit que + imperfect reports what was said in the past: il a dit qu'il fallait vérifier la liste.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Le chef a dit qu'il {item} vérifier la liste.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Il a dit que* + imperfect reports what was said in the past: *qu'il fallait vérifier la liste*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.order.005
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: word_order
     frame: {text: "Ensuite, j'ai appelé le {item}.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Ensuite, j'ai appelé le {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Ensuite and puis link the next events in the passé composé: j'ai appelé le livreur, puis nous avons fini.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Ensuite* links the next completed action in the passé composé: *j'ai appelé le livreur*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.fill.006
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: fill_in_blank
-    frame: {text: "Nous avons {item} les commandes avant midi. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_9, hint: *anc_9}
+    frame: {text: "Nous avons {item} les commandes avant midi. (finished)", language_code: fr, direction: ltr}
+    slots: {item: *anc_9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il a dit que + imperfect reports what was said in the past: il a dit qu'il fallait vérifier la liste.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Nous avons fini* is the passé composé of *finir* (*avoir* + *fini*) for a completed action.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.translate.007
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_6}
+    slots: {item: *tr2_11}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for retelling what someone said and what happened next.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.translate.008
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: translation
-    frame: {text: "Then I called the delivery driver.", language_code: en, direction: ltr}
+    frame: {text: "I called the delivery driver.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Ensuite, j'ai appelé le {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Puis j'ai appelé le {item}."]}
-    feedback_frame: {text: "Ensuite and puis link the next events in the passé composé: j'ai appelé le livreur, puis nous avons fini.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai appelé le {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Use the passé composé (*j'ai appelé*) for a completed past action.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.translate.009
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: translation
-    frame: {text: "We finished the orders before noon.", language_code: en, direction: ltr}
+    frame: {text: "Then we finished the orders before noon.", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Nous avons {item} les commandes avant midi.", language_code: fr, direction: ltr}, accepted_variants: ["On a {item} les commandes avant midi."]}
-    feedback_frame: {text: "Il a dit que + imperfect reports what was said in the past: il a dit qu'il fallait vérifier la liste.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ensuite, nous avons {item} les commandes avant midi.", language_code: fr, direction: ltr}, accepted_variants: ["Puis nous avons {item} les commandes avant midi.", "Ensuite, on a {item} les commandes avant midi.", "Puis on a {item} les commandes avant midi."]}
+    feedback_frame: {text: "*Ensuite* and *puis* connect the next past event; both *nous avons fini* and *on a fini* are natural.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit30.lesson02.translate.010
     lesson_content_key: fr.b1.unit30.lesson02.discours_rapporte
     type: translation
     frame: {text: "It was necessary to check the list.", language_code: en, direction: ltr}
     slots: {item: *anc_7}
     answer_derivation: {kind: render_frame, frame: {text: "Il {item} vérifier la liste.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Ensuite and puis link the next events in the passé composé: j'ai appelé le livreur, puis nous avons fini.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il fallait* + infinitive is the imperfect for what had to be done in the past.", language_code: en, direction: ltr}

@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit26.obligations
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: fixed ungrammatical accepted_variants in T[9] ('Tu dois apportes' -> 'Tu dois apporter') and T[17] ('Je ne dois pas j'oublie' -> 'Je ne dois pas oublier'); removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[15]); eliminated duplicate sentences; aligned all sentence-level feedback_frame notes (including T[17]/T[18] prohibition vs. regret swap); separated bare-word translation pools (tr1/tr2) to exclude ambiguously unguessable stripped subjunctive/inflected glosses; pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -23,6 +23,8 @@ slot_presets:
   anc_8: &anc_8 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'oublie"}}
   anc_9: &anc_9 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_fallu"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_veille"}}
+  tr1_11: &tr1_11 {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_prévenir", "w_préviens", "w_badge", "w_sac", "w_faut", "w_uniforme", "w_sujet", "w_subjonctif", "w_obligation"]}}
+  tr2_12: &tr2_12 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_j'oublie", "w_fallu", "w_prépare", "w_veille", "w_tôt", "w_neuf", "w_heures", "w_aussi", "w_oublié", "w_semaine"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.choose.001
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
@@ -52,49 +54,49 @@ templates:
     frame: {text: "Il faut que je {item} la pâtisserie.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Il faut que je {item} la pâtisserie.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il faut que + subject + subjunctive expresses an obligation: il faut que je prévienne.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il faut que* + subject + subjunctive expresses an obligation: *il faut que je prévienne*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.order.005
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
     type: word_order
     frame: {text: "Mon {item} est dans mon sac.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "Mon {item} est dans mon sac.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Prévenir becomes prévienne after il faut que je, and apporter becomes apportes after il faut que tu.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Mon* is masculine singular to match *un badge* and *un sac*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.fill.006
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
     type: fill_in_blank
-    frame: {text: "Il faut que tu {item} ton uniforme. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "Il faut que tu {item} ton uniforme avant neuf heures. (bring)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il faut que + subject + subjunctive expresses an obligation: il faut que je prévienne.", language_code: en, direction: ltr}
+    feedback_frame: {text: "After *il faut que tu*, use the subjunctive *apportes* (from *apporter*); *avant neuf heures* means before nine o'clock.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.translate.007
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_11}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for what you have to do before a shift.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.translate.008
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
     type: translation
-    frame: {text: "I have to let the pastry shop know.", language_code: en, direction: ltr}
+    frame: {text: "I have to let the pastry shop know before nine o'clock.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Il faut que je {item} la pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Il faut que je {item} la pâtisserie avant mon service."]}
-    feedback_frame: {text: "Prévenir becomes prévienne after il faut que je, and apporter becomes apportes after il faut que tu.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que je {item} la pâtisserie avant neuf heures.", language_code: fr, direction: ltr}, accepted_variants: ["Il faut que je {item} la pâtisserie avant 9 heures.", "Je dois prévenir la pâtisserie avant neuf heures.", "Je dois prévenir la pâtisserie avant 9 heures."]}
+    feedback_frame: {text: "*Prévenir* becomes subjunctive *prévienne* after *il faut que je*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.translate.009
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
     type: translation
-    frame: {text: "My badge is in my bag.", language_code: en, direction: ltr}
+    frame: {text: "My uniform is in my bag.", language_code: en, direction: ltr}
     slots: {item: *anc_6}
-    answer_derivation: {kind: render_frame, frame: {text: "Mon badge est dans mon {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Mon badge se trouve dans mon {item}."]}
-    feedback_frame: {text: "Il faut que + subject + subjunctive expresses an obligation: il faut que je prévienne.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon uniforme est dans mon {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Mon uniforme se trouve dans mon {item}."]}
+    feedback_frame: {text: "*Dans mon sac* means 'in my bag' (*sac* is masculine).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson01.translate.010
     lesson_content_key: fr.b1.unit26.lesson01.il_faut_que
     type: translation
-    frame: {text: "You have to bring your uniform.", language_code: en, direction: ltr}
+    frame: {text: "You (informal) have to bring your uniform.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
-    answer_derivation: {kind: render_frame, frame: {text: "Il faut que tu {item} ton uniforme.", language_code: fr, direction: ltr}, accepted_variants: ["Tu dois {item} ton uniforme."]}
-    feedback_frame: {text: "Prévenir becomes prévienne after il faut que je, and apporter becomes apportes after il faut que tu.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il faut que tu {item} ton uniforme.", language_code: fr, direction: ltr}, accepted_variants: ["Tu dois apporter ton uniforme."]}
+    feedback_frame: {text: "Use *il faut que tu* + subjunctive *apportes*, or *tu dois* + infinitive *apporter*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson02.choose.001
     lesson_content_key: fr.b1.unit26.lesson02.interdiction_regret
     type: multiple_choice
@@ -123,39 +125,39 @@ templates:
     frame: {text: "Il ne faut pas que {item} mon badge.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Il ne faut pas que {item} mon badge.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il ne faut pas que + subjunctive is a prohibition or a reminder: il ne faut pas que j'oublie.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il ne faut pas que* + subjunctive expresses a prohibition or reminder: *il ne faut pas que j'oublie*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson02.order.005
     lesson_content_key: fr.b1.unit26.lesson02.interdiction_regret
     type: word_order
     frame: {text: "Il aurait {item} que je prépare mon sac la veille.", language_code: fr, direction: ltr}
     slots: {item: *anc_9}
     answer_derivation: {kind: render_frame, frame: {text: "Il aurait {item} que je prépare mon sac la veille.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il aurait fallu que + subjunctive expresses a regret about something that was not done.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il aurait fallu que* + subjunctive expresses a past regret about something not done.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson02.fill.006
     lesson_content_key: fr.b1.unit26.lesson02.interdiction_regret
     type: fill_in_blank
-    frame: {text: "Je prépare mon sac la {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "Je prépare mon sac la {item}. (day before)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il ne faut pas que + subjunctive is a prohibition or a reminder: il ne faut pas que j'oublie.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*La veille* means 'the day before' relative to the event.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson02.translate.007
     lesson_content_key: fr.b1.unit26.lesson02.interdiction_regret
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_7}
+    slots: {item: *tr2_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for what you must not forget, and what you should have done.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson02.translate.008
     lesson_content_key: fr.b1.unit26.lesson02.interdiction_regret
     type: translation
-    frame: {text: "I must not forget my badge.", language_code: en, direction: ltr}
+    frame: {text: "I must not forget my uniform.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Il ne faut pas que {item} mon badge.", language_code: fr, direction: ltr}, accepted_variants: ["Je ne dois pas {item} mon badge."]}
-    feedback_frame: {text: "Il aurait fallu que + subjunctive expresses a regret about something that was not done.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il ne faut pas que {item} mon uniforme.", language_code: fr, direction: ltr}, accepted_variants: ["Je ne dois pas oublier mon uniforme."]}
+    feedback_frame: {text: "*Il ne faut pas que j'oublie* (subjunctive) and *je ne dois pas oublier* (infinitive) express 'must not'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit26.lesson02.translate.009
     lesson_content_key: fr.b1.unit26.lesson02.interdiction_regret
     type: translation
-    frame: {text: "I should have prepared my bag the day before.", language_code: en, direction: ltr}
+    frame: {text: "I should have notified the pastry shop the day before.", language_code: en, direction: ltr}
     slots: {item: *anc_10}
-    answer_derivation: {kind: render_frame, frame: {text: "Il aurait fallu que je prépare mon sac la {item}.", language_code: fr, direction: ltr}, accepted_variants: ["J'aurais dû préparer mon sac la {item}."]}
-    feedback_frame: {text: "Il ne faut pas que + subjunctive is a prohibition or a reminder: il ne faut pas que j'oublie.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il aurait fallu que je prévienne la pâtisserie la {item}.", language_code: fr, direction: ltr}, accepted_variants: ["J'aurais dû prévenir la pâtisserie la {item}."]}
+    feedback_frame: {text: "*Il aurait fallu que* + subjunctive (or *j'aurais dû* + infinitive) expresses regret; *la veille* is 'the day before'.", language_code: en, direction: ltr}

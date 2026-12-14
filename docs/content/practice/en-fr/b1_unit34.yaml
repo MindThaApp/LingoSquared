@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit34.objectifs
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[14]); fixed calque 'follow an advanced pastry course' -> 'take a pastry course' in T[7] and 'any more' -> 'no longer' in T[18]; removed comma-only no-op variant in T[18] and added masculine agreement variants in T[16]/T[17]; eliminated duplicate sentences; aligned all sentence-level feedback_frame notes (including wrong subjunctive note on future T[18]); separated bare-word translation pools (tr1/tr2); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -23,6 +23,8 @@ slot_presets:
   anc_8: &anc_8 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_indépendante"}}
   anc_9: &anc_9 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_forme"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'auras"}}
+  tr1_11: &tr1_11 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_économies", "w_suivre", "w_formation", "w_infinitif", "w_même", "w_but", "w_étudier"]}}
+  tr2_12: &tr2_12 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_puisse", "w_préparer", "w_différent", "w_pourquoi", "w_montre", "w_recettes", "w_jours", "w_bientôt", "w_n'auras"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit34.lesson01.choose.001
     lesson_content_key: fr.b1.unit34.lesson01.pour_infinitif
@@ -52,42 +54,42 @@ templates:
     frame: {text: "Je fais des {item} pour suivre une formation.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Je fais des {item} pour suivre une formation.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pour + infinitive gives a purpose when the subject is the same: je fais des économies pour suivre une formation.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pour* + infinitive gives a purpose when the subject is the same in both parts.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson01.order.005
     lesson_content_key: fr.b1.unit34.lesson01.pour_infinitif
     type: word_order
     frame: {text: "Elle travaille le soir pour {item} la pâtisserie.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "Elle travaille le soir pour {item} la pâtisserie.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "A formation is a training course; une formation de pâtisserie avancée is an advanced pastry course.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Since *elle* is the subject of both *travaille* and *étudier*, use *pour* + infinitive.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson01.fill.006
     lesson_content_key: fr.b1.unit34.lesson01.pour_infinitif
     type: fill_in_blank
-    frame: {text: "Je fais des économies pour suivre une {item} de pâtisserie avancée. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "Je fais des économies pour suivre une {item} de pâtisserie avancée. (training course)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Pour + infinitive gives a purpose when the subject is the same: je fais des économies pour suivre une formation.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Une formation* is a training course; *avancée* agrees with feminine *formation*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson01.translate.007
     lesson_content_key: fr.b1.unit34.lesson01.pour_infinitif
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_11}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for the goal you are working towards.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson01.translate.008
     lesson_content_key: fr.b1.unit34.lesson01.pour_infinitif
     type: translation
-    frame: {text: "I save money to follow an advanced pastry course.", language_code: en, direction: ltr}
+    frame: {text: "I save money to take a pastry course.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Je fais des {item} pour suivre une formation de pâtisserie avancée.", language_code: fr, direction: ltr}, accepted_variants: ["Je mets de l'argent de côté pour suivre une formation de pâtisserie avancée."]}
-    feedback_frame: {text: "A formation is a training course; une formation de pâtisserie avancée is an advanced pastry course.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je fais des {item} pour suivre une formation de pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Je mets de l'argent de côté pour suivre une formation de pâtisserie."]}
+    feedback_frame: {text: "*Faire des économies* means 'to save money'; *suivre une formation* means 'to take a training course'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson01.translate.009
     lesson_content_key: fr.b1.unit34.lesson01.pour_infinitif
     type: translation
-    frame: {text: "She works in the evening to study pastry.", language_code: en, direction: ltr}
+    frame: {text: "I save money to study pastry.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Elle travaille le soir pour {item} la pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Le soir, elle travaille pour {item} la pâtisserie."]}
-    feedback_frame: {text: "Pour + infinitive gives a purpose when the subject is the same: je fais des économies pour suivre une formation.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Je fais des économies pour {item} la pâtisserie.", language_code: fr, direction: ltr}, accepted_variants: ["Je mets de l'argent de côté pour {item} la pâtisserie."]}
+    feedback_frame: {text: "Use *pour* + infinitive (*pour étudier*) because *je* is the subject of both verbs.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.choose.001
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: multiple_choice
@@ -116,46 +118,46 @@ templates:
     frame: {text: "Il me forme pour que je {item} préparer les commandes seule.", language_code: fr, direction: ltr}
     slots: {item: *anc_7}
     answer_derivation: {kind: render_frame, frame: {text: "Il me forme pour que je {item} préparer les commandes seule.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pour que + subjunctive is used when the subjects differ: il me forme pour que je puisse travailler seule.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pour que* + subjunctive (*je puisse*) is required when the subjects differ (*il* vs *je*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.order.005
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: word_order
     frame: {text: "Il me forme pour que je sois plus {item}.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Il me forme pour que je sois plus {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Je puisse and je sois are subjunctive forms of pouvoir and être.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Je sois* is the subjunctive of *être*, required after *pour que*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.fill.006
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: fill_in_blank
-    frame: {text: "Il me {item} pour que je sois plus indépendante. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_9, hint: *anc_9}
+    frame: {text: "Le chef me {item} pour que je puisse préparer les recettes seule. (trains)", language_code: fr, direction: ltr}
+    slots: {item: *anc_9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Pour que + subjunctive is used when the subjects differ: il me forme pour que je puisse travailler seule.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Le chef me forme* ('the chef trains me') introduces a different subject before *pour que je puisse*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.translate.007
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_6}
+    slots: {item: *tr2_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for what one person does so that someone else can do something.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.translate.008
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: translation
-    frame: {text: "He trains me so that I can prepare the orders on my own.", language_code: en, direction: ltr}
+    frame: {text: "The chef trains me so that I can prepare the orders on my own.", language_code: en, direction: ltr}
     slots: {item: *anc_7}
-    answer_derivation: {kind: render_frame, frame: {text: "Il me forme pour que je {item} préparer les commandes seule.", language_code: fr, direction: ltr}, accepted_variants: ["Il me forme pour que je {item} préparer les commandes toute seule."]}
-    feedback_frame: {text: "Je puisse and je sois are subjunctive forms of pouvoir and être.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Le chef me forme pour que je {item} préparer les commandes seule.", language_code: fr, direction: ltr}, accepted_variants: ["Le chef me forme pour que je {item} préparer les commandes toute seule.", "Le chef me forme pour que je {item} préparer les commandes seul.", "Le chef me forme pour que je {item} préparer les commandes tout seul."]}
+    feedback_frame: {text: "*Je puisse* is the subjunctive of *pouvoir* after *pour que* when the subjects differ (*le chef* vs *je*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.translate.009
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: translation
-    frame: {text: "He trains me so that I will be more independent.", language_code: en, direction: ltr}
+    frame: {text: "The chef trains me so that I am more independent.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "Il me forme pour que je sois plus {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pour que + subjunctive is used when the subjects differ: il me forme pour que je puisse travailler seule.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Le chef me forme pour que je sois plus {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Le chef me forme pour que je sois plus indépendant."]}
+    feedback_frame: {text: "After *pour que*, use subjunctive *je sois*; *indépendant(e)* agrees with the speaker's gender.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit34.lesson02.translate.010
     lesson_content_key: fr.b1.unit34.lesson02.pour_que_subjonctif
     type: translation
-    frame: {text: "Soon you will not need him any more in the morning.", language_code: en, direction: ltr}
+    frame: {text: "Soon you (informal) will no longer need him in the morning.", language_code: en, direction: ltr}
     slots: {item: *anc_10}
-    answer_derivation: {kind: render_frame, frame: {text: "Bientôt tu {item} plus besoin de lui le matin.", language_code: fr, direction: ltr}, accepted_variants: ["Bientôt, tu {item} plus besoin de lui le matin."]}
-    feedback_frame: {text: "Je puisse and je sois are subjunctive forms of pouvoir and être.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Bientôt tu {item} plus besoin de lui le matin.", language_code: fr, direction: ltr}, accepted_variants: ["Tu {item} bientôt plus besoin de lui le matin."]}
+    feedback_frame: {text: "*Tu n'auras plus besoin de lui* uses the negative future (*ne ... plus*) of *avoir besoin de*.", language_code: en, direction: ltr}
