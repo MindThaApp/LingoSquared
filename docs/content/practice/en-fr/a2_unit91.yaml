@@ -1,357 +1,623 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit91
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit91.je_commence_a_courir
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. '}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 2 omitted preposition/phrase lexemes par and d'apporter (38/38 coverage
+    across ALL/R/S/P/Match); split L03 (essaies vs essayez) and L04 (tes vs vos) into disjoint sub-pools and padded
+    L02/L03_a/L03_b/L04_b cleanly from L01 for Match floor; converted 3 legacy ({hint}) FIBs to inline English cues;
+    stripped trailing and internal punctuation from word_order frames; pruned bare-word translation pools and added
+    contextual sentence translations (aligning noun cours = class and adjective court = short); rewrote all feedback
+    frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_arrête, w_arrêter, w_arrêté, w_chaussures, w_commence, w_commencer, w_commencé, w_commençons, w_continue, w_continuer, w_continuons, w_continué, w_courent, w_courez, w_courir, w_courons, w_cours, w_court, w_dernier, w_essaie, w_essaient, w_essaies, w_essayez, w_essayons, w_fermer, w_j'arrête, w_j'essaie, w_matins, w_mois, w_n'oublie, w_n'oubliez, w_oublie, w_ses, w_sucre, w_tes, w_vos]
+    semantic: [fr_a2_u91_l01, fr_a2_u91_l02, "w_arrête", "w_arrêter", "w_arrêté", w_chaussures, w_commence, w_commencer, "w_commencé", "w_commençons", w_continue, w_continuer, w_continuons, "w_continué", w_courent, w_courez, w_courir, w_courons, w_cours, w_court, "w_d'apporter", w_dernier, w_essaie, w_essaient, w_essaies, w_essayez, w_essayons, w_fermer, "w_j'arrête", "w_j'essaie", w_matins, w_mois, "w_n'oublie", "w_n'oubliez", w_oublie, w_par, w_ses, w_sucre, w_tes, w_vos]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u91_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_commencer, w_courir, w_continuer, w_mois, w_courons, w_courent, "w_commençons", w_continuons]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: fr_a2_u91_l02}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_arrêter", w_sucre, "w_arrêté", "w_arrête", "w_j'arrête", w_commencer]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_arrêter", w_sucre]}}
+  l3a_pool: &l3a_pool {language_code: fr, part_of_speech: [noun, preposition, verb], agreement_tags: {semantic: [w_matins, w_par, "w_j'essaie", w_essayons, w_essaies]}}
+  l3a_match: &l3a_match {language_code: fr, part_of_speech: [noun, preposition, verb], agreement_tags: {semantic: [w_matins, w_par, "w_j'essaie", w_essayons, w_essaies, w_commencer]}}
+  l3b_pool: &l3b_pool {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_essaie, w_essayez, w_essaient]}}
+  l3b_match: &l3b_match {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_essaie, w_essayez, w_essaient, w_commencer, w_courir, w_continuer]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_matins, w_essayons, w_essaient]}}
+  l4a_pool: &l4a_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: [w_fermer, w_chaussures, "w_d'apporter", "w_n'oublie", w_tes, w_oublie]}}
+  l4b_pool: &l4b_pool {language_code: fr, part_of_speech: [adjective, verb], agreement_tags: {semantic: [w_ses, "w_n'oubliez", w_vos]}}
+  l4b_match: &l4b_match {language_code: fr, part_of_speech: [adjective, verb], agreement_tags: {semantic: [w_ses, "w_n'oubliez", w_vos, w_commencer, w_courir, w_continuer]}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_fermer, w_chaussures]}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit91.lesson01.choose.001
-  lesson_content_key: fr.a2.unit91.lesson01.commencer_a
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je commence à courir''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.001
-  lesson_content_key: fr.a2.unit91.lesson01.commencer_a
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson02.choose.001
-  lesson_content_key: fr.a2.unit91.lesson02.arreter_de
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''ai arrêté de manger du sucre''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson02.translate.001
-  lesson_content_key: fr.a2.unit91.lesson02.arreter_de
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson03.choose.001
-  lesson_content_key: fr.a2.unit91.lesson03.essayer_de
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''essaie de courir''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.001
-  lesson_content_key: fr.a2.unit91.lesson03.essayer_de
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson04.choose.001
-  lesson_content_key: fr.a2.unit91.lesson04.oublier_de
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''ai oublié de fermer la porte''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.001
-  lesson_content_key: fr.a2.unit91.lesson04.oublier_de
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson01.listen.001
-  lesson_content_key: fr.a2.unit91.lesson01.commencer_a
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson01.match.001
-  lesson_content_key: fr.a2.unit91.lesson01.commencer_a
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit91.lesson04.match.001
-  lesson_content_key: fr.a2.unit91.lesson04.oublier_de
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit91.lesson03.match.001
-  lesson_content_key: fr.a2.unit91.lesson03.essayer_de
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_commencer, w_courir, w_continuer, w_mois, w_dernier, w_commence, w_continue, w_commencé, w_courons, w_cours, w_court, w_courez, w_courent, w_commençons, w_continuons, w_continué, w_arrêter, w_sucre, w_arrêté, w_arrête, w_j'arrête, w_matins, w_j'essaie, w_essayons, w_essaies, w_essaie, w_essayez, w_essaient, w_fermer, w_chaussures, w_n'oublie, w_tes, w_oublie, w_ses, w_n'oubliez, w_vos]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit91.lesson01.order.001
-  lesson_content_key: fr.a2.unit91.lesson01.commencer_a
-  type: word_order
-  frame: {text: 'Le {item} dernier, j''ai commencé à courir le matin.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_mois}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Le {item} dernier, j''ai commencé à courir le matin.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is mois (month; months)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson02.order.001
-  lesson_content_key: fr.a2.unit91.lesson02.arreter_de
-  type: word_order
-  frame: {text: 'Tu as {item} ?', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_arrêté}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Tu as {item} ?', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is arrêté (stopped)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson03.order.001
-  lesson_content_key: fr.a2.unit91.lesson03.essayer_de
-  type: word_order
-  frame: {text: 'Tu {item} de courir tous les jours ?', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_essaies}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Tu {item} de courir tous les jours ?', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is essaies (you try (informal))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.001
-  lesson_content_key: fr.a2.unit91.lesson04.oublier_de
-  type: fill_in_blank
-  frame:
-    text: Hier, j'ai oublié d'apporter mes {item}. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_chaussures}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_chaussures}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is chaussures, which means shoes.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.001
-  lesson_content_key: fr.a2.unit91.lesson03.essayer_de
-  type: fill_in_blank
-  frame:
-    text: J'essaie de courir tous les {item} ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_matins}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_matins}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is matins, which means mornings.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.002
-  lesson_content_key: fr.a2.unit91.lesson03.essayer_de
-  type: fill_in_blank
-  frame:
-    text: Nous {item} de courir ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_essayons}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_essayons}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is essayons, which means we try.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.choose.001
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Commencer à and continuer à link a conjugated verb to an infinitive, while courir conjugates as cours, court, courons, courez, courent.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.listen.001
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish commencer, continuer, and courir forms alongside time and class nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.match.001
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: aspectual verbs with à and courir forms with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.001
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous infinitives, plural conjugations, and time nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.choose.001
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Arrêter de + infinitive (or de + noun) expresses stopping a habit, as in j'ai arrêté de manger du sucre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.listen.001
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize arrêter forms and food nouns in habit-breaking contexts.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.match.001
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: arrêter expressions and sugar vocabulary with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.translate.001
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive arrêter and noun sucre from the habit lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.choose.001
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Essayer de + infinitive means to try to do something, shifting stem to essai- in j'essaie, tu essaies, il essaie, and ils essaient.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.listen.001
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish singular and plural essayer forms alongside frequency words.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.match.001
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3a_match, second: *l3a_match, third: *l3a_match, fourth: *l3a_match, fifth: *l3a_match, sixth: *l3a_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: essayer conjugations and time expressions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.choose.002
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Essayer de + infinitive means to try to do something, shifting stem to essai- in j'essaie, tu essaies, il essaie, and ils essaient.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.listen.002
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish singular and plural essayer forms alongside frequency words.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.match.002
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3b_match, second: *l3b_match, third: *l3b_match, fourth: *l3b_match, fifth: *l3b_match, sixth: *l3b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: essayer conjugations and time expressions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.001
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous essayer forms and morning nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.choose.001
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Oublier de + infinitive takes d' before a vowel (d'apporter) and pairs with negative imperatives n'oublie pas and n'oubliez pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.listen.001
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify oublier commands, possessive adjectives (tes, ses, vos), and everyday nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.match.001
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4a_pool, second: *l4a_pool, third: *l4a_pool, fourth: *l4a_pool, fifth: *l4a_pool, sixth: *l4a_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: forgetting expressions, footwear, and possessives with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.choose.002
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Oublier de + infinitive takes d' before a vowel (d'apporter) and pairs with negative imperatives n'oublie pas and n'oubliez pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.listen.002
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify oublier commands, possessive adjectives (tes, ses, vos), and everyday nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.match.002
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4b_match, second: *l4b_match, third: *l4b_match, fourth: *l4b_match, fifth: *l4b_match, sixth: *l4b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: forgetting expressions, footwear, and possessives with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.001
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive fermer and plural noun chaussures.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.002
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "Tu vas {item} demain matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_commencer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu vas {item} demain matin", language_code: fr, direction: ltr}, accepted_variants: ["Demain matin tu vas commencer"]}
+    feedback_frame: {text: "Commencer keeps its infinitive form after vas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.003
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "J'aime {item} dans le parc", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_courir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aime {item} dans le parc", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Courir stays in the infinitive after j'aime.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.004
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "Il veut {item} ce sport", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_continuer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il veut {item} ce sport", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Continuer remains in the infinitive after veut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.001
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "Ce {item} nous allons courir ensemble", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_mois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce {item} nous allons courir ensemble", language_code: fr, direction: ltr}, accepted_variants: ["Nous allons courir ensemble ce mois"]}
+    feedback_frame: {text: "Ce mois introduces the current month cleanly before the clause.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.001
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Le mois {item} (last, masc.), j'ai acheté ce livre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_dernier}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dernier follows masculine singular mois to mean last month.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.002
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "I started running last month. (masc.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_dernier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai commencé à courir le mois {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dernier follows masculine singular mois to mean last month.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.002
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Je {item} (am starting / begin) à courir ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_commence}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Commence takes the preposition à before a following infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.003
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "She is starting to read her book now.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_commence}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} à lire son livre maintenant.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Commence takes the preposition à before a following infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.003
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Mathieu {item} (continues) à travailler tard.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_continue}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Continue pairs with à before an infinitive action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.004
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "I continue to read every day.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_continue}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} à lire tous les jours.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Continue pairs with à before an infinitive action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.004
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Camille a {item} (started) à parler français.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_commencé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "A commencé forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.005
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "I started drinking coffee last month.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_commencé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} à boire du café le mois dernier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "A commencé forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.005
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Le samedi, nous {item} (we run) ensemble au parc.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_courons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Courons is the first-person plural present form of courir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.005
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "Mon {item} commence à neuf heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cours}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon {item} commence à neuf heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le cours is a masculine noun meaning class or lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.006
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "My class begins at ten o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_cours}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mon {item} commence à dix heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le cours is a masculine noun meaning class or lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.006
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "Un message {item} est facile à lire", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_court}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Un message {item} est facile à lire", language_code: fr, direction: ltr}, accepted_variants: ["Facile à lire est un court message"]}
+    feedback_frame: {text: "Court as a masculine singular adjective means short.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.007
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "It is a short book. (masc.)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_court}}}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est un livre {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Court as a masculine singular adjective means short.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.006
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you run, formal or plural) vite le matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_courez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Courez adds -ez to the stem cour- for vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.008
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "You run in the park every Sunday. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_courez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} au parc chaque dimanche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Courez adds -ez to the stem cour- for vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.order.007
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: word_order
+    frame: {text: "Les enfants {item} dans le parc", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_courent}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Les enfants {item} dans le parc", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Courent is the third-person plural present form of courir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.007
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we start) notre travail à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_commençons"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Commençons takes a cedilla on c before -ons to keep the soft s sound.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.008
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we continue) à apprendre ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_continuons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Continuons adds -ons for first-person plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.fill.009
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: fill_in_blank
+    frame: {text: "Elles ont {item} (continued) à marcher ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_continué"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ont continué uses auxiliary avoir plus the past participle continué.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson01.translate.009
+    lesson_content_key: fr.a2.unit91.lesson01.commencer_a
+    type: translation
+    frame: {text: "We continued working after dinner.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_continué"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons {item} à travailler après le dîner.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ont continué uses auxiliary avoir plus the past participle continué.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.fill.001
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: fill_in_blank
+    frame: {text: "Je veux {item} (to stop) de jouer tard le soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrêter"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrêter stays in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.order.002
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: word_order
+    frame: {text: "Il prend son café sans {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sucre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il prend son café sans {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sans sucre omits the article directly after sans.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.order.001
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: word_order
+    frame: {text: "Tu as {item} de boire du café", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrêté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as {item} de boire du café", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "As arrêté pairs with de before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.translate.002
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: translation
+    frame: {text: "I stopped eating sugar yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrêté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} de manger du sucre hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "As arrêté pairs with de before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.fill.002
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: fill_in_blank
+    frame: {text: "Camille {item} (stops) de parler quand le film commence.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrête"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrête is the third-person singular present form before de.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.translate.003
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: translation
+    frame: {text: "Stop drinking coffee in the evening! (informal command)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrête"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de boire du café le soir !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Arrête is the third-person singular present form before de.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.fill.003
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: fill_in_blank
+    frame: {text: "Ce soir {item} (I stop) de travailler tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'arrête"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'arrête contracts je before the vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson02.translate.004
+    lesson_content_key: fr.a2.unit91.lesson02.arreter_de
+    type: translation
+    frame: {text: "I am stopping working at six o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'arrête"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de travailler à six heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'arrête contracts je before the vowel a.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.001
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: fill_in_blank
+    frame: {text: "Je fais du sport tous les {item} (mornings).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_matins}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tous les matins uses plural matins to express every morning.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.003
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: fill_in_blank
+    frame: {text: "Il court trois fois {item} (per / a) semaine.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_par}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Par semaine expresses frequency per week.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.002
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: translation
+    frame: {text: "We go to Paris by train.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_par}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous allons à Paris {item} train.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Par semaine expresses frequency per week.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.order.002
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: word_order
+    frame: {text: "Le matin {item} de faire du sport", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'essaie"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le matin {item} de faire du sport", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'essaie contracts je before essayer and takes de + infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.003
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: translation
+    frame: {text: "I try to run three times a week.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'essaie"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} de courir trois fois par semaine.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "J'essaie contracts je before essayer and takes de + infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.002
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we try) de dormir huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essayons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Nous essayons keeps the y before -ons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.order.001
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: word_order
+    frame: {text: "Tu {item} de courir tous les jours", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essaies}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} de courir tous les jours", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tu essaies changes y to i and takes -s before de + infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.004
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: translation
+    frame: {text: "Do you try to read every day? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essaies}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} de lire tous les jours ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu {item} de lire tous les jours ?"]}
+    feedback_frame: {text: "Tu essaies changes y to i and takes -s before de + infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.004
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: fill_in_blank
+    frame: {text: "Il {item} (tries) de dormir tôt ce soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essaie}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il essaie takes -e in third-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.005
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: translation
+    frame: {text: "She tries to read every morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essaie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} de lire tous les matins.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il essaie takes -e in third-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.fill.005
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you try, formal or plural) de parler français ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essayez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vous essayez preserves the y stem before -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.translate.006
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: translation
+    frame: {text: "You try to finish your work early. (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essayez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} de finir votre travail tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vous essayez preserves the y stem before -ez.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson03.order.003
+    lesson_content_key: fr.a2.unit91.lesson03.essayer_de
+    type: word_order
+    frame: {text: "Ils {item} de lire la question", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essaient}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils {item} de lire la question", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ils essaient changes y to i in third-person plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.order.001
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: word_order
+    frame: {text: "Tu dois {item} la porte ce soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fermer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu dois {item} la porte ce soir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fermer keeps its infinitive form after dois.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.001
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: fill_in_blank
+    frame: {text: "Hier, j'ai oublié mes {item} (shoes) à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_chaussures}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mes chaussures is plural after mes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.002
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: fill_in_blank
+    frame: {text: "Il a oublié {item} (of bringing / to bring) son billet.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'apporter"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Oublier de contracts to d' before a vowel like apporter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.002
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "Do not forget to bring your bag! (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_d'apporter"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "N'oublie pas {item} ton sac !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Oublier de contracts to d' before a vowel like apporter.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.003
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: fill_in_blank
+    frame: {text: "Camille, {item} (do not forget, informal) pas ton livre !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'oublie"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "N'oublie pas drops final -s in the informal singular imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.003
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "Do not forget to close the window! (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'oublie"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pas de fermer la fenêtre !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'oublie pas drops final -s in the informal singular imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.order.002
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: word_order
+    frame: {text: "Prends {item} billets avant de partir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_tes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Prends {item} billets avant de partir", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tes is the informal plural possessive adjective.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.004
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "Take your books today! (informal, plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_tes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Prends {item} livres aujourd'hui !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Tes is the informal plural possessive adjective.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.004
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: fill_in_blank
+    frame: {text: "Il {item} (forgets) souvent de fermer la fenêtre.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_oublie}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Oublie takes de before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.005
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "She often forgets her phone.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_oublie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} souvent son téléphone.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Oublie takes de before an infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.order.003
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: word_order
+    frame: {text: "Mathieu prend {item} livres chaque matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ses}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mathieu prend {item} livres chaque matin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ses agrees with plural nouns for his or her.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.006
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "Camille takes her shoes.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_ses}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille prend {item} chaussures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ses agrees with plural nouns for his or her.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.005
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: fill_in_blank
+    frame: {text: "{item} (do not forget, formal or plural) pas votre sac !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'oubliez"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "N'oubliez pas uses the vous imperative form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.007
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "Do not forget your shoes! (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'oubliez"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pas vos chaussures !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'oubliez pas uses the vous imperative form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.fill.006
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: fill_in_blank
+    frame: {text: "Prenez {item} (your, plural or formal) billets pour le train.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_vos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vos is the formal or plural possessive before plural nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit91.lesson04.translate.008
+    lesson_content_key: fr.a2.unit91.lesson04.oublier_de
+    type: translation
+    frame: {text: "Where are your books? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_vos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Où sont {item} livres ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vos is the formal or plural possessive before plural nouns.", language_code: en, direction: ltr}
