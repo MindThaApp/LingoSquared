@@ -4,18 +4,19 @@ source_language: en
 target_language: de
 unit_content_key: de.b1.unit48.zukunftsplaene
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: "true"
   notes: >-
     Authored 2026-10-25 (session 12, en-de B1 set) from scripts/backfill_lexemes_en_de.py (en-de-b1 course; w_<token> anchors, one token per sentence slot, recognition and production pools are this unit's own content words with distinct glosses). Unit teaches plans with ich habe vor ... zu, werden and wahrscheinlich/vielleicht. NATIVE FLAG: 'Cafe' spelling accepted next to 'Café'; 'ein eigenes Café eröffnen' vs 'ein Café aufmachen'.
+    2026-12-07 reviewed: removed w_eröffnen from recognition/production pools (shared dictionary gloss specifies bank account), replaced nested parens on lesson01.fill.001-.002 and lesson02.fill.002 with literal cues, expanded Cafe and word-order variants on lesson01.translate.003 and lesson03.translate.002, and marked reviewed.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
     semantic: ["w_Sommer", "w_ziehen", "w_werde", "w_nächstes", "w_Jahr", "w_eigenes", "w_eröffnen", "w_wahrscheinlich", "w_Job", "w_wechseln", "w_vielleicht", "w_ziehe", "w_umziehen", "w_spannend", "w_beide"]
 slot_presets:
-  p1: &p1 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_Sommer", "w_ziehen", "w_werde", "w_nächstes", "w_Jahr", "w_eigenes", "w_eröffnen", "w_wahrscheinlich", "w_Job", "w_wechseln", "w_vielleicht", "w_ziehe", "w_umziehen", "w_spannend"]}}
-  p2: &p2 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_spannend", "w_umziehen", "w_ziehe", "w_vielleicht", "w_wechseln", "w_Job", "w_wahrscheinlich", "w_eröffnen", "w_eigenes", "w_Jahr", "w_nächstes", "w_werde", "w_ziehen", "w_Sommer"]}}
+  p1: &p1 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_Sommer", "w_ziehen", "w_werde", "w_nächstes", "w_Jahr", "w_eigenes", "w_wahrscheinlich", "w_Job", "w_wechseln", "w_vielleicht", "w_ziehe", "w_umziehen", "w_spannend"]}}
+  p2: &p2 {language_code: de, part_of_speech: [noun, verb, adjective, adverb], agreement_tags: {semantic: ["w_spannend", "w_umziehen", "w_ziehe", "w_vielleicht", "w_wechseln", "w_Job", "w_wahrscheinlich", "w_eigenes", "w_Jahr", "w_nächstes", "w_werde", "w_ziehen", "w_Sommer"]}}
   p3: &p3 {language_code: de, part_of_speech: verb, agreement_tags: {semantic: "w_ziehen"}}
   p4: &p4 {language_code: de, part_of_speech: verb, agreement_tags: {semantic: "w_eröffnen"}}
   p5: &p5 {language_code: de, part_of_speech: verb, agreement_tags: {semantic: "w_wechseln"}}
@@ -69,8 +70,8 @@ templates:
   - content_key: practice.en-de.de.b1.unit48.lesson01.fill.001
     lesson_content_key: de.b1.unit48.lesson01.ich_habe_vor
     type: fill_in_blank
-    frame: {text: "Ich habe vor, im Sommer nach Berlin zu {item}. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p3, hint: *p3}
+    frame: {text: "Ich habe vor, im Sommer nach Berlin zu {item}. (to move to a new place)", language_code: de, direction: ltr}
+    slots: {item: *p3}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Ich habe vor ... zu plus an infinitive states a plan.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit48.lesson01.translate.002
@@ -90,8 +91,8 @@ templates:
   - content_key: practice.en-de.de.b1.unit48.lesson01.fill.002
     lesson_content_key: de.b1.unit48.lesson01.ich_habe_vor
     type: fill_in_blank
-    frame: {text: "Ich werde nächstes Jahr ein eigenes Café {item}. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    frame: {text: "Ich werde nächstes Jahr ein eigenes Café {item}. (to open)", language_code: de, direction: ltr}
+    slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Werden plus an infinitive at the end forms the future.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit48.lesson01.translate.003
@@ -99,7 +100,7 @@ templates:
     type: translation
     frame: {text: "Next year I will open a cafe of my own.", language_code: en, direction: ltr}
     slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Ich werde nächstes Jahr ein eigenes Café {item}.", language_code: de, direction: ltr}, accepted_variants: ["Nächstes Jahr werde ich ein eigenes Café {item}.", "Ich werde nächstes Jahr ein eigenes Cafe {item}."]}
+    answer_derivation: {kind: render_frame, frame: {text: "Ich werde nächstes Jahr ein eigenes Café {item}.", language_code: de, direction: ltr}, accepted_variants: ["Nächstes Jahr werde ich ein eigenes Café {item}.", "Ich werde nächstes Jahr ein eigenes Cafe {item}.", "Nächstes Jahr werde ich ein eigenes Cafe {item}."]}
     feedback_frame: {text: "Werden plus an infinitive at the end forms the future.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit48.lesson02.order.001
     lesson_content_key: de.b1.unit48.lesson02.wahrscheinlich_vielleicht
@@ -132,8 +133,8 @@ templates:
   - content_key: practice.en-de.de.b1.unit48.lesson02.fill.002
     lesson_content_key: de.b1.unit48.lesson02.wahrscheinlich_vielleicht
     type: fill_in_blank
-    frame: {text: "Vielleicht {item} ich auch um. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
+    frame: {text: "Vielleicht {item} ich auch um. (move)", language_code: de, direction: ltr}
+    slots: {item: *p6}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Umziehen is separable: ziehe ... um.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.b1.unit48.lesson02.translate.002
@@ -176,5 +177,5 @@ templates:
     type: translation
     frame: {text: "Maybe we will both work in Berlin then.", language_code: en, direction: ltr}
     slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Vielleicht arbeiten wir dann {item} in Berlin.", language_code: de, direction: ltr}, accepted_variants: ["Dann arbeiten wir vielleicht {item} in Berlin."]}
+    answer_derivation: {kind: render_frame, frame: {text: "Vielleicht arbeiten wir dann {item} in Berlin.", language_code: de, direction: ltr}, accepted_variants: ["Dann arbeiten wir vielleicht {item} in Berlin.", "Vielleicht arbeiten wir {item} dann in Berlin.", "Dann arbeiten wir {item} vielleicht in Berlin."]}
     feedback_frame: {text: "Beide stands after wir here.", language_code: en, direction: ltr}
