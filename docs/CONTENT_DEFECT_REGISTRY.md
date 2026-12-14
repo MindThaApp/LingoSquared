@@ -5489,5 +5489,12 @@ Summary:
 - Cleared 304 baseline hygiene failures across all 10 packs (`usc`: 3 -> 0, `slot_floor`: 2 -> 0, `suppress`: 8 -> 0, `CROSS_LEVEL_GLOSS_DRIFT`: 38 -> 0, `DEAD_SLOT`: 2 -> 0, `BANNED`: 1 -> 0 in `a2_unit16.yaml` `review.notes`), reaching `ALL/R/S/P/Match=350/350` (100%) and `Les(R/S/P)=51/51` (100%) with pan-Hispanic `usted`/`ustedes` register, `curly=0`, and `banned=0`.
 - Resolved `B1_POS_ADDITIONS` bleed on `a2_unit25` (`w_recibo` runtime POS `verb`), isolated 10 cross-level drift tokens via `es_a2_uNN_lLL` tags, split colliding `display_gloss()` pools (`la`/`el`, `gratuita`/`gratuitas`, `profesor`/`profesora`, `cancelado`/`cancelada`), and pruned foreign weekday tags from `U20`/`U24`/`L10`.
 - Migrated 30 legacy FIBs to `{item}` + inline cues, stripped all `word_order` trailing/internal punctuation, verified `accepted_variants` via `grading.py`, pruned bare-word translations with contextual sentence translations, and updated `review:` metadata.
+### 2026-12-08 - en-es A2 u90-99 practice review (fresh-context review; branch content/review-es-a2-90-99-practice-20261207)
+Scope: `docs/content/practice/en-es/a2_unit90.yaml` through `docs/content/practice/en-es/a2_unit99.yaml` (10 packs, 451 unit-owned lexemes across 55 lexeme-bearing lessons; positions 11-20 in `en-es-a2.txt`).
+
+Summary:
+- Cleared 806 baseline hygiene failures across all 10 packs (`DG_COLLISION`: 42 -> 0, `CROSS_LEVEL_GLOSS_DRIFT`: 81 -> 0, `SAME_LEVEL_LEAK`: 43 -> 0, `SUPPRESS`: 24 -> 0, `FIB_LEGACY`/`FIB_SHAPE`: 31 -> 0, `WO_TRAILING_PUNCT`/`WO_INTERNAL_PUNCT`: 37 -> 0, `IMPERATIVE_FB`: 21 -> 0, `BANNED`: 3 -> 0 in `a2_unit90..92.yaml` headers), reaching `ALL/R/S/P/Match=451/451` (100%) and `Les(R/S/P)=55/55` (100%) with pan-Hispanic `usted`/`ustedes` register, `curly=0`, and `banned=0`.
+- Replaced cross-unit `es_number` and `es_family` category tags with lesson-scoped `es_a2_uNN_lLL` presets, split colliding `display_gloss()` pools (`ningún`/`ninguna`, `mojado`/`mojada`, `seguramente`/`probablemente`, `nunca`/`jamás`), isolated drifting tokens (`visto`, `hacía`, `salió`, `llama`), and excluded 5 zero-lexeme realization lessons.
+- Migrated 31 legacy FIBs to `{item}` + inline cues, stripped `word_order` punctuation, checked `accepted_variants` via `grading.py`, pruned bare-word translations with contextual sentence translations, and updated `review:` metadata.
 
 Verification: Gate 1 (`0 error(s), 0 warning(s)`), Gate 2 (`usc=0, fib=0, slot_floor=0`), Integrity (`self_ref=0, suppress=0`), and Gate 5 (25 passed) all green.
