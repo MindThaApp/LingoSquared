@@ -73,6 +73,8 @@ review:
     run has happened against a real database yet in this pass.
 
     Review 2026-10-24 (en-prs practice native-quality pass): 14 fixes. comparative_pair.003, person_name_pair.001 and demonstrative_and_comparative_pair.001 dealt the same cards every time (slot count equal or nearly equal to pool size), now 6 slots; re-anchored 6 templates whose pools reached past the anchor lesson (comparative MC/translate/pair to lesson04, person_name_gloss.002, person_name_pair.001, connector_word_gloss/translate to the lesson that teaches اما); reason_order.003 produced nonsense such as bigger because bigger or bigger because cheaper, now این از آن بهتر است چون [بزرگ‌تر/کوچک‌تر] است; compare_order.005 pinned to lesson01 words; agree_order.002 now has آن as in the dialogue; two false feedback lines (joins two clauses; word used when comparing people) made neutral. NATIVE FLAGS: confirm بلندتر است for taller and the pattern این از آن X است as natural Kabul usage; بلی، اما آن [adj] است is an extrapolation of the taught dialogue line.
+
+    Repair 2026-12-07: re-anchored lesson05.person_name_pair.001 from zero-vocabulary lesson05.reading_a_comparison to lesson04.giving_reasons to clear Bug Class B, and replaced literal bracketed placeholders in compare_order.005, reason_order.003, and agree_order.002 feedback frames with slot interpolation.
 tag_schema:
   part_of_speech: [noun, adjective, pronoun, particle, proper_noun]
   agreement_tags:
@@ -138,7 +140,7 @@ templates:
     frame: {text: "این از آن {comparative_adjective} است", language_code: prs, direction: rtl}
     slots: {comparative_adjective: *lesson01_comparative}
     answer_derivation: {kind: render_frame, frame: {text: "این از آن {comparative_adjective} است", language_code: prs, direction: rtl}}
-    feedback_frame: {text: "Word order: این از آن [adjective] است (this is [adjective] than that, for example: this is bigger than that).", language_code: en, direction: ltr}
+    feedback_frame: {text: "Word order: این از آن {comparative_adjective} است (this is more/less ... than that, for example: this is bigger than that).", language_code: en, direction: ltr}
 
   # Lesson 3: comparing people (height, age).
   - content_key: practice.en-prs.prs.a1.unit15.lesson03.height_word_translate.001
@@ -186,7 +188,7 @@ templates:
     frame: {text: "این از آن بهتر است چون {comparative_adjective} است", language_code: prs, direction: rtl}
     slots: {comparative_adjective: *lesson01_comparative}
     answer_derivation: {kind: render_frame, frame: {text: "این از آن بهتر است چون {comparative_adjective} است", language_code: prs, direction: rtl}}
-    feedback_frame: {text: "Word order: این از آن بهتر است چون [reason] است (this is better than that because it is [reason], for example bigger).", language_code: en, direction: ltr}
+    feedback_frame: {text: "Word order: این از آن بهتر است چون {comparative_adjective} است (this is better than that because of the reason given, for example bigger).", language_code: en, direction: ltr}
 
   # UNIT-SCOPE REPAIR 2026-07-24: `person_name` has ZERO unit15-scoped
   # candidates. The comment below (pre-existing) claims کریم/نگار are
@@ -201,7 +203,7 @@ templates:
   # person_name_gloss.002 above), slots reduced 12->8 (9 >= 8, keeps some
   # combinatorial variety: C(9,8)=9).
   - content_key: practice.en-prs.prs.a1.unit15.lesson05.person_name_pair.001
-    lesson_content_key: prs.a1.unit15.lesson05.reading_a_comparison
+    lesson_content_key: prs.a1.unit15.lesson04.giving_reasons
     type: matching_pairs
     frame: {text: "{person_name_one} — {person_name_two} — {person_name_three} — {person_name_four} — {person_name_five} — {person_name_six}", language_code: prs, direction: rtl}
     slots: {person_name_one: *comparative_and_height, person_name_two: *comparative_and_height, person_name_three: *comparative_and_height, person_name_four: *comparative_and_height, person_name_five: *comparative_and_height, person_name_six: *comparative_and_height}
@@ -234,4 +236,4 @@ templates:
     frame: {text: "بلی، اما آن {comparative_adjective} است", language_code: prs, direction: rtl}
     slots: {comparative_adjective: *comparative_adjective}
     answer_derivation: {kind: render_frame, frame: {text: "بلی، اما آن {comparative_adjective} است", language_code: prs, direction: rtl}}
-    feedback_frame: {text: "Word order: بلی، اما آن [adjective] است (yes, but that one is [adjective], for example cheaper).", language_code: en, direction: ltr}
+    feedback_frame: {text: "Word order: بلی، اما آن {comparative_adjective} است (yes, but that one is more/less ..., for example cheaper).", language_code: en, direction: ltr}
