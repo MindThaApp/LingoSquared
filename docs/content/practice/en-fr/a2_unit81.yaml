@@ -1,385 +1,1676 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit81
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit81.matinee_chargee
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. '}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: eliminated cross-unit fr_number leak and included all 32 previously omitted
+    pronoun/preposition/particle/proper_noun/phrase lexemes (115/115 coverage across ALL/R/S/P/Match); split colliding
+    display_gloss groups across L01 (une/un, tu/vous, as/avez), L02 (4-way arrivé/arrivée/arrivés/arrivées,
+    parti/partis, resté/restés), and L03 (réveillé/réveillés, levé/levée, habillé/habillée, ne/pas); padded 2-item L06
+    pools cleanly from L04; converted 3 legacy ({hint}) FIBs to inline English cues; stripped trailing punctuation from
+    word_order answer_derivation; pruned bare-word translation pools strictly and added contextual sentence translations
+    for remaining items; rewrote all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [fr_number, w_a, w_aller, w_allons, w_allés, w_alors, w_amis, w_arrive, w_arriver, w_arrivé, w_arrivée, w_arrivées, w_arrivés, w_as, w_avez, w_avons, w_bientôt, w_boire, w_bu, w_bus, w_café, w_d'abord, w_douche, w_enfin, w_ensuite, w_es, w_est, w_faire, w_fait, w_fini, w_finir, w_habillé, w_habillée, w_heures, w_hier, w_j'ai, w_l'heure, w_lettre, w_lever, w_levé, w_levée, w_lève, w_maison, w_manger, w_mangé, w_matin, w_matinée, w_ont, w_pain, w_pars, w_part, w_parti, w_partie, w_partir, w_partis, w_petit-déjeuner, w_prendre, w_prends, w_pris, w_puis, w_quelle, w_reste, w_rester, w_resté, w_restés, w_retard, w_réveille, w_réveiller, w_réveillé, w_réveillés, w_s'habille, w_s'habiller, w_sommes, w_sont, w_sortie, w_sortir, w_suis, w_t'es, w_travail, w_tôt, w_vite]
+    semantic: [fr_a2_u81_l04, fr_a2_u81_l05, w_Camille, w_Mathieu, w_a, w_aller, w_allons, "w_allés", w_alors, w_amis, w_arrive, w_arriver, "w_arrivé", "w_arrivée", "w_arrivées", "w_arrivés", w_as, w_au, w_avez, w_avons, "w_bientôt", w_boire, w_bu, w_bus, "w_café", w_ce, "w_d'abord", w_de, w_douche, w_du, w_elle, w_elles, w_en, w_enfin, w_ensuite, w_es, w_est, w_et, w_faire, w_fait, w_fini, w_finir, "w_habillé", "w_habillée", w_heures, w_hier, w_huit, w_il, w_ils, "w_j'ai", w_je, "w_l'heure", w_la, w_le, w_les, w_lettre, w_lever, "w_levé", "w_levée", "w_lève", w_mais, w_maison, w_manger, "w_mangé", w_matin, "w_matinée", w_me, "w_n'ai", w_ne, w_neuf, w_nous, w_ont, w_oui, w_pain, w_pars, w_part, w_parti, w_partie, w_partir, w_partis, w_pas, "w_petit-déjeuner", w_pour, w_prendre, w_prends, w_pris, w_puis, w_quelle, w_reste, w_rester, "w_resté", "w_restés", w_retard, "w_réveille", "w_réveiller", "w_réveillé", "w_réveillés", "w_s'est", "w_s'habille", "w_s'habiller", w_salut, w_se, w_sept, w_sommes, w_sont, w_sortie, w_sortir, w_suis, "w_t'es", w_travail, w_tu, "w_tôt", w_un, w_une, w_vite, w_vous, "w_à"]
+slot_presets:
+  l01_a_pool: &l01_a_pool {language_code: fr, part_of_speech: [adverb, noun, particle, pronoun, verb], agreement_tags: {semantic: [w_ce, w_matin, w_hier, "w_j'ai", w_pris, w_une, w_douche, w_bu, "w_café", w_tu, w_as, w_le, w_il, w_a, w_nous, w_avons, "w_mangé"]}}
+  l01_b_pool: &l01_b_pool {language_code: fr, part_of_speech: [noun, particle, preposition, pronoun, verb], agreement_tags: {semantic: [w_un, "w_petit-déjeuner", w_elle, w_du, w_pain, w_fini, w_vous, w_avez, w_fait, w_ils, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_et]}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_hier, w_pain, "w_petit-déjeuner", w_avons, w_ont, w_manger, w_finir, w_boire, w_faire]}}
+  l02_a_pool: &l02_a_pool {language_code: fr, part_of_speech: [adjective, noun, preposition, verb], agreement_tags: {semantic: [w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, "w_à", "w_arrivé", w_parti, "w_resté"]}}
+  l02_b_pool: &l02_b_pool {language_code: fr, part_of_speech: [adjective, noun, preposition, verb], agreement_tags: {semantic: [w_huit, w_heures, w_arrive, w_en, w_retard, w_allons, w_au, "w_arrivée", w_partis, "w_restés"]}}
+  l02_c_pool: &l02_c_pool {language_code: fr, part_of_speech: [adverb, noun, particle, preposition, pronoun, verb], agreement_tags: {semantic: [w_travail, w_je, w_reste, w_la, w_maison, "w_tôt", w_suis, w_pars, w_pour, "w_arrivés"]}}
+  l02_d_pool: &l02_d_pool {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: [w_est, w_es, w_sortie, w_partie, w_sommes, "w_allés", w_sont, w_elles, "w_arrivées", w_neuf]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_arriver, w_aller, w_sortir, w_rester, w_huit, w_heures, w_retard, w_allons, w_travail, w_maison, "w_tôt", w_suis, w_sommes, w_sont, w_neuf]}}
+  l03_a_pool: &l03_a_pool {language_code: fr, part_of_speech: [noun, particle, pronoun, verb], agreement_tags: {semantic: [w_se, "w_réveiller", w_lever, "w_s'habiller", w_ne, "w_réveille", w_sept, "w_réveillé", "w_levé", "w_habillé"]}}
+  l03_b_pool: &l03_b_pool {language_code: fr, part_of_speech: [adverb, particle, pronoun, verb], agreement_tags: {semantic: ["w_lève", "w_s'habille", w_vite, "w_t'es", "w_s'est", "w_habillée", "w_levée", "w_réveillés", w_me, w_pas]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: ["w_réveiller", w_lever, "w_s'habiller", w_me, w_sept]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adverb, noun, particle, preposition], agreement_tags: {semantic: fr_a2_u81_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [adverb, noun], agreement_tags: {semantic: ["w_d'abord", w_ensuite, w_puis, w_bus]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, particle, phrase, proper_noun, verb], agreement_tags: {semantic: fr_a2_u81_l05}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: [adverb, noun], agreement_tags: {semantic: ["w_bientôt", w_amis, w_lettre]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adverb, particle, phrase], agreement_tags: {semantic: [w_oui, w_mais, "w_d'abord", w_ensuite]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adverb, noun, particle, phrase], agreement_tags: {semantic: [w_oui, w_mais, "w_d'abord", w_ensuite, w_puis, w_enfin, w_bus, "w_l'heure"]}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_mais}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit81.lesson01.choose.001
-  lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Ce matin, j''ai pris une douche''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.001
-  lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson02.choose.001
-  lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je suis parti à huit heures''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.001
-  lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson03.choose.001
-  lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je me suis levé''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.001
-  lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson04.choose.001
-  lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''D''abord, ensuite, enfin''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson04.translate.001
-  lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson05.choose.001
-  lesson_content_key: fr.a2.unit81.lesson05.le_message
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le message de Mathieu''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.001
-  lesson_content_key: fr.a2.unit81.lesson05.le_message
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson02.listen.001
-  lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson02.match.001
-  lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit81.lesson01.match.001
-  lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit81.lesson03.match.001
-  lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_matin, w_hier, w_j'ai, w_pris, w_douche, w_bu, w_café, w_pain, w_petit-déjeuner, w_a, w_avons, w_mangé, w_as, w_fini, w_avez, w_fait, w_ont, w_manger, w_finir, w_prendre, w_boire, w_faire, w_partir, w_arriver, w_aller, w_sortir, w_rester, w_part, fr_number, w_heures, w_arrive, w_retard, w_allons, w_travail, w_reste, w_maison, w_tôt, w_suis, w_pars, w_est, w_parti, w_es, w_arrivé, w_resté, w_sortie, w_partie, w_sommes, w_allés, w_sont, w_partis, w_arrivée, w_arrivés, w_arrivées, w_restés, fr_number, w_réveiller, w_lever, w_s'habiller, w_réveille, fr_number, w_lève, w_s'habille, w_vite, w_réveillé, w_t'es, w_levé, w_habillé, w_habillée, w_levée, w_réveillés, w_d'abord, w_ensuite, w_puis, w_enfin, w_bus, w_l'heure, w_quelle, w_matinée, w_alors, w_bientôt, w_prends, w_amis, w_lettre]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit81.lesson01.order.001
-  lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
-  type: word_order
-  frame: {text: 'Tu es arrivé en retard ce {item} ?', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_matin}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Tu es arrivé en retard ce {item} ?', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is matin (morning)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson02.order.001
-  lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
-  type: word_order
-  frame: {text: 'Je me {item} réveillé à sept heures.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_suis}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je me {item} réveillé à sept heures.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is suis (I am)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson04.order.001
-  lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
-  type: word_order
-  frame: {text: 'Et {item} ?', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_ensuite}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Et {item} ?', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is ensuite (next; then)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.001
-  lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
-  type: fill_in_blank
-  frame:
-    text: J'ai {item} une douche, puis je suis parti à huit heures. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_pris}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_pris}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is pris, which means taken.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.001
-  lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
-  type: fill_in_blank
-  frame:
-    text: D'abord, je ne me suis pas {item} tôt. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_levé}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_levé}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is levé, which means got up (masc.).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.001
-  lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
-  type: fill_in_blank
-  frame:
-    text: Tu as pris le {item} ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_bus}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_bus}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is bus, which means bus.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.choose.001
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Passé composé with avoir uses j'ai, tu as, il/elle a, nous avons, vous avez, ils ont before past participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.listen.001
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize morning routine verbs, nouns, articles, and avoir forms in context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.match.001
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l01_a_pool, second: *l01_a_pool, third: *l01_a_pool, fourth: *l01_a_pool, fifth: *l01_a_pool, sixth: *l01_a_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French morning routine vocabulary and avoir forms with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.choose.002
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Passé composé with avoir uses j'ai, tu as, il/elle a, nous avons, vous avez, ils ont before past participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.listen.002
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l01_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize morning routine verbs, nouns, articles, and avoir forms in context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.match.002
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l01_b_pool, second: *l01_b_pool, third: *l01_b_pool, fourth: *l01_b_pool, fifth: *l01_b_pool, sixth: *l01_b_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French morning routine vocabulary and avoir forms with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.001
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous concrete words and infinitives from the avoir morning-routine lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.choose.001
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Verbs of movement such as partir, arriver, aller, sortir, and rester take être in the passé composé and agree with the subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.listen.001
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish être forms, past-participle agreement, and workplace departure expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.match.001
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l02_a_pool, second: *l02_a_pool, third: *l02_a_pool, fourth: *l02_a_pool, fifth: *l02_a_pool, sixth: *l02_a_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French movement verbs, agreed participles, and prepositions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.choose.002
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Verbs of movement such as partir, arriver, aller, sortir, and rester take être in the passé composé and agree with the subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.listen.002
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish être forms, past-participle agreement, and workplace departure expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.match.002
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l02_b_pool, second: *l02_b_pool, third: *l02_b_pool, fourth: *l02_b_pool, fifth: *l02_b_pool, sixth: *l02_b_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French movement verbs, agreed participles, and prepositions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.choose.003
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_c_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Verbs of movement such as partir, arriver, aller, sortir, and rester take être in the passé composé and agree with the subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.listen.003
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_c_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish être forms, past-participle agreement, and workplace departure expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.match.003
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l02_c_pool, second: *l02_c_pool, third: *l02_c_pool, fourth: *l02_c_pool, fifth: *l02_c_pool, sixth: *l02_c_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French movement verbs, agreed participles, and prepositions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.choose.004
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_d_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Verbs of movement such as partir, arriver, aller, sortir, and rester take être in the passé composé and agree with the subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.listen.004
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l02_d_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish être forms, past-participle agreement, and workplace departure expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.match.004
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l02_d_pool, second: *l02_d_pool, third: *l02_d_pool, fourth: *l02_d_pool, fifth: *l02_d_pool, sixth: *l02_d_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French movement verbs, agreed participles, and prepositions with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.001
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous movement infinitives, nouns, and être forms from the departure lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.choose.001
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Reflexive verbs form the passé composé with être (je me suis, tu t'es, il/elle s'est) and take ne ... pas around the pronoun and auxiliary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.listen.001
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify reflexive verbs, negation particles, and agreed past participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.match.001
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l03_a_pool, second: *l03_a_pool, third: *l03_a_pool, fourth: *l03_a_pool, fifth: *l03_a_pool, sixth: *l03_a_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French reflexive daily-routine forms and negation words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.choose.002
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Reflexive verbs form the passé composé with être (je me suis, tu t'es, il/elle s'est) and take ne ... pas around the pronoun and auxiliary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.listen.002
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l03_b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify reflexive verbs, negation particles, and agreed past participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.match.002
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l03_b_pool, second: *l03_b_pool, third: *l03_b_pool, fourth: *l03_b_pool, fifth: *l03_b_pool, sixth: *l03_b_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French reflexive daily-routine forms and negation words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.001
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Reflexive infinitives and time numbers from the morning-routine lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.choose.001
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Sequencing adverbs d'abord, ensuite, puis, and enfin organize events chronologically in past narration.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.listen.001
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken recognition of time sequencers, transit terms, and negated avoir expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.match.001
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French sequence markers and transit vocabulary with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.translate.001
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sequence adverbs and transit nouns from the morning timeline lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.choose.001
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Exclamations with quelle agree with feminine nouns like matinée, while alors links cause and result.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.listen.001
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish connecting adverbs, possessive plurals, and names from Mathieu's message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.match.001
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_pool, second: *l5_pool, third: *l5_pool, fourth: *l5_pool, fifth: *l5_pool, sixth: *l5_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: words and expressions from Mathieu's message with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.001
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous time adverbs, nouns, and phrases from Mathieu's morning message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.choose.001
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Oui and mais connect answers and contrasts cleanly alongside core morning-routine sequencers.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.listen.001
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify affirmative oui, contrastive mais, and sequence markers in conversation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.match.001
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: conversational connectors and morning sequence words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.translate.001
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Conversational connectors from Camille and Mathieu's dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.002
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Il a bu un café {item} matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_ce}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a bu un café {item} matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin il a bu un café"]}
+    feedback_frame: {text: "Ce is the masculine singular demonstrative before a consonant-initial noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.002
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "I stayed home this morning. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_ce}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis resté à la maison {item} matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ce is the masculine singular demonstrative before a consonant-initial noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.001
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Tu es arrivé en retard ce {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_matin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu es arrivé en retard ce {item}", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin tu es arrivé en retard"]}
+    feedback_frame: {text: "Ce matin places the demonstrative ce before the masculine noun matin.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.003
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "She drank a coffee yesterday morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_matin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a bu un café hier {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ce matin places the demonstrative ce before the masculine noun matin.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.003
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Nous avons mangé du pain {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_hier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons mangé du pain {item}", language_code: fr, direction: ltr}, accepted_variants: ["Hier nous avons mangé du pain"]}
+    feedback_frame: {text: "Hier places a past time marker either at the start or end of the clause.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.004
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Ce matin {item} bu un café", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'ai"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce matin {item} bu un café", language_code: fr, direction: ltr}, accepted_variants: ["J'ai bu un café ce matin"]}
+    feedback_frame: {text: "Je contracts to j' before the vowel-initial auxiliary ai.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.004
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "I took a shower early.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'ai"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pris une douche tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je contracts to j' before the vowel-initial auxiliary ai.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.001
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "J'ai {item} (taken) une douche, puis je suis parti à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pris}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pris is the irregular past participle of prendre after avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.005
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "We took the bus yesterday morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pris}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons {item} le bus hier matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pris is the irregular past participle of prendre after avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.002
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Elle a pris {item} (a, feminine) douche tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_une}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une agrees with the feminine singular noun douche.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.006
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "He ate a salad at the restaurant. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_une}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a mangé {item} salade au restaurant.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une agrees with the feminine singular noun douche.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.005
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "J'ai pris une {item} ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_douche}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai pris une {item} ce matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin j'ai pris une douche"]}
+    feedback_frame: {text: "Prendre une douche is the idiomatic phrase for taking a shower.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.007
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "After work, he took a shower.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_douche}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Après le travail, il a pris une {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Prendre une douche is the idiomatic phrase for taking a shower.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.003
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Ils ont {item} (drunk, past participle) un café avant de partir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_bu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Bu is the irregular past participle of boire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.008
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "You drank a coffee early. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_bu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as {item} un café tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Bu is the irregular past participle of boire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.004
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Mathieu a bu {item} (a, masculine) café ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_un}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Un agrees with the masculine singular noun café.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.009
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "She drank a coffee at the restaurant. (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_un}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a bu {item} café au restaurant.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un agrees with the masculine singular noun café.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.006
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Tu as bu un {item} ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_café"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as bu un {item} ce matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin tu as bu un café"]}
+    feedback_frame: {text: "Un café pairs the masculine article with coffee.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.010
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "We drank coffee before work.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_café"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons bu un {item} avant le travail.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un café pairs the masculine article with coffee.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.005
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Nous avons mangé {item} (some, masculine) pain ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_du}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Du serves as the masculine singular partitive article meaning some.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.011
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "Did you eat bread this morning? (some, masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_du}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as mangé {item} pain ce matin ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu as mangé {item} pain ce matin ?"]}
+    feedback_frame: {text: "Du serves as the masculine singular partitive article meaning some.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.006
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Elle aime manger du {item} (bread) le matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_pain}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pain is masculine singular and takes du when meaning some bread.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.007
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Il a pris {item} (the, masculine) petit-déjeuner à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_le}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le marks a definite masculine singular noun phrase.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.012
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "He finished breakfast at seven o'clock. (the, masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_le}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a fini {item} petit-déjeuner à sept heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le marks a definite masculine singular noun phrase.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.007
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Elle a pris le {item} à sept heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_petit-déjeuner"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a pris le {item} à sept heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Petit-déjeuner is a hyphenated masculine noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.008
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "{item} (he) a mangé du pain hier.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_il}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il is the third-person masculine singular subject pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.013
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "He arrived at work at eight o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_il}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} est arrivé au travail à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Il is the third-person masculine singular subject pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.009
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Camille {item} (has) fini le petit-déjeuner.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_a}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "A is the third-person singular present form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.014
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "Paul has eaten bread this morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_a}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul {item} mangé du pain ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "A is the third-person singular present form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.008
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Hier {item} avons fini tôt", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_nous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hier {item} avons fini tôt", language_code: fr, direction: ltr}, accepted_variants: ["Nous avons fini tôt hier"]}
+    feedback_frame: {text: "Nous pairs with the first-person plural auxiliary avons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.015
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "We drank coffee before leaving.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_nous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} avons bu du café avant de partir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Nous pairs with the first-person plural auxiliary avons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.010
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we have) bu un café ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avons is the first-person plural form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.011
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Vous avez {item} (eaten, past participle) du pain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_mangé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mangé is the regular -er past participle used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.016
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "They ate bread this morning. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_mangé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils ont {item} du pain ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mangé is the regular -er past participle used with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.012
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "{item} (she) a pris le bus ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_elle}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Elle is the third-person feminine singular subject pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.017
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "She left home at eight o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_elle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} est partie de la maison à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Elle is the third-person feminine singular subject pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.013
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "{item} (you, informal) as pris un café ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_tu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Tu pairs with as in the informal singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.018
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "Did you finish breakfast? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_tu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} as fini le petit-déjeuner ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que {item} as fini le petit-déjeuner ?"]}
+    feedback_frame: {text: "Tu pairs with as in the informal singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.014
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you have, informal) fini ton café.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_as}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "As is the second-person singular present form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.019
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "You took a shower early. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_as}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} pris une douche tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "As is the second-person singular present form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.015
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Tu as {item} (finished, past participle) le travail tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fini}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fini is the regular -ir past participle of finir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.020
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "We have already finished work.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fini}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons déjà {item} le travail.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fini is the regular -ir past participle of finir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.016
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "{item} (you, formal or plural) avez fini le travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_vous}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vous takes avez as the formal or plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.021
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "Did you leave early? (formal or plural, masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_vous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} êtes parti tôt ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que {item} êtes parti tôt ?"]}
+    feedback_frame: {text: "Vous takes avez as the formal or plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.017
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you have, formal) pris un café.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avez is the second-person plural or formal form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.022
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "You ate bread yesterday. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} mangé du pain hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avez is the second-person plural or formal form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.018
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Elle {item} (makes / does) du café pour les amis.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Fait is the third-person singular form of faire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.023
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "She is making breakfast now.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_fait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} le petit-déjeuner maintenant.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Fait is the third-person singular form of faire.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.019
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "{item} (they, masculine) ont pris le bus ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_ils}}}
+    answer_derivation: {kind: slot_text, slot: item, accepted_variants: [Elles]}
+    feedback_frame: {text: "Ils is the masculine or mixed-group third-person plural pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.024
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "They drank coffee together. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_ils}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} ont bu un café ensemble.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ils is the masculine or mixed-group third-person plural pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.020
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they have) fini le petit-déjeuner.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_ont}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ont is the third-person plural present form of avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.009
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Je vais {item} du pain", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_manger}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} du pain", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Infinitive manger follows conjugated vais directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.010
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Tu vas {item} le travail tôt", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_finir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu vas {item} le travail tôt", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Finir remains in the infinitive after aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.021
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "Nous allons {item} (to take / have) un café ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prendre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prendre stays in the infinitive after aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.025
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "I want to take the bus early.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prendre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} le bus tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Prendre stays in the infinitive after aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.011
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Il veut {item} du café", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_boire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il veut {item} du café", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Boire stays in the infinitive after vouloir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.order.012
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: word_order
+    frame: {text: "Elle va {item} du café", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_faire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle va {item} du café", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Faire stays in the infinitive after aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.fill.022
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: fill_in_blank
+    frame: {text: "J'ai mangé du pain {item} (and) j'ai bu un café.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_et}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Et joins two coordinated past clauses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson01.translate.026
+    lesson_content_key: fr.a2.unit81.lesson01.j_ai_pris
+    type: translation
+    frame: {text: "Camille left early and Paul arrived late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_et}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille est partie tôt {item} Paul est arrivé en retard.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Et joins two coordinated past clauses.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.002
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Je vais {item} au travail tôt", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_partir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} au travail tôt", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Partir keeps its infinitive form after vais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.002
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "They are going to leave at nine o'clock. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_partir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils vont {item} à neuf heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Partir keeps its infinitive form after vais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.001
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Le bus va {item} (to arrive) à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_arriver}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arriver follows aller in the near future.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.002
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Il veut {item} (to go) au travail tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_aller}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Aller stays in the infinitive after veut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.003
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Elle veut {item} avec des amis", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sortir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle veut {item} avec des amis", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sortir follows vouloir without a preposition.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.004
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Je veux {item} à la maison", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_rester}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} à la maison", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rester stays in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.003
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Je prends ma {item} (share / side) du pain.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_part}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Une part means a share or portion.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.003
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "On my side, I stayed home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_part}}}
+    answer_derivation: {kind: render_frame, frame: {text: "De ma {item}, je suis resté à la maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Une part means a share or portion.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.004
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Je reste {item} (at / in) la maison ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_à"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "À introduces a static location such as à la maison.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.004
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "We stayed home yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: "w_à"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous sommes restés {item} la maison hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À introduces a static location such as à la maison.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.005
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Le train part à {item} (eight) heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_huit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Huit specifies eight before heures.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.005
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Elle est partie à sept {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_heures}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est partie à sept {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Heures follows the hour number in plural form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.006
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Le bus {item} (arrives) tôt ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_arrive}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrive is the third-person singular present form of arriver.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.005
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "The bus arrives at eight o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_arrive}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le bus {item} à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Arrive is the third-person singular present form of arriver.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.007
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Le train est {item} (in) retard aujourd'hui.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_en}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "En retard is a fixed adverbial expression for late.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.006
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "My friends arrived late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_en}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mes amis sont arrivés {item} retard.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "En retard is a fixed adverbial expression for late.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.006
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Le bus arrive en {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_retard}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le bus arrive en {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "En retard means late after arriver or être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.008
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we go) au travail à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_allons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Allons is the first-person plural present form of aller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.009
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Mathieu va {item} (to the, masculine) travail en bus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_au}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Au contracts à + le before a masculine singular noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.007
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Camille is going to work early.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_au}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille va {item} travail tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Au contracts à + le before a masculine singular noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.007
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Nous allons au {item} en bus", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_travail}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous allons au {item} en bus", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Au travail combines à + le before travail.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.010
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "{item} (I) reste à la maison hier soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_je}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Je is the first-person singular subject pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.008
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "I got up at seven o'clock. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_je}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} me suis levé à sept heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Je is the first-person singular subject pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.011
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Elle {item} (stays) à la maison le matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reste}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Reste is the third-person singular present form of rester.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.009
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "He is staying home today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_reste}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} à la maison aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Reste is the third-person singular present form of rester.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.012
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Camille est à {item} (the, feminine) maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_la}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La marks the feminine singular noun maison.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.010
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "He arrived at the house. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_la}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est arrivé à {item} maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La marks the feminine singular noun maison.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.008
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Je suis resté à la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_maison}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis resté à la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À la maison expresses being at home.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.009
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Je pars {item} le matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_tôt"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je pars {item} le matin", language_code: fr, direction: ltr}, accepted_variants: ["Le matin je pars tôt"]}
+    feedback_frame: {text: "Tôt places early after the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.order.001
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: word_order
+    frame: {text: "Je me {item} réveillé à sept heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_suis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je me {item} réveillé à sept heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Suis serves as the auxiliary for je with reflexive and movement verbs.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.013
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Je {item} (leave, I) à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pars}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pars is the first-person singular present form of partir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.011
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "I am leaving for work now.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pars}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} pour le travail maintenant.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pars is the first-person singular present form of partir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.014
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Elle part {item} (for) le travail à sept heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_pour}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pour indicates destination with partir pour.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.012
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "He is leaving for Paris tomorrow.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_pour}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il part {item} Paris demain.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pour indicates destination with partir pour.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.015
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Il {item} (is) arrivé à neuf heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_est}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Est is the third-person singular auxiliary of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.013
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "She arrived home yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_est}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} arrivée à la maison hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Est is the third-person singular auxiliary of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.016
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Mathieu est {item} (left, masculine singular) à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parti}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Parti stays in the masculine singular with a masculine subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.014
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "He left for work at seven. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parti}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item} pour le travail à sept heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Parti stays in the masculine singular with a masculine subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.017
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you are, informal) arrivé tôt ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_es}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Es pairs with tu in the informal singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.015
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Did you arrive late yesterday? (informal, male)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_es}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} arrivé en retard hier ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu {item} arrivé en retard hier ?"]}
+    feedback_frame: {text: "Es pairs with tu in the informal singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.018
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Paul est {item} (arrived, masculine singular) au travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_arrivé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrivé agrees with a masculine singular subject after être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.016
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Paul arrived at nine o'clock. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_arrivé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul est {item} à neuf heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Arrivé agrees with a masculine singular subject after être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.019
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Il est {item} (stayed, masculine singular) à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_resté"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Resté stays in the masculine singular after il est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.017
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "I stayed home yesterday. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_resté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item} à la maison hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Resté stays in the masculine singular after il est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.020
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Voici la {item} (exit) du restaurant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sortie}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sortie as a noun refers to an exit.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.018
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Where is the exit?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sortie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Où est la {item} ?", language_code: fr, direction: ltr}, accepted_variants: ["C'est où, la {item} ?"]}
+    feedback_frame: {text: "Sortie as a noun refers to an exit.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.021
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "J'ai fini une {item} (part / section) du petit-déjeuner.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_partie}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Partie refers to a part or section of something.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.019
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "We finished a part of the work.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_partie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons fini une {item} du travail.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Partie refers to a part or section of something.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.022
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we are) arrivés à neuf heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sommes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sommes is the first-person plural form of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.023
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Paul et Mathieu sont {item} (gone / went, masculine plural) au travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_allés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Allés takes -s for a masculine plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.020
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "They went to the restaurant yesterday. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_allés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils sont {item} au restaurant hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Allés takes -s for a masculine plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.024
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Les amis {item} (they are) arrivés à neuf heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sont}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sont is the third-person plural form of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.025
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Ils sont {item} (left, masculine plural) tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_partis}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Partis takes -s with masculine plural ils.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.021
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Paul and Mathieu left early. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_partis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul et Mathieu sont {item} tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Partis takes -s with masculine plural ils.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.026
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Camille est {item} (arrived, feminine singular) à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_arrivée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrivée adds -e for a feminine singular subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.022
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Sophie arrived home at nine o'clock. (feminine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_arrivée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Sophie est {item} à la maison à neuf heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Arrivée adds -e for a feminine singular subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.027
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Ils sont {item} (arrived, masculine plural) en retard.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrivés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrivés adds -s for a masculine plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.023
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "My friends arrived on time. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrivés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mes amis sont {item} à l'heure.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Arrivés adds -s for a masculine plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.028
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "{item} (they, feminine) sont arrivées à l'heure.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_elles}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Elles is the feminine plural third-person pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.024
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "They arrived together this morning. (feminine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_elles}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} sont arrivées ensemble ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Elles is the feminine plural third-person pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.029
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Sophie et Camille sont {item} (arrived, feminine plural) ensemble.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrivées"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Arrivées adds -es for a feminine plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.025
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "Camille and Sophie arrived early. (feminine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_arrivées"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille et Sophie sont {item} tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Arrivées adds -es for a feminine plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.030
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Nous sommes {item} (stayed, masculine plural) à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_restés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Restés adds -s for a masculine or mixed plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.translate.026
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: translation
+    frame: {text: "They stayed at work late. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_restés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils sont {item} au travail tard.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Restés adds -s for a masculine or mixed plural subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson02.fill.031
+    lesson_content_key: fr.a2.unit81.lesson02.je_suis_parti
+    type: fill_in_blank
+    frame: {text: "Le bus arrive à {item} (nine) heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_neuf}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Neuf marks the hour nine before heures.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.002
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Camille {item} (herself) réveille à sept heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_se}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Se is the third-person reflexive pronoun before the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.002
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "They woke up at eight o'clock. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_se}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils {item} sont réveillés à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Se is the third-person reflexive pronoun before the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.order.001
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: word_order
+    frame: {text: "Il va se {item} tôt", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveiller"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il va se {item} tôt", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "The reflexive infinitive keeps se before réveiller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.order.002
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: word_order
+    frame: {text: "Nous allons nous {item} à sept heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_lever}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous allons nous {item} à sept heures", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Lever stays in the infinitive after allons with reflexive nous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.order.003
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: word_order
+    frame: {text: "Elle va {item} vite", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_s'habiller"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle va {item} vite", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Se contracts to s' before vowel-initial habiller.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.003
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Je {item} (myself) lève à sept heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_me}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Me is the first-person singular reflexive pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.004
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Je me {item} (wake up) à sept heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveille"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Réveille takes present -e endings with je and il/elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.003
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "She wakes up early on Monday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveille"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle se {item} tôt le lundi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Réveille takes present -e endings with je and il/elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.005
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Tu es parti à {item} (seven) heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sept}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sept precedes heures without elision.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.006
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Il se {item} (gets up) très tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_lève"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Lève takes a grave accent on the stem in the singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.004
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "I get up early on Wednesday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_lève"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je me {item} tôt le mercredi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Lève takes a grave accent on the stem in the singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.007
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Camille {item} (gets dressed) vite.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_s'habille"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "S'habille contracts se to s' before silent h.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.005
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "Paul gets dressed quickly before breakfast.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_s'habille"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul {item} vite avant le petit-déjeuner.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "S'habille contracts se to s' before silent h.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.order.004
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: word_order
+    frame: {text: "Mathieu s'habille {item} le matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_vite}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mathieu s'habille {item} le matin", language_code: fr, direction: ltr}, accepted_variants: ["Le matin Mathieu s'habille vite"]}
+    feedback_frame: {text: "Vite modifies the action directly without changing form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.006
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "She gets dressed quickly in the morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_vite}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle s'habille {item} le matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vite modifies the action directly without changing form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.008
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Il s'est {item} (woke up, masculine singular) tôt ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveillé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Réveillé stays masculine singular with il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.007
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "He woke up at eight o'clock. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveillé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il s'est {item} à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Réveillé stays masculine singular with il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.009
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you are, reflexive past auxiliary) levé tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_t'es"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "T'es contracts te + es before a reflexive past participle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.008
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "You got up early this morning. (informal, male)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_t'es"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} levé tôt ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "T'es contracts te + es before a reflexive past participle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.001
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "D'abord, je ne me suis pas {item} (got up, masculine singular) tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_levé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Levé agrees in the masculine singular with a male speaker after être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.009
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "Paul got up at eight o'clock. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_levé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul s'est {item} à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Levé agrees in the masculine singular with a male speaker after être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.010
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Il {item} (has, reflexive past helper) habillé vite.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_s'est"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "S'est contracts se + est for third-person reflexive past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.010
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "Camille got up early today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_s'est"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille {item} levée tôt aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "S'est contracts se + est for third-person reflexive past.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.011
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Il s'est {item} (got dressed, masculine singular) avant huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_habillé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Habillé agrees in the masculine singular with il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.011
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "I got dressed quickly. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_habillé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je me suis {item} vite.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Habillé agrees in the masculine singular with il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.012
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Elle s'est {item} (got dressed, feminine singular) vite.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_habillée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Habillée adds -e to agree with feminine elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.012
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "I got dressed early. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_habillée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je me suis {item} tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Habillée adds -e to agree with feminine elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.013
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Sophie s'est {item} (got up, feminine singular) à sept heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_levée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Levée adds -e to agree with the feminine subject Sophie.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.013
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "I got up at seven o'clock. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_levée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je me suis {item} à sept heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Levée adds -e to agree with the feminine subject Sophie.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.014
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Ils se sont {item} (woke up, masculine plural) tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveillés"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Réveillés adds -s to agree with masculine plural ils.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.014
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "We woke up early yesterday. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_réveillés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous nous sommes {item} tôt hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Réveillés adds -s to agree with masculine plural ils.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.015
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Je {item} (not, first negation part) me suis pas levé tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_ne}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ne comes right after the subject and before the reflexive pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.015
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "I did not wake up late. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_ne}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} me suis pas réveillé en retard.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ne comes right after the subject and before the reflexive pronoun.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.fill.016
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: fill_in_blank
+    frame: {text: "Elle ne s'est {item} (not, second negation part) habillée vite.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_pas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pas closes ne ... pas after the conjugated auxiliary est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson03.translate.016
+    lesson_content_key: fr.a2.unit81.lesson03.je_me_suis_leve
+    type: translation
+    frame: {text: "She did not go out yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_pas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle n'est {item} sortie hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pas closes ne ... pas after the conjugated auxiliary est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.order.002
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: word_order
+    frame: {text: "Il a pris une douche {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_d'abord"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a pris une douche {item}", language_code: fr, direction: ltr}, accepted_variants: ["D'abord il a pris une douche"]}
+    feedback_frame: {text: "D'abord sets up the first event in a sequence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.order.001
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: word_order
+    frame: {text: "Je suis parti {item} au travail", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_ensuite}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis parti {item} au travail", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ensuite marks the next step after an earlier action.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.002
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: fill_in_blank
+    frame: {text: "J'ai pris une douche, {item} (then) j'ai bu un café.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_puis}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Puis links one completed action to the next.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.003
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: fill_in_blank
+    frame: {text: "{item} (finally), nous sommes arrivés à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_enfin}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Enfin introduces the concluding step of a sequence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.translate.002
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: translation
+    frame: {text: "Finally, the bus arrived at nine o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_enfin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, le bus est arrivé à neuf heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Enfin introduces the concluding step of a sequence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.001
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: fill_in_blank
+    frame: {text: "Tu as pris le {item} (public transit coach) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_bus}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le bus refers to the city transit coach.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.004
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: fill_in_blank
+    frame: {text: "Le train est arrivé à {item} (the hour / on time).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'heure"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "À l'heure means on time.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.translate.003
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: translation
+    frame: {text: "We arrived on time this morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'heure"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous sommes arrivés à {item} ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "À l'heure means on time.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.005
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: fill_in_blank
+    frame: {text: "Je {item} (I have not) pas pris de douche ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_n'ai"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ne contracts to n' before ai in negative passé composé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.translate.004
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: translation
+    frame: {text: "I did not drink coffee yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: "w_n'ai"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} pas bu de café hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ne contracts to n' before ai in negative passé composé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.fill.006
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: fill_in_blank
+    frame: {text: "Elle n'a pas bu {item} (of / any, negation) café.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_de}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Partitive du changes to de after negation ne ... pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson04.translate.005
+    lesson_content_key: fr.a2.unit81.lesson04.d_abord_ensuite
+    type: translation
+    frame: {text: "He did not eat bread this morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: preposition, agreement_tags: {semantic: w_de}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il n'a pas mangé {item} pain ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Partitive du changes to de after negation ne ... pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.fill.001
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: fill_in_blank
+    frame: {text: "{item} (what a, feminine) matinée !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_quelle}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Quelle agrees with the feminine singular noun matinée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.002
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "What a long morning! (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_quelle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} longue matinée !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Quelle agrees with the feminine singular noun matinée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.order.001
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: word_order
+    frame: {text: "Elle a passé une bonne {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_matinée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a passé une bonne {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Matinée refers to the whole span of the morning.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.003
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "We spent a great morning at home.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_matinée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons passé une bonne {item} à la maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Matinée refers to the whole span of the morning.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.fill.002
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: fill_in_blank
+    frame: {text: "Le bus est en retard, {item} (so / then) je pars à pied.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_alors}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Alors connects a reason to its consequence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.004
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "It is late, so I am taking the bus.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_alors}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est tard, {item} je prends le bus.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Alors connects a reason to its consequence.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.order.002
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: word_order
+    frame: {text: "Le bus arrive {item} à huit heures", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_bientôt"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le bus arrive {item} à huit heures", language_code: fr, direction: ltr}, accepted_variants: ["Bientôt le bus arrive à huit heures"]}
+    feedback_frame: {text: "Bientôt is an invariant adverb meaning soon.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.fill.003
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: fill_in_blank
+    frame: {text: "Je {item} (I take) le bus quand je suis en retard.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prends}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Prends is used for je and tu in the present tense of prendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.005
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "You are taking the bus this morning. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_prends}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu {item} le bus ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Prends is used for je and tu in the present tense of prendre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.order.003
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: word_order
+    frame: {text: "Elle est partie avec {item} ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Camille}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est partie avec {item} ce matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin elle est partie avec Camille"]}
+    feedback_frame: {text: "Proper names like Camille remain capitalized without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.006
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "I drank a coffee with Camille yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Camille}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai bu un café avec {item} hier.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Proper names like Camille remain capitalized without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.fill.004
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: fill_in_blank
+    frame: {text: "{item} (the, plural) amis sont partis à huit heures.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_les}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Les is the definite plural article for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.007
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "She likes her friends a lot. (the, plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_les}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle aime beaucoup {item} amis.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les is the definite plural article for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.order.004
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: word_order
+    frame: {text: "Tous les {item} sont arrivés tôt", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_amis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tous les {item} sont arrivés tôt", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Amis is the masculine or mixed plural noun for friends.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.order.005
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: word_order
+    frame: {text: "Une {item} est arrivée ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_lettre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Une {item} est arrivée ce matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin une lettre est arrivée"]}
+    feedback_frame: {text: "Lettre is a feminine noun taking une and feminine agreement.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.fill.005
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: fill_in_blank
+    frame: {text: "{item} (hi, informal) Mathieu !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_salut}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Salut is an informal greeting used among friends.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.008
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "Hi Camille! Did you arrive on time?", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_salut}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} Camille ! Tu es arrivée à l'heure ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Salut is an informal greeting used among friends.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.order.006
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: word_order
+    frame: {text: "{item} est arrivé en retard ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Mathieu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} est arrivé en retard ce matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin Mathieu est arrivé en retard"]}
+    feedback_frame: {text: "Mathieu is the speaker's proper name.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson05.translate.009
+    lesson_content_key: fr.a2.unit81.lesson05.le_message
+    type: translation
+    frame: {text: "I left with Mathieu this morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Mathieu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis parti avec {item} ce matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Mathieu is the speaker's proper name.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.fill.001
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: fill_in_blank
+    frame: {text: "{item} (yes), j'ai pris le bus ce matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_oui}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Oui opens an affirmative answer directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.translate.002
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: translation
+    frame: {text: "Yes, we arrived at eight o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_oui}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, nous sommes arrivés à huit heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Oui opens an affirmative answer directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit81.lesson06.fill.002
+    lesson_content_key: fr.a2.unit81.lesson06.camille_et_mathieu
+    type: fill_in_blank
+    frame: {text: "J'ai pris le bus, {item} (but) il est arrivé en retard.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_mais}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Mais introduces a contrast between two clauses.", language_code: en, direction: ltr}

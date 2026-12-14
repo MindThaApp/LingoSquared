@@ -1,413 +1,582 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit85
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit85.le_train_etait_parti
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson03 has 2 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: added 2 omitted particle/phrase lexemes (36/36 coverage across ALL/R/S/P/Match);
+    converted L01 & L04 to lesson-scoped pools and padded small lessons L02 (4 items), L03 (2 items), L05 (5 items), L06
+    (1 item) cleanly from L01 without collisions; fixed word-salad text in lesson04.fill.001 (manquer); aligned
+    lesson05.fill.001 (rentrée) with Lexeme.english_gloss ('start of the new school or work year'); converted 3 legacy
+    ({hint}) FIBs to inline English cues; fixed post-period typo and imperative feedback in word_order templates; pruned
+    bare-word translation pools and added contextual sentence translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_acheter, w_achetons, w_acheté, w_belle, w_billet, w_billets, w_cherche, w_chercher, w_dormi, w_finit, w_gare, w_j'oublie, w_journée, w_manque, w_manquer, w_manqué, w_midi, w_n'avais, w_n'avait, w_oublier, w_oublié, w_parties, w_perd, w_perdre, w_perdu, w_pleut, w_pourquoi, w_rentrée, w_rentrés, w_sac, w_son, w_tard, w_train, w_trop]
+    semantic: [fr_a2_u85_l01, fr_a2_u85_l02, fr_a2_u85_l04, fr_a2_u85_l05, w_acheter, w_achetons, "w_acheté", w_belle, w_billet, w_billets, w_cherche, w_chercher, w_dormi, w_finit, w_gare, "w_j'oublie", "w_journée", w_manque, w_manquer, "w_manqué", w_midi, "w_n'avais", "w_n'avait", w_oublier, "w_oublié", w_parce, w_parties, w_perd, w_perdre, w_perdu, w_pleut, w_pourquoi, "w_qu'il", "w_rentrée", "w_rentrés", w_sac, w_son, w_tard, w_train, w_trop]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u85_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, "w_j'oublie", w_sac, w_achetons, w_billets]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adverb, verb], agreement_tags: {semantic: fr_a2_u85_l02}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_trop, w_tard, "w_rentrés", w_parties, w_gare, w_train, w_billet, w_midi]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: [w_trop, w_tard]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_n'avais", "w_n'avait", w_gare, w_train]}}
+  l3_match: &l3_match {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_n'avais", "w_n'avait", w_gare, w_train, w_billet, w_midi, w_sac, w_finit]}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [particle, phrase, verb], agreement_tags: {semantic: fr_a2_u85_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: [w_manquer, w_pleut]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u85_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_journée", w_chercher, w_belle, w_cherche, "w_rentrée", w_gare, w_train, w_billet]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_journée", w_chercher]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adverb, noun], agreement_tags: {semantic: [w_pourquoi, w_gare, w_train, w_billet]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_pourquoi, w_gare, w_train, w_billet, w_midi, w_sac, w_finit]}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_pourquoi}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit85.lesson01.choose.001
-  lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''avais acheté mon billet''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.001
-  lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson02.choose.001
-  lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_trop, w_tard, w_rentrés, w_parties]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le train était parti''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson02.translate.001
-  lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_trop, w_tard, w_rentrés, w_parties]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson03.choose.001
-  lesson_content_key: fr.a2.unit85.lesson03.deux_moments
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Avant et après''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson03.translate.001
-  lesson_content_key: fr.a2.unit85.lesson03.deux_moments
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_n'avais, w_n'avait]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson04.choose.001
-  lesson_content_key: fr.a2.unit85.lesson04.parce_que
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_manquer, w_dormi, w_manque, w_pleut, w_manqué]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Parce que j''avais oublié''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.001
-  lesson_content_key: fr.a2.unit85.lesson04.parce_que
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_manquer, w_dormi, w_manque, w_pleut, w_manqué]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson05.choose.001
-  lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_journée, w_chercher, w_belle, w_cherche, w_rentrée]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Quelle journée !''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson05.translate.001
-  lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_journée, w_chercher, w_belle, w_cherche, w_rentrée]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson06.choose.001
-  lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Mathieu et Camille parlent du train''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson06.translate.001
-  lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pourquoi]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson01.listen.001
-  lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson01.match.001
-  lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit85.lesson04.match.001
-  lesson_content_key: fr.a2.unit85.lesson04.parce_que
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit85.lesson05.match.001
-  lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_gare, w_train, w_billet, w_midi, w_oublier, w_perdre, w_acheter, w_j'oublie, w_perd, w_son, w_sac, w_achetons, w_finit, w_acheté, w_oublié, w_perdu, w_billets, w_trop, w_tard, w_rentrés, w_parties, w_n'avais, w_n'avait, w_manquer, w_dormi, w_manque, w_pleut, w_manqué, w_journée, w_chercher, w_belle, w_cherche, w_rentrée, w_pourquoi]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit85.lesson01.order.001
-  lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
-  type: word_order
-  frame: {text: 'Le {item} était déjà parti.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_train}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Le {item} était déjà parti.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is train (train)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson02.order.001
-  lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
-  type: word_order
-  frame: {text: 'Nous étions déjà {item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_rentrés}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Nous étions déjà {item}', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is rentrés (went home (masc. plural))., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson03.order.001
-  lesson_content_key: fr.a2.unit85.lesson03.deux_moments
-  type: word_order
-  frame: {text: 'Je {item} pas encore mangé', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_n'avais}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je {item} pas encore mangé', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is n'avais (I did not have)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.001
-  lesson_content_key: fr.a2.unit85.lesson04.parce_que
-  type: fill_in_blank
-  frame:
-    text: parce que alors {item} le train oublier perdre acheter trop tard ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_manquer}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_manquer}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is manquer, which means to miss; to be lacking.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson05.fill.001
-  lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
-  type: fill_in_blank
-  frame:
-    text: Je suis {item} à la maison puis j'ai pris le train ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_rentrée}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_rentrée}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is rentrée, which means start of the new school or work year.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.001
-  lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
-  type: fill_in_blank
-  frame:
-    text: J'avais {item} mon billet à la maison. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_oublié}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_oublié}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is oublié, which means forgot; forgotten.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.choose.001
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "The plus-que-parfait uses imparfait avoir (j'avais, il avait, nous avions) before a past participle to show an earlier past event.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.listen.001
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize station nouns, verbs of buying/forgetting/losing, and past participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.match.001
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: train-station vocabulary and verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.001
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous station nouns, infinitives, and concrete items.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.choose.001
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Plus-que-parfait with être (j'étais, il était, nous étions) agrees in gender and number with the subject (rentrés, parties).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.listen.001
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish être plus-que-parfait forms, adverbs trop and tard, and agreed participles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.match.001
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French adverbs, agreed participles, and station nouns with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.translate.001
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adverbs trop and tard from the missed-train lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.choose.001
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Negated imparfait auxiliaries n'avais and n'avait combine with pas encore or jamais to describe actions not yet done.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.listen.001
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify negated imparfait auxiliaries n'avais and n'avait alongside station terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.match.001
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: negative plus-que-parfait auxiliaries and travel words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.choose.001
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Parce que and parce qu'il introduce reasons in the past (parce qu'il avait manqué le train).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.listen.001
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize causal expressions with parce que, missing-train verbs, and weather.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.match.001
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French cause expressions and travel-delay verbs with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.001
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous weather and travel verbs from the explanation lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.choose.001
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Journée refers to the whole span of the day, while chercher means to look for or fetch something left behind.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.listen.001
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify journée, chercher, belle, and rentrée in Camille's story.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.match.001
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French narrative words and station items with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.translate.001
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Nouns and infinitives from Camille's delayed-trip message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson06.choose.001
+    lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pourquoi asks for explanations answered with parce que in past storytelling.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson06.listen.001
+    lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify question adverb pourquoi alongside train-trip vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson06.match.001
+    lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: pourquoi with travel nouns and verbs in dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson06.translate.001
+    lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Question adverb pourquoi from Camille and Mathieu's conversation.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.002
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Nous sommes arrivés à la {item} à midi", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_gare}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous sommes arrivés à la {item} à midi", language_code: fr, direction: ltr}, accepted_variants: ["À midi nous sommes arrivés à la gare"]}
+    feedback_frame: {text: "À la gare uses feminine la before train station.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.001
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Le {item} était déjà parti", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_train}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le {item} était déjà parti", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le train était déjà parti uses the plus-que-parfait to place the departure earlier.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.003
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "J'avais oublié mon {item} hier", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_billet}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'avais oublié mon {item} hier", language_code: fr, direction: ltr}, accepted_variants: ["Hier j'avais oublié mon billet"]}
+    feedback_frame: {text: "Mon billet pairs masculine possessive mon with ticket.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.004
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Le train part avant {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_midi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le train part avant {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Midi takes no article after à or avant.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.005
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Je ne veux pas {item} mon sac", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_oublier}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je ne veux pas {item} mon sac", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Oublier stays in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.006
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Tu ne vas pas {item} ton billet", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_perdre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu ne vas pas {item} ton billet", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Perdre keeps its infinitive form after vas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.007
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Elle va {item} un billet à la gare", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_acheter}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle va {item} un billet à la gare", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Acheter remains in the infinitive after va.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.002
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Parfois, {item} (I forget) mon billet à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_j'oublie"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "J'oublie contracts je before oublie.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.003
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Il {item} (loses) souvent son sac dans le train.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_perd}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Perd ends in -d for il and elle in the present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.002
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "He often loses his bag at the station.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_perd}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} souvent son sac à la gare.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Perd ends in -d for il and elle in the present tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.004
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Mathieu avait oublié {item} (his, masculine singular) billet.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_son}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Son pairs with masculine singular nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.003
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "She is looking for her bag at home. (masculine noun)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_son}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle cherche {item} sac à la maison.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Son pairs with masculine singular nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.008
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Il avait perdu son {item} hier", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sac}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il avait perdu son {item} hier", language_code: fr, direction: ltr}, accepted_variants: ["Hier il avait perdu son sac"]}
+    feedback_frame: {text: "Son sac pairs masculine son with bag.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.005
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we buy) les billets avant midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_achetons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Achetons uses the unaccented stem achet- before -ons.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.006
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Elle {item} (finishes) son travail avant midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_finit}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Finit takes the third-person singular -it ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.004
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "He finishes his coffee before noon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_finit}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} son café avant midi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Finit takes the third-person singular -it ending.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.007
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Nous avions déjà {item} (bought, past participle) les billets.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_acheté"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Acheté forms the plus-que-parfait with avions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.005
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "She had already bought two tickets.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_acheté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle avait déjà {item} deux billets.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Acheté forms the plus-que-parfait with avions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.001
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "J'avais {item} (forgotten, past participle) mon billet à la maison.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_oublié"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Oublié combines with avais to express an earlier past omission.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.006
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "We had forgotten our bag on the train.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_oublié"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avions {item} notre sac dans le train.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Oublié combines with avais to express an earlier past omission.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.fill.008
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: fill_in_blank
+    frame: {text: "Elle avait {item} (lost, masculine past participle) son billet à la gare.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_perdu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Perdu is the past participle of perdre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.translate.007
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: translation
+    frame: {text: "He has lost his ticket at the station. (past participle)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_perdu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a {item} son billet à la gare.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Perdu is the past participle of perdre.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson01.order.009
+    lesson_content_key: fr.a2.unit85.lesson01.j_avais_achete
+    type: word_order
+    frame: {text: "Il avait déjà acheté les {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_billets}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il avait déjà acheté les {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Les billets is the plural noun for tickets.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.order.002
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: word_order
+    frame: {text: "Je suis arrivé {item} tard", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_trop}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis arrivé {item} tard", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Trop modifies adverbs like tard directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.order.003
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: word_order
+    frame: {text: "Le train est parti {item} hier", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_tard}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le train est parti {item} hier", language_code: fr, direction: ltr}, accepted_variants: ["Hier le train est parti tard"]}
+    feedback_frame: {text: "Tard places late after the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.order.001
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: word_order
+    frame: {text: "Nous étions déjà {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_rentrés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous étions déjà {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rentrés agrees in the masculine plural with nous étions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.translate.002
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: translation
+    frame: {text: "Paul and Mathieu had already gone home. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_rentrés"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul et Mathieu étaient déjà {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Rentrés agrees in the masculine plural with nous étions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.fill.001
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: fill_in_blank
+    frame: {text: "Elles étaient déjà {item} (left, feminine plural) avant midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parties}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Parties adds -es to agree with feminine plural elles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson02.translate.003
+    lesson_content_key: fr.a2.unit85.lesson02.le_train_etait_parti
+    type: translation
+    frame: {text: "Camille and Sophie had left early. (feminine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_parties}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille et Sophie étaient {item} tôt.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Parties adds -es to agree with feminine plural elles.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.order.001
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: word_order
+    frame: {text: "Je {item} pas encore mangé", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'avais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} pas encore mangé", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'avais contracts ne before avais in the negative plus-que-parfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.translate.001
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: translation
+    frame: {text: "I had not bought my ticket yet.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'avais"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} pas encore acheté mon billet.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'avais contracts ne before avais in the negative plus-que-parfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.fill.001
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: fill_in_blank
+    frame: {text: "Il {item} (had not) jamais pris le train avant.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'avait"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "N'avait contracts ne before avait for third-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson03.translate.002
+    lesson_content_key: fr.a2.unit85.lesson03.deux_moments
+    type: translation
+    frame: {text: "She had never lost her bag before.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'avait"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} jamais perdu son sac avant.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'avait contracts ne before avait for third-person singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.002
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Elle est partie tôt {item} (because, before 'que') qu'elle avait du travail.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_parce}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Parce que introduces a reason clause.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.002
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: translation
+    frame: {text: "I stayed home because it was raining.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: particle, agreement_tags: {semantic: w_parce}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis resté à la maison {item} qu'il pleuvait.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Parce que introduces a reason clause.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.001
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Il ne faut pas {item} (to miss) le train de midi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_manquer}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Manquer stays in the infinitive after il ne faut pas.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.003
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Je suis fatigué parce que je n'ai pas {item} (slept, past participle).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dormi}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dormi is the regular past participle of dormir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.003
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: translation
+    frame: {text: "He was tired because he had not slept.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_dormi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il était fatigué parce qu'il n'avait pas {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Dormi is the regular past participle of dormir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.004
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Il est en retard parce {item} (that he) a manqué le train.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_qu'il"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Que contracts to qu' before il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.004
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: translation
+    frame: {text: "Camille arrived late because he had missed the bus.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: "w_qu'il"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Camille est arrivée en retard parce {item} avait manqué le bus.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Que contracts to qu' before il.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.005
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Paul {item} (misses) parfois le train du matin.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_manque}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Manque is the third-person singular present of manquer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.005
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: translation
+    frame: {text: "He often misses the bus in the morning.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_manque}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} souvent le bus le matin.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Manque is the third-person singular present of manquer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.006
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Aujourd'hui il {item} (rains), alors je prends le bus.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_pleut}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Il pleut expresses present rain.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.fill.007
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: fill_in_blank
+    frame: {text: "Nous étions en retard parce que nous avions {item} (missed, past participle) le train.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_manqué"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Manqué combines with avions in the plus-que-parfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson04.translate.006
+    lesson_content_key: fr.a2.unit85.lesson04.parce_que
+    type: translation
+    frame: {text: "She missed the train because she left late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_manqué"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a {item} le train parce qu'elle est partie tard.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Manqué combines with avions in the plus-que-parfait.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.order.001
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: word_order
+    frame: {text: "Quelle belle {item} à la campagne", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_journée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quelle belle {item} à la campagne", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Journée highlights the whole course of the day.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.order.002
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: word_order
+    frame: {text: "Je vais {item} mon sac", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_chercher}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je vais {item} mon sac", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Chercher stays in the infinitive after vais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.fill.002
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: fill_in_blank
+    frame: {text: "C'était une {item} (beautiful, feminine singular) journée.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_belle}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Belle agrees with the feminine singular noun journée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.translate.002
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: translation
+    frame: {text: "What a beautiful morning! (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_belle}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quelle {item} matinée !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Belle agrees with the feminine singular noun journée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.fill.003
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: fill_in_blank
+    frame: {text: "Camille {item} (looks for) son billet dans son sac.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_cherche}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Cherche is the third-person singular present of chercher.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.translate.003
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: translation
+    frame: {text: "I am looking for my ticket in my bag.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_cherche}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} mon billet dans mon sac.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Cherche is the third-person singular present of chercher.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.fill.001
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: fill_in_blank
+    frame: {text: "Aujourd'hui, c'est la {item} (start of the new school or work year).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_rentrée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "La rentrée refers to the start of the new school or work year.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson05.translate.004
+    lesson_content_key: fr.a2.unit85.lesson05.quelle_journee
+    type: translation
+    frame: {text: "Soon it is the start of the new school year.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_rentrée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Bientôt, c'est la {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La rentrée refers to the start of the new school or work year.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit85.lesson06.order.001
+    lesson_content_key: fr.a2.unit85.lesson06.mathieu_et_camille
+    type: word_order
+    frame: {text: "{item} tu étais en retard", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_pourquoi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} tu étais en retard", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pourquoi asks why at the start of a question.", language_code: en, direction: ltr}
