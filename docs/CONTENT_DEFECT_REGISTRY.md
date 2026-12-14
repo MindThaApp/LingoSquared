@@ -5050,3 +5050,14 @@ Verification: practice-validate 0 errors / 0 warnings; unit-scope 0 errors; fill
   - **`c1_unit02` (`lesson01.fill.003`, `lesson01.translate.004`, `lesson02.order.002`, `lesson04.translate.004`, `lesson05.order.002`):** replaced `{hint}` English-gloss slot leakage with explicit cue `(great -- understated)` and corrected 4 misleading POS/participle/irony feedback glosses (`ton` noun vs. possessive, `Tu parles d'une réussite !`, feminine past participle `partie`, adjective `implicite`).
   - **`c1_unit03` (`lesson03.order.002`, `lesson06.order.002`):** trimmed stray speaker/register commentary from ironic delivery feedback and narrowed `registre` POS gloss to level of formality.
   - **`c1_unit08` (`lesson01.fill.003`, `lesson03.translate.004`):** replaced `{hint}` English-gloss slot leakage with explicit cue `(query / rhetorical inquiry)` and explained `la mise en relief` rather than isolated `mise`.
+### Wave 28 — `en-it` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-it/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed (31 edits across all 8 units):**
+  - **`c1_unit01`, `c1_unit03`, `c1_unit04` (12 lesson-phrase templates):** corrected `from the lesson on <bare infinitive>` grammar to gerund form (`announcing`, `developing`, `making`, `sustaining`, `distinguishing`, `using formal Lei`, `softening`, `rewriting`, `conceding`, `qualifying`, `countering`, `preparing`).
+  - **`c1_unit01`:** added `(informal)` and `(impersonal)` register cues on bike-commuting translations; added missing period and tightened aside wording on `Apro una piccola parentesi` feedback.
+  - **`c1_unit02`:** clarified `male` (`non è male = not bad`), added `(informal)` register cue, and rewrote `Is the boss's observation correct?` as a direct question.
+  - **`c1_unit03`:** added `(formal)` register cue on time request translation and disambiguated `spostare` and noun `controllo` POS glosses.
+  - **`c1_unit04`:** completed truncated feedback ending (`before countering.`) across 3 templates and replaced `{hint}` slot leakage on `lesson05.fill.003`.
+  - **`c1_unit05`, `c1_unit06`, `c1_unit08`:** replaced `{hint}` slot leakage with explicit English grammatical/gender cues on 4 `fill_in_blank` templates and added an explicit `piccioni` idiom cue in `c1_unit06`.
+  - **`c1_unit07`:** disambiguated noun `studio` (study vs. I study) and contextual `quadro` (overview or picture vs. painting).
