@@ -5391,3 +5391,15 @@ Gate 5 8-module `pytest` suite (`25 passed`).
   4. **Within-slot & bare-word `display_gloss()` collisions:** split unit/lesson `choose`/`listen`/`match` pools (`+18` templates across `u11`, `u15`, `u17`, `u19`), filtered stripped/homograph/misglossed `u11.nouă` tokens from bare-word `translation` (`P` `63.0%..90.0%`).
   5. **Coverage, variants & register cues:** added missing hyphenated tokens and `lesson05` templates in `u14` (`0/1 -> 1/1` R/S/P), pruned redundant/non-tile variants (`u16`), broke `Aș {item} mai mult.` clones and added `(female speaker)` (`u17`), added `(formal)` (`u18`), aligned `u11` EN/RO cue, synced `L10`, and updated `review:` metadata.
 - **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
+---
+
+## Wave 52 Fresh-Context Practice Review (`en-ru` B1 Units 35-44, 2026-12-07)
+
+- **Scope:** `docs/content/practice/en-ru/b1_unit35.yaml` through `b1_unit44.yaml` (10 files; `ALL=184/184` lexemes covered across all 10 units).
+- **Fixes applied:**
+  - Replaced all 24 suppressed `'Match the words ...'` `matching_pairs` feedback strings with descriptive feedback (`suppress 24 -> 0`).
+  - Removed deprecated `({hint})` placeholders, duplicate `hint:` slots, and `slot_rendering` across 26 baseline `fill_in_blank` templates, replacing them with clean inline parenthetical English cues.
+  - Rewrote broken `b1_unit35` `lesson01.order.001` (`'вы сказать, что документ готов?'` -> `'Дима, вы можете сказать, где офис?'`), fixed post-period lowercase in `b1_unit36` `lesson03.order.001`, broke all 18 within-unit cloned sentence groups (including triple clones in `u36`, `u41`, `u42`), and fixed mixed-language feedbacks in `u35` and `u42`.
+  - Audited `display_gloss()` bare-word safety (`19/184` safe across B1/A1/A2): narrowed bare-word `translation` pools to safe tokens (`u35, u37, u38, u39, u40, u42, u44`), removed unsafe bare-word `translation` pools (`u36, u41, u43`), added contextual sentence translations (`45-70%` P-tier coverage, `100%` R/S/P lesson coverage), split colliding twins across distinct slots, kept letter-prefixed prepositions (`в`, `с`, `у`) out of R/Match pools while covering them in `fill_in_blank`/contextual sentences, fixed lowercase sentence starts, added explicit `(formal)`/`(informal)`/`(male speaker)`/`(female speaker)` cues, synced missing `L10` targets, and enforced zero `\u0301`, straight ASCII quotes (`curly=0`), Cyrillic Rule 8 grammar terminology, and `reviewed` / `fresh_context: 'true'` metadata.
+- **Verification:** Gate 1 `0 error(s), 0 warning(s)`, Gate 2 `usc=0, fib=0, slot_floor=0`, Integrity `self_ref=0, suppress=0`, Hygiene `0 fails` (`stress=0, curly=0, Rule8=0, banned=0`), Gate 5 `25 passed`.
+- **Upstream follow-ups:** Separate A1 letter-symbol glosses from B1 prepositions (`в`, `с`, `у`) and verify cross-level gloss splits for `стоит` (`u43`) / `по` (`u44`) in `scripts/backfill_lexemes_en_ru.py`; consider adding feminine past/predicate realizations in `u35..40` and non-empty dialogue tokens in `u41..43` `lesson03`.

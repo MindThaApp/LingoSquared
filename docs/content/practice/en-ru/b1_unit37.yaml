@@ -4,27 +4,30 @@ source_language: en
 target_language: ru
 unit_content_key: ru.b1.unit37.gipotezy
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: 'true'
   notes: >-
-    Authored 2026-10-25 (session 12, en-ru B1 set) from scripts/backfill_lexemes_en_ru.py (en-ru-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Topic: real and unreal conditions with if. Sentence translations accept free word order, dropped subject pronouns where natural, aspect or synonym pairs, the feminine speaker forms, and the е spelling of ё. Reviewer: confirm the 'буду делать' aspect variant for 'What will you do' and the clause-order variants of the conditional sentences; женские формы (проверила, попросила) are accepted as variants.
+    Fresh-context review 2026-12-07: fixed matching_pairs feedback suppression; replaced legacy fill_in_blank hints/hint slots with inline cues; narrowed bare-word translation to проверю only and added contextual sentence translation templates with (informal)/(male speaker) cues; broke cloned lesson01 and lesson02 sentences; added w_Настю to L10 and pool coverage plus w_и in lesson03.order.001 for 100% R/S/ALL coverage.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_будет", "w_проверю", "w_отправлю", "w_сделаешь", "w_проверил", "w_времени", "w_попросил", "w_и", "w_тебя"]
+    semantic: ["w_будет", "w_проверю", "w_отправлю", "w_сделаешь", "w_проверил", "w_времени", "w_попросил", "w_Настю", "w_и", "w_тебя"]
 slot_presets:
-  p1: &p1 {language_code: ru, part_of_speech: ["noun", "pronoun", "verb", "particle"], agreement_tags: {semantic: ["w_будет", "w_проверю", "w_отправлю", "w_сделаешь", "w_проверил", "w_времени", "w_попросил", "w_и", "w_тебя"]}}
+  p1: &p1 {language_code: ru, part_of_speech: ["verb", "noun", "proper_noun", "particle", "pronoun"], agreement_tags: {semantic: ["w_будет", "w_проверю", "w_отправлю", "w_сделаешь", "w_проверил", "w_времени", "w_попросил", "w_Настю", "w_и", "w_тебя"]}}
   p2: &p2 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_будет", "w_проверю", "w_отправлю", "w_сделаешь"]}}
-  p3: &p3 {language_code: ru, part_of_speech: ["noun", "verb"], agreement_tags: {semantic: ["w_проверил", "w_времени", "w_попросил"]}}
-  p4: &p4 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_будет"]}}
-  p5: &p5 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_проверю"]}}
-  p6: &p6 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_отправлю"]}}
-  p7: &p7 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_сделаешь"]}}
-  p8: &p8 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_проверил"]}}
-  p9: &p9 {language_code: ru, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_времени"]}}
-  p10: &p10 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_попросил"]}}
-  p11: &p11 {language_code: ru, part_of_speech: ["pronoun"], agreement_tags: {semantic: ["w_тебя"]}}
+  p3: &p3 {language_code: ru, part_of_speech: ["verb", "noun", "proper_noun"], agreement_tags: {semantic: ["w_проверил", "w_времени", "w_попросил", "w_Настю"]}}
+  p_bw: &p_bw {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_проверю"]}}
+  p_5: &p_5 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_будет"]}}
+  p_6: &p_6 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_проверю"]}}
+  p_7: &p_7 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_отправлю"]}}
+  p_8: &p_8 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_сделаешь"]}}
+  p_9: &p_9 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_проверил"]}}
+  p_10: &p_10 {language_code: ru, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_времени"]}}
+  p_11: &p_11 {language_code: ru, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_попросил"]}}
+  p_12: &p_12 {language_code: ru, part_of_speech: ["proper_noun"], agreement_tags: {semantic: ["w_Настю"]}}
+  p_13: &p_13 {language_code: ru, part_of_speech: ["pronoun"], agreement_tags: {semantic: ["w_тебя"]}}
+  p_14: &p_14 {language_code: ru, part_of_speech: ["particle"], agreement_tags: {semantic: ["w_и"]}}
 templates:
   - content_key: practice.en-ru.ru.b1.unit37.lesson01.choose.001
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
@@ -44,9 +47,9 @@ templates:
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *p_bw}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Проверю is the perfective future meaning I will check.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson01.choose.002
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
     type: multiple_choice
@@ -54,13 +57,6 @@ templates:
     slots: {item: *p2}
     answer_derivation: {kind: slot_gloss, slot: item}
     feedback_frame: {text: "These words come from lesson 1 of the unit.", language_code: en, direction: ltr}
-  - content_key: practice.en-ru.ru.b1.unit37.lesson01.translate.002
-    lesson_content_key: ru.b1.unit37.lesson01.esli_budet
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are key words from lesson 1.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson02.choose.001
     lesson_content_key: ru.b1.unit37.lesson02.esli_by
     type: multiple_choice
@@ -75,13 +71,6 @@ templates:
     slots: {item: *p3}
     answer_derivation: {kind: slot_gloss, slot: item}
     feedback_frame: {text: "The word you heard comes from lesson 2 of the unit.", language_code: en, direction: ltr}
-  - content_key: practice.en-ru.ru.b1.unit37.lesson02.translate.001
-    lesson_content_key: ru.b1.unit37.lesson02.esli_by
-    type: translation
-    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p3}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are key words from lesson 2.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson01.match.001
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
     type: matching_pairs
@@ -89,60 +78,81 @@ templates:
     slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the words of the unit on real and unreal conditions with if.", language_code: en, direction: ltr}
-  - content_key: practice.en-ru.ru.b1.unit37.lesson01.translate.003
+    feedback_frame: {text: "These pairs connect key words on real and hypothetical conditions.", language_code: en, direction: ltr}
+  - content_key: practice.en-ru.ru.b1.unit37.lesson01.translate.002
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
     type: translation
     frame: {text: "If there is time, I will check the address.", language_code: en, direction: ltr}
-    slots: {item: *p4}
+    slots: {item: *p_5}
     answer_derivation: {kind: render_frame, frame: {text: "Если {item} время, я проверю адрес.", language_code: ru, direction: ltr}, accepted_variants: ["Если время {item}, я проверю адрес.", "Я проверю адрес, если {item} время."]}
     feedback_frame: {text: "Если будет uses the future after if.", language_code: en, direction: ltr}
+  - content_key: practice.en-ru.ru.b1.unit37.lesson01.translate.003
+    lesson_content_key: ru.b1.unit37.lesson01.esli_budet
+    type: translation
+    frame: {text: "I will send the form.", language_code: en, direction: ltr}
+    slots: {item: *p_7}
+    answer_derivation: {kind: render_frame, frame: {text: "Я {item} форму.", language_code: ru, direction: ltr}}
+    feedback_frame: {text: "Отправлю is the perfective future meaning I will send.", language_code: en, direction: ltr}
+  - content_key: practice.en-ru.ru.b1.unit37.lesson01.translate.004
+    lesson_content_key: ru.b1.unit37.lesson01.esli_budet
+    type: translation
+    frame: {text: "What will you do if there is time? (informal)", language_code: en, direction: ltr}
+    slots: {item: *p_8}
+    answer_derivation: {kind: render_frame, frame: {text: "Что ты {item}, если будет время?", language_code: ru, direction: ltr}, accepted_variants: ["Что ты будешь делать, если будет время?", "Если будет время, что ты {item}?"]}
+    feedback_frame: {text: "Сделаешь is the informal future meaning you will do.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson01.fill.001
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
     type: fill_in_blank
-    frame: {text: "Если будет время, я {item} адрес. ({hint})", language_code: ru, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p5, hint: *p5}
+    frame: {text: "Если будет время завтра, я {item} адрес. (I will check)", language_code: ru, direction: ltr}
+    slots: {item: *p_6}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Проверю is the future of проверить, I will check.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson01.order.001
     lesson_content_key: ru.b1.unit37.lesson01.esli_budet
     type: word_order
     frame: {text: "Если будет время, я {item} форму.", language_code: ru, direction: ltr}
-    slots: {item: *p6}
+    slots: {item: *p_7}
     answer_derivation: {kind: render_frame, frame: {text: "Если будет время, я {item} форму.", language_code: ru, direction: ltr}}
     feedback_frame: {text: "Отправлю is the future, I will send.", language_code: en, direction: ltr}
-  - content_key: practice.en-ru.ru.b1.unit37.lesson01.translate.004
-    lesson_content_key: ru.b1.unit37.lesson01.esli_budet
+  - content_key: practice.en-ru.ru.b1.unit37.lesson02.translate.001
+    lesson_content_key: ru.b1.unit37.lesson02.esli_by
     type: translation
-    frame: {text: "What will you do if there is time?", language_code: en, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Что ты {item}, если будет время?", language_code: ru, direction: ltr}, accepted_variants: ["Что ты будешь делать, если будет время?", "Если будет время, что ты {item}?"]}
-    feedback_frame: {text: "Сделаешь is the future you will do.", language_code: en, direction: ltr}
+    frame: {text: "If there were time, I would check the address. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: *p_9}
+    answer_derivation: {kind: render_frame, frame: {text: "Если бы было время, я {item} бы адрес.", language_code: ru, direction: ltr}, accepted_variants: ["Если бы было время, я бы {item} адрес.", "Я {item} бы адрес, если бы было время."]}
+    feedback_frame: {text: "Бы plus the past form makes the verb hypothetical.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson02.translate.002
     lesson_content_key: ru.b1.unit37.lesson02.esli_by
     type: translation
-    frame: {text: "If there were time, I would check the address.", language_code: en, direction: ltr}
-    slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Если бы было время, я {item} бы адрес.", language_code: ru, direction: ltr}, accepted_variants: ["Если бы было время, я бы {item} адрес.", "Я {item} бы адрес, если бы было время.", "Если бы было время, я проверила бы адрес.", "Если бы было время, я бы проверила адрес.", "Я проверила бы адрес, если бы было время."]}
-    feedback_frame: {text: "Бы plus the past form makes the verb hypothetical.", language_code: en, direction: ltr}
+    frame: {text: "If there were no time, I would ask Nastya. (male speaker)", language_code: en, direction: ltr}
+    slots: {item: *p_12}
+    answer_derivation: {kind: render_frame, frame: {text: "Если бы времени не было, я попросил бы {item}.", language_code: ru, direction: ltr}, accepted_variants: ["Если бы времени не было, я бы попросил {item}.", "Если бы не было времени, я попросил бы {item}."]}
+    feedback_frame: {text: "Попросить takes the accusative: Настя becomes Настю.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson02.fill.001
     lesson_content_key: ru.b1.unit37.lesson02.esli_by
     type: fill_in_blank
-    frame: {text: "Если бы {item} не было, я попросил бы Настю. ({hint})", language_code: ru, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p9, hint: *p9}
+    frame: {text: "Если бы {item} не было завтра, Дима попросил бы Настю. (time)", language_code: ru, direction: ltr}
+    slots: {item: *p_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "После не было the noun is in the genitive: времени.", language_code: en, direction: ltr}
+    feedback_frame: {text: "После не было the noun takes the genitive: времени.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson02.order.001
     lesson_content_key: ru.b1.unit37.lesson02.esli_by
     type: word_order
-    frame: {text: "Если бы времени не было, я {item} бы Настю.", language_code: ru, direction: ltr}
-    slots: {item: *p10}
-    answer_derivation: {kind: render_frame, frame: {text: "Если бы времени не было, я {item} бы Настю.", language_code: ru, direction: ltr}}
+    frame: {text: "Если бы времени не было, я {item} бы Настю проверить адрес.", language_code: ru, direction: ltr}
+    slots: {item: *p_11}
+    answer_derivation: {kind: render_frame, frame: {text: "Если бы времени не было, я {item} бы Настю проверить адрес.", language_code: ru, direction: ltr}}
     feedback_frame: {text: "Попросил бы means I would ask.", language_code: en, direction: ltr}
   - content_key: practice.en-ru.ru.b1.unit37.lesson03.translate.001
     lesson_content_key: ru.b1.unit37.lesson03.dialogue_conditions
     type: translation
-    frame: {text: "If there were no time, I would ask you to check the address.", language_code: en, direction: ltr}
-    slots: {item: *p11}
-    answer_derivation: {kind: render_frame, frame: {text: "Если бы времени не было, я попросил бы {item} проверить адрес.", language_code: ru, direction: ltr}, accepted_variants: ["Если бы времени не было, я бы попросил {item} проверить адрес.", "Если бы не было времени, я попросил бы {item} проверить адрес.", "Если бы времени не было, я попросила бы {item} проверить адрес.", "Если бы времени не было, я бы попросила {item} проверить адрес.", "Если бы не было времени, я попросила бы {item} проверить адрес."]}
+    frame: {text: "If there were no time, I would ask you to check the address. (informal, male speaker)", language_code: en, direction: ltr}
+    slots: {item: *p_13}
+    answer_derivation: {kind: render_frame, frame: {text: "Если бы времени не было, я попросил бы {item} проверить адрес.", language_code: ru, direction: ltr}, accepted_variants: ["Если бы времени не было, я бы попросил {item} проверить адрес.", "Если бы не было времени, я попросил бы {item} проверить адрес."]}
     feedback_frame: {text: "Просить takes the accusative of the person: тебя.", language_code: en, direction: ltr}
+  - content_key: practice.en-ru.ru.b1.unit37.lesson03.order.001
+    lesson_content_key: ru.b1.unit37.lesson03.dialogue_conditions
+    type: word_order
+    frame: {text: "Если будет время, я проверю адрес {item} отправлю форму.", language_code: ru, direction: ltr}
+    slots: {item: *p_14}
+    answer_derivation: {kind: render_frame, frame: {text: "Если будет время, я проверю адрес {item} отправлю форму.", language_code: ru, direction: ltr}}
+    feedback_frame: {text: "И joins the two future actions after если будет время.", language_code: en, direction: ltr}
