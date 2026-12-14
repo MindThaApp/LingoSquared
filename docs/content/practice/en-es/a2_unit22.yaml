@@ -4,125 +4,434 @@ source_language: en
 target_language: es
 unit_content_key: es.a2.unit22.viaje_interrumpido
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: 'true'
   notes: >-
-    Authored 2026-10-24 (session 11, en-es A2 set) from scripts/backfill_lexemes_en_es.py lexemes (es_a2_uNN* tags, w_<token> anchors). Delayed-train vocabulary. Lessons 1-3 hold the new nouns; lesson 4 combines the reading, phrase and dialogue. NATIVE FLAG: autobús is the general word; Mexico also says camión for a bus.
+    Fresh-context review 2026-12-08: added 10 omitted lexemes Londres, cinco, cuánto, doce, llego, lleva, media,
+    treinta, veinte, voy (25/25 coverage across ALL/R/S/P/Match and 4/4 lexeme-bearing lessons); split L02 cleanly
+    into l2a/l2b to resolve cancelado/cancelada display_gloss collision and padded L01, L02a, L02b, L03 cleanly for
+    Match floor; converted 3 legacy ({hint}) FIBs; eliminated L01/L03 duplicate sentences; fixed post-period typo
+    and stripped word_order punctuation; pruned bare-word translations and added contextual sentence translations.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_retraso, w_tren, w_minutos, w_autobús, w_centro, w_pasajeros, w_salida, w_opción, w_cancelado, w_cancelada, w_pueden, w_principal, w_disculpe, w_tarda, w_avisar]
+    semantic: [es_a2_u22_l01, es_a2_u22_l03, es_a2_u22_l04, w_Londres, "w_autobús", w_avisar, w_cancelada, w_cancelado, w_centro, w_cinco, "w_cuánto", w_disculpe, w_doce, w_llego, w_lleva, w_media, w_minutos, "w_opción", w_pasajeros, w_principal, w_pueden, w_retraso, w_salida, w_tarda, w_treinta, w_tren, w_veinte, w_voy]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_retraso, w_tren, w_minutos, w_autobús, w_centro, w_pasajeros, w_salida, w_opción]}}
-  p2: &p2 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_minutos]}}
-  p3: &p3 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_tren]}}
-  p4: &p4 {language_code: es, part_of_speech: [adjective], agreement_tags: {semantic: [w_cancelado]}}
-  p5: &p5 {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_cancelado, w_cancelada, w_retraso, w_tren, w_opción]}}
-  p6: &p6 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_opción]}}
-  p7: &p7 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_centro]}}
-  p8: &p8 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_autobús]}}
-  p9: &p9 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_tren, w_retraso, w_opción, w_centro, w_pasajeros, w_salida]}}
-  p10: &p10 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_pasajeros, w_pueden, w_salida, w_principal, w_disculpe, w_tarda, w_avisar]}}
-  p11: &p11 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_tarda]}}
-  p12: &p12 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_avisar]}}
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u22_l01}}
+  l1_match: &l1_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u22_l01, "w_opción"]}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_retraso, w_tren, w_veinte, w_minutos]}}
+  l2a_pool: &l2a_pool {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_cancelado, w_tren, w_retraso]}}
+  l2a_match: &l2a_match {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_cancelado, w_tren, w_retraso, w_minutos, "w_opción", w_centro]}}
+  l2b_pool: &l2b_pool {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_cancelada, "w_opción", w_salida]}}
+  l2b_match: &l2b_match {language_code: es, part_of_speech: [adjective, noun], agreement_tags: {semantic: [w_cancelada, "w_opción", w_salida, "w_autobús", w_retraso, w_centro]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [es_a2_u22_l03, w_tren]}}
+  l3_match: &l3_match {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [es_a2_u22_l03, w_tren, w_retraso, w_minutos, "w_autobús"]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_opción"}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [adjective, noun, pronoun, proper_noun, verb], agreement_tags: {semantic: es_a2_u22_l04}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_cinco, w_pasajeros, "w_autobús", w_doce, w_salida, w_llego, w_treinta, w_voy, w_avisar]}}
 templates:
   - content_key: practice.en-es.es.a2.unit22.lesson01.choose.001
     lesson_content_key: es.a2.unit22.lesson01.el_retraso
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These nouns come from the delayed-train scenes.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson01.fill.002
-    lesson_content_key: es.a2.unit22.lesson01.el_retraso
-    type: fill_in_blank
-    frame: {text: "El tren lleva veinte {item} de retraso. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Llevar plus a length of time says how long something has been going on or how late it is.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson01.translate.003
-    lesson_content_key: es.a2.unit22.lesson01.el_retraso
-    type: translation
-    frame: {text: "The train is twenty minutes late.", language_code: en, direction: ltr}
-    slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "El {item} lleva veinte minutos de retraso.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Spanish says lleva veinte minutos de retraso, literally carries twenty minutes of delay.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson01.listen.004
+    feedback_frame: {text: "Delay vocabulary using *llevar + time + de retraso* ('to be ... late').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.listen.001
     lesson_content_key: es.a2.unit22.lesson01.el_retraso
     type: listen_select
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is a noun from the train announcement.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson02.translate.001
-    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    feedback_frame: {text: "Audio cues for train-delay terms (*retraso*, *veinte*, *minutos*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.match.001
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Delay and transit pairs from the station scene.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.translate.001
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
     type: translation
-    frame: {text: "My train is cancelled.", language_code: en, direction: ltr}
-    slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Mi tren está {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Cancelado agrees with the masculine noun tren; for a feminine noun it becomes cancelada.", language_code: en, direction: ltr}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous delay nouns and numbers; *retraso* means delay.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.choose.001
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Adjective gender agreement between masculine *cancelado* and feminine *cancelada*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.listen.001
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrasting *cancelado* and *cancelada* with transit nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.match.001
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2a_match, second: *l2a_match, third: *l2a_match, fourth: *l2a_match, fifth: *l2a_match, sixth: *l2a_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs matching masculine and feminine cancellation forms with transit words.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit22.lesson02.choose.002
     lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p5}
+    slots: {item: *l2b_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Cancelado and cancelada differ only in gender.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson03.fill.001
-    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
-    type: fill_in_blank
-    frame: {text: "¿Hay otra {item} para llegar al centro? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Otra is feminine because opción is feminine.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson03.translate.002
-    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
-    type: translation
-    frame: {text: "Is there another option to get downtown?", language_code: en, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "¿Hay otra opción para llegar al {item}?", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Al is a + el: llegar al centro.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson04.order.001
-    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
-    type: word_order
-    frame: {text: "Los pasajeros pueden tomar el {item}.", language_code: es, direction: ltr}
-    slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Los pasajeros pueden tomar el {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Pueden is the plural form of puede, used for los pasajeros.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson04.match.002
-    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    feedback_frame: {text: "Adjective gender agreement between masculine *cancelado* and feminine *cancelada*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.listen.002
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrasting *cancelado* and *cancelada* with transit nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.match.002
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
-    slots: {first: *p9, second: *p9, third: *p9, fourth: *p9, fifth: *p9, sixth: *p9}
+    slots: {first: *l2b_match, second: *l2b_match, third: *l2b_match, fourth: *l2b_match, fifth: *l2b_match, sixth: *l2b_match}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "The reading is an announcement from the station.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson04.choose.003
+    feedback_frame: {text: "Pairs matching masculine and feminine cancellation forms with transit words.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.choose.001
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Transit alternatives using *opción* ('option') and *al centro* ('downtown').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.listen.001
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken transit alternatives: *opción* and *centro* paired with train terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.match.001
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Alternative-route vocabulary from asking at the station.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.translate.001
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear noun *opción*; remember the accent on *-ón*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.choose.001
     lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p10}
+    slots: {item: *l4_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The announcement and the dialogue use these words.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.004
+    feedback_frame: {text: "Station notice and message phrases: *autobús*, *salida principal*, *tarda*, and *avisar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.listen.001
     lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
-    type: fill_in_blank
-    frame: {text: "¿Cuánto {item} el autobús? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p11, hint: *p11}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Tardar means to take time: ¿cuánto tarda? asks how long something takes.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.005
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio from the station announcement and Elena's message to Mateo.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.match.001
     lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
-    type: translation
-    frame: {text: "I am going to let Mateo know that I am arriving late.", language_code: en, direction: ltr}
-    slots: {item: *p12}
-    answer_derivation: {kind: render_frame, frame: {text: "Voy a {item} a Mateo de que llego tarde.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Avisar de que means to let someone know that something is the case.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.006
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Transit, time, and notification words from the delayed-trip lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.001
     lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *l4_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These nouns come from the delayed-train scenes.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Clear transit terms and verbs; *autobús* carries an accent on *-ú-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.order.001
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: word_order
+    frame: {text: "Hay un {item} de diez minutos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_retraso}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Hay un {item} de diez minutos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Retraso* is masculine singular (*un retraso*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.fill.001
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: fill_in_blank
+    frame: {text: "El {item} (train) llega tarde hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_tren}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tren* is masculine singular (*el tren*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.translate.002
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: translation
+    frame: {text: "The train is twenty minutes late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_tren}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El {item} lleva veinte minutos de retraso.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tren* is masculine singular (*el tren*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.fill.003
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: fill_in_blank
+    frame: {text: "El tren {item} (has been delayed) treinta minutos de retraso.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_lleva}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Llevar + tiempo + de retraso* expresses how late transport is.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.translate.003
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: translation
+    frame: {text: "The bus is ten minutes late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_lleva}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El autobús {item} diez minutos de retraso.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llevar + tiempo + de retraso* expresses how late transport is.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.order.002
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: word_order
+    frame: {text: "El tren lleva {item} minutos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_veinte}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El tren lleva {item} minutos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Number *veinte* precedes plural *minutos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson01.fill.002
+    lesson_content_key: es.a2.unit22.lesson01.el_retraso
+    type: fill_in_blank
+    frame: {text: "El autobús tarda diez {item} (minutes) hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_minutos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Minutos* takes plural *-s* after numbers greater than one.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.order.001
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: word_order
+    frame: {text: "Mi tren está {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cancelado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi tren está {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *cancelado* agrees with masculine *el tren*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.translate.001
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: translation
+    frame: {text: "My train is cancelled.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cancelado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi tren está {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *cancelado* agrees with masculine *el tren*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.fill.001
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: fill_in_blank
+    frame: {text: "La salida de las doce está {item} (cancelled, feminine).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cancelada}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *cancelada* agrees with feminine *la salida*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson02.translate.002
+    lesson_content_key: es.a2.unit22.lesson02.esta_cancelado
+    type: translation
+    frame: {text: "The visit is cancelled. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_cancelada}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La visita está {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *cancelada* agrees with feminine *la salida*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.fill.001
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: fill_in_blank
+    frame: {text: "¿Hay otra {item} (option) para llegar al centro?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_opción"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Opción* is feminine, so 'another option' is *otra opción*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.translate.002
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: translation
+    frame: {text: "This bus is another option.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_opción"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Este autobús es otra {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Opción* is feminine, so 'another option' is *otra opción*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.order.001
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: word_order
+    frame: {text: "Este autobús va al {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_centro}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Este autobús va al {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*A + el* contracts to *al* before masculine *centro*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson03.translate.003
+    lesson_content_key: es.a2.unit22.lesson03.otra_opcion
+    type: translation
+    frame: {text: "The train goes downtown.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_centro}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El tren va al {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*A + el* contracts to *al* before masculine *centro*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.001
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "El tren de las {item} (five) lleva retraso.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cinco}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clock hours use feminine *las* before numbers like *las cinco*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.002
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "El tren de las cinco y {item} llega pronto", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_media}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El tren de las cinco y {item} llega pronto", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Y media* ('half past') always uses feminine *media* for *la hora*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.002
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "The bus leaves at five thirty.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_media}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El autobús sale a las cinco y {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Y media* ('half past') always uses feminine *media* for *la hora*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.002
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "El tren a {item} (capital of England) sale ahora.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: w_Londres}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Destination cities follow the preposition *a* (*el tren a Londres*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.003
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "I live in London.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: w_Londres}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vivo en {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Destination cities follow the preposition *a* (*el tren a Londres*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.003
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "Los {item} van en el autobús", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pasajeros}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los {item} van en el autobús", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine plural *los pasajeros* takes plural verb *van*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.003
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "Los pasajeros {item} (can) tomar el autobús doce.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pueden}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *pueden* agrees with plural *los pasajeros*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.004
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "Passengers can take the bus. (no article)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pueden}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Pasajeros {item} tomar el autobús.", language_code: es, direction: ltr}, accepted_variants: ["Los pasajeros {item} tomar el autobús."]}
+    feedback_frame: {text: "Plural *pueden* agrees with plural *los pasajeros*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.001
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "Los pasajeros pueden tomar el {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_autobús"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los pasajeros pueden tomar el {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Autobús* is masculine singular (*el autobús*) with an accent on *-ú-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.005
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "Pueden tomar el autobús número {item} (twelve).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_doce}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Número doce* names the bus route number.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.004
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "El autobús está en la {item} principal", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_salida}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El autobús está en la {item} principal", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Salida* is feminine singular (*la salida*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.006
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "El autobús sale desde la salida {item} (main).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_principal}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Principal* keeps the same singular form for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.005
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "The main exit is here.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_principal}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La salida {item} está aquí.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Principal* keeps the same singular form for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.005
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "Voy a avisar que {item} tarde", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_llego}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voy a avisar que {item} tarde", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Llego* is the *yo* present form of *llegar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.007
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "{item} (excuse me, formal), ¿dónde está la salida principal?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_disculpe}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Disculpe* is the polite *usted* way to get someone's attention.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.006
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "Excuse me, is there another option? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_disculpe}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, ¿hay otra opción?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Disculpe* is the polite *usted* way to get someone's attention.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.006
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "No sé {item} tarda el autobús", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: "w_cuánto"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "No sé {item} tarda el autobús", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Interrogative *cuánto* keeps its accent in indirect questions too.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.007
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "How much time does it take?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: "w_cuánto"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} tiempo tarda?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Interrogative *cuánto* keeps its accent in indirect questions too.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.004
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "¿Cuánto {item} (does it take) el autobús?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tarda}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tardar* means to take time; *¿cuánto tarda?* asks how long something takes.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.008
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "How long does the train take?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tarda}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Cuánto {item} el tren?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tardar* means to take time; *¿cuánto tarda?* asks how long something takes.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.007
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "El autobús tarda unos {item} minutos", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_treinta}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El autobús tarda unos {item} minutos", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Unos treinta minutos* means 'about thirty minutes'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.fill.008
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: fill_in_blank
+    frame: {text: "{item} (I am going) a avisar a Mateo ahora.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_voy}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Ir a* + infinitive (*voy a avisar*) expresses a near-future plan.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.order.008
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: word_order
+    frame: {text: "Necesito {item} a Mateo ahora", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_avisar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesito {item} a Mateo ahora", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Avisar* stays in the infinitive after *necesito*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit22.lesson04.translate.009
+    lesson_content_key: es.a2.unit22.lesson04.avisar_que_llego_tarde
+    type: translation
+    frame: {text: "I am going to let Mateo know that I am arriving late.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_avisar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voy a {item} a Mateo de que llego tarde.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Avisar* stays in the infinitive after *necesito*.", language_code: en, direction: ltr}

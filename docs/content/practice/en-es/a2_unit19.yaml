@@ -4,156 +4,631 @@ source_language: en
 target_language: es
 unit_content_key: es.a2.unit19.medico
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: 'true'
   notes: >-
-    Authored 2026-10-24 (session 11, en-es A2 set) from scripts/backfill_lexemes_en_es.py lexemes (es_a2_uNN* tags, w_<token> anchors). Health vocabulary; the advice sentences use the subjunctive after "le recomiendo que" and "es importante que". "mal" and "mañana" keep their A1 glosses. NATIVE FLAG: pastillas is common in Spain and Mexico; some regions also say tabletas or comprimidos.
+    Fresh-context review 2026-12-08: added 10 omitted lexemes García, beber, continúan, estas, leve, próxima,
+    recetadas, sentirse, tomar, tres (40/40 coverage across ALL/R/S/P/Match and 6/6 lexeme-bearing lessons); padded
+    L02 and L03 cleanly from L01 for MC/LS/Match floors; converted 4 legacy ({hint}) FIBs; stripped punctuation from
+    word_order frames; fixed post-period typo; pruned bare-word translations and added contextual sentence
+    translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_dolor, w_cabeza, w_fiebre, w_consultorio, w_pastillas, w_agua, w_síntoma, w_duele, w_sí, w_poco, w_ayer, w_mal, w_solo, w_pasa, w_explicarme, w_descanse, w_beba, w_recomiendo, w_tome, w_mucha, w_recomendación, w_paciente, w_descansar, w_síntomas, w_doctora, w_tenía, w_recomendó, w_descansara, w_bebiera, w_otra]
+    semantic: [es_a2_u19_l01, es_a2_u19_l02, es_a2_u19_l03, es_a2_u19_l04, es_a2_u19_l05, es_a2_u19_l06, "w_García", w_agua, w_ayer, w_beba, w_beber, w_bebiera, w_cabeza, w_consultorio, "w_continúan", w_descansar, w_descansara, w_descanse, w_doctora, w_dolor, w_duele, w_estas, w_explicarme, w_fiebre, w_leve, w_mal, w_mucha, w_otra, w_paciente, w_pasa, w_pastillas, w_poco, "w_próxima", w_recetadas, "w_recomendación", "w_recomendó", w_recomiendo, w_sentirse, w_solo, "w_sí", "w_síntoma", "w_síntomas", "w_tenía", w_tomar, w_tome, w_tres]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_dolor, w_cabeza, w_fiebre, w_consultorio, w_pastillas, w_agua, w_síntoma]}}
-  p2: &p2 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_duele]}}
-  p3: &p3 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_fiebre]}}
-  p4: &p4 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_cabeza]}}
-  p5: &p5 {language_code: es, part_of_speech: [adverb, particle], agreement_tags: {semantic: [w_sí, w_poco, w_ayer, w_mal, w_solo]}}
-  p6: &p6 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_pasa]}}
-  p7: &p7 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_explicarme]}}
-  p8: &p8 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_descanse]}}
-  p9: &p9 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_beba]}}
-  p10: &p10 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_recomiendo, w_descanse, w_tome, w_beba, w_pastillas, w_mucha]}}
-  p11: &p11 {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_pastillas, w_síntoma, w_recomendación, w_paciente, w_descansar, w_fiebre]}}
-  p12: &p12 {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_paciente, w_síntoma, w_recomendación, w_síntomas, w_descansar, w_pastillas, w_dolor, w_fiebre]}}
-  p13: &p13 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_doctora, w_tenía, w_recomendó, w_descansara, w_bebiera, w_otra]}}
-  p14: &p14 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_recomendó]}}
-  p15: &p15 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_doctora, w_paciente, w_consultorio, w_síntoma, w_recomendación]}}
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: es_a2_u19_l01}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: [adverb, noun], agreement_tags: {semantic: [w_dolor, w_cabeza, w_fiebre, w_mal, w_ayer]}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [adverb, noun, particle], agreement_tags: {semantic: [es_a2_u19_l02, w_fiebre]}}
+  l2_match: &l2_match {language_code: es, part_of_speech: [adverb, noun, particle], agreement_tags: {semantic: [es_a2_u19_l02, w_fiebre, w_dolor, w_cabeza, w_ayer]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u19_l03}}
+  l3_match: &l3_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u19_l03, w_dolor, w_cabeza, w_fiebre]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_consultorio, w_explicarme]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [adjective, noun, pronoun, verb], agreement_tags: {semantic: es_a2_u19_l04}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_recomiendo, w_pastillas, w_agua]}}
+  l5_pool: &l5_pool {language_code: es, part_of_speech: [adjective, adverb, noun, proper_noun, verb], agreement_tags: {semantic: es_a2_u19_l05}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_síntoma", "w_recomendación", w_descansar, w_tomar, w_beber, "w_síntomas", w_tres]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: es_a2_u19_l06}}
 templates:
   - content_key: practice.en-es.es.a2.unit19.lesson01.choose.001
     lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These nouns come from Elena's visit to the doctor.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson01.fill.002
-    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
-    type: fill_in_blank
-    frame: {text: "Me {item} la cabeza desde ayer. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Doler works like gustar: la cabeza is the subject, so Spanish says me duele.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson01.translate.003
-    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
-    type: translation
-    frame: {text: "I have a fever.", language_code: en, direction: ltr}
-    slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Tengo {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Spanish says tener fiebre (to have fever), with no article.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson01.order.004
-    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
-    type: word_order
-    frame: {text: "Tengo un dolor de {item}.", language_code: es, direction: ltr}
-    slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Tengo un dolor de {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Dolor de cabeza is a headache; dolor de is followed by the body part.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson01.listen.005
+    feedback_frame: {text: "Health symptoms and *doler* (*me duele la cabeza*), where the body part is the subject.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.listen.001
     lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
     type: listen_select
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is a noun from the doctor's visit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Audio from describing symptoms; listen for *fiebre*, *cabeza*, and *duele*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.match.001
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Symptom nouns, adverbs, and *doler* expressions from the doctor visit.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.translate.001
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Core symptom vocabulary; *dolor de cabeza* means headache.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit19.lesson02.choose.001
     lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p5}
+    slots: {item: *l2_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Elena answers the doctor's questions with short words like these.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson02.translate.002
+    feedback_frame: {text: "Short responses from the consultation (*sí* with an accent vs *un poco*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson02.listen.001
     lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken short responses (*sí*, *poco*) when Elena answers the doctor.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson02.match.001
+    lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Consultation response words paired with core symptom nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.choose.001
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Medical office phrases including *consultorio*, *¿qué le pasa?*, and *explicarme*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.listen.001
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio from the doctor's office greeting and explanation.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.match.001
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Office vocabulary paired with symptoms from the consultation.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.translate.001
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p5}
+    slots: {item: *l3_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Elena answers the doctor's questions with short words like these.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson03.fill.001
-    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
-    type: fill_in_blank
-    frame: {text: "¿Qué le {item}? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "¿Qué le pasa? is the usual way to ask what is wrong with someone you address as usted.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson03.order.002
-    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
-    type: word_order
-    frame: {text: "Entiendo, gracias por {item}.", language_code: es, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Entiendo, gracias por {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Por is followed by an infinitive: gracias por explicarme.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson03.translate.003
-    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
-    type: translation
-    frame: {text: "Thank you for explaining it to me.", language_code: en, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Gracias por {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "The pronoun me attaches to the end of the infinitive.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson04.fill.001
-    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
-    type: fill_in_blank
-    frame: {text: "Le recomiendo que {item} y tome estas pastillas. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p8, hint: *p8}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Le recomiendo que is followed by the subjunctive: descanse, not descansa.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.002
-    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
-    type: translation
-    frame: {text: "It is important that you drink a lot of water.", language_code: en, direction: ltr}
-    slots: {item: *p9}
-    answer_derivation: {kind: render_frame, frame: {text: "Es importante que {item} mucha agua.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Es importante que is followed by the subjunctive: beba.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson04.choose.003
+    feedback_frame: {text: "Clear terms from the consultation; *explicarme* attaches *-me* to the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.choose.001
     lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p10}
+    slots: {item: *l4_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The doctor's advice uses the subjunctive after le recomiendo que.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Subjunctive advice forms (*descanse*, *tome*, *beba*) triggered by *le recomiendo que*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.listen.001
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on formal subjunctive advice verbs and nouns (*pastillas*, *agua*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.match.001
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs linking medical recommendations with polite subjunctive verb forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.001
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous recommendation terms; *recomiendo* shows the *e -> ie* stem change.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.choose.001
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Written visit-summary terms: *síntoma*, *leve*, *recomendación*, and follow-up timing.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.listen.001
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio from the visit summary; note the plural *síntomas* and *continúan*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit19.lesson05.match.001
     lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
-    slots: {first: *p11, second: *p11, third: *p11, fourth: *p11, fifth: *p11, sixth: *p11}
+    slots: {first: *l5_pool, second: *l5_pool, third: *l5_pool, fourth: *l5_pool, fifth: *l5_pool, sixth: *l5_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "The doctor's summary lists symptoms and recommendations.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.002
+    feedback_frame: {text: "Pairs from the medical summary covering symptoms, care, and follow-up.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.001
     lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p12}
+    slots: {item: *l5_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The doctor's summary uses these words.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Core nouns and infinitives from the summary; *síntoma* is masculine despite ending in *-a*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit19.lesson06.choose.001
     lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p13}
+    slots: {item: *l6_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The grammar note retells the visit in the past.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson06.fill.002
-    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
-    type: fill_in_blank
-    frame: {text: "La doctora le {item} que descansara. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p14, hint: *p14}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Recomendó is the past tense of recomendar for he or she.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit19.lesson06.listen.003
+    feedback_frame: {text: "Past-tense retelling with imperfect *tenía*, preterite *recomendó*, and imperfect subjunctive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.listen.001
     lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
     type: listen_select
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p15}
+    slots: {item: *l6_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is a noun from the doctor's visit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Spoken past subjunctive endings *-ara*/*-iera* after *recomendó que*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.match.001
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_pool, second: *l6_pool, third: *l6_pool, fourth: *l6_pool, fifth: *l6_pool, sixth: *l6_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs from retelling Elena's appointment in the past tense.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.fill.001
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: fill_in_blank
+    frame: {text: "Tengo un {item} (ache) de cabeza.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_dolor}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Dolor de cabeza* is a masculine singular noun phrase (*un dolor*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.order.004
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: word_order
+    frame: {text: "Me duele mucho la {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_cabeza}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me duele mucho la {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Dolor de* combines directly with the body part (*dolor de cabeza*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.fill.003
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: fill_in_blank
+    frame: {text: "Elena tiene {item} (fever) desde ayer.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_fiebre}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tener fiebre* ('to have a fever') normally omits the indefinite article.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.fill.004
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: fill_in_blank
+    frame: {text: "Es necesario {item} (to feel) bien hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sentirse}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Reflexive *sentirse* stays in the infinitive after *es necesario*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.translate.002
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: translation
+    frame: {text: "It is important to feel well.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_sentirse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es importante {item} bien.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Reflexive *sentirse* stays in the infinitive after *es necesario*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.order.001
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: word_order
+    frame: {text: "Elena está muy {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_mal}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena está muy {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Adverb *mal* modifies *está* ('feels unwell').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.fill.002
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: fill_in_blank
+    frame: {text: "Me {item} (hurts) la cabeza desde ayer.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duele}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Doler* works like *gustar*: singular *la cabeza* takes *duele*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.translate.003
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: translation
+    frame: {text: "My head hurts today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_duele}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me {item} la cabeza hoy.", language_code: es, direction: ltr}, accepted_variants: ["A mí me {item} la cabeza hoy."]}
+    feedback_frame: {text: "*Doler* works like *gustar*: singular *la cabeza* takes *duele*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson01.order.002
+    lesson_content_key: es.a2.unit19.lesson01.me_duele_la_cabeza
+    type: word_order
+    frame: {text: "Tengo fiebre desde {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_ayer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo fiebre desde {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Desde ayer* ('since yesterday') pairs with the present tense in Spanish.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson02.fill.001
+    lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
+    type: fill_in_blank
+    frame: {text: "{item} (yes), tengo un poco de fiebre.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: "w_sí"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Affirmative *sí* always carries an accent mark, unlike *si* ('if').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson02.translate.001
+    lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
+    type: translation
+    frame: {text: "Yes, I have a fever.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: particle, agreement_tags: {semantic: "w_sí"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, tengo fiebre.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Affirmative *sí* always carries an accent mark, unlike *si* ('if').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson02.order.001
+    lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
+    type: word_order
+    frame: {text: "Tengo un {item} de fiebre", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_poco}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo un {item} de fiebre", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Un poco de* means 'a little bit of' before an uncountable noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson02.translate.002
+    lesson_content_key: es.a2.unit19.lesson02.desde_cuando_le_duele
+    type: translation
+    frame: {text: "She has a little fever.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_poco}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena tiene un {item} de fiebre.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Un poco de* means 'a little bit of' before an uncountable noun.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.order.001
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: word_order
+    frame: {text: "Llegué al {item} a tiempo", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_consultorio}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Llegué al {item} a tiempo", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*El consultorio* is a doctor's office; *a + el* contracts to *al*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.fill.001
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: fill_in_blank
+    frame: {text: "¿Qué le {item} (is wrong / happens)?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasa}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*¿Qué le pasa?* is the polite *usted* way to ask 'What is wrong?'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.translate.002
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: translation
+    frame: {text: "What is happening today?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_pasa}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Qué {item} hoy?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*¿Qué le pasa?* is the polite *usted* way to ask 'What is wrong?'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson03.order.002
+    lesson_content_key: es.a2.unit19.lesson03.en_el_consultorio
+    type: word_order
+    frame: {text: "Entiendo gracias por {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_explicarme}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Entiendo gracias por {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Preposition *por* takes an infinitive (*gracias por explicarme*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.fill.002
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: fill_in_blank
+    frame: {text: "Le {item} (I recommend) que descanse hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_recomiendo}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Recomendar* shifts *e -> ie* in *recomiendo*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.fill.001
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: fill_in_blank
+    frame: {text: "Le recomiendo que {item} (you rest, formal) y tome estas pastillas.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descanse}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "After *le recomiendo que*, *-ar* verbs take *-e* in the subjunctive (*descanse*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.002
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: translation
+    frame: {text: "I recommend that you rest. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descanse}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le recomiendo que {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "After *le recomiendo que*, *-ar* verbs take *-e* in the subjunctive (*descanse*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.order.001
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: word_order
+    frame: {text: "Le recomiendo que {item} agua", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tome}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Le recomiendo que {item} agua", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tomar* takes the formal subjunctive ending *-e* after *le recomiendo que*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.003
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: translation
+    frame: {text: "It is necessary that you take these pills. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tome}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es necesario que {item} estas pastillas.", language_code: es, direction: ltr}, accepted_variants: ["Es necesario que usted {item} estas pastillas."]}
+    feedback_frame: {text: "*Tomar* takes the formal subjunctive ending *-e* after *le recomiendo que*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.fill.003
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: fill_in_blank
+    frame: {text: "Tome {item} (these, feminine) pastillas después de comer.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_estas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine plural *estas* agrees with *pastillas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.004
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: translation
+    frame: {text: "I need these pills.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_estas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesito {item} pastillas.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *estas* agrees with *pastillas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.order.002
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: word_order
+    frame: {text: "Necesita tomar estas {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pastillas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesita tomar estas {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pastillas* is feminine plural (*estas pastillas*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.fill.004
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: fill_in_blank
+    frame: {text: "Es importante que {item} (you drink, formal) mucha agua.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_beba}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "After *es importante que*, *-er* verb *beber* takes *-a* (*beba*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.005
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: translation
+    frame: {text: "It is necessary that you drink water. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_beba}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es necesario que {item} agua.", language_code: es, direction: ltr}, accepted_variants: ["Es necesario que usted {item} agua."]}
+    feedback_frame: {text: "After *es importante que*, *-er* verb *beber* takes *-a* (*beba*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.order.003
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: word_order
+    frame: {text: "Es importante beber {item} agua", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mucha}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es importante beber {item} agua", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Agua* is feminine, so quantity takes feminine *mucha agua*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.translate.006
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: translation
+    frame: {text: "Drink a lot of water today. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_mucha}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Beba {item} agua hoy.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Agua* is feminine, so quantity takes feminine *mucha agua*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson04.fill.005
+    lesson_content_key: es.a2.unit19.lesson04.le_recomiendo_que
+    type: fill_in_blank
+    frame: {text: "Es importante beber mucha {item} (water) hoy.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_agua}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Agua* is feminine (*mucha agua*), even though it uses *el* in the singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.001
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "La {item} tiene fiebre leve", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_paciente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} tiene fiebre leve", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Paciente* can be masculine or feminine (*la paciente* for Elena).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.002
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "The patient is at the doctor's office. (female)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_paciente}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} está en el consultorio.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Paciente* can be masculine or feminine (*la paciente* for Elena).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.001
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "La paciente Elena {item} (surname) tiene dolor de cabeza.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: "w_García"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*García* carries an accent on the *í*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.003
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "Elena García arrived on time.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: proper_noun, agreement_tags: {semantic: "w_García"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} llegó a tiempo.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*García* carries an accent on the *í*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.002
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "Tiene un {item} leve hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_síntoma"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tiene un {item} leve hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Síntoma* is masculine despite ending in *-a* (*un síntoma leve*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.002
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "Tiene una fiebre {item} (mild) desde ayer.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_leve}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Leve* describes mild symptom intensity and uses the same form for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.004
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "Elena has a mild fever.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_leve}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena tiene fiebre {item}.", language_code: es, direction: ltr}, accepted_variants: ["Elena tiene una fiebre {item}."]}
+    feedback_frame: {text: "*Leve* describes mild symptom intensity and uses the same form for both genders.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.003
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "La {item} es descansar bien", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_recomendación"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La {item} es descansar bien", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Recomendación* is feminine singular (*la recomendación*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.003
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "La recomendación es {item} (to rest) mucho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descansar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Descansar* stays in the infinitive as a general medical recommendation.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.004
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "Es importante {item} estas pastillas", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_tomar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es importante {item} estas pastillas", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Tomar* stays in the infinitive after *es importante*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.004
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "Necesita tomar las pastillas {item} (prescribed, feminine plural).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_recetadas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine plural *recetadas* agrees with *las pastillas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.005
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "Take the prescribed pills. (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_recetadas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tome las pastillas {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine plural *recetadas* agrees with *las pastillas*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.005
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "Es necesario {item} mucha agua", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_beber}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es necesario {item} mucha agua", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Beber* stays in the infinitive after *es necesario*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.005
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "La {item} (next, feminine) cita es en tres días.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_próxima"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *próxima* precedes feminine *cita*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.006
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "My next appointment is on Thursday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_próxima"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi {item} cita es el jueves.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *próxima* precedes feminine *cita*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.006
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "Descanse {item} si tiene fiebre", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_solo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Descanse {item} si tiene fiebre", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Adverb *solo* ('only') is written without an accent in standard modern Spanish.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.007
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "Only if the symptoms continue.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_solo}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} si los síntomas continúan.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Adverb *solo* ('only') is written without an accent in standard modern Spanish.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.006
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "Los {item} (symptoms) continúan desde ayer.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_síntomas"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine plural *los síntomas* keeps the accent on *sí-*. ", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.order.007
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: word_order
+    frame: {text: "Los síntomas {item} después de ayer", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_continúan"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los síntomas {item} después de ayer", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *los síntomas* takes plural *continúan* with an accent on *ú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.translate.008
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: translation
+    frame: {text: "The symptoms continue today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_continúan"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los síntomas {item} hoy.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Plural *los síntomas* takes plural *continúan* with an accent on *ú*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson05.fill.007
+    lesson_content_key: es.a2.unit19.lesson05.leer_el_resumen
+    type: fill_in_blank
+    frame: {text: "Mi cita es en {item} (three) días.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_tres}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Tres* is invariable before plural *días*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.order.001
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: word_order
+    frame: {text: "Muchas gracias por todo {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_doctora}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Muchas gracias por todo {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Doctora* is the feminine noun used to address a female physician.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.translate.001
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: translation
+    frame: {text: "Good morning, doctor. (female)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_doctora}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Buenos días, {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Doctora* is the feminine noun used to address a female physician.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.fill.001
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: fill_in_blank
+    frame: {text: "¿Necesito {item} (another, feminine) cita después de tres días?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_otra}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *otra* agrees with *cita* without an indefinite article (*otra cita*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.translate.002
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: translation
+    frame: {text: "Do I need another appointment?", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_otra}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Necesito {item} cita?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *otra* agrees with *cita* without an indefinite article (*otra cita*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.order.002
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: word_order
+    frame: {text: "Elena {item} dolor de cabeza", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tenía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} dolor de cabeza", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Imperfect *tenía* describes an ongoing past state or symptom.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.translate.003
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: translation
+    frame: {text: "Elena had a mild fever yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_tenía"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} fiebre leve ayer.", language_code: es, direction: ltr}, accepted_variants: ["Ayer Elena {item} fiebre leve."]}
+    feedback_frame: {text: "Imperfect *tenía* describes an ongoing past state or symptom.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.fill.002
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: fill_in_blank
+    frame: {text: "La doctora le {item} (recommended, past) que descansara.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_recomendó"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Recomendó* is the preterite of *recomendar* for *ella*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.translate.004
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: translation
+    frame: {text: "The doctor recommended these pills. (female doctor)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_recomendó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La doctora le {item} estas pastillas.", language_code: es, direction: ltr}, accepted_variants: ["La doctora {item} estas pastillas."]}
+    feedback_frame: {text: "*Recomendó* is the preterite of *recomendar* for *ella*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.order.003
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: word_order
+    frame: {text: "La doctora recomendó que {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descansara}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La doctora recomendó que {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Past *recomendó que* triggers the imperfect subjunctive *descansara*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.translate.005
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: translation
+    frame: {text: "Elena recommended that he rest.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_descansara}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena le recomendó que {item}.", language_code: es, direction: ltr}, accepted_variants: ["Elena recomendó que {item}."]}
+    feedback_frame: {text: "Past *recomendó que* triggers the imperfect subjunctive *descansara*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.fill.003
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: fill_in_blank
+    frame: {text: "Le recomendó que {item} (drink, past subjunctive) mucha agua.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bebiera}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Imperfect subjunctive *bebiera* follows past-tense *recomendó que*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit19.lesson06.translate.006
+    lesson_content_key: es.a2.unit19.lesson06.la_cita_de_elena
+    type: translation
+    frame: {text: "The doctor recommended that she drink water. (female doctor)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_bebiera}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La doctora le recomendó que {item} agua.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Imperfect subjunctive *bebiera* follows past-tense *recomendó que*.", language_code: en, direction: ltr}

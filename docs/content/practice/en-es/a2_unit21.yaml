@@ -4,134 +4,575 @@ source_language: en
 target_language: es
 unit_content_key: es.a2.unit21.entrevista
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: 'true'
   notes: >-
-    Authored 2026-10-24 (session 11, en-es A2 set) from scripts/backfill_lexemes_en_es.py lexemes (es_a2_uNN* tags, w_<token> anchors). Job-interview vocabulary with formal usted; "puesto" is glossed as position here (A1 taught market stall) and "hace" as ago. NATIVE FLAG: currículum is written with the accent in Spanish; Latin America also says CV or hoja de vida.
+    Fresh-context review 2026-12-08: added 8 omitted lexemes años, casa, cuál, enseña, nosotros, presentarse, soy,
+    viernes (33/33 coverage across ALL/R/S/P/Match and 6/6 lexeme-bearing lessons); split L05 cleanly into l5a/l5b
+    to resolve profesor/profesora display_gloss collision; isolated puesto and hace via es_a2_u21_l01/l02 and padded
+    L01..L04, L05b cleanly for Match floor; converted 4 legacy ({hint}) FIBs; stripped word_order punctuation;
+    pruned bare-word translations and added contextual sentence translations.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_entrevista, w_puesto, w_horario, w_experiencia, w_currículum, w_oportunidad, w_profesor, w_escuela, w_presentarme, w_hace, w_enseño, w_interesa, w_ocho, w_profesora, w_interesados, w_lunes, w_busca, w_enviar, w_menos, w_presentó, w_explicó, w_preguntó, w_terminar, w_alguna, w_pregunta]
+    semantic: [es_a2_u21_l01, es_a2_u21_l02, es_a2_u21_l03, es_a2_u21_l04, es_a2_u21_l06, w_alguna, "w_años", w_busca, w_casa, "w_currículum", "w_cuál", "w_enseña", "w_enseño", w_entrevista, w_enviar, w_escuela, w_experiencia, "w_explicó", w_hace, w_horario, w_interesa, w_interesados, w_lunes, w_menos, w_nosotros, w_ocho, w_oportunidad, w_pregunta, "w_preguntó", w_presentarme, w_presentarse, "w_presentó", w_profesor, w_profesora, w_puesto, w_soy, w_terminar, w_viernes]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_entrevista, w_puesto, w_horario, w_experiencia, w_currículum, w_oportunidad, w_profesor, w_escuela]}}
-  p2: &p2 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_presentarme]}}
-  p3: &p3 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_puesto]}}
-  p4: &p4 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_hace]}}
-  p5: &p5 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_enseño]}}
-  p6: &p6 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_interesa]}}
-  p7: &p7 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_escuela]}}
-  p8: &p8 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_horario]}}
-  p9: &p9 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_ocho]}}
-  p10: &p10 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_profesor, w_profesora, w_experiencia, w_interesados, w_currículum, w_lunes]}}
-  p11: &p11 {language_code: es, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_busca, w_enviar, w_currículum, w_experiencia, w_interesados, w_menos]}}
-  p12: &p12 {language_code: es, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: [w_presentó, w_explicó, w_preguntó, w_terminar, w_alguna, w_oportunidad]}}
-  p13: &p13 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_presentó]}}
-  p14: &p14 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_pregunta, w_oportunidad, w_entrevista, w_horario, w_experiencia, w_profesor]}}
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u21_l01}}
+  l1_match: &l1_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u21_l01, w_horario]}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_entrevista, w_presentarse, w_presentarme]}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u21_l02}}
+  l2_match: &l2_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u21_l02, w_entrevista, w_presentarse, w_presentarme]}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_enseño", "w_años"]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: es_a2_u21_l03}}
+  l3_match: &l3_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [es_a2_u21_l03, w_entrevista, w_horario, w_oportunidad]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_escuela, w_casa]}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [noun, pronoun], agreement_tags: {semantic: es_a2_u21_l04}}
+  l4_match: &l4_match {language_code: es, part_of_speech: [noun, pronoun], agreement_tags: {semantic: [es_a2_u21_l04, w_entrevista, w_escuela, w_casa]}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_horario, w_ocho]}}
+  l5a_pool: &l5a_pool {language_code: es, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [w_busca, w_profesor, w_menos, w_experiencia, w_lunes, w_viernes, w_interesados, w_enviar, "w_currículum"]}}
+  l5b_pool: &l5b_pool {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_profesora, w_experiencia, "w_currículum"]}}
+  l5b_match: &l5b_match {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_profesora, w_experiencia, "w_currículum", w_lunes, w_viernes, w_enviar]}}
+  l5_tr: &l5_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_experiencia, w_lunes, w_viernes, w_interesados, w_enviar, "w_currículum"]}}
+  l6_pool: &l6_pool {language_code: es, part_of_speech: [noun, pronoun, verb], agreement_tags: {semantic: es_a2_u21_l06}}
+  l6_tr: &l6_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: [w_pregunta, w_oportunidad]}}
 templates:
   - content_key: practice.en-es.es.a2.unit21.lesson01.choose.001
     lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These nouns come from Elena's job interview.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson01.fill.002
-    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
-    type: fill_in_blank
-    frame: {text: "Me gustaría {item}. Soy Elena. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Presentarse is reflexive; with me gustaría it becomes presentarme.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson01.translate.003
-    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
-    type: translation
-    frame: {text: "This position interests me a lot.", language_code: en, direction: ltr}
-    slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Este {item} me interesa mucho.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Interesar works like gustar: the thing that interests you is the subject.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson01.listen.004
+    feedback_frame: {text: "Job-interview nouns (*entrevista*, *puesto*) and reflexive self-introductions (*presentarse*/*presentarme*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.listen.001
     lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
     type: listen_select
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is a noun from the interview.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson02.fill.001
-    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
-    type: fill_in_blank
-    frame: {text: "Enseño desde {item} tres años. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    feedback_frame: {text: "Audio focus on *entrevista*, *puesto*, and reflexive *-se*/*-me* endings.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.match.001
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Interview opening pairs linking roles and self-introductions with *horario*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.translate.001
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Desde hace plus a length of time says how long something has been going on.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson02.translate.002
+    feedback_frame: {text: "Unambiguous interview vocabulary; *presentarme* attaches *-me* to the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.choose.001
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Duration with *desde hace* + time length and present-tense *enseño* for ongoing experience.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.listen.001
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio from describing teaching experience with *desde hace tres años*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.match.001
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Experience terms paired with core interview vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.translate.001
     lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
     type: translation
-    frame: {text: "I have been teaching for three years.", language_code: en, direction: ltr}
-    slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Yo {item} desde hace tres años.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Spanish uses the present tense with desde hace for an activity that is still going on.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson03.fill.001
-    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
-    type: fill_in_blank
-    frame: {text: "¿Por qué le {item} este puesto? ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Le is the formal you; interesa agrees with the thing that interests, este puesto.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson03.order.002
+    feedback_frame: {text: "Core duration nouns and verbs; *años* carries the tilde on *ñ*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.choose.001
     lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
-    type: word_order
-    frame: {text: "Me interesa porque la {item} está más cerca de mi casa.", language_code: es, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Me interesa porque la {item} está más cerca de mi casa.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Escuela is feminine, so it takes la.", language_code: en, direction: ltr}
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Explaining interest with *interesa* (like *gustar*) and location nouns *escuela* and *casa*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.listen.001
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken motivation words: *interesa* and proximity nouns *escuela* and *casa*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.match.001
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Motivation words paired with key interview nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.translate.001
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear terms for expressing interest; *interesa* agrees with the singular position.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.choose.001
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Asking and stating schedules with *¿cuál?*, *horario*, and *ocho*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.listen.001
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio from asking about daily work hours.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.match.001
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l4_match, second: *l4_match, third: *l4_match, fourth: *l4_match, fifth: *l4_match, sixth: *l4_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Schedule vocabulary paired with interview nouns.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit21.lesson04.translate.001
     lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
     type: translation
-    frame: {text: "What is the work schedule?", language_code: en, direction: ltr}
-    slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "¿Cuál es el {item} de trabajo?", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Horario is the schedule of working or opening hours.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson04.order.002
-    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
-    type: word_order
-    frame: {text: "El horario es de {item} de la mañana a tres de la tarde.", language_code: es, direction: ltr}
-    slots: {item: *p9}
-    answer_derivation: {kind: render_frame, frame: {text: "El horario es de {item} de la mañana a tres de la tarde.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Spanish says de la mañana and de la tarde for a.m. and p.m.", language_code: en, direction: ltr}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous schedule words; *horario* is masculine singular (*el horario*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.choose.001
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Job-posting terms including impersonal *se busca*, *experiencia*, *currículum*, and *profesor*/*profesora*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.listen.001
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5a_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between *profesor* and *profesora*, plus stress on *currículum*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit21.lesson05.match.001
     lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
-    slots: {first: *p10, second: *p10, third: *p10, fourth: *p10, fifth: *p10, sixth: *p10}
+    slots: {first: *l5a_pool, second: *l5a_pool, third: *l5a_pool, fourth: *l5a_pool, fifth: *l5a_pool, sixth: *l5a_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "The job advert lists who is wanted and what to send.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Job-posting nouns, weekdays, and verbs from the school advertisement.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit21.lesson05.choose.002
     lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p11}
+    slots: {item: *l5b_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The advert uses these words to describe what is needed.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Job-posting terms including impersonal *se busca*, *experiencia*, *currículum*, and *profesor*/*profesora*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.listen.002
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l5b_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio contrast between *profesor* and *profesora*, plus stress on *currículum*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.match.002
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l5b_match, second: *l5b_match, third: *l5b_match, fourth: *l5b_match, fifth: *l5b_match, sixth: *l5b_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Job-posting nouns, weekdays, and verbs from the school advertisement.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.translate.001
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous posting words; *currículum* carries an accent on *í*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit21.lesson06.choose.001
     lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p12}
+    slots: {item: *l6_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The summary retells Elena's interview in the past.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson06.fill.002
+    feedback_frame: {text: "Interview summary verbs in the preterite (*presentó*, *explicó*, *preguntó*) and closing phrases.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.listen.001
     lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
-    type: fill_in_blank
-    frame: {text: "Elena se {item} y explicó su experiencia. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p13, hint: *p13}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Presentó is the past tense of presentarse for he or she.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.003
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken preterite *-ó* endings and polite closing nouns like *oportunidad*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.match.001
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l6_pool, second: *l6_pool, third: *l6_pool, fourth: *l6_pool, fifth: *l6_pool, sixth: *l6_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Pairs covering Elena's interview questions and past-tense summary.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.001
     lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p14}
+    slots: {item: *l6_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These nouns come from the end of the interview.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Clear terms from the end of the interview; *pregunta* means question.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.order.001
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: word_order
+    frame: {text: "Tengo una {item} en la escuela", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_entrevista}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo una {item} en la escuela", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Entrevista* is feminine singular (*una entrevista*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.fill.001
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: fill_in_blank
+    frame: {text: "Este {item} (position) me interesa mucho.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_puesto}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Puesto* means job position here (*este puesto*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.translate.002
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: translation
+    frame: {text: "I want this position.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_puesto}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quiero este {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Puesto* means job position here (*este puesto*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.fill.003
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: fill_in_blank
+    frame: {text: "Podría {item} (to introduce oneself), por favor.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_presentarse}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Reflexive *presentarse* keeps *-se* when matching *usted* in general.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.fill.002
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: fill_in_blank
+    frame: {text: "Me gustaría {item} (to introduce myself). Soy Elena.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_presentarme}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Pronoun *-me* attaches to *presentar* when the subject is *yo* (*me gustaría*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.order.002
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: word_order
+    frame: {text: "Buenos días {item} Elena García", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_soy}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Buenos días {item} Elena García", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Soy* (*ser*) introduces identity and names.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson01.translate.003
+    lesson_content_key: es.a2.unit21.lesson01.me_gustaria_presentarme
+    type: translation
+    frame: {text: "Good morning, I am Elena.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_soy}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Buenos días, {item} Elena.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Soy* (*ser*) introduces identity and names.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.order.001
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: word_order
+    frame: {text: "Yo {item} español desde hace años", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_enseño"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Yo {item} español desde hace años", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Enseño* is the *yo* present form of *enseñar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.fill.001
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: fill_in_blank
+    frame: {text: "Enseño desde {item} (ago / counting up to now) tres años.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hace}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Desde hace* + length of time expresses how long an ongoing activity has lasted.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.translate.002
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: translation
+    frame: {text: "I have been teaching here for two years.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_hace}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Enseño aquí desde {item} dos años.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Desde hace* + length of time expresses how long an ongoing activity has lasted.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson02.fill.002
+    lesson_content_key: es.a2.unit21.lesson02.enseno_desde_hace_tres_anos
+    type: fill_in_blank
+    frame: {text: "Tengo tres {item} (years) de experiencia.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_años"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plural *años* pairs with numbers like *tres* and keeps the *ñ*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.fill.001
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: fill_in_blank
+    frame: {text: "¿Por qué le {item} (interests) este puesto?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_interesa}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Interesar* agrees with the thing that interests (*este puesto* -> *interesa*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.translate.002
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: translation
+    frame: {text: "The position interests me.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_interesa}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El puesto me {item}.", language_code: es, direction: ltr}, accepted_variants: ["Me {item} el puesto."]}
+    feedback_frame: {text: "*Interesar* agrees with the thing that interests (*este puesto* -> *interesa*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.order.002
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: word_order
+    frame: {text: "Me interesa porque la {item} está más cerca de mi casa", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_escuela}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Me interesa porque la {item} está más cerca de mi casa", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Escuela* is feminine singular (*la escuela*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson03.fill.002
+    lesson_content_key: es.a2.unit21.lesson03.por_que_le_interesa
+    type: fill_in_blank
+    frame: {text: "La escuela está cerca de mi {item} (house).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_casa}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Casa* is feminine singular (*mi casa*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.fill.001
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: fill_in_blank
+    frame: {text: "¿{item} (what / which) es el horario de trabajo?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: "w_cuál"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*¿Cuál es...?* asks 'what is...?' before nouns like *horario* or *opinión*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.translate.002
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: translation
+    frame: {text: "What is your address? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: "w_cuál"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} es su dirección?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*¿Cuál es...?* asks 'what is...?' before nouns like *horario* or *opinión*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.fill.002
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: fill_in_blank
+    frame: {text: "El {item} (schedule) es de ocho a tres.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_horario}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Horario* is masculine singular (*el horario de trabajo*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson04.order.002
+    lesson_content_key: es.a2.unit21.lesson04.cual_es_el_horario
+    type: word_order
+    frame: {text: "El horario es de {item} de la mañana a tres de la tarde", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_ocho}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El horario es de {item} de la mañana a tres de la tarde", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*De ocho ... a tres* gives starting and ending clock hours.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.fill.001
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: fill_in_blank
+    frame: {text: "Se {item} (is wanted) profesor con experiencia.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_busca}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Impersonal *se busca* means 'wanted' in job postings.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.translate.002
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: translation
+    frame: {text: "A teacher is wanted at the school. (male)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_busca}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Se {item} profesor en la escuela.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Impersonal *se busca* means 'wanted' in job postings.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.order.001
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: word_order
+    frame: {text: "Se busca un {item} con experiencia", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_profesor}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Se busca un {item} con experiencia", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *profesor* refers to a male teacher.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.translate.003
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: translation
+    frame: {text: "The school needs a teacher. (male)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_profesor}}}
+    answer_derivation: {kind: render_frame, frame: {text: "La escuela necesita un {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Masculine *profesor* refers to a male teacher.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.fill.002
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: fill_in_blank
+    frame: {text: "Se busca una {item} (teacher, female) para la escuela.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_profesora}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *profesora* ends in *-a*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.translate.004
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: translation
+    frame: {text: "Elena is a teacher. (female)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_profesora}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena es {item}.", language_code: es, direction: ltr}, accepted_variants: ["Elena es una {item}."]}
+    feedback_frame: {text: "Feminine *profesora* ends in *-a*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.order.002
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: word_order
+    frame: {text: "Necesita al {item} dos años", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_menos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesita al {item} dos años", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Al menos* is the fixed phrase meaning 'at least'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.translate.005
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: translation
+    frame: {text: "Elena has at least two years of experience.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_menos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena tiene al {item} dos años de experiencia.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Al menos* is the fixed phrase meaning 'at least'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.fill.003
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: fill_in_blank
+    frame: {text: "Tiene tres años de {item} (experience).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_experiencia}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Experiencia* is feminine singular (*mucha experiencia*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.order.003
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: word_order
+    frame: {text: "Trabajo de {item} a viernes", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_lunes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Trabajo de {item} a viernes", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*De lunes a viernes* expresses Monday through Friday.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.fill.004
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: fill_in_blank
+    frame: {text: "Puede enviar su currículum antes del {item} (Friday).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_viernes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Days of the week take masculine *el* (*antes del viernes*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.order.004
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: word_order
+    frame: {text: "Los {item} quieren este puesto", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_interesados}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Los {item} quieren este puesto", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Los interesados* means 'interested people / applicants'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.fill.005
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: fill_in_blank
+    frame: {text: "Favor de {item} (to send) su currículum pronto.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_enviar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Enviar* stays in the infinitive after *favor de*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson05.order.005
+    lesson_content_key: es.a2.unit21.lesson05.leer_el_anuncio
+    type: word_order
+    frame: {text: "Es importante enviar su {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_currículum"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es importante enviar su {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Currículum* is masculine (*su currículum*) with an accent on *-í-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.fill.001
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: fill_in_blank
+    frame: {text: "¿Tiene {item} (any, feminine) pregunta para nosotros?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_alguna}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Feminine *alguna* agrees with feminine singular *pregunta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.002
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Do you have any question? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_alguna}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Tiene {item} pregunta?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Feminine *alguna* agrees with feminine singular *pregunta*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.order.001
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: word_order
+    frame: {text: "Tengo una {item} muy importante", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_pregunta}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo una {item} muy importante", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pregunta* is feminine singular (*una pregunta*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.fill.003
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: fill_in_blank
+    frame: {text: "La entrevista es importante para {item} (us).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_nosotros}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "After prepositions like *para*, 'us' is *nosotros*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.003
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Do you have a question for us? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: pronoun, agreement_tags: {semantic: w_nosotros}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿Tiene una pregunta para {item}?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "After prepositions like *para*, 'us' is *nosotros*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.order.002
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: word_order
+    frame: {text: "Muchas gracias por la {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_oportunidad}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Muchas gracias por la {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Oportunidad* is feminine singular (*la oportunidad*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.fill.002
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: fill_in_blank
+    frame: {text: "Elena se {item} (introduced, past) y explicó su experiencia.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_presentó"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Presentó* is the third-person preterite of *presentarse*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.004
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Elena introduced herself first.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_presentó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena se {item} primero.", language_code: es, direction: ltr}, accepted_variants: ["Primero Elena se {item}."]}
+    feedback_frame: {text: "*Presentó* is the third-person preterite of *presentarse*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.order.003
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: word_order
+    frame: {text: "Elena {item} su experiencia hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_explicó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} su experiencia hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Explicó* is the preterite of *explicar* for *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.005
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Elena explained her experience yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_explicó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} su experiencia ayer.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Explicó* is the preterite of *explicar* for *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.fill.004
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: fill_in_blank
+    frame: {text: "Elena explicó que {item} (she teaches) español.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_enseña"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Third-person present *enseña* agrees with *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.006
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Elena teaches at a school.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_enseña"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} en una escuela.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Third-person present *enseña* agrees with *Elena*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.order.004
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: word_order
+    frame: {text: "Elena {item} por el horario", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_preguntó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} por el horario", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Preguntó por* means 'asked about' in the preterite.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.007
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Elena asked about the schedule yesterday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: "w_preguntó"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena {item} por el horario ayer.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Preguntó por* means 'asked about' in the preterite.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.fill.005
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: fill_in_blank
+    frame: {text: "Tiene una pregunta antes de {item} (to finish) la entrevista.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_terminar}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Antes de* takes the infinitive (*terminar*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit21.lesson06.translate.008
+    lesson_content_key: es.a2.unit21.lesson06.la_entrevista_de_elena
+    type: translation
+    frame: {text: "Before finishing the interview.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_terminar}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Antes de {item} la entrevista.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Antes de* takes the infinitive (*terminar*).", language_code: en, direction: ltr}

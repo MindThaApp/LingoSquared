@@ -4,118 +4,368 @@ source_language: en
 target_language: es
 unit_content_key: es.a2.unit23.vida_digital
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: 'true'
   notes: >-
-    Authored 2026-10-24 (session 11, en-es A2 set) from scripts/backfill_lexemes_en_es.py lexemes (es_a2_uNN* tags, w_<token> anchors). Phone-habit vocabulary in the first person; nothing in the pack depends on which social network is meant. NATIVE FLAG: móvil is the Spain word; Latin America usually says celular.
+    Fresh-context review 2026-12-08: added omitted lexemes sociales and todos (19/19 coverage across ALL/R/S/P/Match
+    and 4/4 lexeme-bearing lessons); padded L01..L03 cleanly from U23 for Match floor; converted 2 legacy ({hint})
+    FIBs; eliminated L01/L03 duplicate sentences; stripped word_order punctuation; pruned bare-word translations and
+    added contextual sentence translations; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_móvil, w_redes, w_noticias, w_mensajes, w_noche, w_veces, w_uso, w_miro, w_paso, w_demasiado, w_mucho, w_durante, w_usas, w_leer, w_escribir, w_útil, w_cansa]
+    semantic: [es_a2_u23_l01, es_a2_u23_l02, es_a2_u23_l03, es_a2_u23_l04, w_cansa, w_demasiado, w_durante, w_escribir, w_leer, w_mensajes, w_miro, w_mucho, "w_móvil", w_noche, w_noticias, w_paso, w_redes, w_sociales, w_todos, w_usas, w_uso, w_veces, "w_útil"]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_móvil, w_redes, w_noticias, w_mensajes, w_noche, w_veces]}}
-  p2: &p2 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_uso]}}
-  p3: &p3 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_móvil]}}
-  p4: &p4 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_noche]}}
-  p5: &p5 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_miro]}}
-  p6: &p6 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_paso]}}
-  p7: &p7 {language_code: es, part_of_speech: [adverb], agreement_tags: {semantic: [w_demasiado]}}
-  p8: &p8 {language_code: es, part_of_speech: [adverb, preposition, verb], agreement_tags: {semantic: [w_paso, w_demasiado, w_mucho, w_durante, w_usas]}}
-  p9: &p9 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_leer, w_escribir, w_noticias, w_mensajes, w_útil, w_cansa]}}
-  p10: &p10 {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_leer, w_escribir, w_útil, w_veces, w_cansa, w_usas]}}
-  p11: &p11 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_leer]}}
-  p12: &p12 {language_code: es, part_of_speech: [noun], agreement_tags: {semantic: [w_noticias, w_mensajes, w_veces, w_móvil, w_redes, w_noche]}}
+  l1_pool: &l1_pool {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: es_a2_u23_l01}}
+  l1_match: &l1_match {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [es_a2_u23_l01, w_redes, w_noche, w_noticias]}}
+  l1_tr: &l1_tr {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_móvil"}}
+  l2_pool: &l2_pool {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: es_a2_u23_l02}}
+  l2_match: &l2_match {language_code: es, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [es_a2_u23_l02, "w_móvil", w_noticias]}}
+  l2_tr: &l2_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_miro, w_noche]}}
+  l3_pool: &l3_pool {language_code: es, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [es_a2_u23_l03, "w_móvil"]}}
+  l3_match: &l3_match {language_code: es, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: [es_a2_u23_l03, "w_móvil", w_noche, w_noticias, w_mensajes]}}
+  l3_tr: &l3_tr {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_demasiado}}
+  l4_pool: &l4_pool {language_code: es, part_of_speech: [adjective, adverb, noun, preposition, verb], agreement_tags: {semantic: es_a2_u23_l04}}
+  l4_tr: &l4_tr {language_code: es, part_of_speech: [noun, verb], agreement_tags: {semantic: [w_leer, w_noticias, w_escribir, w_mensajes]}}
 templates:
   - content_key: practice.en-es.es.a2.unit23.lesson01.choose.001
     lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These nouns come from the reading about daily phone use.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson01.fill.002
-    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
-    type: fill_in_blank
-    frame: {text: "{item} el móvil todos los días. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p2, hint: *p2}
-    answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Usar means to use; uso is the form for yo.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson01.translate.003
-    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
-    type: translation
-    frame: {text: "I use my phone every day.", language_code: en, direction: ltr}
-    slots: {item: *p3}
-    answer_derivation: {kind: render_frame, frame: {text: "Uso el {item} todos los días.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Spanish uses the article el where English says my.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson01.listen.004
+    feedback_frame: {text: "Everyday mobile-phone vocabulary including *móvil*, *uso*, and *todos los días*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.listen.001
     lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
     type: listen_select
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p1}
+    slots: {item: *l1_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard is a noun from the phone-habit reading.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Audio from describing daily phone habits.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.match.001
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l1_match, second: *l1_match, third: *l1_match, fourth: *l1_match, fifth: *l1_match, sixth: *l1_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Phone-habit nouns and verbs paired with digital-life words.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.translate.001
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clear terms for daily phone use; *móvil* carries an accent on *ó*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.choose.001
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Social-media vocabulary (*redes sociales*) and *por la noche* ('at night').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.listen.001
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio focus on *redes*, *sociales*, *miro*, and *noche*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.match.001
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Evening routine and social-media vocabulary pairs.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit23.lesson02.translate.001
     lesson_content_key: es.a2.unit23.lesson02.redes_sociales
     type: translation
-    frame: {text: "I look at social media at night.", language_code: en, direction: ltr}
-    slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Miro las redes sociales por la {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Por la noche means at night; por la mañana means in the morning.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson02.order.002
-    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
-    type: word_order
-    frame: {text: "Por la noche {item} las redes sociales.", language_code: es, direction: ltr}
-    slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Por la noche {item} las redes sociales.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Mirar means to look at or watch; miro is the form for yo.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson03.fill.001
-    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
-    type: fill_in_blank
-    frame: {text: "Creo que {item} demasiado tiempo en línea. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Pasar tiempo means to spend time; paso is the form for yo.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson03.translate.002
-    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
-    type: translation
-    frame: {text: "I think I spend too much time online.", language_code: en, direction: ltr}
-    slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Creo que paso {item} tiempo en línea.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Demasiado means too much; mucho only means a lot.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson03.choose.003
+    feedback_frame: {text: "Unambiguous words from evening phone habits; *miro* is the *yo* form of *mirar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.choose.001
     lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p8}
+    slots: {item: *l3_pool}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Demasiado means too much; mucho only means a lot.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Time-spent expressions using *paso* (*pasar tiempo*) and *demasiado* ('too much').", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.listen.001
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Audio comparing *demasiado* ('too much') with *móvil*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.match.001
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Digital time-use words paired with core media nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.translate.001
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adverb *demasiado* ('too much') and contextual practice with *paso*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.choose.001
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: multiple_choice
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Online activities (*leer noticias*, *escribir mensajes*) and reactions (*útil*, *a veces*, *cansa*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.listen.001
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: listen_select
+    frame: {text: "{item}", language_code: es, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Spoken infinitives *leer*/*escribir* and stress on *útil* and *móvil*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.a2.unit23.lesson04.match.001
     lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: es, direction: ltr}
-    slots: {first: *p9, second: *p9, third: *p9, fourth: *p9, fifth: *p9, sixth: *p9}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "The reading and the dialogue talk about what the phone is used for.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson04.choose.002
-    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
-    type: multiple_choice
-    frame: {text: "{item}", language_code: es, direction: ltr}
-    slots: {item: *p10}
-    answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The dialogue weighs the good and bad sides of phone use.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson04.order.003
-    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
-    type: word_order
-    frame: {text: "Uso el móvil para {item} noticias.", language_code: es, direction: ltr}
-    slots: {item: *p11}
-    answer_derivation: {kind: render_frame, frame: {text: "Uso el móvil para {item} noticias.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Para plus an infinitive says what something is used for.", language_code: en, direction: ltr}
-  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.004
+    feedback_frame: {text: "Digital communication verbs, nouns, and adjectives.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.001
     lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p12}
+    slots: {item: *l4_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These nouns come from the phone-habit reading.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Unambiguous verbs and nouns for reading news and writing messages online.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.order.001
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: word_order
+    frame: {text: "Necesito mi {item} todos los días", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: "w_móvil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Necesito mi {item} todos los días", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Móvil* is masculine singular (*el móvil*) with an accent on *ó*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.fill.002
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: fill_in_blank
+    frame: {text: "Yo {item} (use) el móvil todos los días.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_uso}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Usar* means to use; *uso* is the *yo* present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.translate.002
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: translation
+    frame: {text: "At night I use my mobile phone.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_uso}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Por la noche {item} mi móvil.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Usar* means to use; *uso* is the *yo* present form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.fill.001
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: fill_in_blank
+    frame: {text: "Leo noticias {item} (every, masculine plural) los días.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_todos}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Todos los días* uses masculine plural *todos* before *los días*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson01.translate.003
+    lesson_content_key: es.a2.unit23.lesson01.uso_el_movil
+    type: translation
+    frame: {text: "I work every day.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_todos}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Trabajo {item} los días.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Todos los días* uses masculine plural *todos* before *los días*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.fill.001
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: fill_in_blank
+    frame: {text: "Miro las {item} (networks) sociales por la noche.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_redes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Redes* is feminine plural (*las redes sociales*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.translate.002
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: translation
+    frame: {text: "I look at social networks.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_redes}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Miro las {item} sociales.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Redes* is feminine plural (*las redes sociales*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.order.001
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: word_order
+    frame: {text: "Miro las redes {item} hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_sociales}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Miro las redes {item} hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Sociales* adds *-es* to match plural *redes*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.translate.003
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: translation
+    frame: {text: "Social networks are useful.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: w_sociales}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Las redes {item} son útiles.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Sociales* adds *-es* to match plural *redes*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.order.002
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: word_order
+    frame: {text: "Por la noche {item} las redes sociales", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_miro}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Por la noche {item} las redes sociales", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Mirar* means to look at or watch; *miro* is the *yo* form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.fill.002
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: fill_in_blank
+    frame: {text: "Leo un libro por la {item} (night).", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_noche}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Por la noche* means 'at night' or 'in the evening'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson02.translate.004
+    lesson_content_key: es.a2.unit23.lesson02.redes_sociales
+    type: translation
+    frame: {text: "I read messages at night.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_noche}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Leo mensajes por la {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Por la noche* means 'at night' or 'in the evening'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.fill.001
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: fill_in_blank
+    frame: {text: "Creo que {item} (I spend) demasiado tiempo en línea.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_paso}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Pasar tiempo* means to spend time; *paso* is the *yo* form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.translate.002
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: translation
+    frame: {text: "I think I spend a lot of time online.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_paso}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Creo que {item} mucho tiempo en línea.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Pasar tiempo* means to spend time; *paso* is the *yo* form.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.order.001
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: word_order
+    frame: {text: "Paso {item} tiempo en el móvil", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_demasiado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paso {item} tiempo en el móvil", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Before masculine singular *tiempo*, *demasiado* means 'too much'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson03.translate.003
+    lesson_content_key: es.a2.unit23.lesson03.demasiado_tiempo
+    type: translation
+    frame: {text: "I work too much during the week.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_demasiado}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Trabajo {item} durante la semana.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Before masculine singular *tiempo*, *demasiado* means 'too much'.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.order.003
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: word_order
+    frame: {text: "Uso el móvil para {item} noticias", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_leer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Uso el móvil para {item} noticias", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Para* plus an infinitive (*para leer*) states purpose.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.fill.001
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: fill_in_blank
+    frame: {text: "Leo las {item} (news) por la mañana.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_noticias}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Noticias* is always plural in Spanish (*las noticias*) when meaning news.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.order.001
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: word_order
+    frame: {text: "Uso el móvil para {item} mensajes", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_escribir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Uso el móvil para {item} mensajes", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Escribir* stays in the infinitive after *para*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.fill.002
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: fill_in_blank
+    frame: {text: "Escribo muchos {item} (messages) cada día.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_mensajes}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Masculine plural *mensajes* takes *muchos*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.fill.003
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: fill_in_blank
+    frame: {text: "¿{item} (do you use, informal) mucho el móvil?", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_usas}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Informal *tú* uses *usas* from *usar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.002
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: translation
+    frame: {text: "Do you use your phone during the week? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_usas}}}
+    answer_derivation: {kind: render_frame, frame: {text: "¿{item} el móvil durante la semana?", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Informal *tú* uses *usas* from *usar*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.order.002
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: word_order
+    frame: {text: "Uso {item} el móvil hoy", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_mucho}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Uso {item} el móvil hoy", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Adverb *mucho* ('a lot') is invariable and follows the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.003
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: translation
+    frame: {text: "I use the phone a lot.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adverb, agreement_tags: {semantic: w_mucho}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Uso {item} el móvil.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Adverb *mucho* ('a lot') is invariable and follows the verb.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.fill.004
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: fill_in_blank
+    frame: {text: "Trabajo {item} (during) la semana.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: preposition, agreement_tags: {semantic: w_durante}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*Durante* means 'during' before a time span.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.004
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: translation
+    frame: {text: "I work during the afternoon.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: preposition, agreement_tags: {semantic: w_durante}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Trabajo {item} la tarde.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Durante* means 'during' before a time span.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.order.004
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: word_order
+    frame: {text: "El móvil es muy {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_útil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El móvil es muy {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Útil* is invariable for gender and carries an accent on *Ú-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.005
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: translation
+    frame: {text: "The mobile phone is useful.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: adjective, agreement_tags: {semantic: "w_útil"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "El móvil es {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Útil* is invariable for gender and carries an accent on *Ú-*.", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.fill.005
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: fill_in_blank
+    frame: {text: "Es útil, pero a {item} (sometimes) cansa.", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_veces}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "*A veces* ('sometimes') uses the plural of *vez* (*veces*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.006
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: translation
+    frame: {text: "Sometimes I read news online.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: noun, agreement_tags: {semantic: w_veces}}}
+    answer_derivation: {kind: render_frame, frame: {text: "A {item} leo noticias en línea.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*A veces* ('sometimes') uses the plural of *vez* (*veces*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.order.005
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: word_order
+    frame: {text: "Leer mucho en línea {item}", language_code: es, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cansa}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Leer mucho en línea {item}", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Singular *cansa* agrees with an infinitive subject (*leer mucho cansa*).", language_code: en, direction: ltr}
+  - content_key: practice.en-es.es.a2.unit23.lesson04.translate.007
+    lesson_content_key: es.a2.unit23.lesson04.mensaje_habito_opinion
+    type: translation
+    frame: {text: "It is useful, but it is tiring.", language_code: en, direction: ltr}
+    slots: {item: {language_code: es, part_of_speech: verb, agreement_tags: {semantic: w_cansa}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Es útil, pero {item}.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "Singular *cansa* agrees with an infinitive subject (*leer mucho cansa*).", language_code: en, direction: ltr}
