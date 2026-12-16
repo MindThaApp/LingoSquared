@@ -1,10 +1,12 @@
 import logging
 import re
 import secrets
+import time
 import asyncio
 from contextlib import asynccontextmanager
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import DBAPIError
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -145,13 +147,22 @@ def health(): return {"status":"ok"}
 @app.get("/health/ready")
 def health_ready():
     """Readiness: verifies the database answers. /health stays static (liveness)."""
-    try:
-        with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
-    except Exception:
-        logger.exception("readiness check failed")
-        return JSONResponse(status_code=503, content={"status":"unavailable","database":"down"})
-    return {"status":"ok","database":"ok"}
+    backoffs = (0.2, 0.5)
+    for attempt in range(len(backoffs) + 1):
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            return {"status":"ok","database":"ok"}
+        except DBAPIError as exc:
+            if attempt < len(backoffs):
+                time.sleep(backoffs[attempt])
+                continue
+            first_line = (str(exc).splitlines() or [""])[0]
+            logger.warning("readiness check failed: %s: %s", type(exc).__name__, first_line)
+            return JSONResponse(status_code=503, content={"status":"unavailable","database":"down"})
+        except Exception:
+            logger.exception("readiness check failed")
+            return JSONResponse(status_code=503, content={"status":"unavailable","database":"down"})
 
 from app.review.api import router as review_router
 router.include_router(review_router)
