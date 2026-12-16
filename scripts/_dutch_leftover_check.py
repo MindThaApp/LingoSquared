@@ -275,9 +275,10 @@ def nl_only_tokens(text: str, target: str) -> list[str]:
 
 # Loanwords / cognates / names that are ordinary English (or course-neutral) although they occur in the Dutch course.
 NAMES = frozenset("loop meter sms pico centrale chef calque theater workshop tekst anna naam baat hun".split())
-# Targets whose own words (or romanisations) coincide with Dutch-only vocabulary: German 'das Haar'; Hindi/Arabic/Persian
-# transliterations (naam, baat, hun, anna: NAMES above) are target text quoted in English notes, never Dutch.
-TARGET_OWN = {"de": frozenset({"haar"})}
+# Targets whose own words (or romanisations) coincide with Dutch-only vocabulary: German 'das Haar' and the
+# inseparable prefix 'ver-' (taught in grammar notes); Hindi/Arabic/Persian transliterations (naam, baat, hun, anna:
+# NAMES above) are target text quoted in English notes, never Dutch.
+TARGET_OWN = {"de": frozenset({"haar", "ver"})}
 
 
 # ---------------------------------------------------------------------------
