@@ -81,7 +81,9 @@ review:
     flower') while the single accepted answer is the bare token (bloem), so
     a learner typing 'de bloem' is graded wrong; needs an engine-side
     article tolerance or a gloss convention change. No native-judgment
-    flags."
+    flags.
+
+    Repair 2026-12-07: re-anchored lesson01.match.005 to visit_and_reassurance (7 unit-scoped lowercase words) to fix DEAD matching_pairs, and widened lesson02.choose.003 and lesson02.listen.004 to symptom_and_visit_pure (7 unit-scoped lowercase nouns) to clear the 3-option floor."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -96,6 +98,8 @@ slot_presets:
   symptom_hebben_pure: &symptom_hebben_pure {language_code: nl, part_of_speech: noun, agreement_tags: {semantic: symptom_hebben_pure}}
   visit_or_health_verb: &visit_or_health_verb {language_code: nl, part_of_speech: [noun, verb], agreement_tags: {semantic: [visit_noun_pure, separable_health_verb]}}
   symptom_or_visit_noun: &symptom_or_visit_noun {language_code: nl, part_of_speech: noun, agreement_tags: {semantic: [symptom_word, visit_noun_pure]}}
+  visit_and_reassurance: &visit_and_reassurance {language_code: nl, part_of_speech: [noun, adjective], agreement_tags: {semantic: [visit_noun_pure, reassurance_adj]}}
+  symptom_and_visit_pure: &symptom_and_visit_pure {language_code: nl, part_of_speech: noun, agreement_tags: {semantic: [symptom_hebben_pure, visit_noun_pure]}}
 templates:
   - content_key: practice.en-nl.nl.a2.unit27.lesson01.translate.001
     lesson_content_key: nl.a2.unit27.lesson01.afspraak_bij_huisarts
@@ -140,7 +144,7 @@ templates:
     lesson_content_key: nl.a2.unit27.lesson01.afspraak_bij_huisarts
     type: matching_pairs
     frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: nl, direction: ltr}
-    slots: {first: *visit_noun_pure, second: *visit_noun_pure, third: *visit_noun_pure, fourth: *visit_noun_pure, fifth: *visit_noun_pure, sixth: *visit_noun_pure}
+    slots: {first: *visit_and_reassurance, second: *visit_and_reassurance, third: *visit_and_reassurance, fourth: *visit_and_reassurance, fifth: *visit_and_reassurance, sixth: *visit_and_reassurance}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
     feedback_frame: {text: "Match each word or phrase with its English meaning.", language_code: en, direction: ltr}
@@ -173,14 +177,14 @@ templates:
       direction: ltr
       text_blocks:
         - {text: "Choose the English meaning.", language_code: en, direction: ltr}
-    slots: {item: *symptom_word}
+    slots: {item: *symptom_and_visit_pure}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "{item} is a symptom word from this unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "{item} is a doctor's-visit or symptom word.", language_code: en, direction: ltr}
   - content_key: practice.en-nl.nl.a2.unit27.lesson02.listen.004
     lesson_content_key: nl.a2.unit27.lesson02.wat_zijn_de_klachten
     type: listen_select
     frame: {text: "{item}", language_code: nl, direction: ltr}
-    slots: {item: *symptom_word}
+    slots: {item: *symptom_and_visit_pure}
     answer_derivation: {kind: slot_gloss, slot: item}
     feedback_frame: {text: "{item} is the word you heard.", language_code: en, direction: ltr}
   - content_key: practice.en-nl.nl.a2.unit27.lesson03.order.002

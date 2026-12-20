@@ -93,7 +93,9 @@ review:
     week. with the single answer Mijn agenda zit deze week helemaal vol., while rooster is also taught as schedule
     and is ... vol is also correct -- instruction now names agenda and zit ... vol. Native flag:
     lesson06.translate.002 accepts only ... is altijd hetzelfde; ... is altijd dezelfde (de volgorde) may also be
-    acceptable.'
+    acceptable.
+
+    Repair 2026-12-07: re-anchored lesson02.order.003 from DEAD drukkeweek_daarna_single to drukkeweek_slotte_single (Ten {item} ga ik sporten.), switched lesson02.choose.001 to weekly_schedule_wide and lesson04.listen.001 to weekly_schedule_reading to clear the 3-option floor and remove Eerst/Daarna case twins, and removed unused sequence_connector/drukkeweek_daarna_single entries.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -110,11 +112,9 @@ tag_schema:
     semantic:
     - weekly_schedule_vocab
     - weekly_schedule_days
-    - sequence_connector
     - sequencing_activities
     - weekly_schedule_reading
     - drukkeweek_rooster_single
-    - drukkeweek_daarna_single
     - drukkeweek_slotte_single
     - drukkeweek_verschil_single
     - drukkeweek_agenda_single
@@ -130,14 +130,6 @@ slot_presets:
       - weekly_schedule_days
       - drukkeweek_volgorde_single
       - drukkeweek_verschil_single
-  sequence_connector: &id004
-    language_code: nl
-    part_of_speech:
-    - adverb
-    - particle
-    - phrase
-    agreement_tags:
-      semantic: sequence_connector
   weekly_schedule_wide: &id012
     language_code: nl
     part_of_speech:
@@ -161,14 +153,6 @@ slot_presets:
     part_of_speech: noun
     agreement_tags:
       semantic: drukkeweek_rooster_single
-  daarna_single: &id005
-    language_code: nl
-    part_of_speech:
-    - adverb
-    - particle
-    - phrase
-    agreement_tags:
-      semantic: drukkeweek_daarna_single
   slotte_single: &id009
     language_code: nl
     part_of_speech:
@@ -260,12 +244,12 @@ templates:
       language_code: en
       direction: ltr
   slots:
-    item: *id004
+    item: *id012
   answer_derivation:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is a word for putting things in order.'
+    text: '{item} is a word about a weekly schedule or routine.'
     language_code: en
     direction: ltr
 - content_key: practice.en-nl.nl.a2.unit76.lesson02.match.002
@@ -308,19 +292,19 @@ templates:
   lesson_content_key: nl.a2.unit76.lesson02.eerst_werken_dan_sporten
   type: word_order
   frame:
-    text: Eerst werk ik, {item} ga ik sporten.
+    text: Ten {item} ga ik sporten.
     language_code: nl
     direction: ltr
   slots:
-    item: *id005
+    item: *id009
   answer_derivation:
     kind: render_frame
     frame:
-      text: Eerst werk ik, {item} ga ik sporten.
+      text: Ten {item} ga ik sporten.
       language_code: nl
       direction: ltr
   feedback_frame:
-    text: '{item} links the two actions in sequence.'
+    text: '{item} (in ten slotte) means finally -- putting activities in sequence.'
     language_code: en
     direction: ltr
 - content_key: practice.en-nl.nl.a2.unit76.lesson03.listen.001
@@ -366,7 +350,7 @@ templates:
     language_code: nl
     direction: ltr
   slots:
-    item: *id004
+    item: *id008
   answer_derivation:
     kind: slot_gloss
     slot: item
