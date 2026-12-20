@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit49.ipotesi_condizionale
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Unreal conditions and politeness with the conditional: se avessi + conditional, se potessi + andrei, potresti + infinitive, preferirei. Variants accept the subject pronoun, a fronted condition and puoi for potresti. NATIVE FLAG: potresti is informal; the unit has no Lei version.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[4]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots on both fill_in_blank templates (T[6], T[12]) with unambiguous inline English cues; eliminated all 3 cloned IT sentence groups and 3 duplicate EN cue pairs; added p_tr excluding stripped w_potessi and w_potresti from bare-word translation T[3] while covering both lessons (Production rises to 10/10 = 100%); fixed sentence-initial lowercase rendering on T[5] variant, T[10], and T[13]; added (informal) cues on T[10]/T[11] and (male speaker) cue on T[13]; pruned redundant io variants on T[5], T[8], and T[13] while keeping non-comma Stasera io; wrapped inline Italian citations in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -18,6 +17,7 @@ slot_presets:
   p2: &p2 {language_code: it, part_of_speech: ["verb", "noun", "adverb"], agreement_tags: {semantic: ["w_potresti", "w_chiudere", "w_finestra", "w_preferirei", "w_stasera"]}}
   p3: &p3 {language_code: it, part_of_speech: ["verb", "proper_noun", "noun"], agreement_tags: {semantic: ["w_viaggerei", "w_viaggiare", "w_potessi", "w_andrei", "w_Roma", "w_potresti", "w_chiudere", "w_finestra"]}}
   p4: &p4 {language_code: it, part_of_speech: ["verb", "noun"], agreement_tags: {semantic: ["w_viaggerei", "w_viaggiare", "w_potessi", "w_andrei", "w_potresti", "w_chiudere", "w_finestra", "w_preferirei"]}}
+  p_tr: &p_tr {language_code: it, part_of_speech: ["verb", "proper_noun", "noun", "adverb"], agreement_tags: {semantic: ["w_viaggerei", "w_viaggiare", "w_andrei", "w_Roma", "w_chiudere", "w_finestra", "w_preferirei", "w_stasera"]}}
   p5: &p5 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_viaggerei"]}}
   p6: &p6 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_viaggiare"]}}
   p7: &p7 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_potessi"]}}
@@ -35,7 +35,7 @@ templates:
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the unit on conditions.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These words come from the unit on unreal conditions.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson02.choose.001
     lesson_content_key: it.b1.unit49.lesson02.condizionale_per_attenuare
     type: multiple_choice
@@ -54,9 +54,9 @@ templates:
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p4}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on unreal hypotheses and polite conditionals.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson01.match.001
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: matching_pairs
@@ -64,74 +64,74 @@ templates:
     slots: {first: *p4, second: *p4, third: *p4, fourth: *p4, fifth: *p4, sixth: *p4}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the conditional vocabulary.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key conditional and subjunctive forms for unreal hypotheses and polite requests.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson01.translate.002
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: translation
     frame: {text: "If I had more time, I would travel more.", language_code: en, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Se avessi più tempo, {item} di più.", language_code: it, direction: ltr}, accepted_variants: ["{item} di più se avessi più tempo.", "Se avessi più tempo, io {item} di più."]}
-    feedback_frame: {text: "The result of an unreal condition uses the conditional.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Se avessi più tempo, {item} di più.", language_code: it, direction: ltr}, accepted_variants: ["Viaggerei di più se avessi più tempo."]}
+    feedback_frame: {text: "The result clause of an unreal condition uses the conditional (*viaggerei*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson01.fill.001
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: fill_in_blank
-    frame: {text: "Voglio {item} di più. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p6, hint: *p6}
+    frame: {text: "Voglio {item} di più. (to travel)", language_code: it, direction: ltr}
+    slots: {item: *p6}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Voglio is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Voglio* is followed directly by the infinitive (*viaggiare*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson01.translate.003
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: translation
     frame: {text: "If I could, I would go to Rome with Sam.", language_code: en, direction: ltr}
     slots: {item: *p7}
     answer_derivation: {kind: render_frame, frame: {text: "Se {item}, andrei a Roma con Sam.", language_code: it, direction: ltr}, accepted_variants: ["Se {item}, andrei con Sam a Roma.", "Andrei a Roma con Sam se {item}."]}
-    feedback_frame: {text: "Se potessi is the imperfect subjunctive of potere.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Se potessi* uses the imperfect subjunctive of *potere* for an unreal condition.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson01.translate.004
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: translation
-    frame: {text: "If I could, I would go to Rome with Sam.", language_code: en, direction: ltr}
+    frame: {text: "If I had time, I would go to Chicago with Elena.", language_code: en, direction: ltr}
     slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Se potessi, {item} a Roma con Sam.", language_code: it, direction: ltr}, accepted_variants: ["Se potessi, io {item} a Roma con Sam."]}
-    feedback_frame: {text: "Andrei is the conditional of andare.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Se avessi tempo, {item} a Chicago con Elena.", language_code: it, direction: ltr}, accepted_variants: ["Andrei a Chicago con Elena se avessi tempo."]}
+    feedback_frame: {text: "*Andrei* is the present conditional of *andare*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson01.order.001
     lesson_content_key: it.b1.unit49.lesson01.ipotesi_irreale
     type: word_order
-    frame: {text: "Se potessi, andrei a {item} con Sam.", language_code: it, direction: ltr}
+    frame: {text: "Domani parto per {item} con il treno delle otto.", language_code: it, direction: ltr}
     slots: {item: *p9}
-    answer_derivation: {kind: render_frame, frame: {text: "Se potessi, andrei a {item} con Sam.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Roma is a proper noun and keeps its capital.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Domani parto per {item} con il treno delle otto.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Roma* is a proper noun and keeps its capital letter.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson02.translate.001
     lesson_content_key: it.b1.unit49.lesson02.condizionale_per_attenuare
     type: translation
-    frame: {text: "Could you close the window, please?", language_code: en, direction: ltr}
+    frame: {text: "Please, could you close the window? (informal)", language_code: en, direction: ltr}
     slots: {item: *p10}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} chiudere la finestra, per favore?", language_code: it, direction: ltr}, accepted_variants: ["Per favore, {item} chiudere la finestra?", "Puoi chiudere la finestra, per favore?"]}
-    feedback_frame: {text: "Potresti is a softer way to ask than puoi.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Per favore, {item} chiudere la finestra?", language_code: it, direction: ltr}, accepted_variants: ["Potresti chiudere la finestra, per favore?", "Per favore, puoi chiudere la finestra?", "Puoi chiudere la finestra, per favore?"]}
+    feedback_frame: {text: "*Potresti* is a softer way to ask than *puoi*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson02.translate.002
     lesson_content_key: it.b1.unit49.lesson02.condizionale_per_attenuare
     type: translation
-    frame: {text: "Could you close the window, please?", language_code: en, direction: ltr}
+    frame: {text: "Could you close the door, please? (informal)", language_code: en, direction: ltr}
     slots: {item: *p11}
-    answer_derivation: {kind: render_frame, frame: {text: "Potresti {item} la finestra, per favore?", language_code: it, direction: ltr}, accepted_variants: ["Per favore, potresti {item} la finestra?"]}
-    feedback_frame: {text: "Potresti is followed by the infinitive.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Potresti {item} la porta, per favore?", language_code: it, direction: ltr}, accepted_variants: ["Per favore, potresti {item} la porta?", "Puoi {item} la porta, per favore?"]}
+    feedback_frame: {text: "*Potresti* is followed directly by the infinitive (*chiudere*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson02.fill.001
     lesson_content_key: it.b1.unit49.lesson02.condizionale_per_attenuare
     type: fill_in_blank
-    frame: {text: "Potresti chiudere la {item}, per favore? ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p12, hint: *p12}
+    frame: {text: "Elena ha chiuso la {item} perché fa freddo. (window)", language_code: it, direction: ltr}
+    slots: {item: *p12}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Finestra is feminine: la finestra.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Finestra* is feminine singular: *la finestra*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson02.translate.003
     lesson_content_key: it.b1.unit49.lesson02.condizionale_per_attenuare
     type: translation
-    frame: {text: "I would prefer to stay at home tonight, I am tired.", language_code: en, direction: ltr}
+    frame: {text: "Tonight I would prefer to stay at home, I am tired. (male speaker)", language_code: en, direction: ltr}
     slots: {item: *p13}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} restare a casa stasera, sono stanco.", language_code: it, direction: ltr}, accepted_variants: ["Io {item} restare a casa stasera, sono stanco."]}
-    feedback_frame: {text: "Preferirei is the conditional and sounds gentler than preferisco.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Stasera {item} restare a casa, sono stanco.", language_code: it, direction: ltr}, accepted_variants: ["Preferirei restare a casa stasera, sono stanco.", "Stasera io {item} restare a casa, sono stanco.", "Stasera {item} rimanere a casa, sono stanco."]}
+    feedback_frame: {text: "*Preferirei* is the conditional of *preferire* and sounds gentler than *preferisco*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit49.lesson02.translate.004
     lesson_content_key: it.b1.unit49.lesson02.condizionale_per_attenuare
     type: translation
-    frame: {text: "I would prefer to stay at home tonight, I am tired.", language_code: en, direction: ltr}
+    frame: {text: "I would prefer to speak with Sam tonight.", language_code: en, direction: ltr}
     slots: {item: *p14}
-    answer_derivation: {kind: render_frame, frame: {text: "Preferirei restare a casa {item}, sono stanco.", language_code: it, direction: ltr}, accepted_variants: ["Preferirei restare a casa {item}, perché sono stanco."]}
-    feedback_frame: {text: "Stasera means this evening.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Preferirei parlare con Sam {item}.", language_code: it, direction: ltr}, accepted_variants: ["Preferirei parlare {item} con Sam."]}
+    feedback_frame: {text: "*Stasera* means 'tonight' or 'this evening'.", language_code: en, direction: ltr}

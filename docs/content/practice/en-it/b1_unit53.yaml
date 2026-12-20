@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit53.concessioni
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Concessions: anche se + indicative, nonostante + noun, tuttavia, credo che + subjunctive. Variants accept pero for tuttavia, penso for credo and reordered clauses. NATIVE FLAG: the unit writes primo punto and il secondo; secondo is glossed as the ordinal here, since the A2 gloss (according to) is a different sense.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[5] and T[6]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots across all 3 fill_in_blank templates (T[15], T[16], T[19]) with unambiguous inline English cues; eliminated all 4 cloned IT sentence groups and 3 duplicate EN cue groups; added p_tr excluding stripped w_hai, w_ragione, w_primo, and w_secondo from bare-word translation T[4] while covering both lessons (Production rises to 13/14 = 93%); moved sentence-initial lowercase w_anche and w_nonostante mid-sentence on T[7] and T[10]; added (informal) cues on T[7], T[8], and T[12]; pruned comma-only redundant variant on T[14] and capitalized Anche/Nonostante in fronted variants; wrapped inline Italian citations in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -17,6 +16,7 @@ slot_presets:
   p1: &p1 {language_code: it, part_of_speech: ["adverb", "verb", "noun", "preposition"], agreement_tags: {semantic: ["w_anche", "w_hai", "w_ragione", "w_nonostante", "w_continua", "w_opinione"]}}
   p2: &p2 {language_code: it, part_of_speech: ["adverb", "verb", "adjective", "pronoun"], agreement_tags: {semantic: ["w_tuttavia", "w_credo", "w_necessario", "w_cambiare", "w_qualcosa", "w_primo", "w_chiaro", "w_secondo"]}}
   p3: &p3 {language_code: it, part_of_speech: ["adverb", "verb", "adjective", "pronoun"], agreement_tags: {semantic: ["w_tuttavia", "w_credo", "w_necessario", "w_cambiare", "w_qualcosa", "w_chiaro"]}}
+  p_tr: &p_tr {language_code: it, part_of_speech: ["adverb", "preposition", "verb", "noun", "adjective", "pronoun"], agreement_tags: {semantic: ["w_anche", "w_nonostante", "w_continua", "w_opinione", "w_tuttavia", "w_credo", "w_necessario", "w_cambiare", "w_qualcosa", "w_chiaro"]}}
   p4: &p4 {language_code: it, part_of_speech: ["adverb"], agreement_tags: {semantic: ["w_anche"]}}
   p5: &p5 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_hai"]}}
   p6: &p6 {language_code: it, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_ragione"]}}
@@ -64,9 +64,9 @@ templates:
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on concessions and contrasts.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.match.001
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: matching_pairs
@@ -74,7 +74,7 @@ templates:
     slots: {first: *p1, second: *p1, third: *p1, fourth: *p1, fifth: *p1, sixth: *p1}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the vocabulary of the first lesson.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key expressions for conceding a point with *anche se* and *nonostante*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.match.001
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: matching_pairs
@@ -82,102 +82,102 @@ templates:
     slots: {first: *p2, second: *p2, third: *p2, fourth: *p2, fifth: *p2, sixth: *p2}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the vocabulary of the second lesson.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key connectors, adjectives, and verbs for contrasting points with *tuttavia*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.translate.002
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
-    frame: {text: "Even if you are right, I prefer to stay at home.", language_code: en, direction: ltr}
+    frame: {text: "I prefer to stay at home, even if you are right. (informal)", language_code: en, direction: ltr}
     slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} se hai ragione, preferisco restare a casa.", language_code: it, direction: ltr}, accepted_variants: ["Preferisco restare a casa, {item} se hai ragione."]}
-    feedback_frame: {text: "Anche se is followed by the indicative here.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Preferisco restare a casa, {item} se hai ragione.", language_code: it, direction: ltr}, accepted_variants: ["Anche se hai ragione, preferisco restare a casa.", "Preferisco rimanere a casa, {item} se hai ragione."]}
+    feedback_frame: {text: "*Anche se* introduces a concession with the indicative mood here.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.translate.003
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
-    frame: {text: "Even if you are right, I prefer to stay at home.", language_code: en, direction: ltr}
+    frame: {text: "Even if you have a problem, we can talk calmly. (informal)", language_code: en, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Anche se {item} ragione, preferisco restare a casa.", language_code: it, direction: ltr}, accepted_variants: ["Anche se tu {item} ragione, preferisco restare a casa."]}
-    feedback_frame: {text: "Avere ragione means to be right.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Anche se {item} un problema, possiamo parlare con calma.", language_code: it, direction: ltr}, accepted_variants: ["Anche se tu {item} un problema, possiamo parlare con calma.", "Possiamo parlare con calma, anche se {item} un problema."]}
+    feedback_frame: {text: "*Hai* is the informal *tu* present form of *avere*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.translate.004
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
-    frame: {text: "Even if you are right, I prefer to stay at home.", language_code: en, direction: ltr}
+    frame: {text: "Even if Elena is right, I prefer to leave tomorrow.", language_code: en, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Anche se hai {item}, preferisco restare a casa.", language_code: it, direction: ltr}, accepted_variants: ["Preferisco restare a casa, anche se hai {item}."]}
-    feedback_frame: {text: "Avere ragione means to be right.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Anche se Elena ha {item}, preferisco partire domani.", language_code: it, direction: ltr}, accepted_variants: ["Preferisco partire domani, anche se Elena ha {item}."]}
+    feedback_frame: {text: "*Avere ragione* means 'to be right'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.translate.005
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
-    frame: {text: "Despite the problem, the project continues well.", language_code: en, direction: ltr}
+    frame: {text: "The project continues well despite the problem.", language_code: en, direction: ltr}
     slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} il problema, il progetto continua bene.", language_code: it, direction: ltr}, accepted_variants: ["{item} il problema, il progetto va avanti bene.", "Il progetto continua bene {item} il problema."]}
-    feedback_frame: {text: "Nonostante is followed by a noun.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il progetto continua bene {item} il problema.", language_code: it, direction: ltr}, accepted_variants: ["Nonostante il problema, il progetto continua bene.", "Il progetto va avanti bene {item} il problema.", "Nonostante il problema, il progetto va avanti bene."]}
+    feedback_frame: {text: "*Nonostante* is followed directly by a noun phrase (*il problema*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.translate.006
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
-    frame: {text: "Despite the problem, the project continues well.", language_code: en, direction: ltr}
+    frame: {text: "Despite the delay, the work continues well.", language_code: en, direction: ltr}
     slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Nonostante il problema, il progetto {item} bene.", language_code: it, direction: ltr}, accepted_variants: ["Il progetto {item} bene nonostante il problema."]}
-    feedback_frame: {text: "Continua agrees with il progetto.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Nonostante il ritardo, il lavoro {item} bene.", language_code: it, direction: ltr}, accepted_variants: ["Il lavoro {item} bene nonostante il ritardo."]}
+    feedback_frame: {text: "*Continua* agrees with the singular subject (*il lavoro*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson01.translate.007
     lesson_content_key: it.b1.unit53.lesson01.anche_se
     type: translation
-    frame: {text: "I understand your point, but I stand by my opinion.", language_code: en, direction: ltr}
+    frame: {text: "I understand your point, but I stick to my opinion. (informal)", language_code: en, direction: ltr}
     slots: {item: *p9}
     answer_derivation: {kind: render_frame, frame: {text: "Capisco il tuo punto, ma resto della mia {item}.", language_code: it, direction: ltr}, accepted_variants: ["Capisco il tuo punto, ma rimango della mia {item}."]}
-    feedback_frame: {text: "Opinione is feminine: la mia opinione.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Opinione* is feminine singular: *la mia opinione*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.translate.001
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: translation
     frame: {text: "I understand, however I believe that it is necessary to change something.", language_code: en, direction: ltr}
     slots: {item: *p10}
     answer_derivation: {kind: render_frame, frame: {text: "Capisco, tuttavia {item} che sia necessario cambiare qualcosa.", language_code: it, direction: ltr}, accepted_variants: ["Capisco, tuttavia penso che sia necessario cambiare qualcosa.", "Capisco, però {item} che sia necessario cambiare qualcosa."]}
-    feedback_frame: {text: "Credere che is followed by the subjunctive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Credere che* triggers the subjunctive (*sia necessario*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.translate.002
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: translation
-    frame: {text: "I understand, however I believe that it is necessary to change something.", language_code: en, direction: ltr}
+    frame: {text: "The idea is good, however I prefer to wait.", language_code: en, direction: ltr}
     slots: {item: *p11}
-    answer_derivation: {kind: render_frame, frame: {text: "Capisco, {item} credo che sia necessario cambiare qualcosa.", language_code: it, direction: ltr}, accepted_variants: ["Capisco, {item}, credo che sia necessario cambiare qualcosa."]}
-    feedback_frame: {text: "Tuttavia introduces a contrast.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "L'idea è buona, {item} preferisco aspettare.", language_code: it, direction: ltr}, accepted_variants: ["L'idea è buona, però preferisco aspettare."]}
+    feedback_frame: {text: "*Tuttavia* is a more formal contrastive connector than *ma* or *però*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.fill.001
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: fill_in_blank
-    frame: {text: "Capisco, tuttavia credo che sia {item} cambiare qualcosa. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p12, hint: *p12}
+    frame: {text: "Nel dibattito è {item} spiegare bene il primo punto. (necessary)", language_code: it, direction: ltr}
+    slots: {item: *p12}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Necessario describes what must be done.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Necessario* describes what must be done.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.fill.002
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: fill_in_blank
-    frame: {text: "Capisco, tuttavia credo che sia necessario {item} qualcosa. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p13, hint: *p13}
+    frame: {text: "Penso che sia necessario {item} l'orario della riunione. (to change)", language_code: it, direction: ltr}
+    slots: {item: *p13}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Sia necessario is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Sia necessario* is followed directly by the infinitive (*cambiare*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.order.001
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: word_order
-    frame: {text: "Capisco, tuttavia credo che sia necessario cambiare {item}.", language_code: it, direction: ltr}
+    frame: {text: "Elena pensa che sia necessario cambiare {item} nel piano.", language_code: it, direction: ltr}
     slots: {item: *p14}
-    answer_derivation: {kind: render_frame, frame: {text: "Capisco, tuttavia credo che sia necessario cambiare {item}.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Qualcosa is invariable.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena pensa che sia necessario cambiare {item} nel piano.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Qualcosa* ('something') is invariable.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.translate.003
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: translation
     frame: {text: "The first point is clear, however the second is missing.", language_code: en, direction: ltr}
     slots: {item: *p15}
-    answer_derivation: {kind: render_frame, frame: {text: "Il {item} punto è chiaro, tuttavia manca il secondo.", language_code: it, direction: ltr}, accepted_variants: ["Il {item} punto è chiaro, ma manca il secondo."]}
-    feedback_frame: {text: "Primo agrees with punto.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} punto è chiaro, tuttavia manca il secondo.", language_code: it, direction: ltr}, accepted_variants: ["Il {item} punto è chiaro, ma manca il secondo.", "Il {item} punto è chiaro, però manca il secondo."]}
+    feedback_frame: {text: "*Primo* agrees with the masculine singular noun *punto*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.fill.003
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: fill_in_blank
-    frame: {text: "Il primo punto è {item}, tuttavia manca il secondo. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p16, hint: *p16}
+    frame: {text: "Il tuo consiglio è molto {item}, grazie. (clear)", language_code: it, direction: ltr}
+    slots: {item: *p16}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Chiaro agrees with punto.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Chiaro* agrees with masculine singular *consiglio*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit53.lesson02.order.002
     lesson_content_key: it.b1.unit53.lesson02.tuttavia
     type: word_order
-    frame: {text: "Il primo punto è chiaro, tuttavia manca il {item}.", language_code: it, direction: ltr}
+    frame: {text: "Nel dibattito abbiamo letto il primo punto e il {item}.", language_code: it, direction: ltr}
     slots: {item: *p17}
-    answer_derivation: {kind: render_frame, frame: {text: "Il primo punto è chiaro, tuttavia manca il {item}.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Il secondo means the second one.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Nel dibattito abbiamo letto il primo punto e il {item}.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Il secondo* refers back to the second point ('the second one').", language_code: en, direction: ltr}
