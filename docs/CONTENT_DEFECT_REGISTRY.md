@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-08 - Practice pack review wave 74 (`en-ru` A2 Units 65-74)
+
+Fresh-context practice review and remediation of the next 10 `en-ru` A2 packs (`docs/content/practice/en-ru/a2_unit{65..74}.yaml`, manifest positions 11-20 in `scripts/manifest.d/content/en-ru-a2.txt`):
+
+- **Coverage & strict lesson parity:** raised coverage across all 542 unit-owned lexemes and 57 lexeme-bearing lessons from `457/542` ALL/R/P/Match and `70/542` S to `542/542 (100%)` across all modes and `57/57` lexeme-bearing lessons (`Les(R/S/P/M) = 57/57`), preserving exact realization keys (`ru.a2.unit65.afgelopen_weekend` and `ru.a2.unit74.mozhno_nelzya`), omitting the 3 zero-lexeme realization lessons (`U71.lesson05`, `U73.lesson06`, `U74.lesson06`; `ZERO_LEX_LESSON_TMPL=0`), and eliminating all 2,424 baseline findings and all 24 baseline answer-suppression findings.
+- **Disambiguation, scoping & format normalization:** split all 1,410 colliding within-pool display glosses into disjoint `>=6`-candidate pools within unit scope, removed cross-unit leaks (`ru_number`, `ru_family`, `U75..U84` tokens; `SAME_LEVEL_LEAK=0`), scoped `U66` `тебя` and `U73` `обязательно` to lesson tags (`CROSS_LEVEL_GLOSS_DRIFT=0`), added non-redundant `ё`/`е` and capitalized pro-drop `accepted_variants` (`YO_E_MISSING=0`), migrated all 32 legacy fill-in-the-blank items to `kind: slot_text` with inline English cues, stripped punctuation from all `word_order` frames/variants, placed lowercase canonical tokens non-initially, scrubbed stale reviewer notes, and enforced zero combining acute stress marks (`stress_acute=0`) and straight ASCII quotes.
+
