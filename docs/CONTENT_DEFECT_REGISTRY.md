@@ -4045,3 +4045,28 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-06 — `en-nl` A2 units 81–85 and 87–93 fresh-context review (branch `content/review-nl-a2-81-85-87-93-20261206`)
+
+Reviewed 12 grammar-led `en-nl` A2 units (36 files across `realizations/nl/a2_unit{81..85,87..93}_*.yaml`, `overlays/en-nl/a2_unit{81..85,87..93}.yaml`, and `practice/en-nl/a2_unit{81..85,87..93}.yaml`; units 86 and 94 were skipped because already covered on Draft PR #388). `de-nl` overlays, `introduced_tokens`, `pairs[].left`, and backfill scripts were left untouched, and `required_next_reviewer` fields plus prior review notes were preserved verbatim across all 36 files.
+
+Defects found and fixed:
+
+- **Practice pack dead/floor slots & POS mismatches (`u81`, `u84`, `u85`, `u87–93`):**
+  - **u81:** `lesson01.order.004` was dead at unit scope (re-pointed to lesson 06 `'Lotte stelt een vraag.'`); narrowed `&broad_word` / `&match_word` to `[noun, verb, adverb]` to drop the duplicate `Scheidbaar`/`scheidbaar` and particle meta-tokens; fixed broken `listen_select` feedback printing Dutch after English framing.
+  - **u84:** fixed 2 `DEAD` and 2 `FLOOR` failures via a clean 6-token `&unit_word` pool (dropping wrong-sense `eens` and `was`), switched `lesson03.order.002` to `experience_ooit_nooit`, and replaced ungrammatical `Ik spreek Belgisch` frame with `Het eten is {item}`.
+  - **u85:** replaced dead adjective slot in `lesson03.order.003` with `earlier_event_vocabulary` adverb (`*al*` / `*eerder*`); dropped unbacked `particle` from `&unit_word` POS.
+  - **u87–93:** narrowed `&unit_word` `part_of_speech` lists to match actually backfilled POS (`[noun, verb]` in `u90` and `u93`, `[noun, verb, adjective]` in `u88`, `[noun, verb, adjective, adverb]` in `u87`, `u89`, `u91`, `u92`), dropping unbacked `preposition`, `adjective`, or `adverb` filters.
+- **Un-disambiguated practice `fill_in_blank` slots (`u81–84`):** added explicit `({hint})` `english_gloss` cues (for example on `lesson02.fill.003` in `u82`, `lesson05.fill.002` in `u83`, and `lesson04.fill.002` in `u84`) so free-text slots cannot accept un-cued ambiguous targets.
+- **Instructional / malformed practice `feedback_frame` text (`u81–85`, `u87–93`):** replaced pre-answer instructional phrasing (such as `'Choose the English meaning of {item}.'` and `'Choose the meaning of the Dutch word you heard.'`) and unwrapped `{item}` placeholders across `choose.001`, `listen.001`, and `&translation_feedback` templates with post-answer feedback wrapping Dutch targets in `*{item}*`, and corrected `u82` `lesson03.match.002` verb-pool description where `logeren` appears alongside past forms.
+- **Duplicate matching labels & wrong/incomplete notes or glosses (`u81–84`, `u90`):**
+  - **u81:** fixed `pakken` `'grab'` gloss in `lesson01.teach.verbindingswoorden` and noted both participle word orders in `order_dat` feedback.
+  - **u82:** removed premature *'t kofschip* forward reference in `lesson01.exercise05.choose_ending`.
+  - **u83:** added missing *gebeurde* in `match_past` feedback.
+  - **u84:** disambiguated 6 duplicate right-hand labels in `lesson03.exercise02.match_contrast` in the realization and mirrored them in the overlay.
+  - **u90:** fixed `lesson02.exercise05.vul_moeten` feedback from `*Je zou water moeten drinken.*` to `*Je zou meer water moeten drinken.*`.
+- **Positional distractor references (`u93`):** replaced all 5 positional distractor references (`"The last option..."`, `"The second option..."`) in `kies_werk`, `kies_douche`, `kies_ruim_op`, `kies_nadat_reis`, and `kies_regent` with the exact Dutch distractor clauses in `*...*`.
+- **Comma-containing dictation orthography (`u83`, `u85`, `u89`, `u92`, `u93`):** migrated comma-containing `correct_response` dictations (`u83` lesson 05, `u85` `dictation_train`, `u89` `dictee_nee`, `u92` `dictation_tonight` / `dictation_tomorrow`, `u93` `dict_vertrekt` / `dict_ontbijt`) to `accepted_answers` accepting both comma and comma-free variants while preserving `orthography_strict: true`.
+- **Missing accepted-answer variants (`u81–85`, `u87–93`):** expanded missing trailing periods matching `correct_option` and missing punctuation-free variants (notably `u90` L01–L06 and `schrijf_twee` 32 variants), comma-free subordinate and yes-no variants (`u85`, `u89`, `u91`, `u93` `write_twee` 32 variants), alternative pronoun/possessive forms (`zij`, `jou`, `jouw`, `jij`), fronted `alstublieft` word order (`u89`), fronted `In bed ligt Noor te lezen` (`u91`), and fronted `Vanavond werk ik...` (`u92`).
+- **Inline Dutch `*...*` spans & writing instruction wording (`u81–85`, `u87–93`):** wrapped unwrapped inline Dutch words, conjunctions, verbs, and suffixes (`*-t*`, `*-en*`, `*u*`, `*omdat*`, `*want*`, `*dus*`, `*voordat*`, `*nadat*`, etc.) in `*...*` across teaching notes, exercise instructions, and feedback (while preserving lone-quote exceptions on L05–L06 reading/listening comprehension feedback and keeping `*dus ik ...*` free of trailing `*.` punctuation in `u92` `gn_dus`), and replaced meta wording (`numbered requirements`) in L04/L06 multi-sentence writing instructions across `u83` and `u87–93`.
+- **Open native-review flag added (`u88`):** flagged `"Zondag weet ik het."` in lesson 05 reading for native pass alongside existing open native questions; all audio assets keep `status: pending_generation`.
