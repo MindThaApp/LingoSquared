@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-08 - Practice pack review wave 73 (`en-ru` A2 Units 25-34)
+
+Fresh-context practice review and remediation of the first 10 `en-ru` A2 packs (`docs/content/practice/en-ru/a2_unit{25..34}.yaml`, manifest positions 1-10 in `scripts/manifest.d/content/en-ru-a2.txt`):
+
+- **Coverage & strict lesson parity:** raised coverage across all 230 unit-owned lexemes and 28 lexeme-bearing lessons from `181/230` ALL / `161/230` R / `97/230` S / `127/230` P / `132/230` Match to `230/230 (100%)` across all modes and `28/28` lexeme-bearing lessons (`Les(R/S/P/M) = 28/28 28/28 28/28 28/28`), omitting the 2 zero-lexeme realization lessons (`U31.lesson03`, `U34.lesson03`; `ZERO_LEX_LESSON_TMPL=0`) and eliminating all 371 baseline findings.
+- **Disambiguation, scoping & format normalization:** split within-pool display-gloss collisions (including `паспорт`/`паспорта`, `регистрация`/`регистрацию`, `новый`/`новому`, `согласен`/`согласна`/`согласны`, `банк`/`банке`/`банка`, `бесплатное`/`бесплатной`, `квартира`/`квартире`, `опыт`/`опыте`, `какой`/`какая`, `пересадка`/`пересадку`, `интернет`/`интернетом`, `телефон`/`телефоном`, `магазин`/`магазине`) into disjoint pools, resolved `U30` `за` cross-level gloss drift (`CROSS_LEVEL_GLOSS_DRIFT=0`), added non-redundant `ё`/`е` and first-person pronoun-drop `accepted_variants`, migrated all 35 legacy fill-in-the-blank items to `kind: slot_text` with inline English cues, stripped punctuation from all `word_order` frames/variants, scrubbed stale reviewer/legacy notes, and enforced zero combining acute stress marks (`stress_acute=0`) and straight ASCII quotes.
+
