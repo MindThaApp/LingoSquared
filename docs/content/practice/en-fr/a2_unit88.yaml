@@ -1,385 +1,411 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit88
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit88.je_sais_nager
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson02 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 2 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: eliminated cross-unit fr_weekday leak across L02/L03/L06 (24/24 coverage across
+    ALL/R/S/P/Match and 5/5 lexeme-bearing lessons; L04 ca_depend defines 0 owned lexemes); converted L01 and L03 to
+    lesson-scoped pools and padded L02 (1 item), L05 (4 items), and L06 (2 items) cleanly from L01 without collisions;
+    converted 3 legacy ({hint}) FIBs to inline English cues; removed internal commas and trailing punctuation from
+    word_order frames; pruned bare-word translation pools and added contextual sentence translations; rewrote all
+    feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [fr_weekday, w_conduire, w_dîner, w_guitare, w_libre, w_mardi, w_nager, w_occupé, w_parfait, w_peu, w_piano, w_préparer, w_pâtes, w_sais, w_sait, w_savent, w_savez, w_savons, w_travailler, w_venez, w_venons, w_viennent, w_viens, w_vient]
+    semantic: [fr_a2_u88_l01, fr_a2_u88_l03, fr_a2_u88_l05, w_conduire, "w_dîner", w_guitare, w_libre, w_lundi, w_mardi, w_nager, "w_occupé", w_parfait, w_peu, w_piano, "w_préparer", "w_pâtes", w_sais, w_sait, w_savent, w_savez, w_savons, w_travailler, w_venez, w_venons, w_viennent, w_viens, w_vient]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adverb, verb], agreement_tags: {semantic: fr_a2_u88_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, verb], agreement_tags: {semantic: [w_nager, w_conduire, w_peu, w_sais, w_savons, w_savent]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adverb, verb], agreement_tags: {semantic: [w_travailler, w_nager, w_conduire, w_peu]}}
+  l2_match: &l2_match {language_code: fr, part_of_speech: [adverb, verb], agreement_tags: {semantic: [w_travailler, w_nager, w_conduire, w_peu, w_sais, w_savons, w_savent]}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travailler}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: fr_a2_u88_l03}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_libre, w_lundi, w_mardi, w_venons, w_viennent]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: fr_a2_u88_l05}}
+  l5_match: &l5_match {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_préparer", "w_dîner", w_guitare, w_piano, w_nager, w_conduire, w_peu]}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_préparer", w_guitare]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_pâtes", w_parfait, w_nager, w_conduire]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_pâtes", w_parfait, w_nager, w_conduire, w_peu, w_sais, w_savons, w_savent]}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtes"}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit88.lesson01.choose.001
-  lesson_content_key: fr.a2.unit88.lesson01.je_sais
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je sais cuisiner''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson01.translate.001
-  lesson_content_key: fr.a2.unit88.lesson01.je_sais
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson02.choose.001
-  lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Savoir ou pouvoir ?''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson02.translate.001
-  lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_travailler]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson03.choose.001
-  lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je suis libre samedi''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson03.translate.001
-  lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson05.choose.001
-  lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_préparer, w_dîner, w_guitare, w_piano]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Le message de Mathieu''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson05.translate.001
-  lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_préparer, w_dîner, w_guitare, w_piano]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson06.choose.001
-  lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Camille et Mathieu organisent un dîner''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson06.translate.001
-  lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_pâtes, w_parfait]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson03.listen.001
-  lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson03.match.001
-  lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit88.lesson01.match.001
-  lesson_content_key: fr.a2.unit88.lesson01.je_sais
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit88.lesson05.match.001
-  lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_nager, w_conduire, w_peu, w_sais, w_sait, w_savons, w_savez, w_savent, w_travailler, w_libre, w_occupé, fr_weekday, w_mardi, w_viens, w_vient, w_venons, w_venez, w_viennent, w_préparer, w_dîner, w_guitare, w_piano, w_pâtes, w_parfait]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit88.lesson01.order.001
-  lesson_content_key: fr.a2.unit88.lesson01.je_sais
-  type: word_order
-  frame: {text: 'Je {item} cuisiner un peu, alors je peux préparer le dîner.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_sais}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je {item} cuisiner un peu, alors je peux préparer le dîner.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is sais (I know)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson02.order.001
-  lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
-  type: word_order
-  frame: {text: 'Aujourd''hui je ne peux pas {item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_travailler}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Aujourd''hui je ne peux pas {item}', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is travailler (to work)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson03.order.001
-  lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
-  type: word_order
-  frame: {text: 'Dimanche, je suis {item}.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_libre}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Dimanche, je suis {item}.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is libre (free)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson06.fill.001
-  lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
-  type: fill_in_blank
-  frame:
-    text: Je sais faire des {item}. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_pâtes}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_pâtes}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is pâtes, which means pasta.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.001
-  lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
-  type: fill_in_blank
-  frame:
-    text: Samedi, je ne peux pas, je suis {item}. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_occupé}
-    hint:
-      language_code: fr
-      part_of_speech: adjective
-      agreement_tags: {semantic: w_occupé}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is occupé, which means busy (masc.).', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit88.lesson05.fill.001
-  lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
-  type: fill_in_blank
-  frame:
-    text: Et tu sais jouer de la {item} ? ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_guitare}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_guitare}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is guitare, which means guitar.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.choose.001
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Savoir + infinitive expresses a learned skill (je sais nager, il sait cuisiner) and conjugates with sais, sait, savons, savez, savent.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.listen.001
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize skill verbs nager, conduire, and savoir conjugations in context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.match.001
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French skill infinitives and savoir forms with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.translate.001
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous skill infinitives and savoir conjugations.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson02.choose.001
+    lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Savoir expresses knowing how to do something, whereas pouvoir (ne peux pas travailler) states whether one is able to right now.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson02.listen.001
+    lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify travailler alongside skill vocabulary in savoir-vs-pouvoir contrast.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson02.match.001
+    lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_match, second: *l2_match, third: *l2_match, fourth: *l2_match, fifth: *l2_match, sixth: *l2_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: travailler and core skill terms with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson02.translate.001
+    lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Infinitive travailler from the savoir-vs-pouvoir contrast lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.choose.001
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Adjectives libre and occupé express availability across days like lundi and mardi, paired with forms of venir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.listen.001
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish availability adjectives, weekdays, and venir conjugations.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.match.001
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_pool, second: *l3_pool, third: *l3_pool, fourth: *l3_pool, fifth: *l3_pool, sixth: *l3_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French schedule adjectives, days, and venir forms with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.translate.001
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Availability adjectives, weekdays, and venir forms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.choose.001
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Jouer de takes de + definite article for musical instruments (jouer de la guitare, jouer du piano), while préparer le dîner plans a meal.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.listen.001
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize instrument nouns and meal preparation phrases in Mathieu's message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.match.001
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_match, second: *l5_match, third: *l5_match, fourth: *l5_match, fifth: *l5_match, sixth: *l5_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French dinner and music terms with their English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.translate.001
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous dinner and guitar vocabulary from Mathieu's message.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.choose.001
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Pâtes and parfait appear in dinner planning between friends.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.listen.001
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify dinner noun pâtes and adjective parfait alongside skill vocabulary.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.match.001
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: dinner vocabulary with related skill and leisure terms.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.translate.001
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Dinner noun pâtes from Camille and Mathieu's dinner plan.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.order.002
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: word_order
+    frame: {text: "Nous savons {item} très bien", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_nager}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous savons {item} très bien", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Nager follows savons directly in the infinitive.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.order.003
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: word_order
+    frame: {text: "Je ne sais pas {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_conduire}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je ne sais pas {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Conduire remains in the infinitive after sais.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.order.004
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: word_order
+    frame: {text: "Il sait cuisiner un {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_peu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il sait cuisiner un {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Un peu moderates how well someone knows a skill.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.order.001
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: word_order
+    frame: {text: "Je {item} préparer le dîner ce soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} préparer le dîner ce soir", language_code: fr, direction: ltr}, accepted_variants: ["Ce soir je sais préparer le dîner"]}
+    feedback_frame: {text: "Je sais expresses knowing how to perform a skill.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.fill.001
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: fill_in_blank
+    frame: {text: "Camille {item} (knows how to) jouer du piano.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Sait is the third-person singular present of savoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.translate.002
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: translation
+    frame: {text: "He knows how to cook well.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_sait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il {item} bien cuisiner.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Sait is the third-person singular present of savoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.fill.002
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we know how to) faire des pâtes.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_savons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Savons is the first-person plural present of savoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.fill.003
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: fill_in_blank
+    frame: {text: "Vous {item} (you know how to, formal or plural) conduire ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_savez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Savez is the second-person plural or formal form of savoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.translate.003
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: translation
+    frame: {text: "Do you know how to swim? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_savez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} nager ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous {item} nager ?"]}
+    feedback_frame: {text: "Savez is the second-person plural or formal form of savoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson01.fill.004
+    lesson_content_key: fr.a2.unit88.lesson01.je_sais
+    type: fill_in_blank
+    frame: {text: "Mes amis {item} (they know how to) bien nager.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_savent}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Savent is the third-person plural present of savoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson02.order.001
+    lesson_content_key: fr.a2.unit88.lesson02.savoir_ou_pouvoir
+    type: word_order
+    frame: {text: "Aujourd'hui je ne peux pas {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_travailler}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Aujourd'hui je ne peux pas {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Travailler remains in the infinitive after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.order.001
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: word_order
+    frame: {text: "Je suis {item} dimanche", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_libre}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je suis {item} dimanche", language_code: fr, direction: ltr}, accepted_variants: ["Dimanche je suis libre"]}
+    feedback_frame: {text: "Libre stays identical in masculine and feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.001
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: fill_in_blank
+    frame: {text: "Samedi, je ne peux pas, je suis {item} (busy, masculine singular).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_occupé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Occupé describes a male speaker who has plans.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.translate.002
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: translation
+    frame: {text: "He is busy on Monday evening. (masculine singular)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_occupé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est {item} lundi soir.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Occupé describes a male speaker who has plans.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.order.002
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: word_order
+    frame: {text: "Je travaille {item} matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_lundi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je travaille {item} matin", language_code: fr, direction: ltr}, accepted_variants: ["Lundi matin je travaille"]}
+    feedback_frame: {text: "Lundi names Monday without an article for a specific day.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.order.003
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: word_order
+    frame: {text: "Je peux venir {item} soir", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_mardi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je peux venir {item} soir", language_code: fr, direction: ltr}, accepted_variants: ["Mardi soir je peux venir"]}
+    feedback_frame: {text: "Mardi refers to Tuesday directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.002
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: fill_in_blank
+    frame: {text: "Tu {item} (you come, informal) dîner avec nous samedi ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_viens}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Viens ends in -s for both je and tu in the present of venir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.translate.003
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: translation
+    frame: {text: "I am coming to your home on Tuesday. (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_viens}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je {item} chez toi mardi.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Viens ends in -s for both je and tu in the present of venir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.003
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: fill_in_blank
+    frame: {text: "Il {item} (he comes) chez nous mardi soir.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vient}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vient ends in -t for il and elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.translate.004
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: translation
+    frame: {text: "She is coming to dinner with Mathieu.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vient}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} dîner avec Mathieu.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vient ends in -t for il and elle.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.004
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: fill_in_blank
+    frame: {text: "Nous {item} (we come) chez vous dimanche.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_venons}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Venons pairs with nous in the present tense of venir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.005
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: fill_in_blank
+    frame: {text: "{item} (come, formal or plural command) manger des pâtes samedi !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_venez}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Venez serves as both the vous present and formal/plural imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.translate.005
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: translation
+    frame: {text: "Are you coming on Sunday? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_venez}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous {item} dimanche ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous {item} dimanche ?"]}
+    feedback_frame: {text: "Venez serves as both the vous present and formal/plural imperative.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson03.fill.006
+    lesson_content_key: fr.a2.unit88.lesson03.libre_ou_occupe
+    type: fill_in_blank
+    frame: {text: "Ils {item} (they come) à la maison lundi.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_viennent}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Viennent doubles the n before mute -ent.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.order.001
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: word_order
+    frame: {text: "Je peux {item} le dîner", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_préparer"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je peux {item} le dîner", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Préparer stays in the infinitive after peux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.fill.002
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: fill_in_blank
+    frame: {text: "Nous allons préparer le {item} (dinner) pour les amis.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_dîner"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Le dîner refers to the evening meal.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.translate.002
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: translation
+    frame: {text: "We are having dinner at seven o'clock.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_dîner"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous allons {item} à sept heures.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Le dîner refers to the evening meal.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.fill.001
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: fill_in_blank
+    frame: {text: "Et tu sais jouer de la {item} (guitar) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_guitare}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Jouer de la guitare pairs jouer de with feminine la guitare.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.order.002
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: word_order
+    frame: {text: "Il sait jouer du {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_piano}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il sait jouer du {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Jouer du piano contracts de + le before masculine piano.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson05.translate.003
+    lesson_content_key: fr.a2.unit88.lesson05.message_de_mathieu
+    type: translation
+    frame: {text: "She knows how to play the piano a little.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_piano}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle sait jouer du {item} un peu.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Jouer du piano contracts de + le before masculine piano.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.fill.001
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: fill_in_blank
+    frame: {text: "Je sais faire des {item} (pasta).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_pâtes"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Des pâtes is always plural in French.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.fill.002
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: fill_in_blank
+    frame: {text: "Dimanche à midi, c'est {item} (perfect, masculine) !", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_parfait}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Parfait uses the masculine singular after c'est.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit88.lesson06.translate.002
+    lesson_content_key: fr.a2.unit88.lesson06.camille_et_mathieu
+    type: translation
+    frame: {text: "This meal is perfect! (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_parfait}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce repas est {item} !", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Parfait uses the masculine singular after c'est.", language_code: en, direction: ltr}

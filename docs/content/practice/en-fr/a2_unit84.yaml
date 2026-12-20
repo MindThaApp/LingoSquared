@@ -1,413 +1,664 @@
-schema_version: '1.0'
+schema_version: "1.0"
 pack_key: practice.en-fr.a2.unit84
 source_language: en
 target_language: fr
 unit_content_key: fr.a2.unit84.deja_jamais
-review: {status: unreviewed, required_next_reviewer: native_speaker_review, fresh_context: 'false', notes: 'Generated 2026-11-16 from the unit''s lexeme backfill and realization sentences (scripts in session scratchpad). Word pools are curated explicit w_<token> unions of content words (noun, verb, adjective, adverb) with duplicate glosses removed; word_order and fill_in_blank use single-member anchors on dialogue/dictation sentences. Pronouns, particles, prepositions and proper nouns are not drilled. lesson lesson03 has 1 content lexeme(s): MC uses the unit-wide pool; lesson lesson06 has 1 content lexeme(s): MC uses the unit-wide pool'}
+review:
+  status: reviewed
+  required_next_reviewer: native_speaker_review
+  fresh_context: 'true'
+  notes: >-
+    Fresh-context review 2026-12-08: eliminated cross-unit fr_number leak and fixed Gate 1/2 FIB_AMBIG on
+    lesson05.fill.001 (deux); added 7 missing proper_noun/phrase/pronoun lexemes (44/44 coverage across
+    ALL/R/S/P/Match); converted L01, L02, L04, L05 to clean lesson-scoped pools and padded 2-item L03 and L06 cleanly
+    from L01 (zero collisions); converted 3 legacy ({hint}) FIBs to inline English cues; pruned bare-word translation
+    pools and added contextual sentence translations; rewrote all feedback frames; synced L10 and slot_presets.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [fr_number, w_allé, w_allée, w_année, w_as-tu, w_avez-vous, w_cette, w_déjà, w_délicieux, w_encore, w_essayer, w_essayé, w_expériences, w_film, w_fois, w_fromage, w_goûter, w_goûté, w_jamais, w_l'avion, w_loin, w_marché, w_mer, w_n'a, w_pays, w_plat, w_plusieurs, w_quel, w_sushis, w_visiter, w_visité, w_voir, w_voyagé, w_vu, w_été, w_être]
+    semantic: [fr_a2_u84_l01, fr_a2_u84_l02, fr_a2_u84_l04, fr_a2_u84_l05, w_Italie, w_Paris, "w_allé", "w_allée", "w_année", w_as-tu, w_avez-vous, w_cette, w_deux, "w_déjà", "w_délicieux", w_encore, w_essayer, "w_essayé", w_est-ce, "w_expériences", w_film, w_fois, w_fromage, "w_goûter", "w_goûté", w_jamais, "w_l'avion", w_loin, "w_marché", w_mer, w_moi, "w_n'a", w_non, w_pays, w_plat, w_plusieurs, w_quel, w_sushis, w_toi, w_trois, w_visiter, "w_visité", w_voici, w_voir, "w_voyagé", w_vu, "w_été", "w_être"]
+slot_presets:
+  l1_pool: &l1_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, proper_noun, verb], agreement_tags: {semantic: fr_a2_u84_l01}}
+  l1_tr: &l1_tr {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_déjà", w_fois, w_sushis, w_film, "w_goûter", w_visiter, w_voir, w_plat, "w_être"]}}
+  l2_pool: &l2_pool {language_code: fr, part_of_speech: [adjective, adverb, noun, proper_noun, verb], agreement_tags: {semantic: fr_a2_u84_l02}}
+  l2_tr: &l2_tr {language_code: fr, part_of_speech: [adverb, noun, proper_noun], agreement_tags: {semantic: [w_jamais, w_pays, w_mer, "w_l'avion", w_Italie]}}
+  l3_pool: &l3_pool {language_code: fr, part_of_speech: [adverb, noun, phrase], agreement_tags: {semantic: [w_encore, w_non, "w_déjà", w_fois]}}
+  l3_match: &l3_match {language_code: fr, part_of_speech: [adjective, adverb, noun, phrase, verb], agreement_tags: {semantic: [w_encore, w_non, "w_déjà", w_fois, w_plusieurs, w_sushis, w_film, "w_goûter"]}}
+  l3_tr: &l3_tr {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_encore}}
+  l4_pool: &l4_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, verb], agreement_tags: {semantic: fr_a2_u84_l04}}
+  l4_tr: &l4_tr {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: [w_fromage, w_essayer, "w_délicieux"]}}
+  l5_pool: &l5_pool {language_code: fr, part_of_speech: [adjective, noun, phrase, pronoun, verb], agreement_tags: {semantic: fr_a2_u84_l05}}
+  l5_tr: &l5_tr {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: ["w_année", w_deux, "w_expériences", w_trois]}}
+  l6_pool: &l6_pool {language_code: fr, part_of_speech: [adverb, noun, pronoun], agreement_tags: {semantic: [w_moi, w_loin, "w_déjà", w_fois]}}
+  l6_match: &l6_match {language_code: fr, part_of_speech: [adjective, adverb, noun, pronoun, verb], agreement_tags: {semantic: [w_moi, w_loin, "w_déjà", w_fois, w_plusieurs, w_sushis, w_film, "w_goûter"]}}
+  l6_tr: &l6_tr {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_loin}}
 templates:
-- content_key: practice.en-fr.fr.a2.unit84.lesson01.choose.001
-  lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''J''ai déjà visité Paris''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.001
-  lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson02.choose.001
-  lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Je n''ai jamais pris l''avion''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson02.translate.001
-  lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson03.choose.001
-  lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Déjà, jamais ou pas encore ?''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson03.translate.001
-  lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_encore]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson04.choose.001
-  lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Poser la question''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson04.translate.001
-  lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson05.choose.001
-  lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Les expériences de Camille''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.001
-  lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson06.choose.001
-  lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
-  type: multiple_choice
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words, from the lesson ''Mathieu et Camille parlent de voyages''.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson06.translate.001
-  lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
-  type: translation
-  frame:
-    text: '{item}'
-    language_code: en
-    direction: ltr
-    slot_rendering: {item: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_loin]
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The French word is {item}.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson01.listen.001
-  lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
-  type: listen_select
-  frame: {text: '{item}', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-  answer_derivation: {kind: slot_gloss, slot: item}
-  feedback_frame: {text: '{item} is one of this unit''s words.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson01.match.001
-  lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit84.lesson02.match.001
-  lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit84.lesson05.match.001
-  lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
-  type: matching_pairs
-  frame: {text: '{first} · {second} · {third} · {fourth} · {fifth} · {sixth}', language_code: fr, direction: ltr}
-  slots:
-    first:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    second:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    third:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    fourth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    fifth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-    sixth:
-      language_code: fr
-      part_of_speech: [noun, verb, adjective, adverb]
-      agreement_tags:
-        semantic: [w_déjà, w_fois, w_plusieurs, w_sushis, w_visité, w_vu, w_film, w_goûter, w_visiter, w_voir, w_goûté, w_plat, w_être, w_été, w_jamais, w_pays, w_mer, w_l'avion, w_n'a, w_quel, w_as-tu, w_allé, w_encore, w_fromage, w_essayer, w_délicieux, w_essayé, w_avez-vous, w_cette, w_année, fr_number, w_expériences, w_voyagé, w_marché, fr_number, w_allée, w_loin]
-  answer_derivation:
-    kind: matching_pairs
-    slots: [first, second, third, fourth, fifth, sixth]
-  feedback_frame: {text: Match each French word with its English meaning; the words come from this unit's lessons., language_code: en, direction: ltr}
-  slot_relations:
-  - kind: distinct
-    slots: [first, second, third, fourth, fifth, sixth]
-- content_key: practice.en-fr.fr.a2.unit84.lesson01.order.001
-  lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
-  type: word_order
-  frame: {text: 'J''ai {item} visité Paris deux fois.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_déjà}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'J''ai {item} visité Paris deux fois.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is déjà (already)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson02.order.001
-  lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
-  type: word_order
-  frame: {text: 'Je n''ai {item} pris l''avion.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_jamais}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je n''ai {item} pris l''avion.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is jamais (never; ever)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson03.order.001
-  lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
-  type: word_order
-  frame: {text: 'Je n''ai pas {item} voyagé loin.', language_code: fr, direction: ltr}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: adverb
-      agreement_tags: {semantic: w_encore}
-  answer_derivation:
-    kind: render_frame
-    frame: {text: 'Je n''ai pas {item} voyagé loin.', language_code: fr, direction: ltr}
-  feedback_frame: {text: Put the sentence in order; the word that fits the frame is encore (yet; still; again)., language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson04.fill.001
-  lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
-  type: fill_in_blank
-  frame:
-    text: As-tu déjà goûté ce {item} ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_fromage}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: w_fromage}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is fromage, which means cheese.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.001
-  lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
-  type: fill_in_blank
-  frame:
-    text: Oui, {item} fois. ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: fr_number}
-    hint:
-      language_code: fr
-      part_of_speech: noun
-      agreement_tags: {semantic: fr_number}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is deux, which means two.', language_code: en, direction: ltr}
-- content_key: practice.en-fr.fr.a2.unit84.lesson04.fill.002
-  lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
-  type: fill_in_blank
-  frame:
-    text: Tu as déjà {item} ce fromage ({hint})
-    language_code: fr
-    direction: ltr
-    slot_rendering: {hint: english_gloss}
-  slots:
-    item:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_essayé}
-    hint:
-      language_code: fr
-      part_of_speech: verb
-      agreement_tags: {semantic: w_essayé}
-  answer_derivation: {kind: slot_text, slot: item}
-  feedback_frame: {text: 'The missing word is essayé, which means tried.', language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.choose.001
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Déjà appears between auxiliary avoir and the past participle (j'ai déjà visité) to express life experience.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.listen.001
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l1_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize life-experience verbs, déjà, and frequency expressions in context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.match.001
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l1_pool, second: *l1_pool, third: *l1_pool, fourth: *l1_pool, fifth: *l1_pool, sixth: *l1_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French experience vocabulary, participles, and nouns with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.001
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l1_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous life-experience nouns, adverbs, and infinitives.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.choose.001
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Ne ... jamais replaces pas around the auxiliary (je n'ai jamais pris l'avion) and turns des into de.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.listen.001
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l2_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Distinguish negated experience expressions, travel nouns, and countries.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.match.001
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l2_pool, second: *l2_pool, third: *l2_pool, fourth: *l2_pool, fifth: *l2_pool, sixth: *l2_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Paired forms: French negative-experience terms and travel vocabulary with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.translate.001
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l2_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Unambiguous travel nouns, country names, and jamais expressions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.choose.001
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Non and pas encore answer experience questions negatively when an action has not happened yet.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.listen.001
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l3_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify encore and non in answers about completed or uncompleted actions.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.match.001
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l3_match, second: *l3_match, third: *l3_match, fourth: *l3_match, fifth: *l3_match, sixth: *l3_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: negative-response expressions with core experience words.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.translate.001
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l3_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Clean encore adverb translation alongside experience context.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.choose.001
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Questions about life experience can use intonation, est-ce que, or subject-verb inversion (as-tu, avez-vous).", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.listen.001
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l4_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify question forms, food vocabulary, and experience adjectives.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.match.001
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l4_pool, second: *l4_pool, third: *l4_pool, fourth: *l4_pool, fifth: *l4_pool, sixth: *l4_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: French question helpers and tasting words with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.translate.001
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l4_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Food nouns, infinitives, and adjectives from the questioning lesson.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.choose.001
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Voici introduces examples, while feminine agreement applies to cette année and je suis allée.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.listen.001
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l5_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Recognize frequency numbers, demonstratives, and feminine agreement in Camille's story.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.match.001
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l5_pool, second: *l5_pool, third: *l5_pool, fourth: *l5_pool, fifth: *l5_pool, sixth: *l5_pool}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: frequency words, experiences, and demonstratives with English meanings.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.001
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l5_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Time nouns, numbers, and experience terms from Camille's story.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.choose.001
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: multiple_choice
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Moi emphasizes the first-person speaker (moi, je n'ai jamais...), while loin describes distant travel.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.listen.001
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: listen_select
+    frame: {text: "{item}", language_code: fr, direction: ltr}
+    slots: {item: *l6_pool}
+    answer_derivation: {kind: slot_gloss, slot: item}
+    feedback_frame: {text: "Identify stressed pronoun moi and adverb loin in travel dialogue.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.match.001
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: matching_pairs
+    frame: {text: "{first} · {second} · {third} · {fourth} · {fifth} · {sixth}", language_code: fr, direction: ltr}
+    slots: {first: *l6_match, second: *l6_match, third: *l6_match, fourth: *l6_match, fifth: *l6_match, sixth: *l6_match}
+    slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
+    answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
+    feedback_frame: {text: "Key terms for matching: conversational emphasis words and core experience nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.translate.001
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
+    slots: {item: *l6_tr}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Adverb loin and contextual stressed-pronoun usage.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.001
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "J'ai {item} visité Paris deux fois", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: "w_déjà"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} visité Paris deux fois", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Déjà sits between the auxiliary ai and the past participle visité.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.002
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Nous avons vu ce film deux {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_fois}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous avons vu ce film deux {item}", language_code: fr, direction: ltr}, accepted_variants: ["Deux fois nous avons vu ce film"]}
+    feedback_frame: {text: "Fois stays invariable in both singular and plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.fill.001
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: fill_in_blank
+    frame: {text: "J'ai visité ce pays {item} (several) fois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_plusieurs}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Plusieurs means several and precedes plural nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.002
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "I travelled to Italy several times.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_plusieurs}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai voyagé en Italie {item} fois.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Plusieurs means several and precedes plural nouns.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.003
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Elle a déjà mangé des {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_sushis}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a déjà mangé des {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Des sushis is plural after manger.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.fill.002
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: fill_in_blank
+    frame: {text: "Nous avons {item} (visited, past participle) un bon restaurant à Lyon.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_visité"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Visité is used with a place direct object.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.003
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "Have you visited Paris yet? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_visité"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu as déjà {item} Paris ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que tu as déjà {item} Paris ?"]}
+    feedback_frame: {text: "Visité is used with a place direct object.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.004
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Elle a visité {item} une fois", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Paris}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a visité {item} une fois", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Proper city names like Paris appear without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.004
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "He has never visited Paris.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Paris}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il n'a jamais visité {item}.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Proper city names like Paris appear without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.fill.003
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: fill_in_blank
+    frame: {text: "J'ai déjà {item} (seen, past participle) ce film.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Vu is the irregular past participle of voir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.005
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "We have never seen the sea.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_vu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous n'avons jamais {item} la mer.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Vu is the irregular past participle of voir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.005
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Il a vu ce {item} plusieurs fois", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_film}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a vu ce {item} plusieurs fois", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ce film uses masculine singular demonstrative ce.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.006
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Tu veux {item} ce fromage", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_goûter"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu veux {item} ce fromage", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Goûter keeps its infinitive form after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.007
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Je veux {item} ce pays", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_visiter}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} ce pays", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Visiter keeps its infinitive form after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.008
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Tu veux {item} la mer", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_voir}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu veux {item} la mer", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Voir keeps its infinitive form after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.fill.004
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: fill_in_blank
+    frame: {text: "Il a déjà {item} (tasted, past participle) ce plat.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_goûté"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Goûté forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.006
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "Have you already tasted this cheese? (formal or plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_goûté"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Vous avez déjà {item} ce fromage ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous avez déjà {item} ce fromage ?"]}
+    feedback_frame: {text: "Goûté forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.order.009
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: word_order
+    frame: {text: "Ce {item} est très délicieux", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_plat}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce {item} est très délicieux", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ce plat pairs masculine singular ce with dish.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.fill.005
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: fill_in_blank
+    frame: {text: "Elle veut {item} (to be) à la maison tôt.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_être"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Être keeps its infinitive form after veut.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.fill.006
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: fill_in_blank
+    frame: {text: "J'ai déjà {item} (been, past participle) malade cet hiver.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_été"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Été is the invariable past participle of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson01.translate.007
+    lesson_content_key: fr.a2.unit84.lesson01.j_ai_deja
+    type: translation
+    frame: {text: "I have been tired today.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_été"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai {item} fatigué aujourd'hui.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Été is the invariable past participle of être.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.order.001
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: word_order
+    frame: {text: "Je n'ai {item} pris l'avion", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_jamais}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je n'ai {item} pris l'avion", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ne ... jamais surrounds the auxiliary ai before the participle pris.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.order.002
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: word_order
+    frame: {text: "Quel {item} as-tu visité", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_pays}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Quel {item} as-tu visité", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Pays stays the same spelling in singular and plural.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.order.003
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: word_order
+    frame: {text: "Elle n'a jamais vu la {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_mer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle n'a jamais vu la {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "La mer is feminine singular.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.order.004
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: word_order
+    frame: {text: "Tu n'as jamais pris {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'avion"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Tu n'as jamais pris {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Prendre l'avion is the standard expression for flying.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.fill.001
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: fill_in_blank
+    frame: {text: "Il {item} (has not) jamais vu la mer.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'a"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "N'a contracts ne before a in negative sentences.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.translate.002
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: translation
+    frame: {text: "She has never taken a plane.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_n'a"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle {item} jamais pris l'avion.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "N'a contracts ne before a in negative sentences.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.fill.002
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: fill_in_blank
+    frame: {text: "{item} (which / what, masculine) film as-tu vu hier ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_quel}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Quel agrees with masculine singular film.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.translate.003
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: translation
+    frame: {text: "Which country did you visit? (formal, masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_quel}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} pays avez-vous visité ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Quel agrees with masculine singular film.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.fill.003
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: fill_in_blank
+    frame: {text: "Quel pays {item} (have you, informal inversion) déjà visité ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_as-tu}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "As-tu uses subject-verb inversion joined by a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.translate.004
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: translation
+    frame: {text: "Have you tasted this dish? (informal, inversion)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_as-tu}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} goûté ce plat ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "As-tu uses subject-verb inversion joined by a hyphen.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.fill.004
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: fill_in_blank
+    frame: {text: "Mathieu n'est jamais {item} (gone, masculine singular) en Italie.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_allé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Allé stays masculine singular with Mathieu.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.translate.005
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: translation
+    frame: {text: "Has Paul already gone to the market? (masculine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_allé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Paul est déjà {item} au marché ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que Paul est déjà {item} au marché ?"]}
+    feedback_frame: {text: "Allé stays masculine singular with Mathieu.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson02.order.005
+    lesson_content_key: fr.a2.unit84.lesson02.je_n_ai_jamais
+    type: word_order
+    frame: {text: "Il est allé en {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: proper_noun, agreement_tags: {semantic: w_Italie}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Il est allé en {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Feminine countries starting with a vowel use en without an article.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.order.001
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: word_order
+    frame: {text: "Je n'ai pas {item} voyagé loin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_encore}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je n'ai pas {item} voyagé loin", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Ne ... pas encore sits around the auxiliary before voyagé.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.fill.001
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: fill_in_blank
+    frame: {text: "{item} (no), je n'ai pas encore fini.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_non}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Non directly introduces a negative reply.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson03.translate.002
+    lesson_content_key: fr.a2.unit84.lesson03.deja_ou_pas_encore
+    type: translation
+    frame: {text: "No, I have not seen this movie yet.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_non}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, je n'ai pas encore vu ce film.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Non directly introduces a negative reply.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.fill.001
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: fill_in_blank
+    frame: {text: "As-tu déjà goûté ce {item} (cheese) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_fromage}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Ce fromage pairs masculine demonstrative ce with cheese.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.order.001
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: word_order
+    frame: {text: "Je veux {item} ce plat délicieux", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_essayer}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je veux {item} ce plat délicieux", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Essayer stays in the infinitive after veux.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.order.002
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: word_order
+    frame: {text: "Ce fromage est très {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_délicieux"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ce fromage est très {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Délicieux agrees with masculine ce fromage.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.fill.002
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: fill_in_blank
+    frame: {text: "Tu as déjà {item} (tried, past participle) ce plat ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_essayé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Essayé is the past participle of essayer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.translate.002
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: translation
+    frame: {text: "She has already tried sushi.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_essayé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle a déjà {item} les sushis.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Essayé is the past participle of essayer.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.fill.003
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: fill_in_blank
+    frame: {text: "{item} (is it that, question opener) que tu as déjà vu la mer ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_est-ce}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Est-ce que turns a statement directly into a yes/no question.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.translate.003
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: translation
+    frame: {text: "Have you ever taken a plane? (formal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_est-ce}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} que vous avez déjà pris l'avion ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Est-ce que turns a statement directly into a yes/no question.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.fill.004
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: fill_in_blank
+    frame: {text: "{item} (have you, formal or plural inversion) déjà visité Paris ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avez-vous}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Avez-vous places a hyphen between avez and vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson04.translate.004
+    lesson_content_key: fr.a2.unit84.lesson04.poser_la_question
+    type: translation
+    frame: {text: "Have you ever seen this film? (formal, inversion)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: w_avez-vous}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} déjà vu ce film ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Avez-vous places a hyphen between avez and vous.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.002
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "{item} (here are) mes expériences cette année.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_voici}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Voici introduces items or examples directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.002
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "Here is my bag.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: phrase, agreement_tags: {semantic: w_voici}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item} mon sac.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Voici introduces items or examples directly.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.003
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "{item} (this, feminine singular) année, j'ai beaucoup voyagé.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_cette}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Cette agrees with feminine singular année.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.003
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "She has not seen the sea this year. (feminine)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: w_cette}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle n'a pas vu la mer {item} année.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Cette agrees with feminine singular année.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.order.001
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: word_order
+    frame: {text: "J'ai voyagé cette {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_année"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'ai voyagé cette {item}", language_code: fr, direction: ltr}, accepted_variants: ["Cette année j'ai voyagé"]}
+    feedback_frame: {text: "Cette année uses feminine demonstrative cette.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.001
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "Oui, {item} (two) fois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_deux}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Deux precedes plural fois without changing form.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.004
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "J'ai visité Paris, et {item} (you, stressed informal) ?", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_toi}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Et toi uses the stressed pronoun toi after et.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.004
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "I like cheese. And you? (informal)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_toi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "J'aime le fromage. Et {item} ?", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Et toi uses the stressed pronoun toi after et.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.order.002
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: word_order
+    frame: {text: "Voici mes bonnes {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_expériences"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Voici mes bonnes {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Expériences is feminine plural with bonnes.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.005
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "Cette année, nous avons beaucoup {item} (travelled, past participle).", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_voyagé"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Voyagé forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.005
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "They travelled together this year. (masculine plural)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_voyagé"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ils ont {item} ensemble cette année.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Voyagé forms the passé composé with avoir.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.order.003
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: word_order
+    frame: {text: "Elle est allée au {item} ce matin", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_marché"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Elle est allée au {item} ce matin", language_code: fr, direction: ltr}, accepted_variants: ["Ce matin elle est allée au marché"]}
+    feedback_frame: {text: "Au marché contracts à + le before market.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.006
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "My mother went to the market on Sunday.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_marché"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ma mère est allée au {item} dimanche.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Au marché contracts à + le before market.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.006
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "Il a vu ce film {item} (three) fois.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: w_trois}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Trois specifies three before fois.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.fill.007
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: fill_in_blank
+    frame: {text: "Camille est {item} (gone, feminine singular) au marché.", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_allée"}}}
+    answer_derivation: {kind: slot_text, slot: item}
+    feedback_frame: {text: "Allée adds -e to agree with feminine Camille.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson05.translate.007
+    lesson_content_key: fr.a2.unit84.lesson05.les_experiences_de_camille
+    type: translation
+    frame: {text: "I have never been to Italy. (female speaker)", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_allée"}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je ne suis jamais {item} en Italie.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Allée adds -e to agree with feminine Camille.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.order.001
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: word_order
+    frame: {text: "Et {item} je reste à la maison", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_moi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Et {item} je reste à la maison", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Moi emphasizes the first-person speaker before je.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.translate.002
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: translation
+    frame: {text: "As for me, I have never visited Paris.", language_code: en, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: pronoun, agreement_tags: {semantic: w_moi}}}
+    answer_derivation: {kind: render_frame, frame: {text: "{item}, je n'ai jamais visité Paris.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Moi emphasizes the first-person speaker before je.", language_code: en, direction: ltr}
+  - content_key: practice.en-fr.fr.a2.unit84.lesson06.order.002
+    lesson_content_key: fr.a2.unit84.lesson06.mathieu_et_camille
+    type: word_order
+    frame: {text: "Je n'ai jamais voyagé {item}", language_code: fr, direction: ltr}
+    slots: {item: {language_code: fr, part_of_speech: adverb, agreement_tags: {semantic: w_loin}}}
+    answer_derivation: {kind: render_frame, frame: {text: "Je n'ai jamais voyagé {item}", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "Loin follows voyagé directly.", language_code: en, direction: ltr}
