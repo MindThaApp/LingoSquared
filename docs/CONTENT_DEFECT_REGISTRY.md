@@ -4045,3 +4045,15 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+## Wave 54 Fresh-Context Practice Review (`en-ar` B1 Units 35-44, 2026-12-07)
+
+- **Scope:** `docs/content/practice/en-ar/b1_unit35.yaml` through `b1_unit44.yaml` (10 files, 175 lexemes across 29 lexeme-bearing lessons plus synthesis lesson `ar.b1.unit38.lesson03.hiwar_niqash`).
+- **Fixes applied:**
+  - Replaced all 30 suppressed `'Match the words ...'` `matching_pairs` feedback strings (`suppress 30 -> 0`), removed all 405 curly quotes (`curly=0`), removed 10 banned-term occurrences in baseline `review.notes` (`banned=0`), and updated `review:` metadata (`status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`).
+  - Synced missing `L10` targets (`u37` `w_دبي`, `u42` `w_نور`) and restored omitted `R`/`Match` lexemes (`u39` `w_مسؤولة`, `u41` `w_تمطر`, `u44` `w_أذاكر`) for `100%` `ALL`, `R`, and `Match` coverage across all 10 units; split 4 within-slot `display_gloss()` collision pairs (`u37`, `u39`, `u41`, `u44`) into disjoint `MC`/`LS`/`Match` slots (`>= 6` Match candidates).
+  - Pruned stripped/colliding bare-word `translation` tokens (`STRIP=160, COL=170 -> 0`) while keeping `100%` `P` lesson coverage (`50%-90%` unit `P` coverage) via contextual sentence translations, converted all 95 deprecated `({hint})`/`hint:`/`slot_rendering` `fill_in_blank` templates to inline parenthetical English cues with simplified `أ`/`إ`/`آ`->`ا`, `ة`->`ه`, `ى`->`ي` accepted variants (`FIB_GRADE` `75 -> 0`), stripped internal commas/trailing terminators from `word_order` tiles (`10` `u42` mismatches -> `0`, `INT/TRL` `164 -> 0`), differentiated all 196 duplicate canonical Arabic sentences using taught `a1+a2+b1[<=u]` vocabulary (`100%` `S` coverage `175/175`), fixed `u37 lesson03.translate.003` gender cue `(to a woman)` for `عندك`, and synced missing overlay word-order variants (`u40`, `u41`, `u42`, `u44`).
+- **Verification:** Gate 1 `0 error(s), 0 warning(s)`, Gate 2 `usc=0, fib=0, slot_floor=0`, Integrity `self_ref=0, suppress=0`, Hygiene `0 fails` (`1449 -> 0`, `curly=0`, `banned=0`), Gate 5 `25 passed`.
+- **Upstream follow-ups:** Disambiguate 4 `B1_ENTRIES` `display_gloss()` pairs in `scripts/backfill_lexemes_en_ar.py`; extend `TRAILING_TERMINATORS` (Arabic `،`/`؛`) and Arabic hamza/`ة`/`ى` folding in `backend/app/review/grading.py`; check `_with_authored_variants` for `word_order` in `backend/app/practice/service.py`; align `en-ar` `u37` `(to a woman)` / dropped-`فـ` overlay variants.
