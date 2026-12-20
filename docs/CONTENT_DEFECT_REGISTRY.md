@@ -4045,3 +4045,15 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+## Wave 57 Fresh-Context Practice Review (`en-hi` B1 Units 11-19, 2026-12-07)
+
+- **Scope:** `docs/content/practice/en-hi/b1_unit11.yaml` through `b1_unit19.yaml` (9 files, 145 lexemes across 27 lessons; completes `en-hi` B1 and all `en-*` B1 practice reviews).
+- **Fixes applied:**
+  - Removed banned terminology in baseline `review.notes` (`9 -> 0`), set `status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and synced `L10` (`removed unused hi_b1_u11` in `u11`) and `slot_presets` 1:1 with used slots (`0` YAML booleans, `0` curly quotes, `0` banned terms).
+  - Included omitted `preposition` lexemes (`लिए` in `u12`, `ने` in `u14`, `तक` in `u18`) in `R`/`Match` slots, partitioned within-slot `display_gloss()` collisions across disjoint `choose`/`listen`/`match` buckets (`u12` `बोलता`/`बोलती`, `सके`/`सकें`; `u13` `पहुँचता`/`पहुँचती`, `जाऊँगा`/`जाऊँगी`; `u17` `चाहूँगा`/`चाहूँगी`; `93 -> 0`), narrowed `translate.003` strictly to unstripped, globally unique tokens (`STRIP=81, COL=24 -> 0`), dropped unsafe `U15 L02` `translate.003`, and authored unique contextual sentences (`100%` across `ALL`/`R`/`Match`/`S`/`P` and every lesson, `DUP_SENT=119 -> 0`).
+  - Converted all 31 legacy `({hint})`/`hint:`/`slot_rendering` `fill_in_blank` templates to clean inline cues with `ड़`/`ढ़`->`ड`/`ढ` variants, stripped internal punctuation and trailing terminators `[।.!?]+$` from `word_order` tiles (`INT=28, TRL=87, MISMATCH=84 -> 0`), fixed `u12 lesson02` `'sकूँ'` -> `'सकूँ'` (`8` templates), removed untaught `'वो'` / `u17` variants (`UNTAUGHT=31 -> 0`) and nukta/comma-only redundant variants (`REDUNDANT=2 -> 0`), aligned `u12 lesson02.translate.008`, added feminine alternates in `u14`/`u15`/`u18`, and added explicit register/gender cues.
+- **Verification:** Gate 1 `0 error(s), 0 warning(s)`, Gate 2 `usc=0, fib=0, slot_floor=0`, Integrity `self_ref=0, suppress=0`, Hygiene `0 fails` (`661 -> 0`, `curly=0`, `banned=0`), Gate 5 `25 passed`.
+- **Upstream follow-ups:** Add Devanagari dandas `।`/`॥` to `TRAILING_TERMINATORS`/`INTERNAL_PUNCTUATION` and review `ड़`/`ढ़` folding in `backend/app/review/grading.py`; wire `_with_authored_variants` for `word_order` in `backend/app/practice/service.py`; disambiguate colliding `display_gloss()` entries and include `preposition` in `scripts/backfill_lexemes_en_hi.py`.
