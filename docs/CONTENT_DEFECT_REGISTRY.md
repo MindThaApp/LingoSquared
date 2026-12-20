@@ -4045,3 +4045,28 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-07 — Fresh-context review: `en-de` A1 practice packs (`a1_unit01`–`a1_unit10`)
+
+Branch: `content/review-de-a1-01-10-practice-20261207` (Draft PR #422).
+Scope: 10 curated `en-de` A1 practice packs (`docs/content/practice/en-de/a1_unit01.yaml` through `a1_unit10.yaml`).
+
+Defects found and fixed:
+- **Nested-parenthesis `fill_in_blank` cues (10):** replaced `({hint})` with clean literal cues and removed `slot_rendering` + `hint` slots where the shared lexeme gloss contained parenthetical notes:
+  - `a1_unit01.lesson03.fill.004`: `(to you, informal)`
+  - `a1_unit02.lesson04.fill.004`: `(come)`; `a1_unit02.lesson01.fill.005`: `(are called)`
+  - `a1_unit04.lesson03.fill.004`: `(have)`
+  - `a1_unit05.lesson03.fill.005`: `(at)`
+  - `a1_unit06.lesson04.fill.012`: `(your, formal)`
+  - `a1_unit07.lesson02.fill.012`: `(a)`; `a1_unit07.lesson04.fill.013`: `(comes to)`
+  - `a1_unit10.lesson02.fill.010`: `(can)`; `a1_unit10.lesson04.fill.014`: `(turn off)`
+- **Clean curated packs verified (3):** `a1_unit03`, `a1_unit08`, and `a1_unit09` had zero pool, cue, register, or feedback defects.
+- **Review metadata:** updated all 10 packs to `status: reviewed`, `fresh_context: "true"`.
+
+Verification (Gates 1-5):
+- Gate 1 (`compile_content.py practice-validate` on `a1_unit01`–`a1_unit10`): `Validation complete: 0 error(s), 0 warning(s).`
+- Gate 2 (scoped `a1_unit01`–`a1_unit10` audit): `PUS=0`, `FIB_E=0`, `FIB_W=0`, `NESTED=0`, `FORMAL=0`, `REV=0`, `SCHEMA=0`.
+- Gate 3 (`_answer_leakage_check.py` with `CSafeLoader`): `answer-leakage: 0 hit(s) (172 allowlisted)`.
+- Gate 4 (`check_lexeme_lengths.check_specs` over 27 `scripts/backfill_lexemes*de*.py` sources): `checked 27 backfill sources, 0 problem(s)`.
+- Gate 5 (`pytest -q` over 8 practice/checker test suites): `25 passed in 0.28s`.
+
