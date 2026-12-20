@@ -4045,3 +4045,62 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-06 — `en-nl` A2 units 102–108 fresh-context review (branch `content/review-nl-a2-102-108-20261206`)
+
+Scope: grammar-led `en-nl` A2 units 102–108 (21 files: 7 `realizations/nl`,
+7 `overlays/en-nl`, 7 `practice/en-nl`, covering A2 units 102 through the A2
+capstone unit 108). Realization text was verified for canon (Lotte/Omar/Noor,
+informal *jij/je*, Omar's family facts in u105/u108), dialogue audio turn
+alignment, and `introduced_tokens` with zero breaking target-text edits;
+all 14 open native questions across units 102–108 were confirmed and recorded
+in each unit's `review.notes`.
+
+Defect classes fixed across the 7 units:
+- **False or overstated teaching rules.** Unit 107 `gn_voltooid` falsely claimed
+  *heb* + past participle is "(reading only)" and "you do not need to write it
+  yet", contradicting `lesson05.exercise07.dictee_afslaan` where learners type
+  it directly. Unit 108 `gn_regelmatig` falsely claimed regular *-de(n)* comes
+  later (u108 is the A2 capstone; *-de(n)* was covered in u83), and
+  `gn_deelwoorden` overstated that regular participles end in *-t* without
+  noting *-d*.
+- **English calque and meta-instruction phrasing.** Unit 103 used the Dutch
+  calque `in the weekend` -> `at the weekend` in two places. Units 102, 103,
+  104, and 106 tightened meta-instruction wording referencing "numbered
+  requirements/items".
+- **Untranslated inline target italics and punctuation.** Wrapped bare inline
+  Dutch tokens (`*het*-word(s)`, `*de*-words`, `*niet*`, `*omdat*`, `*helaas*`,
+  `*eten*`, `*kopen*`, `*heb ... gemaakt*`, etc.) across overlays u102–108, and
+  removed stray trailing periods after italicized sentences (u102 `respond_booked`,
+  u107 L41).
+- **Missing accepted-answer variants and strict-comma dictations.** Added stressed
+  pronoun variants (*jij* in u107 `schrijf_mee`, *zij* in u108 `schrijf_twee`),
+  period-after-*graag* variants in u107 `vertaal_graag`, period variants in u107
+  `vertaal_bedankt` and u104 `vertaal_boek`, *Morgen ga ik ze terugbrengen* in
+  u104 `schrijf_twee`, and 6 question-mark-without-period variants in u105
+  `write_two`. Migrated comma-containing dictations (`dictee_boek` u104,
+  `dictee_ziek` u106, `dictee_afslaan` u107, `dictee_twee` u108) from
+  `correct_response` to `accepted_answers` (accepting comma and comma-free
+  forms with `orthography_strict: true`).
+- **Practice-pack backfill bleed, wrong-sense glosses, and capitalized
+  duplicates.** Narrowed `&unit_word` (`part_of_speech` + `include_tags`) in all
+  7 `practice/en-nl` packs and aligned feedback frames (`*{item}*`):
+  - u102: `[noun, adjective]` over 5 tags (24 unit / 31 course items), excluding
+    wrong-person `ken`, wrong-sense `toch`, duplicate `heb/Heb`, and cross-unit
+    bleed nouns/verbs.
+  - u103: dropped `busy_morning_reading` (60+ bleed tokens); `[adjective, adverb]`
+    over 4 tags (19 / 23 items), excluding `was`, `vervelen`, `hand`, `haast`.
+  - u104: `[noun]` over 4 tags (13 / 24 items), dropping `er_plus_preposition`
+    and `stressed_unstressed_object_pronouns` (wrong-sense `schrijven/schrijf`,
+    `kijken`, `over`, duplicate `Bloemen`/`Heb`).
+  - u105: dropped `posture_verbs_progressive`; `[noun, adjective, adverb]` over 3
+    tags (9 / 13 items), excluding `bank` ("the bank"), `was` ("do the dishes"),
+    `bent`, `doe`, `eten` ("to eat" vs noun), `zit`.
+  - u106: `[noun, adjective]` over 3 tags (14 / 24 items), excluding `was`,
+    `schrijven`, `kijken`, `bezoek`, `zal`, `blijven`, and capitalized duplicates.
+  - u107: dropped `holiday_dialogue` (56 A2 bleed tokens) and `invitation_reading`
+    (A1 `unit01–11` bleed + duplicates); `[noun]` over 4 tags (12 / 23 items).
+  - u108: `[verb, adjective]` over 4 tags (12 / 24 items), excluding receptive
+    pluperfect `hadden`, wrong-sense `bus`/`was`/`nam`, and duplicate `Daarna`.
+  All underlying lexeme backfill defects were documented in `practice`
+  `review.notes` (backfill scripts left untouched).
