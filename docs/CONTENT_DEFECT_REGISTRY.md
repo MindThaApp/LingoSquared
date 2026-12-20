@@ -4045,3 +4045,73 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-06 — `en-fa` A2 units 19 (practice) and 22–24 fresh-context review (branch `content/review-fa-a2-19-22-24-20261206`)
+Scope: 10 files (`docs/content/practice/en-fa/a2_unit19.yaml` plus full
+realization, overlay, and practice sets for units 22–24). Realization edits in
+`docs/content/realizations/fa/` touch `review:` metadata and notes only (`status:
+reviewed`, `required_next_reviewer: native_fa` preserved, target text and
+`introduced_tokens` untouched) so all five sibling `*-fa-a2` manifests
+(`es-fa-a2`, `it-fa-a2`, `nl-fa-a2`, `prs-fa-a2`, `ru-fa-a2`) remain valid.
+Practice template counts: `u19 35→35`, `u22 33→28` (dropped `order.021/022`,
+`fill.023/024`, `translate.030`), `u23 34→34`, `u24 30→29` (dropped
+`translate.026`). All reviewed practice packs set `fresh_context: 'true'` and
+preserve `required_next_reviewer: native_speaker_review`.
+
+Defect classes fixed (all compiled prior to review):
+- **Meta-grammar & card-header practice templates dropped.** Removed 4 u22
+  templates drilling the meta-grammar sentence *نفی به فعل سبک می‌چسبه* with
+  untaught terminology (*نفی*) plus card-header phrase-group translation items
+  `u22 translate.030` and `u24 translate.026`.
+- **Misleading feedback & pre-answer imperatives.** Rewrote `u19 choose.006/007/009`
+  (vowel-initial *اومدم → نیومدم*, question-word *چیکار*, bare stem *رفت*) and
+  all 6 `matching_pairs` pre-answer imperatives; fixed `u22 listen_problem`
+  (referenced internal distractors) plus `choose.004/006`, `match.010`, and
+  `fill.017`; fixed `u23 recognize_nima_habit` ("distractors"), `match_dialogue`
+  ("clue"), `choose.003–005`, `match.011–013`, and `translate.028`; fixed `u24
+  choose.002` (combined lesson 1–2 verb pools) and removed ASCII-only `*you*`
+  emphasis in `u24 recognize_you`.
+- **Dictation feedback & reversed chronology.** Updated dictation feedback in
+  `u22 dictation_door_car`, `u23 dictation_yard`, and `u24 dictation_power` to
+  confirm what the learner heard; dropped the chronologically reversed variant on
+  `u22 order_called_started`.
+- **Underdetermined `fill_in_blank` & narrow matching POS.** Disambiguated 8
+  open-slot blanks with `english_gloss` `({hint})` cues (`u22 fill.017/020`,
+  `u23 fill.020–023`, `u24 fill.016/017`); expanded `u23 match.013` `&id005`
+  `part_of_speech` to `[noun, adverb]` so all six distinct pairs resolve.
+- **Missing natural Persian variants & redundant variants.** Added symmetric
+  *تو/توی* and verb-before-*به* variants in `u19 sentence.029/031/032/033`; added
+  colloquial *کلیدمو* variants in `u22 write_problem_sequence` and required
+  *امروز صبح* ('this morning') on `u22 sentence.031`; expanded pronoun, *به*, and
+  spoken-ending variants in `u23` (8 overlay exercises + `sentence.032`) and
+  removed duplicate `sentence.034` variant; expanded *به خونه*, *خونه*-order,
+  *یه کتاب*, and *چه کار* variants across `u24` (`01.06/02.06/03.06/04.05/06.05`,
+  `sentence.027/029`) and replaced duplicate/ZWNJ-redundant `sentence.030` variants.
+- **Missing gloss & inline token wrapping.** Added missing `'that / when'` gloss
+  for *که* in `u24 teach.incident_words`; wrapped bare Farsi tokens and `{item}`
+  placeholders in `*...*` across `u22 teach.sequence`, exercise instructions, and
+  practice feedback frames (`u19`, `u22–24`).
+
+Native flags & backfill notes (`scripts/` untouched):
+- Preserved all numbered `NATIVE QUESTIONS` and `NATIVE SPEAKER CHECK` items
+  (`u19` 6 practice items; `u22` 3 realization + 4 practice; `u23` 3 realization +
+  4 practice; `u24` 4 realization + 4 practice).
+- Flagged `u22` `lesson03.teach.negative_place` grammar-note tokens
+  `[می‌چسبه, فعل, سبک]` in `introduced_tokens` (left intact for sibling
+  manifests, excluded from practice production/order/fill) alongside existing
+  unit practice backfill notes on `روشن`/`نزدم`/`زدم`/`یادم`/`نوشتم`, `نه`/`می‌رفتم`/
+  `می‌کردیم`/`داشتیم`/`توی`/`وقتی`/`اونا`, and `درست`/`داشتم`/`داشتی`/`صبر`/`شدن`.
+
+Verification:
+- Per-unit & sibling checks (`verify_fa_unit.py 19 --practice-only` and `22, 23,
+  24 --siblings`): `en-fa-a2.txt` and all five sibling `*-fa-a2.txt` manifests
+  passed (`rc=0`, 0 errors, 0 unit warnings, 15 pre-existing u09/u10 warnings);
+  `practice-validate` passed (`rc=0`, 0 errors, 0 warnings across all 4 packs);
+  `pus`/`psc`/`fib`/`bugA` and learner-string/script hygiene reported 0 hits;
+  `compile_content.py compile` on `en-fa-a2.txt` to `/dev/null` exited `0`.
+- `_note_language_check.py`: `0 hit(s), 0 baselined, 0 new, 0 stale` (`rc=0`).
+- `_answer_leakage_check.py` (with `CSafeLoader`): `0 hit(s) (172 allowlisted)`
+  (`fa-prs 738` and `prs-fa 386` shared-language excluded; `rc=0`).
+- `check_lexeme_lengths.py` (with `CSafeLoader`): `194 backfill sources, 0 problems` (`rc=0`).
+- `pytest scripts/tests` across 3 sequential batches: `214 + 28 + 17 = 259 passed`, `0 failed`.
+
