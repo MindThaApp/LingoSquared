@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit42.reunions
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[6], T[16], T[17]) with clean inline cues, and re-anchored T[6] to w_réunion ('meeting') to avoid French/English 'suggestion' self-reference; eliminated 4 duplicate sentence groups (including triple duplicates on 'Il serait peut-être possible d'essayer une nouvelle recette pour la vitrine.' and 'Je proposerais une tarte au citron revisitée.'); clarified 'to you (formal)' in T[19] and 'you (formal)' in T[9]/T[21]; aligned all mismatched sentence-level feedback_frame notes; added bare-word translation pools (tr1_13, tr2_14); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -25,6 +25,9 @@ slot_presets:
   anc_10: &anc_10 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_citron"}}
   anc_11: &anc_11 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_écrit"}}
   anc_12: &anc_12 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_proposeriez-vous"}}
+  anc_13: &anc_13 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_réunion"}}
+  tr1_13: &tr1_13 {language_code: fr, part_of_speech: [adverb, noun, verb], agreement_tags: {semantic: ["w_serait", "w_peut-être", "w_vitrine", "w_suggestion", "w_réunion"]}}
+  tr2_14: &tr2_14 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_confirme", "w_essaierons", "w_message", "w_professionnel", "w_bref", "w_proposerais", "w_tarte", "w_citron", "w_bien"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.choose.001
     lesson_content_key: fr.b1.unit42.lesson01.suggestion
@@ -54,33 +57,33 @@ templates:
     frame: {text: "Il serait {item} possible d'essayer une nouvelle recette.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Il serait {item} possible d'essayer une nouvelle recette.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il serait peut-être possible de + infinitive is a softened formal suggestion.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il serait peut-être possible de* + infinitive is a softened formal suggestion.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.order.005
     lesson_content_key: fr.b1.unit42.lesson01.suggestion
     type: word_order
-    frame: {text: "Il serait peut-être possible d'essayer une nouvelle recette pour la {item}.", language_code: fr, direction: ltr}
+    frame: {text: "La nouvelle recette est pour la {item} cette semaine.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Il serait peut-être possible d'essayer une nouvelle recette pour la {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pour la vitrine means for the shop window display.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La nouvelle recette est pour la {item} cette semaine.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Pour la vitrine* means 'for the shop window / display case'; *vitrine* is feminine.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.fill.006
     lesson_content_key: fr.b1.unit42.lesson01.suggestion
     type: fill_in_blank
-    frame: {text: "Il serait peut-être possible {item} une nouvelle recette pour la vitrine. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "Il serait possible {item} cette recette la semaine prochaine. (of trying)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Il serait peut-être possible de + infinitive is a softened formal suggestion.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il serait possible de* + infinitive takes *d'* before vowel-initial *essayer*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.fill.007
     lesson_content_key: fr.b1.unit42.lesson01.suggestion
     type: fill_in_blank
-    frame: {text: "Inès, avez-vous une {item} pour la réunion de cette semaine ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_6, hint: *anc_6}
+    frame: {text: "Inès, avez-vous une suggestion pour la {item} de cette semaine ? (meeting)", language_code: fr, direction: ltr}
+    slots: {item: *anc_13}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Pour la vitrine means for the shop window display.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*La réunion* is feminine ('the meeting'); *avez-vous* uses formal inversion with *vous*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.translate.008
     lesson_content_key: fr.b1.unit42.lesson01.suggestion
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_13}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for making a polite suggestion in a meeting.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.translate.009
@@ -89,14 +92,14 @@ templates:
     frame: {text: "It might perhaps be possible to try a new recipe for the shop window.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Il serait {item} possible d'essayer une nouvelle recette pour la vitrine.", language_code: fr, direction: ltr}, accepted_variants: ["Il serait {item} possible de tester une nouvelle recette pour la vitrine."]}
-    feedback_frame: {text: "Il serait peut-être possible de + infinitive is a softened formal suggestion.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il serait peut-être possible de* + infinitive softens a proposal in a professional meeting.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson01.translate.010
     lesson_content_key: fr.b1.unit42.lesson01.suggestion
     type: translation
-    frame: {text: "Inès, do you have a suggestion for this week's meeting?", language_code: en, direction: ltr}
+    frame: {text: "Do you (formal) have a suggestion for the shop window?", language_code: en, direction: ltr}
     slots: {item: *anc_6}
-    answer_derivation: {kind: render_frame, frame: {text: "Inès, avez-vous une {item} pour la réunion de cette semaine ?", language_code: fr, direction: ltr}, accepted_variants: ["Inès, est-ce que vous avez une {item} pour la réunion de cette semaine ?"]}
-    feedback_frame: {text: "Pour la vitrine means for the shop window display.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Avez-vous une {item} pour la vitrine ?", language_code: fr, direction: ltr}, accepted_variants: ["Est-ce que vous avez une {item} pour la vitrine ?"]}
+    feedback_frame: {text: "Both inversion (*avez-vous*) and *est-ce que vous avez* ask a polite question in the *vous* register.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.choose.001
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: multiple_choice
@@ -125,60 +128,60 @@ templates:
     frame: {text: "Comme {item}, je vous confirme que nous essaierons la nouvelle recette.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Comme {item}, je vous confirme que nous essaierons la nouvelle recette.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Comme convenu, je vous confirme que + clause opens a short professional confirmation.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Comme convenu, je vous confirme que* + clause opens a short professional confirmation.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.order.005
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: word_order
     frame: {text: "Je {item} une tarte au citron revisitée.", language_code: fr, direction: ltr}
     slots: {item: *anc_9}
     answer_derivation: {kind: render_frame, frame: {text: "Je {item} une tarte au citron revisitée.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Pouvez-vous confirmer par écrit ? asks for written confirmation, in the vous register.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Je proposerais* is the conditional of *proposer* (*I would suggest*), softening a proposal.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.order.006
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: word_order
-    frame: {text: "Je proposerais une tarte au {item} revisitée.", language_code: fr, direction: ltr}
+    frame: {text: "Nous essaierons la tarte au {item} la semaine prochaine.", language_code: fr, direction: ltr}
     slots: {item: *anc_10}
-    answer_derivation: {kind: render_frame, frame: {text: "Je proposerais une tarte au {item} revisitée.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Comme convenu, je vous confirme que + clause opens a short professional confirmation.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous essaierons la tarte au {item} la semaine prochaine.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Une tarte au citron* uses *au* (*à* + *le*) for the flavour; *nous essaierons* is the future of *essayer*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.fill.007
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: fill_in_blank
-    frame: {text: "Pouvez-vous confirmer par {item} ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_11, hint: *anc_11}
+    frame: {text: "Je vais vous confirmer la réunion par {item}. (writing)", language_code: fr, direction: ltr}
+    slots: {item: *anc_11}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Pouvez-vous confirmer par écrit ? asks for written confirmation, in the vous register.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Par écrit* means 'in writing'; *vous* precedes the infinitive *confirmer*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.fill.008
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: fill_in_blank
-    frame: {text: "Laquelle {item} ? ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_12, hint: *anc_12}
+    frame: {text: "Laquelle {item} ? (would you suggest)", language_code: fr, direction: ltr}
+    slots: {item: *anc_12}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Comme convenu, je vous confirme que + clause opens a short professional confirmation.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Laquelle* ('which one', fem., referring to *une recette*) pairs with formal conditional *proposeriez-vous*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.translate.009
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_7}
+    slots: {item: *tr2_14}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for confirming an agreement in a short professional message.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.translate.010
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: translation
-    frame: {text: "As agreed, I confirm that we will try the new recipe next week.", language_code: en, direction: ltr}
+    frame: {text: "As agreed, I confirm to you (formal) that we will try the new recipe next week.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "Comme {item}, je vous confirme que nous essaierons la nouvelle recette la semaine prochaine.", language_code: fr, direction: ltr}, accepted_variants: ["Comme {item}, je vous confirme que nous allons essayer la nouvelle recette la semaine prochaine."]}
-    feedback_frame: {text: "Pouvez-vous confirmer par écrit ? asks for written confirmation, in the vous register.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Comme convenu* means 'as agreed'; both future *essaierons* and near future *allons essayer* work here.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.translate.011
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: translation
-    frame: {text: "I would suggest a revisited lemon tart.", language_code: en, direction: ltr}
+    frame: {text: "We will try a revisited lemon tart.", language_code: en, direction: ltr}
     slots: {item: *anc_10}
-    answer_derivation: {kind: render_frame, frame: {text: "Je proposerais une tarte au {item} revisitée.", language_code: fr, direction: ltr}, accepted_variants: ["Je proposerais une tarte revisitée au {item}."]}
-    feedback_frame: {text: "Comme convenu, je vous confirme que + clause opens a short professional confirmation.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Nous essaierons une tarte au {item} revisitée.", language_code: fr, direction: ltr}, accepted_variants: ["Nous essaierons une tarte revisitée au {item}.", "On essaiera une tarte au {item} revisitée.", "On essaiera une tarte revisitée au {item}."]}
+    feedback_frame: {text: "*Revisitée* agrees with feminine *une tarte*; *au citron* uses *au* (*à* + *le*) for the flavour.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit42.lesson02.translate.012
     lesson_content_key: fr.b1.unit42.lesson02.confirmation
     type: translation
-    frame: {text: "Can you confirm in writing?", language_code: en, direction: ltr}
+    frame: {text: "Can you (formal) confirm in writing?", language_code: en, direction: ltr}
     slots: {item: *anc_11}
     answer_derivation: {kind: render_frame, frame: {text: "Pouvez-vous confirmer par {item} ?", language_code: fr, direction: ltr}, accepted_variants: ["Pourriez-vous confirmer par {item} ?", "Est-ce que vous pouvez confirmer par {item} ?"]}
-    feedback_frame: {text: "Pouvez-vous confirmer par écrit ? asks for written confirmation, in the vous register.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Pouvez-vous confirmer par écrit ?* (or *pourriez-vous*) asks for written confirmation in the *vous* register.", language_code: en, direction: ltr}

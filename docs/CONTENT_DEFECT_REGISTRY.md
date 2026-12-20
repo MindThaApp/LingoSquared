@@ -4045,3 +4045,41 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 - en-fr B1 practice review (Wave 43, fresh-context review; branch content/review-fr-b1-35-43-practice-20261207)
+Scope: `docs/content/practice/en-fr/b1_unit35.yaml` through `b1_unit43.yaml`
+(9 files, fresh-context audit against `docs/content/realizations/fr/b1_unit35..43_*.yaml`,
+`docs/content/overlays/en-fr/b1_unit35..43.yaml`, and `scripts/backfill_lexemes_en_fr.py`).
+
+Summary of fixes:
+- Headers (`review:`, line 6): updated all 9 packs to `status: reviewed`,
+  `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and
+  `2026-12-07` notes.
+- Duplicate sentences & FIB cues: eliminated all `41` duplicate target-sentence
+  groups across exercise types (including triple duplicates in u35-u39/u41-u42
+  and a 5-way duplicate in u43) and replaced all `27` `({hint})` + duplicate
+  `hint:` FIB slots with clean inline English cues `(cue)` (re-anchoring u42
+  `T[6]` to `w_réunion` to avoid French/English `suggestion` self-reference).
+- Feedback, grammar & variants: aligned sentence-level `feedback_frame` strings
+  with `*French*` italics (fixing ungrammatical `*de s'entraîner*` with *tu*
+  in u37 `T[15,17,20]`), completed subordinate fragment `T[3]` and fixed
+  `'Even if'` -> `'Even though'` (`T[7]`) and spurious `, donc.` (`T[18]`) in
+  u40, clarified `(the oven)` in u36 and `'you (formal)'` in u42, and added
+  masc. `fier` and polite conditional *je souhaiterais* variants in u41.
+- Pools & `tag_schema` sync: resolved `display_gloss()` collisions (`'to train'`
+  for `m'entraîner`/`t'entraîner` in u37 `mat_2`, `'learned'` for `appris`/`apprise`
+  in u43 `rec1_1`/`mat_2`), excluded stale A2 `w_raté` (`'missed'`) from u37
+  pools while keeping `'failed'` (`anc_12` `T[9]`), added bare-word `tr*` pools
+  in u35-u42, and kept `L10` `tag_schema` and `slot_presets` in exact 1:1 sync.
+
+Follow-ups outside pack scope: `scripts/backfill_lexemes_en_fr.py` (`B1_REGLOSS`
+for `raté` u37 `'failed; missed'`, context-scoped `emploi`/`par` u35, numeric
+POS for `quinze`/`deux`/`trois` u39, `m'a`/`t'a` POS parity u43, elided tokens),
+and comparing `display_gloss()` in runtime `_same_gloss_lexemes`
+(`backend/app/practice/service.py`).
+
+Verification: `compile_content.py practice-validate --pack ...` (`0` errors/warnings),
+`/tmp/gate2_check.py en-fr` (`packs=9, usc=0, fib=0, slot_floor=0`),
+`/tmp/verify_pack_integrity.py en-fr` (`packs=9, self_ref=0, suppress=0`), and
+Gate 5 8-module `pytest` suite (`25 passed`).
+

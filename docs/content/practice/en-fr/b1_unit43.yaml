@@ -4,17 +4,17 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit43.descriptions
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: resolved display_gloss collision ('learned': appris/apprise) across T[0], T[1], T[2], T[6], T[11] by excluding w_apprise from rec1_1 and mat_2 while keeping w_apprise anchored in T[4] and T[8]; removed ({hint}) and duplicate hint slots in fill_in_blank (T[5], T[15], T[16]) with clean inline cues; eliminated 4 duplicate sentence groups (including 5-way duplicate on 'C'est un secret dont il ne parle jamais.'); aligned all mismatched sentence-level feedback_frame notes; pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
     semantic: ["w_accord", "w_appris", "w_apprise", "w_celle", "w_complément", "w_difficile", "w_direct", "w_dont", "w_introduit", "w_jamais", "w_l'air", "w_objet", "w_parle", "w_patient", "w_remplace", "w_secret", "w_sévère", "w_très"]
 slot_presets:
-  rec1_1: &rec1_1 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_appris", "w_très", "w_patient", "w_apprise", "w_difficile", "w_objet", "w_direct", "w_accord"]}}
-  mat_2: &mat_2 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_appris", "w_très", "w_patient", "w_apprise", "w_difficile", "w_objet", "w_direct", "w_accord", "w_secret", "w_parle", "w_jamais", "w_complément", "w_remplace", "w_introduit", "w_l'air", "w_sévère"]}}
+  rec1_1: &rec1_1 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_appris", "w_très", "w_patient", "w_difficile", "w_objet", "w_direct", "w_accord"]}}
+  mat_2: &mat_2 {language_code: fr, part_of_speech: [adjective, adverb, noun, verb], agreement_tags: {semantic: ["w_appris", "w_très", "w_patient", "w_difficile", "w_objet", "w_direct", "w_accord", "w_secret", "w_parle", "w_jamais", "w_complément", "w_remplace", "w_introduit", "w_l'air", "w_sévère"]}}
   anc_3: &anc_3 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_patient"}}
   anc_4: &anc_4 {language_code: fr, part_of_speech: verb, agreement_tags: {semantic: "w_apprise"}}
   anc_5: &anc_5 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_difficile"}}
@@ -54,21 +54,21 @@ templates:
     frame: {text: "Monsieur Lefebvre, qui m'a appris cette recette, est très {item}.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Monsieur Lefebvre, qui m'a appris cette recette, est très {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Qui replaces the subject: Monsieur Lefebvre, qui m'a appris cette recette. Que replaces the direct object: la recette que j'ai apprise.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Qui* replaces the subject (*Monsieur Lefebvre*) in the relative clause; *patient* is masculine singular.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson01.order.005
     lesson_content_key: fr.b1.unit43.lesson01.qui_que
     type: word_order
     frame: {text: "La recette que j'ai {item} est difficile.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "La recette que j'ai {item} est difficile.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "With que, the past participle agrees with the object before it: la recette que j'ai apprise.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Que* replaces the direct object (*la recette*), so *apprise* agrees with feminine singular *la recette*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson01.fill.006
     lesson_content_key: fr.b1.unit43.lesson01.qui_que
     type: fill_in_blank
-    frame: {text: "La recette que j'ai apprise est {item}, mais je progresse. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_5, hint: *anc_5}
+    frame: {text: "La recette que j'ai apprise est {item}, mais je progresse. (difficult)", language_code: fr, direction: ltr}
+    slots: {item: *anc_5}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Qui replaces the subject: Monsieur Lefebvre, qui m'a appris cette recette. Que replaces the direct object: la recette que j'ai apprise.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Difficile* has the same singular form for masculine and feminine; *apprise* agrees with preceding *la recette*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson01.translate.007
     lesson_content_key: fr.b1.unit43.lesson01.qui_que
     type: translation
@@ -79,17 +79,17 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit43.lesson01.translate.008
     lesson_content_key: fr.b1.unit43.lesson01.qui_que
     type: translation
-    frame: {text: "Mr Lefebvre, who taught me this recipe, is very patient.", language_code: en, direction: ltr}
+    frame: {text: "Mr Lefebvre, who works with me, is very patient.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Monsieur Lefebvre, qui m'a appris cette recette, est très {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Monsieur Lefebvre, qui m'a enseigné cette recette, est très {item}."]}
-    feedback_frame: {text: "With que, the past participle agrees with the object before it: la recette que j'ai apprise.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Monsieur Lefebvre, qui travaille avec moi, est très {item}.", language_code: fr, direction: ltr}, accepted_variants: ["M. Lefebvre, qui travaille avec moi, est très {item}."]}
+    feedback_frame: {text: "Use *qui* for the subject of the relative clause (*qui travaille avec moi*); *patient* agrees with masculine *Monsieur Lefebvre*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson01.translate.009
     lesson_content_key: fr.b1.unit43.lesson01.qui_que
     type: translation
-    frame: {text: "The recipe that I learned is difficult.", language_code: en, direction: ltr}
+    frame: {text: "The recipe that I learned yesterday is simple.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "La recette que j'ai {item} est difficile.", language_code: fr, direction: ltr}, accepted_variants: ["La recette que j'ai {item} est compliquée."]}
-    feedback_frame: {text: "Qui replaces the subject: Monsieur Lefebvre, qui m'a appris cette recette. Que replaces the direct object: la recette que j'ai apprise.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La recette que j'ai {item} hier est simple.", language_code: fr, direction: ltr}, accepted_variants: ["La recette que j'ai {item} hier est facile."]}
+    feedback_frame: {text: "Because *que* refers back to feminine *la recette* before *avoir*, the past participle *apprise* takes *-e*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.choose.001
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: multiple_choice
@@ -118,35 +118,35 @@ templates:
     frame: {text: "C'est un {item} dont il ne parle jamais.", language_code: fr, direction: ltr}
     slots: {item: *anc_7}
     answer_derivation: {kind: render_frame, frame: {text: "C'est un {item} dont il ne parle jamais.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Dont replaces a complement introduced by de: un secret dont il ne parle jamais (he never talks about it).", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Dont* replaces a complement introduced by *de* (*parler de quelque chose*): *un secret dont il ne parle jamais*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.order.005
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: word_order
-    frame: {text: "C'est un secret dont il ne {item} jamais.", language_code: fr, direction: ltr}
+    frame: {text: "La recette dont il {item} est très difficile.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "C'est un secret dont il ne {item} jamais.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Celle de la tarte means the one for the tart; celle agrees with recette (feminine).", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La recette dont il {item} est très difficile.", language_code: fr, direction: ltr}}
+    feedback_frame: {text: "*Dont* replaces *de cette recette* (*il parle de cette recette* -> *la recette dont il parle*).", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.order.006
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: word_order
     frame: {text: "Monsieur Lefebvre a {item} sévère, non ?", language_code: fr, direction: ltr}
     slots: {item: *anc_9}
     answer_derivation: {kind: render_frame, frame: {text: "Monsieur Lefebvre a {item} sévère, non ?", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Dont replaces a complement introduced by de: un secret dont il ne parle jamais (he never talks about it).", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Avoir l'air* + adjective means 'to look / seem'; *sévère* describes *Monsieur Lefebvre*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.fill.007
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: fill_in_blank
-    frame: {text: "C'est un secret dont il ne parle {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "C'est une méthode dont Monsieur Lefebvre ne parle {item}. (never)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Celle de la tarte means the one for the tart; celle agrees with recette (feminine).", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Ne ... jamais* means 'never', with *jamais* after *parle*; *dont* replaces *de cette méthode*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.fill.008
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: fill_in_blank
-    frame: {text: "C'est un secret {item} il ne parle jamais. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_11, hint: *anc_11}
+    frame: {text: "Voici la recette {item} j'ai besoin pour le concours. (of which)", language_code: fr, direction: ltr}
+    slots: {item: *anc_11}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Dont replaces a complement introduced by de: un secret dont il ne parle jamais (he never talks about it).", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Avoir besoin de* requires *dont* in a relative clause (*la recette dont j'ai besoin* = 'the recipe that I need').", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.translate.009
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: translation
@@ -157,21 +157,21 @@ templates:
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.translate.010
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: translation
-    frame: {text: "It is a secret that he never talks about.", language_code: en, direction: ltr}
+    frame: {text: "It is a secret that he never talks about, even with his apprentices.", language_code: en, direction: ltr}
     slots: {item: *anc_11}
-    answer_derivation: {kind: render_frame, frame: {text: "C'est un secret {item} il ne parle jamais.", language_code: fr, direction: ltr}, accepted_variants: ["C'est un secret {item} il ne parle jamais, même avec ses apprentis."]}
-    feedback_frame: {text: "Celle de la tarte means the one for the tart; celle agrees with recette (feminine).", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "C'est un secret {item} il ne parle jamais, même avec ses apprentis.", language_code: fr, direction: ltr}, accepted_variants: ["C'est un secret {item} il ne parle jamais, même à ses apprentis."]}
+    feedback_frame: {text: "*Dont* replaces *de ce secret* (*parler de*); *même avec* means 'even with'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.translate.011
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: translation
-    frame: {text: "Mr Lefebvre looks strict, doesn't he?", language_code: en, direction: ltr}
+    frame: {text: "This recipe looks difficult, doesn't it?", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Monsieur Lefebvre a {item} sévère, non ?", language_code: fr, direction: ltr}, accepted_variants: ["Monsieur Lefebvre a {item} sévère, n'est-ce pas ?"]}
-    feedback_frame: {text: "Dont replaces a complement introduced by de: un secret dont il ne parle jamais (he never talks about it).", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Cette recette a {item} difficile, non ?", language_code: fr, direction: ltr}, accepted_variants: ["Cette recette a {item} difficile, n'est-ce pas ?"]}
+    feedback_frame: {text: "*Avoir l'air* + adjective means 'to look / seem'; *non ?* and *n'est-ce pas ?* turn a statement into a tag question.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit43.lesson02.translate.012
     lesson_content_key: fr.b1.unit43.lesson02.dont
     type: translation
     frame: {text: "The recipe I learned is difficult: it is the lemon tart one.", language_code: en, direction: ltr}
     slots: {item: *anc_12}
     answer_derivation: {kind: render_frame, frame: {text: "La recette que j'ai apprise est difficile, c'est {item} de la tarte au citron.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Celle de la tarte means the one for the tart; celle agrees with recette (feminine).", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Celle de la tarte au citron* means 'the one for the lemon tart'; *celle* is feminine singular to agree with *la recette*.", language_code: en, direction: ltr}

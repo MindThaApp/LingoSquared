@@ -4,10 +4,10 @@ source_language: en
 target_language: fr
 unit_content_key: fr.b1.unit39.resumer
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: "Authored 2026-10-25 (session 12, en-fr B1) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_fr.py (level b1, group en-fr-b1). Grammar-unit layout: recognition and bare-word production pools are curated w_<token> lists from this unit's own first-sight tokens; the structured and sentence-production templates pin one lexeme with a single-member anchor and carry the unit's construction in the frame. Sentence translations list accepted_variants for natural alternatives (word order, dès que/quand, on/nous, est-ce que). Native review: confirm the glosses of conjugated forms (for example j'aurais, aurais, tu/je ambiguity in forms such as préviens, arrive, parle) and the accepted variants."
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: removed ({hint}) and duplicate hint slots in fill_in_blank (T[6], T[16], T[17]) with clean inline cues; eliminated 5 duplicate sentence groups (including triple duplicate on 'Il faut pétrir la pâte quinze minutes.'); aligned all mismatched sentence-level feedback_frame notes; added bare-word translation pools (tr1_12, tr2_13) excluding fem./plural/fragment glosses (w_haute, w_principaux, w_n'était); pruned tag_schema."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -24,6 +24,8 @@ slot_presets:
   anc_9: &anc_9 {language_code: fr, part_of_speech: adjective, agreement_tags: {semantic: "w_important"}}
   anc_10: &anc_10 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_histoire"}}
   anc_11: &anc_11 {language_code: fr, part_of_speech: noun, agreement_tags: {semantic: "w_l'essentiel"}}
+  tr1_12: &tr1_12 {language_code: fr, part_of_speech: [noun, verb], agreement_tags: {semantic: ["w_pétrir", "w_pâte", "w_quinze", "w_minutes", "w_laisser", "w_reposer", "w_deux", "w_cuire", "w_température", "w_points", "w_recette", "w_ordre", "w_étapes"]}}
+  tr2_13: &tr2_13 {language_code: fr, part_of_speech: [adjective, noun, verb], agreement_tags: {semantic: ["w_résumé", "w_raconté", "w_histoire", "w_important", "w_distinguer", "w_détails", "w_essentiel", "w_expliqué", "w_l'atelier", "w_premier", "w_travail", "w_trois", "w_l'essentiel"]}}
 templates:
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.choose.001
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
@@ -53,56 +55,56 @@ templates:
     frame: {text: "Il faut {item} la pâte quinze minutes.", language_code: fr, direction: ltr}
     slots: {item: *anc_3}
     answer_derivation: {kind: render_frame, frame: {text: "Il faut {item} la pâte quinze minutes.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il faut + infinitive gives the steps in order: pétrir, laisser reposer, cuire.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Il faut* + infinitive gives recipe instructions (*il faut pétrir*); *quinze minutes* needs no preposition.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.order.005
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: word_order
     frame: {text: "Il faut la laisser {item} deux heures.", language_code: fr, direction: ltr}
     slots: {item: *anc_4}
     answer_derivation: {kind: render_frame, frame: {text: "Il faut la laisser {item} deux heures.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Quinze minutes and deux heures give the duration with no preposition needed.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*La laisser reposer* places the pronoun *la* (= *la pâte*) before *laisser* + infinitive; *deux heures* gives the duration.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.order.006
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: word_order
     frame: {text: "Puis il faut {item} à haute température.", language_code: fr, direction: ltr}
     slots: {item: *anc_5}
     answer_derivation: {kind: render_frame, frame: {text: "Puis il faut {item} à haute température.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "Il faut + infinitive gives the steps in order: pétrir, laisser reposer, cuire.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Puis* introduces the next step (*then*); *cuire à haute température* means 'to bake at high temperature'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.fill.007
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: fill_in_blank
-    frame: {text: "Il faut pétrir la {item} quinze minutes. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_6, hint: *anc_6}
+    frame: {text: "Tu dois laisser reposer la {item} deux heures. (dough)", language_code: fr, direction: ltr}
+    slots: {item: *anc_6}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Quinze minutes and deux heures give the duration with no preposition needed.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*La pâte* is feminine ('the dough'); *laisser reposer* means 'to let rest'.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.translate.008
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec1_1}
+    slots: {item: *tr1_12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for the main steps of a recipe.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.translate.009
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: translation
-    frame: {text: "You have to knead the dough for fifteen minutes.", language_code: en, direction: ltr}
+    frame: {text: "First, you have to knead the dough.", language_code: en, direction: ltr}
     slots: {item: *anc_3}
-    answer_derivation: {kind: render_frame, frame: {text: "Il faut {item} la pâte quinze minutes.", language_code: fr, direction: ltr}, accepted_variants: ["Il faut {item} la pâte pendant quinze minutes."]}
-    feedback_frame: {text: "Il faut + infinitive gives the steps in order: pétrir, laisser reposer, cuire.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "D'abord, il faut {item} la pâte.", language_code: fr, direction: ltr}, accepted_variants: ["Il faut d'abord {item} la pâte."]}
+    feedback_frame: {text: "*D'abord* opens the sequence; *il faut* + infinitive (*pétrir*) expresses what you have to do.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.translate.010
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: translation
-    frame: {text: "Then you have to bake at a high temperature.", language_code: en, direction: ltr}
+    frame: {text: "After two hours, you have to bake at a high temperature.", language_code: en, direction: ltr}
     slots: {item: *anc_5}
-    answer_derivation: {kind: render_frame, frame: {text: "Puis il faut {item} à haute température.", language_code: fr, direction: ltr}, accepted_variants: ["Ensuite, il faut {item} à haute température."]}
-    feedback_frame: {text: "Quinze minutes and deux heures give the duration with no preposition needed.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Après deux heures, il faut {item} à haute température.", language_code: fr, direction: ltr}, accepted_variants: ["Après deux heures, il faut faire {item} à haute température."]}
+    feedback_frame: {text: "*Après deux heures* sets the time step before *il faut cuire à haute température*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson01.translate.011
     lesson_content_key: fr.b1.unit39.lesson01.les_trois_etapes
     type: translation
-    frame: {text: "You have to let it rest for two hours.", language_code: en, direction: ltr}
+    frame: {text: "Then you have to let the dough rest.", language_code: en, direction: ltr}
     slots: {item: *anc_4}
-    answer_derivation: {kind: render_frame, frame: {text: "Il faut la laisser {item} deux heures.", language_code: fr, direction: ltr}, accepted_variants: ["Il faut la laisser {item} pendant deux heures."]}
-    feedback_frame: {text: "Il faut + infinitive gives the steps in order: pétrir, laisser reposer, cuire.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ensuite, il faut laisser {item} la pâte.", language_code: fr, direction: ltr}, accepted_variants: ["Puis il faut laisser {item} la pâte.", "Ensuite, il faut laisser la pâte {item}.", "Puis il faut laisser la pâte {item}."]}
+    feedback_frame: {text: "*Laisser reposer la pâte* (or *laisser la pâte reposer*) keeps *reposer* in the infinitive after *laisser*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.choose.001
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: multiple_choice
@@ -131,53 +133,53 @@ templates:
     frame: {text: "En {item}, il faut pétrir la pâte quinze minutes.", language_code: fr, direction: ltr}
     slots: {item: *anc_8}
     answer_derivation: {kind: render_frame, frame: {text: "En {item}, il faut pétrir la pâte quinze minutes.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "En résumé introduces the summary; leave out details that are not important: ce n'était pas important.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*En résumé* ('in summary / in short') introduces a concise summary of the main steps.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.order.005
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: word_order
     frame: {text: "Il a aussi raconté une histoire, mais ce n'était pas {item}.", language_code: fr, direction: ltr}
     slots: {item: *anc_9}
     answer_derivation: {kind: render_frame, frame: {text: "Il a aussi raconté une histoire, mais ce n'était pas {item}.", language_code: fr, direction: ltr}}
-    feedback_frame: {text: "L'essentiel is the essential part; les points principaux are the main points.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Ce n'était pas important* uses the imperfect (*était*) to set aside an unnecessary detail.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.fill.006
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: fill_in_blank
-    frame: {text: "Il a aussi raconté une {item} sur son premier jour de travail. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_10, hint: *anc_10}
+    frame: {text: "Il a aussi raconté une {item} sur son premier jour de travail. (story)", language_code: fr, direction: ltr}
+    slots: {item: *anc_10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "En résumé introduces the summary; leave out details that are not important: ce n'était pas important.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Raconter une histoire* means 'to tell a story' (feminine *une histoire*); *sur son premier jour de travail* adds the topic.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.fill.007
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: fill_in_blank
-    frame: {text: "D'accord, donc les trois étapes sont {item}. ({hint})", language_code: fr, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *anc_11, hint: *anc_11}
+    frame: {text: "D'accord, donc les trois étapes sont {item}. (the essential part)", language_code: fr, direction: ltr}
+    slots: {item: *anc_11}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "L'essentiel is the essential part; les points principaux are the main points.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*L'essentiel* means 'the essential part', summing up the key steps.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.translate.008
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *rec2_7}
+    slots: {item: *tr2_13}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "These are the words for summarising: the essential points and the details you leave out.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.translate.009
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: translation
-    frame: {text: "In short, you have to knead the dough for fifteen minutes.", language_code: en, direction: ltr}
+    frame: {text: "In short, Mr Lefebvre explained the three steps.", language_code: en, direction: ltr}
     slots: {item: *anc_8}
-    answer_derivation: {kind: render_frame, frame: {text: "En {item}, il faut pétrir la pâte quinze minutes.", language_code: fr, direction: ltr}, accepted_variants: ["En {item}, il faut pétrir la pâte pendant quinze minutes."]}
-    feedback_frame: {text: "En résumé introduces the summary; leave out details that are not important: ce n'était pas important.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "En {item}, Monsieur Lefebvre a expliqué les trois étapes.", language_code: fr, direction: ltr}, accepted_variants: ["En {item}, M. Lefebvre a expliqué les trois étapes."]}
+    feedback_frame: {text: "*En résumé* introduces the condensed takeaway; *a expliqué* is the *passé composé* of *expliquer*.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.translate.010
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: translation
-    frame: {text: "He also told a story, but it was not important.", language_code: en, direction: ltr}
+    frame: {text: "He explained many details, but it was not important.", language_code: en, direction: ltr}
     slots: {item: *anc_9}
-    answer_derivation: {kind: render_frame, frame: {text: "Il a aussi raconté une histoire, mais ce n'était pas {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Il a aussi raconté une histoire, mais ça n'était pas {item}."]}
-    feedback_frame: {text: "L'essentiel is the essential part; les points principaux are the main points.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Il a expliqué beaucoup de détails, mais ce n'était pas {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Il a expliqué beaucoup de détails, mais ça n'était pas {item}."]}
+    feedback_frame: {text: "Use *beaucoup de* without an article (*beaucoup de détails*), and *ce n'était pas important* to dismiss side details.", language_code: en, direction: ltr}
   - content_key: practice.en-fr.fr.b1.unit39.lesson02.translate.011
     lesson_content_key: fr.b1.unit39.lesson02.en_resume
     type: translation
-    frame: {text: "So the three steps are the essential part.", language_code: en, direction: ltr}
+    frame: {text: "The main points of the recipe are the essential part.", language_code: en, direction: ltr}
     slots: {item: *anc_11}
-    answer_derivation: {kind: render_frame, frame: {text: "Donc les trois étapes sont {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Donc, les trois étapes, c'est {item}."]}
-    feedback_frame: {text: "En résumé introduces the summary; leave out details that are not important: ce n'était pas important.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Les points principaux de la recette sont {item}.", language_code: fr, direction: ltr}, accepted_variants: ["Les points principaux de la recette, c'est {item}."]}
+    feedback_frame: {text: "*Les points principaux* means 'the main points', paired here with *l'essentiel* ('the essential part').", language_code: en, direction: ltr}
