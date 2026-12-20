@@ -4,17 +4,17 @@ source_language: en
 target_language: es
 unit_content_key: es.b1.unit44.descripciones
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-es B1 set) from scripts/backfill_lexemes_en_es.py (en-es-b1 course; w_<token> anchors, one token per sentence slot). Relative clauses with que, donde and con quien. Only six lexemes are new (donde, hay, muchos, empleados, colega, quien) and they all appear in lessons 2 and 3; lesson 1 (que, oficina) adds no new lexeme, so it has no template of its own. The MC, listen and bare-word pools borrow oficina and trabajo; no matching template. Variants: en la que for donde, con el que for con quien. NATIVE FLAG: con quien / con el que are both accepted; quien is the more formal choice.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: pruned cross-unit B1 tags w_oficina (unit28) and w_trabajo (unit39) from p1 and tag_schema (L10 8 -> 6) so p1 uses unit44's own lexemes; added p_tr excluding stripped w_muchos and including w_quien for clean bare-word translation across both lexeme-bearing lessons; removed legacy inline hint placeholders and duplicate hint slots across all 3 fill_in_blank templates (T[4], T[5], T[8]) and replaced them with inline English cues; eliminated both duplicate sentence groups (5x in l02, 4x in l03); added feminine colleague variants on T[7]; fixed suppressed feedback on T[12] and formatted inline Spanish spans with *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: [w_colega, w_donde, w_empleados, w_hay, w_muchos, w_oficina, w_quien, w_trabajo]
+    semantic: [w_colega, w_donde, w_empleados, w_hay, w_muchos, w_quien]
 slot_presets:
-  p1: &p1 {language_code: es, part_of_speech: [verb, adjective, noun], agreement_tags: {semantic: [w_hay, w_muchos, w_empleados, w_colega, w_oficina, w_trabajo]}}
+  p1: &p1 {language_code: es, part_of_speech: [verb, adjective, noun], agreement_tags: {semantic: [w_hay, w_muchos, w_empleados, w_colega]}}
+  p_tr: &p_tr {language_code: es, part_of_speech: [verb, noun, pronoun], agreement_tags: {semantic: [w_hay, w_empleados, w_colega, w_quien]}}
   p2: &p2 {language_code: es, part_of_speech: [adverb], agreement_tags: {semantic: [w_donde]}}
   p3: &p3 {language_code: es, part_of_speech: [verb], agreement_tags: {semantic: [w_hay]}}
   p4: &p4 {language_code: es, part_of_speech: [adjective], agreement_tags: {semantic: [w_muchos]}}
@@ -35,81 +35,81 @@ templates:
     frame: {text: "{item}", language_code: es, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard comes from the unit on descriptions.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The word you heard comes from the unit on relative clauses.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson03.translate.001
     lesson_content_key: es.b1.unit44.lesson03.colega_con_quien
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p1}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from the relative-clause unit.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson02.translate.001
     lesson_content_key: es.b1.unit44.lesson02.oficina_empleados
     type: translation
     frame: {text: "Mateo works in an office where there are many employees.", language_code: en, direction: ltr}
     slots: {item: *p2}
     answer_derivation: {kind: render_frame, frame: {text: "Mateo trabaja en una oficina {item} hay muchos empleados.", language_code: es, direction: ltr}, accepted_variants: ["Mateo trabaja en una oficina en la que hay muchos empleados."]}
-    feedback_frame: {text: "Donde introduces a place description.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Donde* ('where') or *en la que* introduces a relative clause describing a place.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson02.fill.001
     lesson_content_key: es.b1.unit44.lesson02.oficina_empleados
     type: fill_in_blank
-    frame: {text: "Mateo trabaja en una oficina donde {item} muchos empleados. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p3, hint: *p3}
+    frame: {text: "Vivo en un barrio tranquilo donde {item} muchas tiendas y un parque grande. (there are)", language_code: es, direction: ltr}
+    slots: {item: *p3}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Hay means there is or there are.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Hay* means both 'there is' and 'there are' and never changes form.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson02.fill.002
     lesson_content_key: es.b1.unit44.lesson02.oficina_empleados
     type: fill_in_blank
-    frame: {text: "Mateo trabaja en una oficina donde hay {item} empleados. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p4, hint: *p4}
+    frame: {text: "Es un parque grande donde hay {item} pájaros y flores. (many)", language_code: es, direction: ltr}
+    slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Muchos agrees with empleados.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Muchos* agrees in gender and number with masculine plural *pájaros*.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson02.order.001
     lesson_content_key: es.b1.unit44.lesson02.oficina_empleados
     type: word_order
-    frame: {text: "Mateo trabaja en una oficina donde hay muchos {item}.", language_code: es, direction: ltr}
+    frame: {text: "La agencia necesita nuevos {item} para la oficina del centro.", language_code: es, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo trabaja en una oficina donde hay muchos {item}.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Empleados is masculine plural.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "La agencia necesita nuevos {item} para la oficina del centro.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Empleados* is masculine plural (*nuevos empleados* = new employees).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson03.translate.002
     lesson_content_key: es.b1.unit44.lesson03.colega_con_quien
     type: translation
     frame: {text: "Mateo has a colleague with whom he works every day.", language_code: en, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo tiene un {item} con quien trabaja todos los días.", language_code: es, direction: ltr}, accepted_variants: ["Mateo tiene un {item} con el que trabaja todos los días."]}
-    feedback_frame: {text: "Colega can refer to a man or a woman.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mateo tiene un {item} con quien trabaja todos los días.", language_code: es, direction: ltr}, accepted_variants: ["Mateo tiene un {item} con el que trabaja todos los días.", "Mateo tiene una {item} con quien trabaja todos los días.", "Mateo tiene una {item} con la que trabaja todos los días."]}
+    feedback_frame: {text: "*Colega* uses the same form for men and women (*un colega* / *una colega*); *con quien* means 'with whom'.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson03.fill.001
     lesson_content_key: es.b1.unit44.lesson03.colega_con_quien
     type: fill_in_blank
-    frame: {text: "Mateo tiene un colega con {item} trabaja todos los días. ({hint})", language_code: es, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p7, hint: *p7}
+    frame: {text: "Elena es la profesora con {item} estudio español los miércoles. (whom)", language_code: es, direction: ltr}
+    slots: {item: *p7}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "After a preposition, quien refers to a person.", language_code: en, direction: ltr}
+    feedback_frame: {text: "After a preposition like *con*, use *quien* (not *que*) when referring to a person.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson03.order.001
     lesson_content_key: es.b1.unit44.lesson03.colega_con_quien
     type: word_order
-    frame: {text: "Mateo tiene un colega con {item} trabaja todos los días.", language_code: es, direction: ltr}
+    frame: {text: "Carlos es el vecino con {item} voy al trabajo por la mañana.", language_code: es, direction: ltr}
     slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo tiene un colega con {item} trabaja todos los días.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Quien refers back to the colleague.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Carlos es el vecino con {item} voy al trabajo por la mañana.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Con quien* ('with whom') links the person (*el vecino*) to the shared action.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson03.order.002
     lesson_content_key: es.b1.unit44.lesson03.colega_con_quien
     type: word_order
-    frame: {text: "Mateo tiene un {item} con quien trabaja todos los días.", language_code: es, direction: ltr}
+    frame: {text: "Tengo una {item} en Madrid que habla tres idiomas.", language_code: es, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo tiene un {item} con quien trabaja todos los días.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Colega is used for both men and women.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Tengo una {item} en Madrid que habla tres idiomas.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Colega* stays *colega* for women (*una colega*); *que* links the relative clause (*que habla tres idiomas*).", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson02.order.002
     lesson_content_key: es.b1.unit44.lesson02.oficina_empleados
     type: word_order
-    frame: {text: "Mateo trabaja en una oficina {item} hay muchos empleados.", language_code: es, direction: ltr}
+    frame: {text: "El hotel {item} me quedé en Sevilla está cerca del centro.", language_code: es, direction: ltr}
     slots: {item: *p2}
-    answer_derivation: {kind: render_frame, frame: {text: "Mateo trabaja en una oficina {item} hay muchos empleados.", language_code: es, direction: ltr}}
-    feedback_frame: {text: "Donde introduces a place description.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "El hotel {item} me quedé en Sevilla está cerca del centro.", language_code: es, direction: ltr}}
+    feedback_frame: {text: "*Donde* ('where') connects a place (*el hotel*) with what happened there.", language_code: en, direction: ltr}
   - content_key: practice.en-es.es.b1.unit44.lesson04.choose.001
     lesson_content_key: es.b1.unit44.lesson04.combinar_hechos
     type: multiple_choice
     frame: {text: "{item}", language_code: es, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Pick the meaning of the word.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key nouns, verbs, and adjectives from the unit on relative clauses.", language_code: en, direction: ltr}
