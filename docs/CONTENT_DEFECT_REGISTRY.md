@@ -4045,3 +4045,94 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — Post-launch fresh-context review: en-de A2 units 103-106 (branch content/review-de-a2-103-106-20261207, PR #414)
+Scope: 12 content files across 4 post-launch units (`u103`-`u106`), covering
+`docs/content/realizations/de/a2_unit103_vorhersagen.yaml`-`a2_unit106_hoeflich.yaml`,
+`docs/content/overlays/en-de/a2_unit103.yaml`-`a2_unit106.yaml`, and
+`docs/content/practice/en-de/a2_unit103.yaml`-`a2_unit106.yaml`.
+
+Yield by unit:
+- **u103 (`a2_unit103_vorhersagen`):**
+  - Realization: marked `review.status: reviewed`, scrambled all 6 exact-reverse
+    `word_bank` tile lists, and lowercased non-noun sentence-initial tiles
+    (`es`, `vielleicht`, `ich`, `am`, `wirst`).
+  - Overlay: softened `lesson01.teach.wetter` note (`only exist` -> `normally
+    take the impersonal subject`), fixed `lesson01.exercise03.paare_formen`
+    instruction (`sentence` -> `verb form`) and feedback italics, italicized
+    `*werden*` in `lesson01.exercise05` / `lesson02.exercise05` /
+    `lesson04.exercise03`, and added no-period accepted answer variants across
+    lessons 01-06.
+  - Practice: marked `review.status: reviewed` and `fresh_context: true`,
+    replaced broad `de_weekday` across `tag_schema` and all 22 pool slots with
+    unit-scoped `w_Samstag, w_Sonntag`, refined `wird` (`will`) and `glaube`
+    (`believe; think (with ich)`) feedback glosses, and added missing trailing
+    periods on `lesson02.fill.001` and `lesson05.fill.001`.
+- **u104 (`a2_unit104_erlaubnis_regeln`):**
+  - Realization: marked `review.status: reviewed`, lowercased non-noun
+    sentence-initial tiles (`dürfen`, `in`, `du`, `ja`, `muss`), and scrambled
+    all 6 `word_bank` lists.
+  - Overlay: completed the second-sentence gloss on `lesson02.teach.gn_wohnung`,
+    fixed `lesson01.exercise03` instruction (`verb form`) and italics, italicized
+    `*dürfen*` and `lesson02.exercise03` forms, and added `Hier muss man nicht
+    zahlen.` plus no-punctuation variants across lessons 01-06.
+  - Practice: marked `review.status: reviewed` and `fresh_context: true`, and
+    simplified nested parentheses in `lesson01.order.001` `dürfen` gloss
+    (`(may; are allowed to)`).
+- **u105 (`a2_unit105_koennen`):**
+  - Realization: marked `review.status: reviewed`, replaced `party` with
+    `celebration` in `lesson05.exercise03.paare_fest` (`Anna is organising a
+    celebration at the cafe.`) to resolve the pre-existing compiler
+    untaught-token warning, lowercased non-noun sentence-initial tiles
+    (`kannst`, `vielleicht`), and scrambled all 6 `word_bank` lists.
+  - Overlay: aligned `lesson05.teach.fest` (`celebration, party`) and
+    `lesson05.exercise03.paare_fest` (`celebration`), fixed `lesson01.exercise03`
+    instruction and italics, and added elliptical `Ich kann nur nachmittags`
+    plus no-period variants across lessons 01-06.
+  - Practice: marked `review.status: reviewed` and `fresh_context: true`,
+    replaced broad `de_number` and `de_weekday` across `tag_schema` and all
+    template pools/slots with unit-scoped `w_drei`, `w_Montag`, and `w_Dienstag`
+    (resolving 33-candidate and 7-candidate fill-in-blank ambiguity on
+    `lesson06.fill.001` and `lesson02.fill.001`), and added missing `?`/`.` on
+    `lesson04.fill.001` and `lesson02.fill.001`.
+- **u106 (`a2_unit106_hoeflich`):**
+  - Realization: marked `review.status: reviewed`, lowercased non-noun
+    sentence-initial tiles (`ich`, `könnten`, `soll`, `nein`) while preserving
+    formal `Sie` and nouns, and scrambled all 6 `word_bank` lists.
+  - Overlay: fixed `lesson02.teach.bitten` note (single guest Frau Berger and
+    Anna use formal `Sie` with each other), fixed `mir` gloss (`'to me' or
+    'for me'`), added `(informal)` to `lesson02.teach.gn_wuerden` second gloss,
+    fixed `lesson01.exercise03` instruction and italics, italicized `*Sie*`/`*du*`
+    in `lesson02.exercise03`, added missing `please` in `lesson05.exercise04`
+    instruction, and added informal `du` forms (`lesson02.exercise06`),
+    `Würden/Wuerden` (`lesson06.exercise06`), and no-punctuation variants across
+    lessons 01-06.
+  - Practice: marked `review.status: reviewed` and `fresh_context: true`,
+    replaced broad `de_number` across `tag_schema` and all 22 pool slots with
+    `w_zwei`, refined `lesson01.order.001` `hätte` gloss (`(would have; with
+    gern: would like)`), and added missing `?` on `lesson03.fill.001`.
+
+Verification:
+- `scripts/compile_content.py validate` and `compile --output /dev/null` on
+  `scripts/manifest.d/content/en-de-a2.txt` (30 realizations, 30 overlays):
+  exit 0 (`Validation complete: 0 error(s), 1 warning(s).`; pre-existing
+  untouched `a2_unit30_vorstellungsgespraech.yaml` only; `u105` warning cleared).
+- `scripts/compile_content.py practice-validate` on
+  `docs/content/practice/en-de/a2_unit{103..106}.yaml`: exit 0 (`Validation
+  complete: 0 error(s), 0 warning(s).`).
+- Scoped practice, integrity, phantom, note-language, and downstream audit
+  (`u103`-`u106` + `a2_unit107`-`114`, `a1_unit11`, `b2_unit02`): `BDE_SPECS=
+  3263`, `PUS= []`, `PSC= []`, `FIB= ([], [])`, `PCI= ([], [])`, `PSR= []`,
+  `PHANTOM_CORPUS= (13, 146)`, `PHANTOM_U103_106= []`, `NLC_DE_REAL= []`,
+  `NLC_DE_TITLE_U103_106= []`, `EXTRA_PUS= []`, `BROAD_LEFT= []`.
+- `scripts/_answer_leakage_check.py`: exit 0 (`answer-leakage: 0 hit(s) (172
+  allowlisted)`; shared-language `fa-prs` 738 and `prs-fa` 386 excluded).
+- `de`-scoped `scripts/check_lexeme_lengths.py` across
+  `scripts/backfill_lexemes*de*.py`: exit 0 (`checked 27 backfill sources, 0
+  problem(s)`).
+- Targeted 7-file pytest suite (`test_compile_content.py`,
+  `test_practice_content_integrity_check.py`,
+  `test_practice_self_reference_check.py`, `test_practice_slot_check.py`,
+  `test_practice_unit_scope_check.py`,
+  `test_fill_in_blank_ambiguity_check.py`,
+  `test_phantom_introduced_tokens_check.py`): exit 0 (`85 passed in 0.75s`).
