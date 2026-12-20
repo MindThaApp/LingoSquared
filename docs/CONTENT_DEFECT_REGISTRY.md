@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 30 — `en-ro` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-ro/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed:**
+  - **All 8 units (76 unit-wide choose/listen/translate templates + 30 `matching_pairs` templates):** removed false/mismatched `"from the lesson on ..."` provenance claims (`'{item} is one of this unit''s words.'`) and replaced runtime-suppressed `"Match each Romanian word..."` instructions (`backend/app/practice/service.py` `_FEEDBACK_SUPPRESS_RULES`) with `'These Romanian words come from the unit on <Unit Title>.'`.
+  - **Sentence & feedback repairs:** re-anchored `c1_unit02` `lesson01.order.003` (`w_chiar` -> `w_aprobăm`), `c1_unit03` `lesson01.fill.004` to Lesson 1 (`w_clarific`) while expanding fragment feedback on `lesson04.order.002`, `c1_unit04` `lesson01.order.003` comma splice and `lesson02.order.003` (`w_tocmai` -> `w_etapă`), and `c1_unit05` `lesson04.order.002` (`w_urmă` -> `w_ipoteza`).
+  - **Unit-pool exclusions & upstream lexeme follow-ups:** removed mismatched-sense, wrong-POS, and parens-stripped formal tags from `*id001` pools (`c1_unit01`: `w_programul`, `w_pierd`, `w_lucreze`; `c1_unit02`: `w_chiar`, `w_limpede`, `w_spună`; `c1_unit03`: `w_imediat`, `w_analizați`, `w_transmiteți`, `w_primiți`; `c1_unit04`: `w_tocmai`, `w_aveți`, `w_propus`; `c1_unit05`: `w_urmă`, `w_ales`, `w_regret`, `w_era`; `c1_unit06`: `w_sunt`, `w_pot`; `c1_unit07`: `w_cer`, `w_calendarul`; `c1_unit08`: `w_zilnic`, `w_clar`, `w_susțineți`), documenting upstream fixes needed in `scripts/backfill_lexemes_en_ro.py` and `scripts/lexdata/en_ro_b2c1.json`.
