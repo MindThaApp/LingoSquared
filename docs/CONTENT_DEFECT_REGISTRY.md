@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-08 - en-es A2 u16-25 practice review (fresh-context review; branch content/review-es-a2-16-25-practice-20261207)
+Scope: `docs/content/practice/en-es/a2_unit16.yaml` through `docs/content/practice/en-es/a2_unit25.yaml` (10 packs, 350 unit-owned lexemes across 51 lexeme-bearing lessons; positions 1-10 in `en-es-a2.txt`).
+
+Summary:
+- Cleared 304 baseline hygiene failures across all 10 packs (`usc`: 3 -> 0, `slot_floor`: 2 -> 0, `suppress`: 8 -> 0, `CROSS_LEVEL_GLOSS_DRIFT`: 38 -> 0, `DEAD_SLOT`: 2 -> 0, `BANNED`: 1 -> 0 in `a2_unit16.yaml` `review.notes`), reaching `ALL/R/S/P/Match=350/350` (100%) and `Les(R/S/P)=51/51` (100%) with pan-Hispanic `usted`/`ustedes` register, `curly=0`, and `banned=0`.
+- Resolved `B1_POS_ADDITIONS` bleed on `a2_unit25` (`w_recibo` runtime POS `verb`), isolated 10 cross-level drift tokens via `es_a2_uNN_lLL` tags, split colliding `display_gloss()` pools (`la`/`el`, `gratuita`/`gratuitas`, `profesor`/`profesora`, `cancelado`/`cancelada`), and pruned foreign weekday tags from `U20`/`U24`/`L10`.
+- Migrated 30 legacy FIBs to `{item}` + inline cues, stripped all `word_order` trailing/internal punctuation, verified `accepted_variants` via `grading.py`, pruned bare-word translations with contextual sentence translations, and updated `review:` metadata.
+
+Verification: Gate 1 (`0 error(s), 0 warning(s)`), Gate 2 (`usc=0, fib=0, slot_floor=0`), Integrity (`self_ref=0, suppress=0`), and Gate 5 (25 passed) all green.
