@@ -4045,3 +4045,33 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-07 — Fresh-context review: `en-de` C1 practice packs (`c1_unit01`–`c1_unit08`)
+
+Branch: `content/review-de-c1-01-08-practice-20261207` (Draft PR #421).
+Scope: 8 auto-derived `en-de` C1 practice packs (`docs/content/practice/en-de/c1_unit01.yaml` through `c1_unit08.yaml`), completing 100% of `en-de` C1 practice pack review (`en-de` A2, B1, B2, and C1 practice packs are now all `status: reviewed`, `fresh_context: 'true'`).
+
+Defects found and fixed:
+- **Case-insensitive pool duplicate (1):** `c1_unit06` had both `w_stellen` (verb) and `w_Stellen` (noun) in the shared `&id001` pool; removed `w_Stellen` from `&id001` and `tag_schema`.
+- **Corrupted / mismatched shared-dictionary pool anchors (30 removed across 8 packs):**
+  - `c1_unit01`: removed `w_Papier`, `w_sparen`, `w_sicher`, `w_heißt` (`w_sicher` also removed from `tag_schema`).
+  - `c1_unit02`: removed `w_interessanter`, `w_gemeint`, `w_gegebener`, `w_Eigentlich`, `w_Zeilen` (`w_gemeint`, `w_gegebener`, `w_Eigentlich` also removed from `tag_schema`).
+  - `c1_unit03`: removed `w_sinnvoll`, `w_weitergehen`, `w_Ernst` (`w_sinnvoll` also removed from `tag_schema`).
+  - `c1_unit04`: removed `w_geht` from `tag_schema` and `&id001`.
+  - `c1_unit05`: removed `w_Probleme`, `w_gewusst`, `w_günstigere`, `w_Nachhinein`, `w_halten` from `tag_schema` and `&id001`.
+  - `c1_unit06`: removed `w_Punkt`, `w_bringen`, `w_Vortrag`, `w_Ausschlag`, `w_Bier`, `w_Zuständigkeitsbereich`, `w_Beispiel` from `&id001` (keeping `w_Ausschlag` and `w_Beispiel` in `tag_schema` for sentence anchors).
+  - `c1_unit07`: removed `w_Worten`, `w_einig`, `w_zufolge` from `&id001` (keeping `w_einig` in `tag_schema` for `lesson02.translate.004`).
+  - `c1_unit08`: removed `w_Kauf` (idiom gloss on bare noun) and `w_genau` (wrong gloss `'know'`) from `tag_schema` and `&id001`.
+- **Broken, nested-parenthesis, or misleading `fill_in_blank` cues (8):** replaced `({hint})` with literal cues and removed `slot_rendering` + `hint` slots on `c1_unit01.lesson04.fill.003` (`(paper)`), `c1_unit03.lesson03.fill.003` (`(go on; continue)`), `c1_unit05.lesson03.fill.003` (`(been)`), `c1_unit06.lesson02.fill.003` (`(pose; ask)`), `c1_unit06.lesson03.fill.003` (`(decisive factor)`), `c1_unit06.lesson04.fill.003` (`(expressions)`), `c1_unit06.lesson06.fill.003` (`(example)`), and `c1_unit07.lesson01.fill.003` (`(reports)`).
+- **Missing `(formal)` / register cues on `Sie` translations (4):** `c1_unit03.lesson03.translate.004` (`(formal, emphatic protest)`), `c1_unit06.lesson01.translate.005`, `c1_unit07.lesson01.translate.004`, and `c1_unit07.lesson05.translate.004`.
+- **Truncated, uncapitalized, or misleading `feedback_frame` / translation `frame` text (30+):** completed truncated feedback across `c1_unit01`–`c1_unit04` and `c1_unit07.lesson04.translate.004`, capitalized lowercase English frames on `c1_unit02.lesson02.translate.004` and `c1_unit04.lesson01.translate.004`, and tightened gloss explanations on `c1_unit05.lesson03.order.002`, `c1_unit06.lesson03.order.002`, `c1_unit06.lesson03.fill.003`, `c1_unit07.lesson02.translate.004`, `c1_unit08.lesson02.translate.004`, and `c1_unit08.lesson03.order.002`.
+- **Natural German word-order `accepted_variants` added (5):** `c1_unit01.lesson02.translate.004`, `c1_unit03.lesson06.translate.004`, `c1_unit04.lesson03.translate.004`, `c1_unit06.lesson01.translate.005`, and `c1_unit07.lesson02.translate.004`.
+- **Review metadata:** updated all 8 packs to block `review:` with `status: reviewed`, `required_next_reviewer: native_speaker_review`, `fresh_context: 'true'`.
+
+Verification (Gates 1-5):
+- Gate 1 (`compile_content.py practice-validate` on `c1_unit01`–`c1_unit08`): `Validation complete: 0 error(s), 0 warning(s).`
+- Gate 2 (scoped `c1_unit01`–`c1_unit08` audit): `PUS=0`, `FIB_errors=0`, `FIB_warnings=0`, `PCI_A=0`, `SCHEMA_ISSUES=0`, `REVIEW_ISSUES=0`, `KEY_ALIGN_ISSUES=0`, `NESTED_PAREN_ISSUES=0`, `POOL_CASE_DUP=0`, `POOL_GLOSS_DUP=0`, `SPEAKER_PREFIX_ISSUES=0`, `MISSING_FORMAL_CUES=0`.
+- Gate 3 (`_answer_leakage_check.py` with `CSafeLoader`): `answer-leakage: 0 hit(s) (172 allowlisted)`.
+- Gate 4 (`check_lexeme_lengths.check_specs` over 27 `scripts/backfill_lexemes*de*.py` sources): `checked 27 backfill sources, 0 problem(s)`.
+- Gate 5 (`pytest -q` over 8 practice/checker test suites): `25 passed in 0.28s`.
+
