@@ -4045,3 +4045,11 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+## 2026-12-08 - Practice pack review wave 72 (`en-ro` A2 Units 84-93)
+
+Fresh-context practice review and remediation of the final 10 `en-ro` A2 packs (`docs/content/practice/en-ro/a2_unit{84..93}.yaml`, manifest positions 21-30 in `scripts/manifest.d/content/en-ro-a2.txt`, completing all 30 `en-ro` A2 packs):
+
+- **Coverage & strict lesson parity:** raised coverage across all 128 unit-owned lexemes and 47 lexeme-bearing lessons from `119/128` ALL / `119/128` R / `57/128` S / `119/128` P / `119/128` Match to `128/128 (100%)` across all modes and `47/47` lexeme-bearing lessons (`Les(R/S/P/M) = 47/47 47/47 47/47 47/47`), omitting the 13 zero-lexeme realization lessons (`ZERO_LEX_LESSON_TMPL=0`) and eliminating all 520 baseline findings, all 30 baseline answer-suppression findings, and the baseline `U92` `ro_number` Gate 1 warning and Gate 2 multi-match finding.
+- **Disambiguation, scoping & format normalization:** restored 9 missing unit-owned lexemes (`păcat`, `altceva`, `bravo`, `deoarece`, `ți-e`, `București`, `zis`, `mi-a`, `lui`), split colliding forms (`repetați`/`repeți`, `spuneți`/`spui`, `spus`/`zis`, `răcit`/`răcită`, `obosit`/`obosită`) into disjoint pools, replaced `ro_number` with `w_patruzeci` in `U92 L06`, migrated all 27 legacy fill-in-the-blank items to `kind: slot_text` with inline English cues, stripped punctuation from all `word_order` frames/variants, restricted `slot_rendering: {item: english_gloss}` to clean unambiguous bare-word pools, replaced boilerplate/restating/imperative feedback with Romanian grammar notes, and enforced strictly comma-below Romanian diacritics (`ș`/`ț`) and straight ASCII quotes.
+
