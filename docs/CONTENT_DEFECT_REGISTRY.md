@@ -4045,3 +4045,14 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — en-de A1 practice packs (a1_unit72-83; fresh-context review, Wave 24)
+Bug classes found:
+- Inaccurate plural-vs-feminine grammar feedback (2 instances):
+  - `a1_unit77.order.025`: `Getränke is feminine: die Getränke.` -> `Getränke is plural: die Getränke (singular: das Getränk).` (singular is neuter).
+  - `a1_unit82.translate.020`: `Gewichte is feminine: die Gewichte.` -> `Gewichte is plural: die Gewichte (singular: das Gewicht).` (singular is neuter).
+- Clean packs (`a1_unit72`–`a1_unit76`, `a1_unit78`–`a1_unit81`, `a1_unit83`): 0 defects; marked `status: reviewed`, `fresh_context: "true"`.
+New bug class discovered: no.
+Instance count: 2 across 12 files.
+Verification: practice-validate 0 errors / 0 warnings; unit-scope 0 errors; fill-in-blank ambiguity 0 errors / 0 warnings; targeted practice/checker pytest 25 passed.
+
