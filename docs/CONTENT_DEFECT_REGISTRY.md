@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 51 — Romanian B1 (`en-ro`) practice pack review (`b1_unit11`–`b1_unit19`, 9 packs)
+- **Reviewer model:** fresh-context read-only review (`review.status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, completing all `en-ro` B1 packs).
+- **Defects resolved:**
+  1. **Romanian cedillas, curly quotes & lowercase starts (`660 -> 0` fails):** replaced all `42` cedilla lines (`U+015F`/`U+0163`/`U+015E`/`U+0162`) with comma-below `ș`/`ț`/`Ș`/`Ț` (`cedilla=0`), normalized `268` curly-quote lines (`curly=0`, `banned=0`), and fixed lowercase canonical/variant starts (`u12`, `u13`).
+  2. **Suppressed `matching_pairs` feedback (`43 -> 0`):** rewrote all `43` `'Match the words taught in...'` strings (plus `6` split matching templates) into concise grammar/usage feedback (`suppress=0`).
+  3. **Deprecated FIB `{hint}` slots (`35 -> 0`):** migrated all `35` legacy `{hint}` templates (plus new `u14.lesson05.fill.001`) to unambiguous trailing inline English cues (`self_ref=0`).
+  4. **Within-slot & bare-word `display_gloss()` collisions:** split unit/lesson `choose`/`listen`/`match` pools (`+18` templates across `u11`, `u15`, `u17`, `u19`), filtered stripped/homograph/misglossed `u11.nouă` tokens from bare-word `translation` (`P` `63.0%..90.0%`).
+  5. **Coverage, variants & register cues:** added missing hyphenated tokens and `lesson05` templates in `u14` (`0/1 -> 1/1` R/S/P), pruned redundant/non-tile variants (`u16`), broke `Aș {item} mai mult.` clones and added `(female speaker)` (`u17`), added `(formal)` (`u18`), aligned `u11` EN/RO cue, synced `L10`, and updated `review:` metadata.
+- **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
