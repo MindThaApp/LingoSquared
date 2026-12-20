@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit40.racconto
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Past narrative: passato prossimo for completed actions (sono arrivato, ho consegnato, ha chiamato, ha detto) against imperfetto for the background (preparavo, aspettava). Variants accept a reordered time word, poi for dopo and stava aspettando. NATIVE FLAG: sono arrivato / ha chiamato use the unit's auxiliaries; a female speaker would write arrivata.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[4]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots across all 4 fill_in_blank templates (T[8], T[10], T[11], T[14]) and replaced them with inline English cues; eliminated all 4 cloned sentence groups (2x, 2x, 4x, 2x) plus the 16-word T[15] combination clone; added p_tr excluding stripped and B1-colliding participles (w_arrivato, w_consegnato, w_chiamato) from bare-word translation while covering both lessons; added (male speaker) cue on T[5]; removed redundant clause-initial io variant on T[7] and added non-comma post-adverb/post-mentre io variants on T[7] and T[9]; formatted inline Italian forms in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -17,6 +16,7 @@ slot_presets:
   p1: &p1 {language_code: it, part_of_speech: ["verb", "noun", "adverb", "particle"], agreement_tags: {semantic: ["w_arrivato", "w_ufficio", "w_dopo", "w_consegnato", "w_mentre", "w_preparavo", "w_chiamato", "w_detto", "w_aspettava"]}}
   p2: &p2 {language_code: it, part_of_speech: ["particle", "verb"], agreement_tags: {semantic: ["w_mentre", "w_preparavo", "w_chiamato", "w_detto", "w_aspettava"]}}
   p3: &p3 {language_code: it, part_of_speech: ["verb", "noun", "adverb", "particle"], agreement_tags: {semantic: ["w_arrivato", "w_ufficio", "w_dopo", "w_consegnato", "w_mentre", "w_preparavo", "w_chiamato", "w_aspettava"]}}
+  p_tr: &p_tr {language_code: it, part_of_speech: ["noun", "adverb", "particle", "verb"], agreement_tags: {semantic: ["w_ufficio", "w_dopo", "w_mentre", "w_preparavo", "w_e", "w_aspettava"]}}
   p4: &p4 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_arrivato"]}}
   p5: &p5 {language_code: it, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_ufficio"]}}
   p6: &p6 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_consegnato"]}}
@@ -42,21 +42,21 @@ templates:
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p1}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard comes from the story unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The word you heard comes from the past-narrative unit.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.choose.001
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: multiple_choice
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p2}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the second lesson of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These words come from the second lesson on background actions and reported words.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson01.translate.001
     lesson_content_key: it.b1.unit40.lesson01.sequenza_passata
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
-    slots: {item: *p3}
+    slots: {item: *p_tr}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on past narratives.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson01.match.001
     lesson_content_key: it.b1.unit40.lesson01.sequenza_passata
     type: matching_pairs
@@ -64,81 +64,81 @@ templates:
     slots: {first: *p3, second: *p3, third: *p3, fourth: *p3, fifth: *p3, sixth: *p3}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the story vocabulary.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key verbs, nouns, and connectors for recounting events in the past.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson01.translate.002
     lesson_content_key: it.b1.unit40.lesson01.sequenza_passata
     type: translation
-    frame: {text: "Yesterday I arrived at the office.", language_code: en, direction: ltr}
+    frame: {text: "Yesterday I arrived at the office. (male speaker)", language_code: en, direction: ltr}
     slots: {item: *p4}
-    answer_derivation: {kind: render_frame, frame: {text: "Ieri sono {item} in ufficio.", language_code: it, direction: ltr}, accepted_variants: ["Ieri io sono {item} in ufficio.", "Sono {item} in ufficio ieri."]}
-    feedback_frame: {text: "Arrivare takes essere, so the participle is arrivato.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ieri sono {item} in ufficio.", language_code: it, direction: ltr}, accepted_variants: ["Ieri io sono {item} in ufficio.", "Sono {item} in ufficio ieri.", "Sono {item} ieri in ufficio."]}
+    feedback_frame: {text: "*Arrivare* takes *essere*, so for a male speaker the participle is *arrivato* (*arrivata* for female).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson01.order.001
     lesson_content_key: it.b1.unit40.lesson01.sequenza_passata
     type: word_order
-    frame: {text: "Ieri sono arrivato in {item}.", language_code: it, direction: ltr}
+    frame: {text: "Sam è andato in {item} stamattina presto.", language_code: it, direction: ltr}
     slots: {item: *p5}
-    answer_derivation: {kind: render_frame, frame: {text: "Ieri sono arrivato in {item}.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "In ufficio means at the office.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Sam è andato in {item} stamattina presto.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*In ufficio* means 'at/to the office' without an article.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson01.translate.003
     lesson_content_key: it.b1.unit40.lesson01.sequenza_passata
     type: translation
     frame: {text: "Then I handed in the form.", language_code: en, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Dopo ho {item} il modulo.", language_code: it, direction: ltr}, accepted_variants: ["Poi ho {item} il modulo.", "Io dopo ho {item} il modulo."]}
-    feedback_frame: {text: "Consegnare takes avere: ho consegnato.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Dopo ho {item} il modulo.", language_code: it, direction: ltr}, accepted_variants: ["Poi ho {item} il modulo.", "Dopo io ho {item} il modulo.", "Poi io ho {item} il modulo."]}
+    feedback_frame: {text: "*Consegnare* takes *avere*: *ho consegnato*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson01.fill.001
     lesson_content_key: it.b1.unit40.lesson01.sequenza_passata
     type: fill_in_blank
-    frame: {text: "{item} ho consegnato il modulo. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p7, hint: *p7}
+    frame: {text: "Sono tornato in ufficio {item} pranzo. (after)", language_code: it, direction: ltr}
+    slots: {item: *p7}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Dopo marks the next step in the story.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Dopo* marks the sequence after another event (*dopo pranzo* = after lunch).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.translate.001
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: translation
     frame: {text: "While I was preparing the report, Elena called.", language_code: en, direction: ltr}
     slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "{item} preparavo il rapporto, Elena ha chiamato.", language_code: it, direction: ltr}, accepted_variants: ["Elena ha chiamato {item} preparavo il rapporto."]}
-    feedback_frame: {text: "Mentre introduces the action in progress.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Elena ha chiamato {item} preparavo il rapporto.", language_code: it, direction: ltr}, accepted_variants: ["Mentre preparavo il rapporto, Elena ha chiamato.", "Mentre io preparavo il rapporto, Elena ha chiamato.", "Elena ha chiamato {item} io preparavo il rapporto."]}
+    feedback_frame: {text: "*Mentre* introduces the ongoing background action (*preparavo*, imperfetto).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.fill.001
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: fill_in_blank
-    frame: {text: "Mentre {item} il rapporto, Elena ha chiamato. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p9, hint: *p9}
+    frame: {text: "Ieri a mezzogiorno {item} il pranzo quando hai chiamato. (I was preparing)", language_code: it, direction: ltr}
+    slots: {item: *p9}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The imperfect describes what was going on: preparavo.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The imperfetto (*preparavo*) describes the ongoing background action.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.fill.002
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: fill_in_blank
-    frame: {text: "Mentre preparavo il rapporto, Elena {item} chiamato. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p10, hint: *p10}
+    frame: {text: "Elena {item} visto un bel film ieri sera. (has)", language_code: it, direction: ltr}
+    slots: {item: *p10}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Chiamare takes avere: ha chiamato.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Vedere* takes *avere* as its auxiliary: *ha visto*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.order.001
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: word_order
-    frame: {text: "Mentre preparavo il rapporto, Elena ha {item}.", language_code: it, direction: ltr}
+    frame: {text: "Ieri sera Elena ha {item} Sam dal treno.", language_code: it, direction: ltr}
     slots: {item: *p11}
-    answer_derivation: {kind: render_frame, frame: {text: "Mentre preparavo il rapporto, Elena ha {item}.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "The participle comes after ha.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ieri sera Elena ha {item} Sam dal treno.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "The past participle *chiamato* stays invariable after *ha*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.translate.002
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: translation
     frame: {text: "Elena said that Sam was waiting for the confirmation.", language_code: en, direction: ltr}
     slots: {item: *p12}
     answer_derivation: {kind: render_frame, frame: {text: "Elena ha {item} che Sam aspettava la conferma.", language_code: it, direction: ltr}, accepted_variants: ["Elena ha {item} che Sam stava aspettando la conferma."]}
-    feedback_frame: {text: "Detto is the irregular participle of dire.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Detto* is the irregular past participle of *dire*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.fill.003
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: fill_in_blank
-    frame: {text: "Elena ha detto che Sam {item} la conferma. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p13, hint: *p13}
+    frame: {text: "Ieri pomeriggio Sam {item} il treno alla stazione. (was waiting)", language_code: it, direction: ltr}
+    slots: {item: *p13}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "The imperfect gives the background: aspettava.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The imperfetto (*aspettava*) describes a continuing past state.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit40.lesson02.order.002
     lesson_content_key: it.b1.unit40.lesson02.mentre_disse
     type: word_order
-    frame: {text: "Mentre preparavo il rapporto, Elena ha chiamato {item} ha detto che Sam aspettava la conferma.", language_code: it, direction: ltr}
+    frame: {text: "Stamattina ho fatto colazione {item} sono andato in ufficio.", language_code: it, direction: ltr}
     slots: {item: *p14}
-    answer_derivation: {kind: render_frame, frame: {text: "Mentre preparavo il rapporto, Elena ha chiamato {item} ha detto che Sam aspettava la conferma.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "E joins the two actions.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Stamattina ho fatto colazione {item} sono andato in ufficio.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*E* joins the two completed actions in sequence.", language_code: en, direction: ltr}

@@ -4,11 +4,10 @@ source_language: en
 target_language: it
 unit_content_key: it.b1.unit39.lavoro
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
-  notes: >-
-    Authored 2026-10-25 (session 12, en-it B1 set) from scripts/backfill_lexemes_en_it.py (en-it-b1 course; w_<token> anchors, one token per sentence slot, unit-own lexemes only). Workplace responsibility and progress updates: mi occupo di, sono responsabile di, e quasi pronto, puoi controllare. Variants accept a fronted time word and a polite reordering. NATIVE FLAG: puoi is the informal request between colleagues, as in the unit.
+  fresh_context: 'true'
+  notes: "Fresh-context review 2026-12-07: replaced suppressed matching_pairs instruction feedback on T[4]; removed legacy inline hint placeholders, slot_rendering, and duplicate hint slots across all 5 fill_in_blank templates (T[7], T[11], T[13], T[14], T[15]) and replaced them with inline English cues; eliminated all 3 cloned sentence groups (3x, 2x, 3x) plus partial T[10]/T[15] overlap; added w_buongiorno to p4 (still zero stripped/colliding glosses); removed redundant clause-initial io variants on T[5] and T[9] while adding explicit post-adverb io variants on T[6] and T[9]; added (informal) register cue to T[12]; wrapped inline Italian words in *asterisks*."
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
@@ -17,7 +16,7 @@ slot_presets:
   p1: &p1 {language_code: it, part_of_speech: ["pronoun", "verb", "preposition", "noun", "adverb", "adjective"], agreement_tags: {semantic: ["w_mi", "w_occupo", "w_del", "w_rapporto", "w_ogni", "w_settimana", "w_responsabile", "w_quasi"]}}
   p2: &p2 {language_code: it, part_of_speech: ["verb", "noun", "adverb", "adjective"], agreement_tags: {semantic: ["w_occupo", "w_rapporto", "w_ogni", "w_settimana", "w_responsabile", "w_quasi", "w_controllare"]}}
   p3: &p3 {language_code: it, part_of_speech: ["adverb", "verb", "noun", "phrase"], agreement_tags: {semantic: ["w_quasi", "w_puoi", "w_controllare", "w_favore", "w_buongiorno"]}}
-  p4: &p4 {language_code: it, part_of_speech: ["verb", "noun", "adverb", "adjective"], agreement_tags: {semantic: ["w_occupo", "w_rapporto", "w_ogni", "w_settimana", "w_responsabile", "w_quasi", "w_controllare", "w_favore"]}}
+  p4: &p4 {language_code: it, part_of_speech: ["verb", "noun", "adverb", "adjective", "phrase"], agreement_tags: {semantic: ["w_occupo", "w_rapporto", "w_ogni", "w_settimana", "w_responsabile", "w_quasi", "w_controllare", "w_favore", "w_buongiorno"]}}
   p5: &p5 {language_code: it, part_of_speech: ["verb", "preposition", "noun", "adverb", "adjective"], agreement_tags: {semantic: ["w_occupo", "w_del", "w_rapporto", "w_ogni", "w_settimana", "w_responsabile", "w_quasi", "w_controllare"]}}
   p6: &p6 {language_code: it, part_of_speech: ["verb"], agreement_tags: {semantic: ["w_occupo"]}}
   p7: &p7 {language_code: it, part_of_speech: ["noun"], agreement_tags: {semantic: ["w_rapporto"]}}
@@ -44,21 +43,21 @@ templates:
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p2}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "The word you heard comes from the work unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "The word you heard comes from the workplace unit.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.choose.001
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: multiple_choice
     frame: {text: "{item}", language_code: it, direction: ltr}
     slots: {item: *p3}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "These words come from the second lesson of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These words come from the second lesson on status updates and requests.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.translate.001
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: translation
     frame: {text: "{item}", language_code: en, direction: ltr, slot_rendering: {item: english_gloss}}
     slots: {item: *p4}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "These are the key words of the unit.", language_code: en, direction: ltr}
+    feedback_frame: {text: "These are the unambiguous key words from both lessons on workplace updates.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.match.001
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: matching_pairs
@@ -66,81 +65,81 @@ templates:
     slots: {first: *p5, second: *p5, third: *p5, fourth: *p5, fifth: *p5, sixth: *p5}
     slot_relations: [{kind: distinct, slots: [first, second, third, fourth, fifth, sixth]}]
     answer_derivation: {kind: matching_pairs, slots: [first, second, third, fourth, fifth, sixth]}
-    feedback_frame: {text: "Match the work vocabulary.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Key workplace words for responsibilities, frequency, and checking progress.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.translate.002
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: translation
     frame: {text: "I take care of the report.", language_code: en, direction: ltr}
     slots: {item: *p6}
-    answer_derivation: {kind: render_frame, frame: {text: "Mi {item} del rapporto.", language_code: it, direction: ltr}, accepted_variants: ["Io mi {item} del rapporto."]}
-    feedback_frame: {text: "Occuparsi di takes the pronoun mi: mi occupo di.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi {item} del rapporto.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Occuparsi di* uses the reflexive pronoun *mi*: *mi occupo di* (*del* = *di + il*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.translate.003
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: translation
     frame: {text: "I take care of the report every week.", language_code: en, direction: ltr}
     slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Mi occupo del {item} ogni settimana.", language_code: it, direction: ltr}, accepted_variants: ["Ogni settimana mi occupo del {item}.", "Mi occupo del {item} tutte le settimane."]}
-    feedback_frame: {text: "Del is di + il.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Mi occupo del {item} ogni settimana.", language_code: it, direction: ltr}, accepted_variants: ["Ogni settimana mi occupo del {item}.", "Ogni settimana io mi occupo del {item}.", "Mi occupo del {item} tutte le settimane."]}
+    feedback_frame: {text: "*Del* is *di + il*; *ogni settimana* and *tutte le settimane* both mean 'every week'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.fill.001
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: fill_in_blank
-    frame: {text: "Mi occupo {item} rapporto ogni settimana. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p8, hint: *p8}
+    frame: {text: "Ho bisogno {item} modulo per l'ufficio. (of the, masc.)", language_code: it, direction: ltr}
+    slots: {item: *p8}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Mi occupo del introduces what you handle.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Del* combines *di + il* before a masculine singular noun (*del modulo*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.order.001
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: word_order
-    frame: {text: "Mi occupo del rapporto ogni {item}.", language_code: it, direction: ltr}
+    frame: {text: "Lavoro in ufficio cinque giorni ogni {item}.", language_code: it, direction: ltr}
     slots: {item: *p9}
-    answer_derivation: {kind: render_frame, frame: {text: "Mi occupo del rapporto ogni {item}.", language_code: it, direction: ltr}}
-    feedback_frame: {text: "Ogni is followed by a singular noun.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Lavoro in ufficio cinque giorni ogni {item}.", language_code: it, direction: ltr}}
+    feedback_frame: {text: "*Ogni* is followed by a singular noun (*ogni settimana*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson01.translate.004
     lesson_content_key: it.b1.unit39.lesson01.responsabilita
     type: translation
     frame: {text: "Today I am responsible for the report.", language_code: en, direction: ltr}
     slots: {item: *p10}
-    answer_derivation: {kind: render_frame, frame: {text: "Oggi sono {item} del rapporto.", language_code: it, direction: ltr}, accepted_variants: ["Io oggi sono {item} del rapporto.", "Sono {item} del rapporto oggi."]}
-    feedback_frame: {text: "Responsabile is followed by di.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Oggi sono {item} del rapporto.", language_code: it, direction: ltr}, accepted_variants: ["Oggi io sono {item} del rapporto.", "Sono {item} del rapporto oggi."]}
+    feedback_frame: {text: "*Responsabile* is followed by *di* (*del rapporto*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.translate.001
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: translation
     frame: {text: "Today the report is almost ready.", language_code: en, direction: ltr}
     slots: {item: *p11}
     answer_derivation: {kind: render_frame, frame: {text: "Oggi il rapporto è {item} pronto.", language_code: it, direction: ltr}, accepted_variants: ["Il rapporto è {item} pronto oggi."]}
-    feedback_frame: {text: "Quasi comes before the adjective.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Quasi* comes right before the adjective (*quasi pronto*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.fill.001
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: fill_in_blank
-    frame: {text: "Oggi il rapporto {item} quasi pronto. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p12, hint: *p12}
+    frame: {text: "La colazione {item} quasi pronta sul tavolo. (is)", language_code: it, direction: ltr}
+    slots: {item: *p12}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "È is the third person of essere.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*È* is the third-person singular present of *essere*.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.translate.002
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: translation
-    frame: {text: "Can you check the form, please?", language_code: en, direction: ltr}
+    frame: {text: "Can you check the form, please? (informal)", language_code: en, direction: ltr}
     slots: {item: *p13}
     answer_derivation: {kind: render_frame, frame: {text: "Puoi {item} il modulo, per favore?", language_code: it, direction: ltr}, accepted_variants: ["Per favore, puoi {item} il modulo?"]}
-    feedback_frame: {text: "Puoi is followed by the infinitive.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Puoi* (informal *tu*) is followed by the infinitive (*controllare*).", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.fill.002
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: fill_in_blank
-    frame: {text: "Puoi controllare il modulo, per {item}? ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p14, hint: *p14}
+    frame: {text: "Puoi ripetere il numero di telefono, per {item}? (favor)", language_code: it, direction: ltr}
+    slots: {item: *p14}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Per favore is the usual way to ask politely.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Per favore* is the standard polite way to say 'please'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.fill.003
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: fill_in_blank
-    frame: {text: "Puoi controllare il modulo, {item} favore? ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p15, hint: *p15}
+    frame: {text: "Puoi parlare più piano, {item} favore? (for: please)", language_code: it, direction: ltr}
+    slots: {item: *p15}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Per favore means please.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Per favore* means 'please'.", language_code: en, direction: ltr}
   - content_key: practice.en-it.it.b1.unit39.lesson02.fill.004
     lesson_content_key: it.b1.unit39.lesson02.aggiornamento_aiuto
     type: fill_in_blank
-    frame: {text: "{item}, Elena. Oggi il rapporto è quasi pronto. ({hint})", language_code: it, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p16, hint: *p16}
+    frame: {text: "Quando arriva in ufficio, Sam dice {item} a Elena. (good morning)", language_code: it, direction: ltr}
+    slots: {item: *p16}
     answer_derivation: {kind: slot_text, slot: item}
-    feedback_frame: {text: "Buongiorno is the greeting until the afternoon.", language_code: en, direction: ltr}
+    feedback_frame: {text: "*Buongiorno* is the standard greeting from morning into the afternoon.", language_code: en, direction: ltr}
