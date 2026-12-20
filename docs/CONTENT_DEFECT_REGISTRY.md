@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-08 - en-fr A2 u91-100 practice review (fresh-context review; branch content/review-fr-a2-91-100-practice-20261207)
+Scope: `docs/content/practice/en-fr/a2_unit91.yaml` through `docs/content/practice/en-fr/a2_unit100.yaml` (10 packs, 222 owned lexemes across 51 lexeme-bearing lessons; completes all `en-fr` A2 packs).
+
+Summary:
+- Cleared 559 baseline hygiene failures across all 10 packs (`DG_COLLISION`: 42 -> 0, `SAME_LEVEL_LEAK`: 57 -> 0, `SUPPRESS`: 24 -> 0, `FIB_LEGACY`/`FIB_SHAPE`: 26 -> 0, `WO_TRAILING_PUNCT`/`WO_INTERNAL_PUNCT`: 25 -> 0, `IMPERATIVE_FB`: 21 -> 0, `POST_PERIOD_TYPO`: 10 -> 0, `BANNED`: 3 -> 0 in `review.notes`), reaching `ALL/R/S/P/Match=222/222` (100%) and `Les(R/S/P)=51/51` (100%).
+- Resolved Gate 2 tier-floor failures in `a2_unit92` (structured < 3) and `a2_unit93`/`a2_unit94` (production < 3), cleared 49 foreign `L10` tags in `U92..U94` plus `fr_number` in `U99`, split colliding `U91` `l03`/`l04` pools (`essaies`/`essayez`, `tes`/`vos`), and computed cumulative vocabulary strictly along `en-fr-a2.txt` order (`81..91, 95..100, 15..24, 92..94`).
+- Pruned bare-word translations to globally unique tokens with bespoke contextual sentence translations, stripped `word_order` punctuation, checked meaningful `accepted_variants` via `grading.py`, and updated `review:` metadata.
+
+Verification: Gate 1 (`0 error(s), 0 warning(s)`), Gate 2 (`usc=0, fib=0, slot_floor=0`), Integrity (`self_ref=0, suppress=0`), and Gate 5 (25 passed) all green.
