@@ -4,9 +4,10 @@ source_language: en
 target_language: fa
 unit_content_key: fa.a2.unit25.have_you_ever
 review:
-  status: unreviewed
-  fresh_context: 'false'
-  notes: 'Authored 2026-11-15 for en-fa A2 unit 25 ''Have you ever'' (fa.a2.unit25.have_you_ever). No curated single-member tags exist for this unit in the en-fa backfill, so pools are unit/lesson tags narrowed by part_of_speech; the one-member anchors are tag+POS combinations resolving to one token (پارسال via lesson03 adverb, دیده via lesson02 noun). No listen_select (no fa TTS). EXCLUDED: the English source_gloss lexemes; منم (glossed ''it''s me'', but the unit uses آره، منم = yes, me too; mis-glossed, and it is the only lesson04 content word, so lesson04 is reached only through the phrase pool); شیراز and آره carry no unit tag (not reachable). Lessons 05 and 06 hold only English junk lexemes and cannot be covered by any fa template. Glosses left in pools: بار ''time(s); occurrence'' (curated sport_question_word tag), غذای ''food of; food (linked form)'', سوار ''riding; mounted'' (unit: سوار اسب = on horseback), دیده labelled noun (it is a past participle), رفته‌م/رفته‌ام differ only in spoken/written (both glossed ''I have gone'', with (spoken)/(written)). NATIVE SPEAKER CHECK: (1) پارسال شیراز رفتم and the variants; (2) اون این فیلم رو دیده as the answer for ''He has seen this film'' (also acceptable: فیلم رو دیده); (3) whether the spoken forms رفته‌م/رفته‌ای/رفته‌یم/رفته‌این/رفته‌ن are right for the Tehran colloquial lane (many speakers say رفتم/رفتی for the perfect). Backfill fix wanted: gloss for منم, POS for دیده.'
+  status: reviewed
+  fresh_context: 'true'
+  required_next_reviewer: native_speaker_review
+  notes: 'Fresh-context review 2026-12-05 (en-fa A2 unit 25 practice): 5 fixes — updated choose.003 and match.009 feedback to note zero ending for he/she (pool contains خورده and دیده); added english_gloss ({hint}) cue on lesson03.fill.013 so پارسال is unambiguous against دیروز; added ''{item} من به شیراز رفتم.'' to sentence.021; removed wrong demonstrative ''اون فیلم رو {item}.'' ("that film") from sentence.022 and added ''او این فیلم رو {item}.'', ''این فیلمو {item}.'', and ''او این فیلمو {item}.''. Open-recall note: fill.014 (''اون این فیلم رو {item}.'') kept without ({hint}) because the backfill gloss of دیده contains nested parentheses (''seen; he/she has seen (past participle)''). Note: backfill has since updated منم (pronoun: ''me too; I also (spoken)'') and دیده (verb). Authored 2026-11-15 for en-fa A2 unit 25 ''Have you ever'' (fa.a2.unit25.have_you_ever). No curated single-member tags exist for this unit in the en-fa backfill, so pools are unit/lesson tags narrowed by part_of_speech; the one-member anchors are tag+POS combinations resolving to one token (پارسال via lesson03 adverb, دیده via lesson02 noun). No listen_select (no fa TTS). EXCLUDED: the English source_gloss lexemes; منم (glossed ''it''s me'', but the unit uses آره، منم = yes, me too; mis-glossed, and it is the only lesson04 content word, so lesson04 is reached only through the phrase pool); شیراز and آره carry no unit tag (not reachable). Lessons 05 and 06 hold only English junk lexemes and cannot be covered by any fa template. Glosses left in pools: بار ''time(s); occurrence'' (curated sport_question_word tag), غذای ''food of; food (linked form)'', سوار ''riding; mounted'' (unit: سوار اسب = on horseback), دیده labelled noun (it is a past participle), رفته‌م/رفته‌ام differ only in spoken/written (both glossed ''I have gone'', with (spoken)/(written)). NATIVE SPEAKER CHECK: (1) پارسال شیراز رفتم and the variants; (2) اون این فیلم رو دیده as the answer for ''He has seen this film'' (also acceptable: فیلم رو دیده); (3) whether the spoken forms رفته‌م/رفته‌ای/رفته‌یم/رفته‌این/رفته‌ن are right for the Tehran colloquial lane (many speakers say رفتم/رفتی for the perfect). Backfill fix wanted: gloss for منم, POS for دیده.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -95,7 +96,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is a perfect form; the ending shows who.'
+    text: '{item} is a perfect form; the ending (or no ending for he/she) shows who.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit25.lesson02.choose.004
@@ -367,7 +368,7 @@ templates:
     - fifth
     - sixth
   feedback_frame:
-    text: The ending of the perfect shows who has done it.
+    text: The ending of the perfect (or no ending for he/she) shows who has done it.
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit25.lesson04.match.010
@@ -491,11 +492,20 @@ templates:
   lesson_content_key: fa.a2.unit25.lesson03.perfect_or_past
   type: fill_in_blank
   frame:
-    text: '{item} شیراز رفتم.'
+    text: '{item} شیراز رفتم. ({hint})'
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
+      language_code: fa
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit25_lesson03_words
+    hint:
       language_code: fa
       part_of_speech:
       - adverb
@@ -705,6 +715,7 @@ templates:
     - من {item} شیراز رفتم.
     - '{item} به شیراز رفتم.'
     - من {item} به شیراز رفتم.
+    - '{item} من به شیراز رفتم.'
   feedback_frame:
     text: پارسال is last year, so the simple past رفتم is used.
     language_code: en
@@ -732,8 +743,10 @@ templates:
       direction: rtl
     accepted_variants:
     - این فیلم رو {item}.
-    - اون فیلم رو {item}.
+    - او این فیلم رو {item}.
     - اون این فیلمو {item}.
+    - این فیلمو {item}.
+    - او این فیلمو {item}.
   feedback_frame:
     text: دیده without an ending means he or she has seen.
     language_code: en

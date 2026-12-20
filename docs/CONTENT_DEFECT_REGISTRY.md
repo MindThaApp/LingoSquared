@@ -4045,3 +4045,82 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-05 — en-nl A2 u86/u94 & en-fa A2 u20/21/25/26 review (fresh-context review; branch content/review-launch-a2-nl-fa-20261205)
+Scope: 6 launch-gate A2 units (14 content files) — `en-nl` u86 and u94 (realization,
+overlay, practice × 2), `en-fa` u20 and u21 (practice packs only; realizations and
+overlays already reviewed), and `en-fa` u25 and u26 (realization, overlay, practice × 2).
+Strictly disjoint from all existing `content/review-*` branches, with zero `fa`/`prs`
+mixing. No `backfill_lexemes*.py` edits and no `content_key` re-keying; all existing
+`review.notes`, numbered native questions, and `required_next_reviewer` fields
+preserved.
+
+Fix count: 63 across 14 files (`en-nl` u86: 10 [realization 2, overlay 6, practice 2];
+`en-nl` u94: 5 [realization 0, overlay 4, practice 1]; `en-fa` u20 practice: 6;
+`en-fa` u21 practice: 6; `en-fa` u25: 16 [realization 4, overlay 7, practice 5];
+`en-fa` u26: 20 [realization 0, overlay 8, practice 12]).
+
+Defect classes caught:
+- **Dead practice templates (0 unit-scoped candidates -> fixed to 0 DEAD):**
+  - `nl` u86 `lesson01.order.003` referenced semantic tag `weather_adj_pure` (zero
+    A2 u86 candidates); re-pointed to `nl.a2.unit86.lesson03.zullen_of_gaan` with
+    `frame: 'De wolken zijn {item}.'` and `zullen_vs_gaan_contrast` adjective
+    (`donker`).
+  - `fa` u26 `lesson01.match.006` (`&id001`) restricted POS to `[noun]` (5 distinct
+    fills < 6-slot minimum); expanded `part_of_speech` to `[noun, adverb]` on
+    `choose.001`, `match.006`, and `translate.012` so `تازه` enters the pool (6
+    distinct fills, 26/26 unit lexemes hosted).
+- **Answer-leaking / wrong-sense / case-pair practice pools:** dropped `verb` from
+  `&unit_word` in `nl` u86 (removing answer-leaking `zult`, `beloof`/`Beloof`, wrong-sense
+  `zijn`, and context-bound verbs) and `nl` u94 (removing wrong-sense `opnemen`
+  'to pick up the phone; to record' and context-bound verbs while keeping `preposition`
+  so `match.002` retains 6 fills).
+- **Drifted / inaccurate practice feedback frames:** fixed `choose.004` and
+  `choose.006` in `fa` u21, `choose.003` and `match.009` in `fa` u25 (zero ending
+  for he/she), and seven frames in `fa` u26 (`choose.001`/`002`/`003`/`005`,
+  `match.006`/`007`/`008`) after backfill POS/gloss updates.
+- **Ambiguous bare `fill_in_blank` cues:** added `({hint})` with
+  `slot_rendering: {hint: english_gloss}` on `fa` u20 `lesson03.order.016`, `fa` u21
+  `lesson03.order.014`, `fa` u25 `lesson03.fill.013`, and `fa` u26 `lesson05.fill.011`.
+  (`fa` u25 `fill.014` kept as open recall because its backfill gloss contains nested
+  parentheses.)
+- **Wrong demonstrative in practice variant:** removed `"اون فیلم رو {item}."` ("that
+  film" for English "this film") on `fa` u25 `sentence.022` and added `او` /
+  `این فیلمو` variants.
+- **Duplicate matching clues, bare negative clue, and morphology notes:** disambiguated
+  duplicate `finished time` clues in `fa` u25 `lesson03.exercise03` and bare `هنوز`
+  clue in `lesson06.exercise03`; aligned spoken `*-یم*` (written `*-ایم*`) notes and
+  added `دیده‌یم` in `fa` u25 `lesson02`.
+- **Missing accepted-answer variants & strict comma-less dictations:** migrated
+  `nl` u94 `dictation_lotte` and `fa` u26 `dictation_train` from `correct_response` to
+  `accepted_answers` (keeping `orthography_strict: true`); added taught `jou`,
+  `te laat`, `fiets`, `یک`, `متاسفانه`, explicit `من`/`او`/`اون`, and word-order
+  variants across `nl` u86/u94 and `fa` u20/u21/u25/u26 overlays/practice packs;
+  replaced redundant period-less `fa` u26 `sentence.017` variant with
+  `نیما خونه {item} بود.`.
+- **Phantom `introduced_tokens` & misplaced token provenance:** removed phantom
+  `ze`/`Fijn` in `nl` u86; moved `خوبه` to `lesson02.teach.verbs` in `fa` u25
+  (keeping intentional backfill-referenced `نه` on `negative_shape`). Kept `fa` u26
+  `word_bank` arrays in sentence order (client shuffles dynamically).
+
+Backfill & native flags: preserved in each file's `review.notes` (incl. `nl` u86
+`bus`/case pairs/`zult`, `nl` u94 `waarvoor`/`Waarvoor` & `opnemen`, `fa` u20 39
+`source_gloss` rows, `fa` u21 18 `source_gloss` rows, and existing native questions).
+
+Verification:
+- `compile_content.py validate` + `compile`: `en-nl` 0 error(s), 28 warning(s)
+  (pre-existing A1 only); `en-fa` 0 error(s), 2 warning(s) (pre-existing A1 only);
+  sibling `es-fa` `validate` 0 error(s), 2 warning(s) (pre-existing A1 only).
+- `compile_content.py practice-validate`: all `en-nl` packs 0 error(s), 0 warning(s);
+  all `en-fa` packs 0 error(s), 0 warning(s).
+- Targeted `_practice_unit_scope_check`, `_practice_slot_check`,
+  `_fill_in_blank_ambiguity_check`, and `_practice_content_integrity_check` (Bug
+  Classes A & B) across all 6 target packs: 0 DEAD templates, 0 errors, 0 ambiguity
+  hits, 0 Bug Class A/B hits.
+- Targeted phantom `introduced_tokens` check across `nl` u86/u94 and `fa` u25/u26:
+  0 phantoms in `nl` u86, `nl` u94, and `fa` u26; only intentional `نه` on
+  `fa.a2.unit25.lesson01.teach.negative_shape`.
+- Mechanical YAML & Persian-script hygiene sweep across all 14 touched files: 0 issues.
+
+Remaining unreviewed launch-gate units: `en-prs` A2 units 31, 32, 33, 39 (separate Dari
+lane, untouched).

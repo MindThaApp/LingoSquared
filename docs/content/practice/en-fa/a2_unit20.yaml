@@ -4,9 +4,10 @@ source_language: en
 target_language: fa
 unit_content_key: fa.a2.unit20.holiday_plans
 review:
-  status: unreviewed
-  fresh_context: 'false'
-  notes: 'Authored 2026-11-06 for the new en-fa A2 unit 20 ''Holiday plans'' (fa.a2.unit20.holiday_plans). Pools are the unit''s own first-introduction lexemes only, via curated tags added in scripts/backfill_lexemes.py (FA_A2U20_EXTRA_TAGS): nouns, family, seasons, adverbs, verbs, you_forms, plan_words, convo and one-member anchors (*_single_*). No listen_select (no TTS for fa in the practice runtime). Fixed-sentence translations and fill_in_blank use single-member anchors only and carry accepted_variants for the word orders and pronoun drops the unit teaches (من / ما dropped or added, به before the place, یه / یک). NATIVE SPEAKER CHECK: (1) glosses of the Iranian month names (مرداد, تیر) as shown in matching and multiple choice; (2) the word_order frame ''{season} می‌رم شمال'' with مرداد and تیر; (3) the fill_in_blank شاید _ برم شمال: only شاید fits before the short verb برم; (4) accepted variants for the fixed sentences, especially ''مرداد به ترکیه می‌رم''. Persian-script codepoint purity checked; the prs (Dari) lane was not opened.'
+  status: reviewed
+  fresh_context: 'true'
+  required_next_reviewer: native_speaker_review
+  notes: 'Fresh-context review 2026-12-05 (en-fa A2 unit 20 practice): 6 fixes — added english_gloss ({hint}) cue and updated feedback on lesson03.order.016 (fill_in_blank) so the blank is unambiguous; aligned accepted_variants with overlays/en-fa/a2_unit20.yaml across sentence.023 (+4), sentence.024 (+6), sentence.025 (+6), sentence.026 (+2), and sentence.028 (+7). Backfill flag: 39 English source_gloss pseudo-lexemes exist under this unit''s lessons (excluded by tag filters). Authored 2026-11-06 for the new en-fa A2 unit 20 ''Holiday plans'' (fa.a2.unit20.holiday_plans). Pools are the unit''s own first-introduction lexemes only, via curated tags added in scripts/backfill_lexemes.py (FA_A2U20_EXTRA_TAGS): nouns, family, seasons, adverbs, verbs, you_forms, plan_words, convo and one-member anchors (*_single_*). No listen_select (no TTS for fa in the practice runtime). Fixed-sentence translations and fill_in_blank use single-member anchors only and carry accepted_variants for the word orders and pronoun drops the unit teaches (من / ما dropped or added, به before the place, یه / یک). NATIVE SPEAKER CHECK: (1) glosses of the Iranian month names (مرداد, تیر) as shown in matching and multiple choice; (2) the word_order frame ''{season} می‌رم شمال'' with مرداد and تیر; (3) the fill_in_blank شاید _ برم شمال: only شاید fits before the short verb برم; (4) accepted variants for the fixed sentences, especially ''مرداد به ترکیه می‌رم''. Persian-script codepoint purity checked; the prs (Dari) lane was not opened.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -545,11 +546,20 @@ templates:
   lesson_content_key: fa.a2.unit20.lesson03.maybe_and_certain
   type: fill_in_blank
   frame:
-    text: '{item} برم شمال.'
+    text: '{item} برم شمال. ({hint})'
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
+      language_code: fa
+      part_of_speech:
+      - adverb
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit20_single_maybe
+    hint:
       language_code: fa
       part_of_speech:
       - adverb
@@ -560,7 +570,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: Only شاید fits before the short verb برم.
+    text: شاید means maybe and is followed by the short verb برم.
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit20.lesson01.translate.017
@@ -737,6 +747,10 @@ templates:
     - من {item} دارم یه دوره بگیرم.
     - '{item} دارم یک دوره بگیرم.'
     - من {item} دارم یک دوره بگیرم.
+    - یه دوره {item} دارم بگیرم.
+    - یک دوره {item} دارم بگیرم.
+    - من یه دوره {item} دارم بگیرم.
+    - من یک دوره {item} دارم بگیرم.
   feedback_frame:
     text: قصد دارم means I intend to, followed by the short verb.
     language_code: en
@@ -767,6 +781,12 @@ templates:
     - تابستون به {item} می‌رم.
     - من تابستون به {item} می‌رم.
     - تابستون من می‌رم {item}.
+    - تابستون {item} می‌رم.
+    - من تابستون {item} می‌رم.
+    - تابستون می‌رم به {item}.
+    - من تابستون می‌رم به {item}.
+    - می‌رم {item} تابستون.
+    - من می‌رم {item} تابستون.
   feedback_frame:
     text: The present with می‌ plus a time word gives a plan.
     language_code: en
@@ -796,6 +816,12 @@ templates:
     - من مرداد می‌رم {item}.
     - مرداد به {item} می‌رم.
     - من مرداد به {item} می‌رم.
+    - مرداد {item} می‌رم.
+    - من مرداد {item} می‌رم.
+    - مرداد می‌رم به {item}.
+    - من مرداد می‌رم به {item}.
+    - می‌رم {item} مرداد.
+    - من می‌رم {item} مرداد.
   feedback_frame:
     text: A plan is the present with می‌ plus a time word.
     language_code: en
@@ -827,6 +853,8 @@ templates:
     - ما تو هتل یه هفته {item}.
     - یک هفته تو هتل {item}.
     - ما یک هفته تو هتل {item}.
+    - تو هتل یک هفته {item}.
+    - ما تو هتل یک هفته {item}.
   feedback_frame:
     text: The ending -یم means we.
     language_code: en
@@ -882,6 +910,13 @@ templates:
     accepted_variants:
     - '{item} برم سینما بعدا.'
     - بعدا {item} برم سینما.
+    - من {item} بعدا برم سینما.
+    - '{item} من بعدا برم سینما.'
+    - '{item} بعدا به سینما برم.'
+    - '{item} بعدا برم به سینما.'
+    - بعدا {item} به سینما برم.
+    - بعدا {item} برم به سینما.
+    - '{item} برم به سینما بعدا.'
   feedback_frame:
     text: شاید is followed by the short verb form.
     language_code: en
