@@ -4045,3 +4045,27 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+### en-de A2 `u25`-`u34` Practice Review Pass (2026-12-07)
+
+Fresh-context review of `docs/content/practice/en-de/a2_unit25.yaml` through `a2_unit34.yaml` (completing 100% review coverage across all 30 realizations, 30 overlays, and 30 practice packs in `en-de` A2).
+
+- **Root cause found across all 10 packs**:
+  - `scripts/manifest.d/content/en-de-a2.txt` places expansion units `u95`-`u114` ahead of legacy `u25`-`u34`, so 60 shared `w_<token>` tags referenced by `a2_unit25`-`34.yaml` belong at backfill time to `u98`-`u114` rather than `u25`-`u34`. At checkpoint generation time, `_practice_unit_scope_check` reported **82 unit-scope violations** across the 10 packs (dead slots, below-3 recognition pools, under-6 `matching_pairs` pools, and a 2-template production tier shortfall in `u29`).
+- **Fixes applied**:
+  - Scoped every `tag_schema.agreement_tags.semantic`, `slot_presets`, and template slot strictly to unit-owned `w_<token>` tags in all 10 packs (`u25`: 11 kept / 7 dropped; `u26`: 11 kept / 3 dropped; `u27`: 14 kept / 1 dropped; `u28`: 8 kept / 9 dropped; `u29`: 7 kept / 7 dropped; `u30`: 12 kept / 5 dropped; `u31`: 10 kept / 7 dropped; `u32`: 8 kept / 5 dropped; `u33`: 6 kept / 8 dropped; `u34`: 6 kept / 8 dropped), achieving 79%-100% unit lexeme coverage, `>= 3` live templates per tier, and `2/2` lesson coverage in every tier across all 10 packs.
+  - Re-anchored broken or dead `word_order`, `fill_in_blank`, and `translation` templates onto unit-owned tokens and aligned mismatched `lesson01`/`lesson02` `content_key`/`lesson_content_key` pairs (`u33` `lesson01.fill.015`; `u34` `lesson02.order.007`-`008` and `lesson01.fill.013`).
+  - Fixed content and UX defects: removed awkward `w_teuer` from `u26` `"Ich finde die Bibliothek {item}."` (`order.006`), dropped redundant second `matching_pairs` templates on thin units (`u28`, `u29`, `u31`, `u32`, `u33`, `u34`) to prevent duplicate cards, fixed `u34` broken `order.010` (`"Sie können den Artikel zurückbekommen."` -> `"Ich möchte mein Geld {item}."`) and ambiguous `translate.020` (`"Unfortunately it does not work."` -> `"I would like to get my money back."`), eliminated nested parentheses on `fill_in_blank` cues (`u25.fill.011`, `u26.fill.012`, `u27.fill.011`, `u28.fill.011`, `u31.fill.012`-`013`, `u33.fill.013`), and isolated the `u31` case-duplicate `w_alternative` to `order.008` so recognition/matching/bare-translation pools remain disjoint.
+  - Updated `feedback_frame` text to reflect the revised slots and marked `review.status: reviewed`, `review.fresh_context: "true"` in all 10 packs.
+- **Follow-up outside scope** (`scripts/manifest.d/content/en-de-a2.txt` and `scripts/backfill_lexemes_en_de.py`, untouched in this wave):
+  - Manifest ordering places `u98`-`u114` ahead of `u25`-`u34`, causing `u98`-`u114` to claim 60 shared A2 `w_<token>` tags (`w_Arzt`, `w_Bus`, `w_Café`, `w_Deutsch`, `w_Dienstag`, `w_Geld`, `w_Kassenbon`, `w_Minuten`, `w_Montag`, `w_Morgen`, `w_Problem`, `w_Stelle`, `w_Uhr`, `w_Verspätung`, `w_Wasser`, `w_Woche`, `w_Wochenende`, `w_Wohnung`, `w_Zug`, `w_aber`, `w_auch`, `w_brauchen`, `w_bringen`, `w_danach`, `w_dass`, `w_frei`, `w_für`, `w_gekauft`, `w_gern`, `w_gestern`, `w_gut`, `w_heute`, `w_jeden`, `w_kann`, `w_kaputt`, `w_kaufe`, `w_komme`, `w_kommt`, `w_können`, `w_leider`, `w_lese`, `w_manchmal`, `w_mitbringen`, `w_morgen`, `w_muss`, `w_möchte`, `w_nicht`, `w_seit`, `w_später`, `w_trinken`, `w_tun`, `w_umtauschen`, `w_verpasse`, `w_viel`, `w_weil`, `w_wieder`, `w_wohne`, `w_wohnen`, `w_zuerst`, `w_zurück`).
+  - `u31` carries the case-duplicate pair `Alternative` (noun) / `alternative` (adjective).
+  - Parenthetical explanations remain in shared glosses (`Anmeldung`, `finde`, `eröffnen`, `Tagen`, `fällt`, `Anschluss`, `unter`) where inline `({hint})` slots trigger nested parens unless overridden with literal frame cues.
+- **Verification**:
+  - Gate 1 (`scripts/compile_content.py practice-validate --pack docs/content/practice/en-de/a2_unit{25..34}.yaml`): exit `0`, `Validation complete: 0 error(s), 0 warning(s).`
+  - Gate 2 (scoped `u25`-`u34` audit with `SPECS_LEN=3263`): `PUS_HITS=[]`, `PSC_HITS=[]`, `FIB_ERRS=[]`, `FIB_WARNS=[]`, `PCI_A=[]`, `PCI_B=[]`, `WO_UNIT_SELFREF=[]`, `WO_COURSE_SELFREF=[]`, `SLOT_REUSE=[]`, `SLOT_LANG=[]`, `SCHEMA_ISSUES=[]`, `REVIEW_ISSUES=[]`, `KEY_ALIGN_ISSUES=[]`, `NESTED_PAREN_ISSUES=[]`, `CASE_DUP_ISSUES=[]`; per-unit ALL coverage `79%`-`100%`, `L=2/2` and `>= 4` recognition / `>= 8` structured / `>= 4` production templates per pack; all fixed-sentence translations have `1` course-scope candidate.
+  - Gate 3 (`scripts/_answer_leakage_check.py`): exit `0`, `answer-leakage: 0 hit(s) (172 allowlisted)`.
+  - Gate 4 (`check_lexeme_lengths.check_specs` across 27 `backfill_lexemes*de*.py` sources): exit `0`, `checked 27 backfill sources, 0 problem(s)`.
+  - Gate 5 (7-file pytest suite): exit `0`, `25 passed in 0.39s`.

@@ -4,31 +4,32 @@ source_language: en
 target_language: de
 unit_content_key: de.a2.unit26.meinungen
 review:
-  status: unreviewed
+  status: reviewed
   required_next_reviewer: native_speaker_review
-  fresh_context: "false"
+  fresh_context: "true"
   notes: >-
     Authored 2026-10-24 (session 11, en-de A2 practice pack) against PRACTICE_PACK_RECIPE.md and lexemes from scripts/backfill_lexemes_en_de.py (curated w_<token> pools of this unit's own tokens). Sentence frames use single anchors or small unions in which every member is grammatical; English prompts name the formal Sie where the German form depends on it. Reviewer: confirm weil/dass verb-final word order in the feedback and that anderer Meinung sein is explained at the right level.
+    2026-12-07 reviewed: scoped all slots and tag_schema to unit-owned tags (dropped out-of-unit w_dass/w_weil/w_gut), excluded unnatural teuer from order.006, pivoted order.007-008 and translate.016 to w_ruhig/w_Kurs/w_Bibliothek, fixed fill.012 nested parentheses, and aligned feedback.
 tag_schema:
   part_of_speech: [symbol, noun, proper_noun, pronoun, verb, adjective, adverb, preposition, particle, phrase]
   agreement_tags:
-    semantic: ["w_Meinung", "w_ruhig", "w_interessant", "w_teuer", "w_Bibliothek", "w_finde", "w_denke", "w_dass", "w_Kurs", "w_anderer", "w_verstehe", "w_weil", "w_gut"]
+    semantic: ["w_Meinung", "w_ruhig", "w_interessant", "w_teuer", "w_Bibliothek", "w_finde", "w_denke", "w_Kurs", "w_anderer", "w_verstehe", "w_Ihre"]
 slot_presets:
   p1: &p1 {language_code: de, part_of_speech: [noun, verb, adjective], agreement_tags: {semantic: ["w_Meinung", "w_ruhig", "w_interessant", "w_teuer", "w_Bibliothek", "w_finde"]}}
-  p2: &p2 {language_code: de, part_of_speech: [noun, verb, adjective, particle], agreement_tags: {semantic: ["w_denke", "w_dass", "w_Kurs", "w_anderer", "w_verstehe", "w_Meinung"]}}
-  p3: &p3 {language_code: de, part_of_speech: [noun, verb, particle], agreement_tags: {semantic: ["w_denke", "w_verstehe", "w_dass", "w_weil", "w_Kurs"]}}
+  p2: &p2 {language_code: de, part_of_speech: [noun, pronoun, verb, adjective], agreement_tags: {semantic: ["w_denke", "w_Ihre", "w_Kurs", "w_anderer", "w_verstehe", "w_Meinung"]}}
+  p3: &p3 {language_code: de, part_of_speech: [noun, pronoun, verb, adjective], agreement_tags: {semantic: ["w_denke", "w_verstehe", "w_Kurs", "w_anderer", "w_Ihre"]}}
   p4: &p4 {language_code: de, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_Meinung", "w_ruhig", "w_interessant", "w_teuer", "w_Bibliothek"]}}
   p5: &p5 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: ["w_interessant", "w_teuer"]}}
-  p6: &p6 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: ["w_gut", "w_ruhig", "w_interessant", "w_teuer"]}}
-  p7: &p7 {language_code: de, part_of_speech: particle, agreement_tags: {semantic: "w_weil"}}
-  p8: &p8 {language_code: de, part_of_speech: particle, agreement_tags: {semantic: "w_dass"}}
+  p6: &p6 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: ["w_ruhig", "w_interessant"]}}
+  p7: &p7 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: "w_ruhig"}}
+  p8: &p8 {language_code: de, part_of_speech: noun, agreement_tags: {semantic: "w_Kurs"}}
   p9: &p9 {language_code: de, part_of_speech: [noun, adjective], agreement_tags: {semantic: ["w_Meinung", "w_ruhig", "w_interessant", "w_teuer", "w_Bibliothek", "w_Kurs", "w_anderer"]}}
-  p10: &p10 {language_code: de, part_of_speech: [noun, verb, adjective, particle], agreement_tags: {semantic: ["w_denke", "w_verstehe", "w_finde", "w_anderer", "w_Kurs", "w_Meinung", "w_dass"]}}
+  p10: &p10 {language_code: de, part_of_speech: [noun, pronoun, verb, adjective], agreement_tags: {semantic: ["w_denke", "w_verstehe", "w_finde", "w_anderer", "w_Kurs", "w_Meinung", "w_Ihre"]}}
   p11: &p11 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: "w_teuer"}}
   p12: &p12 {language_code: de, part_of_speech: verb, agreement_tags: {semantic: "w_finde"}}
   p13: &p13 {language_code: de, part_of_speech: verb, agreement_tags: {semantic: "w_verstehe"}}
-  p14: &p14 {language_code: de, part_of_speech: [noun, verb, adjective, particle], agreement_tags: {semantic: ["w_denke", "w_verstehe", "w_Kurs", "w_anderer", "w_dass"]}}
-  p15: &p15 {language_code: de, part_of_speech: adjective, agreement_tags: {semantic: "w_gut"}}
+  p14: &p14 {language_code: de, part_of_speech: [noun, pronoun, verb, adjective], agreement_tags: {semantic: ["w_denke", "w_verstehe", "w_Kurs", "w_anderer", "w_Ihre"]}}
+  p15: &p15 {language_code: de, part_of_speech: noun, agreement_tags: {semantic: "w_Bibliothek"}}
 templates:
   - content_key: practice.en-de.de.a2.unit26.lesson01.choose.001
     lesson_content_key: de.a2.unit26.lesson01.meinung_mit_weil
@@ -50,7 +51,7 @@ templates:
     frame: {text: "{item}", language_code: de, direction: ltr}
     slots: {item: *p3}
     answer_derivation: {kind: slot_gloss, slot: item}
-    feedback_frame: {text: "Dass and weil both send the verb to the end of their clause.", language_code: en, direction: ltr}
+    feedback_frame: {text: "Denke and verstehe go with ich; anderer is used in anderer Meinung sein.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.a2.unit26.lesson01.listen.004
     lesson_content_key: de.a2.unit26.lesson01.meinung_mit_weil
     type: listen_select
@@ -75,17 +76,17 @@ templates:
   - content_key: practice.en-de.de.a2.unit26.lesson01.order.007
     lesson_content_key: de.a2.unit26.lesson01.meinung_mit_weil
     type: word_order
-    frame: {text: "Ich finde die Bibliothek gut, {item} sie ruhig ist.", language_code: de, direction: ltr}
+    frame: {text: "Ich finde die Bibliothek gut, weil sie {item} ist.", language_code: de, direction: ltr}
     slots: {item: *p7}
-    answer_derivation: {kind: render_frame, frame: {text: "Ich finde die Bibliothek gut, {item} sie ruhig ist.", language_code: de, direction: ltr}}
+    answer_derivation: {kind: render_frame, frame: {text: "Ich finde die Bibliothek gut, weil sie {item} ist.", language_code: de, direction: ltr}}
     feedback_frame: {text: "Weil sends the verb to the end of its clause: weil sie ruhig ist.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.a2.unit26.lesson02.order.008
     lesson_content_key: de.a2.unit26.lesson02.dass_und_antwort
     type: word_order
-    frame: {text: "Ich denke, {item} der Kurs interessant ist.", language_code: de, direction: ltr}
+    frame: {text: "Ich denke, dass der {item} interessant ist.", language_code: de, direction: ltr}
     slots: {item: *p8}
-    answer_derivation: {kind: render_frame, frame: {text: "Ich denke, {item} der Kurs interessant ist.", language_code: de, direction: ltr}}
-    feedback_frame: {text: "Dass also sends the verb to the end: dass der Kurs interessant ist.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ich denke, dass der {item} interessant ist.", language_code: de, direction: ltr}}
+    feedback_frame: {text: "Dass sends the verb to the end: dass der Kurs interessant ist.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.a2.unit26.lesson01.match.009
     lesson_content_key: de.a2.unit26.lesson01.meinung_mit_weil
     type: matching_pairs
@@ -112,8 +113,8 @@ templates:
   - content_key: practice.en-de.de.a2.unit26.lesson01.fill.012
     lesson_content_key: de.a2.unit26.lesson01.meinung_mit_weil
     type: fill_in_blank
-    frame: {text: "Ich {item} die Bibliothek gut. ({hint})", language_code: de, direction: ltr, slot_rendering: {hint: english_gloss}}
-    slots: {item: *p12, hint: *p12}
+    frame: {text: "Ich {item} die Bibliothek gut. (I find; I consider)", language_code: de, direction: ltr}
+    slots: {item: *p12}
     answer_derivation: {kind: slot_text, slot: item}
     feedback_frame: {text: "Finde is the ich form of finden.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.a2.unit26.lesson02.fill.013
@@ -142,8 +143,8 @@ templates:
     type: translation
     frame: {text: "I find the library good.", language_code: en, direction: ltr}
     slots: {item: *p15}
-    answer_derivation: {kind: render_frame, frame: {text: "Ich finde die Bibliothek {item}.", language_code: de, direction: ltr}}
-    feedback_frame: {text: "Gut stays unchanged after finde plus a noun.", language_code: en, direction: ltr}
+    answer_derivation: {kind: render_frame, frame: {text: "Ich finde die {item} gut.", language_code: de, direction: ltr}}
+    feedback_frame: {text: "Bibliothek is feminine, so it takes die; gut stays unchanged after finde.", language_code: en, direction: ltr}
   - content_key: practice.en-de.de.a2.unit26.lesson02.translate.017
     lesson_content_key: de.a2.unit26.lesson02.dass_und_antwort
     type: translation
