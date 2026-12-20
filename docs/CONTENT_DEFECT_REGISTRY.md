@@ -4045,3 +4045,24 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+---
+
+### en-de B1 `u35`-`u44` Practice Review Pass (2026-12-07)
+
+Fresh-context review of `docs/content/practice/en-de/b1_unit35.yaml` through `b1_unit44.yaml` (10 packs, 181 templates).
+
+- **Fixes applied**:
+  - Added **14 missing `(formal)` cues** on fixed-sentence English translation items whose German answers require `Sie`/`Ihnen`/`Ihre`: `u35` (`lesson01.translate.003`, `lesson02.translate.002`, `lesson03.translate.001`), `u36` (`lesson01.translate.003`, `lesson02.translate.001`), `u37` (`lesson01.translate.002`-`003`, `lesson02.translate.001`, `lesson03.translate.001`), `u38` (`lesson03.translate.001`), `u39` (`lesson02.translate.002`), `u41` (`lesson01.translate.003`, `lesson02.translate.002`), and `u43` (`lesson03.translate.002`).
+  - Eliminated **18 nested-parenthesis `fill_in_blank` cues** (and simplified 1 verbose cue on `u39.lesson02.fill.002` `bitte` -> `(please)`) by replacing dynamic `({hint})` with clean literal cues and removing `slot_rendering`/`hint` slots: `u35` (`lesson02.fill.001`), `u36` (`lesson01.fill.001`, `lesson02.fill.001`-`002`), `u37` (`lesson02.fill.001`, `lesson03.fill.001`), `u38` (`lesson01.fill.002`, `lesson03.fill.001`), `u39` (`lesson02.fill.002`), `u40` (`lesson01.fill.001`, `lesson01.fill.003`, `lesson02.fill.001`), `u42` (`lesson02.fill.002`), `u43` (`lesson02.fill.001`, `lesson03.fill.001`-`002`), and `u44` (`lesson01.fill.001`, `lesson02.fill.001`-`002`).
+  - Expanded natural `accepted_variants` on **10 translation templates**: `u38` (`lesson01.translate.003`, `lesson02.translate.001` `denn`/`weil` equivalents), `u39` (`lesson01.translate.002`-`003` `verantwortlich` and fronted PP), `u40` (`lesson01.translate.002`-`003`, `lesson03.translate.001` `Cafe` spelling variants), and `u42` (`lesson01.translate.002`, `lesson02.translate.001`-`002` `eine Pause` and clause-order variants).
+  - Marked `review.status: reviewed`, `review.fresh_context: "true"` with dated review notes in all 10 packs.
+- **Follow-up outside scope** (`scripts/backfill_lexemes_en_de.py`, untouched in this wave):
+  - Shared B1 glosses containing parenthetical grammatical notes trigger nested parens whenever rendered via `({hint})` unless overridden with literal frame cues (`konnte`, `muss`, `müssen`, `dürfen`, `hätte`, `würde`, `keine`, `spart`, `denken`, `arbeitete`, `kam`, `sagte`, `hatte`, `fragte`, `gefragt`, `geantwortet`, `lernt`, `spricht`, `vergisst`, plus `u35` lexical case-pair `Sie` (`w_Sie`) / `sie` (`w_sie`)).
+- **Verification**:
+  - Gate 1 (`scripts/compile_content.py practice-validate --pack docs/content/practice/en-de/b1_unit{35..44}.yaml`): exit `0`, `Validation complete: 0 error(s), 0 warning(s).`
+  - Gate 2 (scoped `u35`-`u44` audit across 181 templates): `PUS=0`, `PSC=0`, `FIB=0`, `PCI_A=0` (including `accepted_variants`), `PCI_B=0`, `WO_UNIT_SELFREF=0`, `WO_COURSE_SELFREF=0`, `SLOT_REUSE=0`, `SLOT_LANG=0`, `SCHEMA_ISSUES=0`, `REVIEW_ISSUES=0`, `KEY_ALIGN_ISSUES=0`, `NESTED_PAREN_ISSUES=0`, `GLOSS_DUP_ISSUES=0`, `MISSING_FORMAL_CUES=0`, `FIXED_TRANS_MULTI=0`.
+  - Gate 3 (`scripts/_answer_leakage_check.py`): exit `0`, `answer-leakage: 0 hit(s) (172 allowlisted)`.
+  - Gate 4 (`scripts/check_lexeme_lengths.py`): exit `0`, `check_lexeme_lengths: 194 backfill sources, 0 problems`.
+  - Gate 5 (7-file pytest suite): exit `0`, `25 passed in 0.31s`.
+
