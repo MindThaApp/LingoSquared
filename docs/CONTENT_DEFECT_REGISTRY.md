@@ -4045,3 +4045,12 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 26 — `en-fr` C1 practice packs (`c1_unit01`–`c1_unit08`, 8 packs)
+
+- **Files reviewed:** `docs/content/practice/en-fr/c1_unit01.yaml` through `c1_unit08.yaml` (all marked `status: reviewed`, `fresh_context: 'true'`).
+- **Defects fixed (41 edits across 6 units; `c1_unit06` and `c1_unit07` clean):**
+  - **`c1_unit01`, `c1_unit03`, `c1_unit04`, `c1_unit05` (8 unit-wide templates each = 32):** removed mismatched `from the lesson on ...` suffixes on unit-wide choose/translate/match templates sharing the unit vocabulary pool.
+  - **`c1_unit02` (`lesson01.fill.003`, `lesson01.translate.004`, `lesson02.order.002`, `lesson04.translate.004`, `lesson05.order.002`):** replaced `{hint}` English-gloss slot leakage with explicit cue `(great -- understated)` and corrected 4 misleading POS/participle/irony feedback glosses (`ton` noun vs. possessive, `Tu parles d'une réussite !`, feminine past participle `partie`, adjective `implicite`).
+  - **`c1_unit03` (`lesson03.order.002`, `lesson06.order.002`):** trimmed stray speaker/register commentary from ironic delivery feedback and narrowed `registre` POS gloss to level of formality.
+  - **`c1_unit08` (`lesson01.fill.003`, `lesson03.translate.004`):** replaced `{hint}` English-gloss slot leakage with explicit cue `(query / rhetorical inquiry)` and explained `la mise en relief` rather than isolated `mise`.
