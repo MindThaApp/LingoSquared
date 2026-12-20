@@ -4045,3 +4045,38 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 — Post-launch fresh-context review: en-de A2 units 107-110 (branch content/review-de-a2-107-110-20261207, PR #415)
+
+- **Scope**: 12 content files (`docs/content/realizations/de/a2_unit107_ratschlaege.yaml` through `a2_unit110_zeitfolge.yaml`, `docs/content/overlays/en-de/a2_unit107.yaml` through `a2_unit110.yaml`, `docs/content/practice/en-de/a2_unit107.yaml` through `a2_unit110.yaml`) plus `docs/CONTENT_DEFECT_REGISTRY.md` (13 files changed against `origin/fix/wsl-handover-followups`).
+- **Yield by unit**:
+  - **Unit 107 (`a2_unit107_ratschlaege`)**:
+    - *Realization*: marked `review.status: reviewed` with summary notes; scrambled all 6 reversed `word_bank` arrays and lowercased non-noun sentence-initial tiles.
+    - *Overlay (`en-de`)*: marked `review.status: reviewed`; fixed `gn_imperativ` `"an advice"` -> `"advice"`, aligned 4-item `pruefung` gloss (`Jonas / to have / and / to say`), fixed `exercise03` instructions and italics, disambiguated cloze instructions (`exercise05` across lessons 01-04), fixed `wahl_trink` feedback, and expanded formal `Sie`, `Ich mache das.`, mixed umlauts, subject-first, exclamation, and no-period `accepted_answers`.
+    - *Practice (`en-de`)*: marked `review.status: reviewed`, `fresh_context: true`; removed wrong-sense `w_trinken` and `w_Stelle` from pools (keeping `w_Stelle` in `tag_schema`), replaced the `hint` slot on `lesson03.fill.001` with an explicit `(place)` cue and updated feedback, and simplified nested parentheses in `lesson02`/`03.order.001` feedback.
+  - **Unit 108 (`a2_unit108_anfangen_aufhoeren`)**:
+    - *Realization*: marked `review.status: reviewed` with summary notes; scrambled all 6 `word_bank` arrays and lowercased non-noun sentence-initial tiles.
+    - *Overlay (`en-de`)*: marked `review.status: reviewed`; softened `gn_wieder` note, replaced northern-colloquial distractor `"Felix ist angefangen, Yoga zu machen."` -> `"Felix hat angefangen, Yoga zu macht."`, fixed `exercise03` instructions and italics, disambiguated cloze instructions, and expanded no-period `accepted_answers`.
+    - *Practice (`en-de`)*: marked `review.status: reviewed`, `fresh_context: true`; replaced broad `de_month` with `w_Januar` across `tag_schema`, `lesson05`, `listen`, `match` (x3), and `lesson05.fill.001`, removed wrong-sense `w_höre` and `w_schwer`, expanded `lesson05.choose.001` to the 33-word unit-wide pool, added missing period in `lesson04.fill.001`, and simplified nested parentheses in `lesson01`-`03.order.001` feedback.
+  - **Unit 109 (`a2_unit109_weil_deshalb`)**:
+    - *Realization*: marked `review.status: reviewed` with summary notes; fixed `"she has a birthday"` -> `"it is her birthday"`, fixed calque `"sleeping long"` -> `"sleeping a long time"`, fixed `lesson06.exercise07` sentence-count contradiction (`"Write exactly three German sentences:"` -> `"Write a short German paragraph covering three points:"`), scrambled all 6 `word_bank` arrays, and lowercased non-noun sentence-initial tiles.
+    - *Overlay (`en-de`)*: marked `review.status: reviewed`; fixed comma splices (`gruende`, `gn_richtung`), changed `"Denn against weil"` -> `"Denn versus weil"`, aligned `gn_modal` gloss (`coming along`), fixed `exercise03` instructions and italics, disambiguated cloze instructions, added idiomatic `kommt Felix zu spät` and `denn` variants (`lesson04`), comma-joined `Es regnet, deshalb...` (`lesson06.exercise07`), and expanded no-period `accepted_answers`.
+    - *Practice (`en-de`)*: marked `review.status: reviewed`, `fresh_context: true`; fixed missing comma, period, and sentence-break in `lesson02.order.001`, `lesson03.order.001`, and `lesson04.fill.001`, simplified `lesson03.order.001` feedback parentheses, and clarified `bleibt` gloss (`stays; remains`) in `lesson06.fill.001`.
+  - **Unit 110 (`a2_unit110_zeitfolge`)**:
+    - *Realization*: marked `review.status: reviewed` with summary notes; scrambled all 6 `word_bank` arrays and lowercased non-noun sentence-initial tiles.
+    - *Overlay (`en-de`)*: marked `review.status: reviewed`; softened `gn_nachdem` note, changed `"Bevor against nachdem"` -> `"Bevor versus nachdem"`, fixed `exercise03` instructions and italics, disambiguated `lesson01.exercise05`, added Präteritum `kochte` variants (`lesson03.exercise07`), fixed `lesson06.exercise07` singular `"sentence"` -> `"three German sentences"` and italics, and added no-period `accepted_answers`.
+    - *Practice (`en-de`)*: marked `review.status: reviewed`, `fresh_context: true`; fixed missing comma and period in `lesson03.order.001` and `lesson03.fill.001`, and simplified `lesson03.order.001` feedback parentheses.
+- **Follow-up outside scope** (`scripts/backfill_lexemes_en_de.py` shared dictionary, untouched in this wave):
+  - `Stelle` (`'job; position'` vs unit 107 `'place'` in *an deiner Stelle*; also referenced by `b1_unit45`).
+  - `trinken` (`'drink (formal command)'` vs unit 107 infinitive `'to drink'`).
+  - `haben` (`'have; you have (formal)'` vs unit 107 `'to have'`).
+  - `höre` (`'I hear; I listen to'` vs unit 108 `'I stop'` in *ich höre auf*).
+  - `schwer` (`'heavy'` vs unit 108 `'hard'`).
+  - `Liebe` (`'kind; dear'`, POS `noun` vs unit 109 salutation adjective *Liebe Anna*).
+  - `bleibt` (`'remains'` vs unit 109 `'stays'`; `practice/u109` feedback clarified to `'stays; remains'`).
+- **Verification**:
+  - Gate 1 (`scripts/compile_content.py validate` & `compile --output /dev/null` across all 30 realization + 30 overlay files in `scripts/manifest.d/content/en-de-a2.txt`): exit `0`, `Validation complete: 0 error(s), 2 warning(s).` (both pre-existing on untouched `a2_unit105_koennen.yaml` and `a2_unit30_vorstellungsgespraech.yaml`; `0` on `u107`-`u110`). `practice-validate` on `docs/content/practice/en-de/a2_unit{107..110}.yaml`: exit `0`, `Validation complete: 0 error(s), 0 warning(s).`
+  - Gate 2 (scoped `u107`-`u110` checks with `SPECS_LEN=3263`): `PUS_HITS=[]`, `PSC_HITS=[]`, `FIB_ERRS=[]`, `FIB_WARNS=[]`, `PCI_A=[]`, `PCI_B=[]`, `PSR_SLOT_LINES=[]`, `WO_SELF_REF=[]`, `PH_VIOLATIONS_U=[]`, `PH_METADATA_U=[]`, `NLC_REAL_U={}`, `NLC_TITLE_U={}`, `LONG_TITLES=[]`, expected boolean keys only in `BOOL_PATHS`, and `tag_schema.agreement_tags.semantic` `broad=[]` across `u107` (24), `u108` (33), `u109` (18), `u110` (22).
+  - Gate 3 (`scripts/_answer_leakage_check.py`): exit `0`, `answer-leakage: 0 hit(s) (172 allowlisted)`.
+  - Gate 4 (`check_lexeme_lengths.check_specs` across 27 `backfill_lexemes*de*.py` sources): exit `0`, `checked 27 backfill sources, 0 problem(s)`.
+  - Gate 5 (7-file pytest suite): exit `0`, `85 passed in 0.71s`.
