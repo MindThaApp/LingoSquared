@@ -4045,3 +4045,13 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### Wave 48 — Polish B1 (`en-pl`) practice pack review (`b1_unit01`–`b1_unit10`, 10 packs)
+- **Reviewer model:** fresh-context read-only review (`review.status: reviewed`, `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`).
+- **Defects resolved:**
+  1. **Suppressed `matching_pairs` feedback (`22 -> 0`):** rewrote all 22 `Match the vocabulary...` strings (and added `U08 l01.match.001`) into concise grammar/usage feedback (`verify_pack_integrity.py` `suppress: 22 -> 0`).
+  2. **Legacy `fill_in_blank` placeholders (`38 -> 0`):** removed deprecated `({hint})`, `slot_rendering: {hint: english_gloss}`, and duplicate `hint:` slots across U01–U10, replacing them with unambiguous inline English cues (`U03 fill.001` `(issue)` avoiding self-reference).
+  3. **Duplicate PL/EN clones, capitalization & `grade()` variants:** eliminated all duplicate Polish/English frames (`140+` groups) and sentence-initial lowercase renderings (`68 -> 0`), pruned variants already graded `'correct'` by `grading.py::grade(language_code='pl')` while retaining genuine `-bym`/`-byś`, aspect, and gender forms, fixed broken/untaught variants, and added `(informal)` cues in U04/U06.
+  4. **`display_gloss()` collisions & lesson coverage:** split colliding gender/case pairs across separate `multiple_choice`/`listen_select` slots, curated bare-word `translation` pools (`4/4` P-tier lesson coverage via sentence translations), and restored missing U07/U08 Structured lesson coverage (`3/4 -> 4/4` lessons in both units).
+  5. **Metadata, YAML anchors & `L10` sync:** updated `review:` metadata, straight ASCII quotes (`curly=0`, `banned=0`, YAML booleans `0`), and kept `&pN`/`*pN` `slot_presets` synced with `L10`.
+- **Gates (post-fix):** Gate 1 `practice-validate` `0 error(s), 0 warning(s)`; Gate 2 `0/0/0`; Integrity `self_ref=0, suppress=0`; Gate 5 `25 passed`.
