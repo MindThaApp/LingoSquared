@@ -4045,3 +4045,44 @@ Defect class: **discourse-logic / connector misuse.** Each text compiled and
 was grammatical, but its connector (weil, trotzdem, c'est pour ça que,
 à cause de) did not match the logic of the sentence or dialogue. Changed audio
 scripts stay pending_generation.
+
+### 2026-12-07 - en-fr B1 practice review (Wave 42, fresh-context review; branch content/review-fr-b1-25-34-practice-20261207)
+Scope: `docs/content/practice/en-fr/b1_unit25.yaml` through `b1_unit34.yaml`
+(10 files, fresh-context audit against `docs/content/realizations/fr/b1_unit25..34_*.yaml`,
+`docs/content/overlays/en-fr/b1_unit25..34.yaml`, and `scripts/backfill_lexemes_en_fr.py`).
+
+Summary of fixes:
+- Headers (`review:`, line 6): updated all 10 packs to `status: reviewed`,
+  `fresh_context: 'true'`, `required_next_reviewer: native_speaker_review`, and
+  `2026-12-07` notes.
+- Duplicate sentences & FIB cues: eliminated all `33` duplicate target-sentence
+  groups across exercise types (including u33 triple duplicate and u31 adjacent
+  `word_order` duplicates) and replaced all `22` `({hint})` + duplicate `hint:`
+  FIB slots with plain inline English cues `(cue)`.
+- Feedback, grammar & variants: aligned sentence-level `feedback_frame` strings
+  with `*French*` italics to match each exercise (removing *lui*/*leur*/*pouvoir*
+  errors in u25, regret vs prohibition swaps in u26, passive *avoir* claims in
+  u32, past backshift claims on present items in u33, and subjunctive claims on
+  future items in u34); fixed ungrammatical variants in u26 (`Tu dois apportes`,
+  `Je ne dois pas j'oublie`), capitalization in u27 (`j'irai`), false friend
+  `'warned'` / `'the boss'` -> `'the chef'` (u30/u31/u32), English calques in u34,
+  and gender-agreement `accepted_variants` in u32/u34 while dropping no-op/comma
+  variants in u29/u33/u34.
+- Pools & `tag_schema` sync: resolved `display_gloss()` collisions (`'long'` in
+  u28, `'ready'` in u29), removed synonym overlaps (`w_aurais`/`w_j'aurais` u25,
+  `w_puis`/`w_ensuite` u30) and elided word-filter collision in u25, split bare-word
+  `translation` pools (`tr1`/`tr2`), integrated `w_rien`/`w_d'autre` in u33
+  (`L10` `9->10`), and kept `tag_schema` in exact sync (`L10`: u25 `34->32`, u30
+  `22->21`, u33 `9->10`).
+
+Follow-ups outside pack scope: stale A1/A2 carryover glosses in
+`scripts/backfill_lexemes_en_fr.py` (`dis`, `demande`, `demander`, `pendant`,
+`point`, `suite`), POS/tokenization fixes (`arrivée` u30, `neuf` u26, elided
+fragments), and comparing `display_gloss()` in runtime `_same_gloss_lexemes`
+(`backend/app/practice/service.py`).
+
+Verification: `compile_content.py practice-validate --pack ...` (`0` errors/warnings),
+`/tmp/gate2_check.py en-fr` (`packs=10, usc=0, fib=0, slot_floor=0`),
+`/tmp/verify_pack_integrity.py en-fr` (`packs=10, self_ref=0, suppress=0`), and
+Gate 5 8-module `pytest` suite (`25 passed`).
+
