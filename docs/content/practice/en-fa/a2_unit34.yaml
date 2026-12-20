@@ -4,9 +4,10 @@ source_language: en
 target_language: fa
 unit_content_key: fa.a2.unit34.because_so
 review:
-  status: unreviewed
-  fresh_context: 'false'
-  notes: 'Authored 2026-11-15 for en-fa A2 unit 34 (because and so). Mirrors PR #242 (units 22-26): the backfill emits only unit and lesson tags (en_fa_a2_unit34_words, en_fa_a2_unit34_lessonNN_words), so pools are those tags narrowed by part_of_speech; sentence templates (word_order, fill_in_blank, sentence translation) hang on POS-narrowed single-candidate anchors, and word_order-only templates are used where a pool of two both fit the frame. Matching_pairs split nouns and verbs. No listen_select (no fa TTS). English source_gloss lexemes and phrase lexemes (word lists and dialogue lines) are not drilled. Spoken Tehrani register; no native review yet (the owner approved unreviewed). NOTE: thin unit (8 content lexemes). NATIVE QUESTIONS: (1) Is به خاطر بارون قرارمون رو عوض کردیم natural? Recommended: yes. (2) Spoken contraction نمیام (not نمی‌ام). Recommended: keep نمیام as taught.'
+  status: reviewed
+  fresh_context: 'true'
+  required_next_reviewer: native_speaker_review
+  notes: '2026-12-06 fresh-context review (content/review-fa-a2-31-35-20261206): checked pools, POS filters, and template derivations against fa/a2_unit34_because_so.yaml; wrapped inline Farsi and {item} tokens in *...*, added ({hint}) english_gloss cues and YAML-list part_of_speech filters on all 3 fill_in_blank templates, and added pronoun-drop/punctuation accepted_variants to all 3 sentence translations. Follow-up backfill improvement noted: lexical entry *خواب* carries backfill gloss "sleep (as in ''bedroom'')". Pending native_speaker_review. Prior notes: Authored 2026-11-15 for en-fa A2 unit 34 (because and so). Mirrors PR #242 (units 22-26): the backfill emits only unit and lesson tags (en_fa_a2_unit34_words, en_fa_a2_unit34_lessonNN_words), so pools are those tags narrowed by part_of_speech; sentence templates (word_order, fill_in_blank, sentence translation) hang on POS-narrowed single-candidate anchors, and word_order-only templates are used where a pool of two both fit the frame. Matching_pairs split nouns and verbs. No listen_select (no fa TTS). English source_gloss lexemes and phrase lexemes (word lists and dialogue lines) are not drilled. Spoken Tehrani register; no native review yet (the owner approved unreviewed). NOTE: thin unit (8 content lexemes). NATIVE QUESTIONS: (1) Is به خاطر بارون قرارمون رو عوض کردیم natural? Recommended: yes. (2) Spoken contraction نمیام (not نمی‌ام). Recommended: keep نمیام as taught.'
 tag_schema:
   part_of_speech:
   - symbol
@@ -47,7 +48,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is one of this unit''s words, from the lesson on because and so.'
+    text: '*{item}* is one of this unit''s words, from the lesson on because and so.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson01.translate.002
@@ -73,7 +74,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: The Farsi word is {item}.
+    text: 'The Farsi word is *{item}*.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson02.choose.001
@@ -96,7 +97,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is one of this unit''s words, from the lesson on because and so.'
+    text: '*{item}* is one of this unit''s words, from the lesson on because and so.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson02.translate.002
@@ -121,7 +122,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: The Farsi word is {item}.
+    text: 'The Farsi word is *{item}*.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson06.choose.001
@@ -145,7 +146,7 @@ templates:
     kind: slot_gloss
     slot: item
   feedback_frame:
-    text: '{item} is one of this unit''s words, from the lesson on because and so.'
+    text: '*{item}* is one of this unit''s words, from the lesson on because and so.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson06.translate.002
@@ -171,7 +172,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: The Farsi word is {item}.
+    text: 'The Farsi word is *{item}*.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson02.match.003
@@ -285,20 +286,30 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: نمیام means I am not coming.
+    text: '*نمیام* means I am not coming.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson01.fill.007
   lesson_content_key: fa.a2.unit34.lesson01.reason_forms
   type: fill_in_blank
   frame:
-    text: امروز مریضم، برای همین {item}.
+    text: امروز مریضم، برای همین {item}. ({hint})
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
       language_code: fa
-      part_of_speech: verb
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit34_lesson01_words
+    hint:
+      language_code: fa
+      part_of_speech:
+      - verb
       agreement_tags:
         semantic:
         - en_fa_a2_unit34_lesson01_words
@@ -306,7 +317,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: نمیام means I am not coming.
+    text: '*نمیام* means I am not coming.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson01.sentence.008
@@ -329,8 +340,11 @@ templates:
       text: امروز مریضم، برای همین {item}.
       language_code: fa
       direction: rtl
+    accepted_variants:
+    - امروز مریضم برای همین {item}.
+    - من امروز مریضم، برای همین {item}.
   feedback_frame:
-    text: نمیام means I am not coming.
+    text: '*نمیام* means I am not coming.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson01.order.009
@@ -354,20 +368,30 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: مریض شدم means I got sick.
+    text: '*مریض شدم* means I got sick.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson01.fill.010
   lesson_content_key: fa.a2.unit34.lesson01.reason_forms
   type: fill_in_blank
   frame:
-    text: دیروز {item} شدم.
+    text: دیروز {item} شدم. ({hint})
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
       language_code: fa
-      part_of_speech: adjective
+      part_of_speech:
+      - adjective
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit34_lesson01_words
+    hint:
+      language_code: fa
+      part_of_speech:
+      - adjective
       agreement_tags:
         semantic:
         - en_fa_a2_unit34_lesson01_words
@@ -375,7 +399,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: مریض شدم means I got sick.
+    text: '*مریض شدم* means I got sick.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson01.sentence.011
@@ -398,8 +422,10 @@ templates:
       text: دیروز {item} شدم.
       language_code: fa
       direction: rtl
+    accepted_variants:
+    - من دیروز {item} شدم.
   feedback_frame:
-    text: مریض شدم means I got sick.
+    text: '*مریض شدم* means I got sick.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson06.order.003
@@ -423,20 +449,30 @@ templates:
       language_code: fa
       direction: rtl
   feedback_frame:
-    text: میای means are you coming.
+    text: '*میای* means are you coming.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson06.fill.004
   lesson_content_key: fa.a2.unit34.lesson06.dialogue
   type: fill_in_blank
   frame:
-    text: تو فردا {item}؟
+    text: تو فردا {item}؟ ({hint})
     language_code: fa
     direction: rtl
+    slot_rendering:
+      hint: english_gloss
   slots:
     item:
       language_code: fa
-      part_of_speech: verb
+      part_of_speech:
+      - verb
+      agreement_tags:
+        semantic:
+        - en_fa_a2_unit34_lesson06_words
+    hint:
+      language_code: fa
+      part_of_speech:
+      - verb
       agreement_tags:
         semantic:
         - en_fa_a2_unit34_lesson06_words
@@ -444,7 +480,7 @@ templates:
     kind: slot_text
     slot: item
   feedback_frame:
-    text: میای means are you coming.
+    text: '*میای* means are you coming.'
     language_code: en
     direction: ltr
 - content_key: practice.en-fa.fa.a2.unit34.lesson06.sentence.005
@@ -467,7 +503,10 @@ templates:
       text: تو فردا {item}؟
       language_code: fa
       direction: rtl
+    accepted_variants:
+    - فردا {item}؟
+    - فردا تو {item}؟
   feedback_frame:
-    text: میای means are you coming.
+    text: '*میای* means are you coming.'
     language_code: en
     direction: ltr
